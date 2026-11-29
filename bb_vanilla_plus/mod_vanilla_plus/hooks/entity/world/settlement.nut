@@ -85,6 +85,8 @@
             if (!this.isSouthern() && _building.getID() == "building.temple")
             {
                 this.m.DraftList.push("vp_vestal_background");
+                this.m.DraftList.push("vp_vestal_background");
+                this.logInfo("!!!spawn vp_vestal_background!!!");
             }
         }
 
