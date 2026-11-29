@@ -6212,7 +6212,7 @@
 						id = 10,
 						type = "text",
 						icon = "ui/icons/special.png",
-						text = "Иммунен к урону от огня и горения. Тратит на 50% меньше выносливости на действия."
+						text = "Иммунен к урону от огня и горения."
 					});
 					return ret;
 				}
@@ -6224,7 +6224,7 @@
 						id = 10,
 						type = "text",
 						icon = "ui/icons/special.png",
-						text = "Иммунен к урону от огня и горения. Тратит на 50% меньше выносливости на действия."
+						text = "Иммунен к урону от огня и горения."
 					});
 					return ret;
 				}
@@ -6234,7 +6234,6 @@
 					__original( _properties );
 
 					_properties.IsImmuneToFire = true;
-					_properties.FatigueEffectMult *= 0.5;
 				}
 			});
 		} catch(e) {}
