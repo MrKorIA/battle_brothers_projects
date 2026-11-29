@@ -14,7 +14,7 @@ this.wushi04 <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Beards = null;
 		this.m.BeardChance = 0;
 		this.m.SoundPitch = 0.95;
-		this.m.AIAgent = this.new("scripts/ai/tactical/agents/bandit_melee_agent");
+		this.m.AIAgent = this.new("scripts/ai/tactical/agents/bounty_hunter_ranged_agent");
 		this.m.AIAgent.setActor(this);
 	}
 
@@ -61,6 +61,7 @@ this.wushi04 <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_killing_frenzy"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_berserk"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_battle_forged"));
+		this.m.Skills.add(this.new("scripts/skills/perks/perk_bullseye"));
 	}
 
 	function onOtherActorDeath( _killer, _victim, _skill )

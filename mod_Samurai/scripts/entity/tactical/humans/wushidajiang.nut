@@ -160,7 +160,10 @@ this.wushidajiang <- this.inherit("scripts/entity/tactical/human", {
 
 		this.getSprite("miniboss").setBrush("bust_miniboss");
 		local weapons = [
-			"weapons/named/named_wushiweapon25"
+			"weapons/named/named_wushiweapon25",
+			"weapons/named/named_wushiweapon29",
+			"weapons/named/named_wushiweapon30",
+			"weapons/named/named_wushiweapon31"
 		];
         local armor = [
             "armor/named/named_wushi_armor11",

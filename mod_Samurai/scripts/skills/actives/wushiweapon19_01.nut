@@ -73,22 +73,17 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-	function applyEffect( _data, _delay )
+	function onApply( _data )
 	{
-		this.Time.scheduleEvent(this.TimeUnit.Virtual, _delay, function ( _data )
-		{
-			for( local i = 0; i < this.Const.Tactical.LightningParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(true, this.Const.Tactical.FireParticles[i].Brushes, _data.TargetTile, this.Const.Tactical.FireParticles[i].Delay, this.Const.Tactical.FireParticles[i].Quantity, this.Const.Tactical.FireParticles[i].LifeTimeQuantity, this.Const.Tactical.FireParticles[i].SpawnRate, this.Const.Tactical.FireParticles[i].Stages);
-			}
-		}, _data);
+
+		this.Tactical.State.spawnFireOnTile(_data.TargetTile, _data.User.isPlayerControlled(), true);
 
 		if (_data.Target == null)
 		{
 			return;
 		}
 
-		this.Time.scheduleEvent(this.TimeUnit.Virtual, _delay + 200, function ( _data )
+		this.Time.scheduleEvent(this.TimeUnit.Virtual, _data.Delay + 200, function ( _data )
 		{
 			local hitInfo = clone this.Const.Tactical.HitInfo;
 			hitInfo.DamageRegular = this.Math.rand(10, 20);
@@ -96,6 +91,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 			hitInfo.BodyPart = this.Const.BodyPart.Body;
 			hitInfo.BodyDamageMult = 1.0;
 			hitInfo.FatalityChanceMult = 0.0;
+            hitInfo.Injuries = this.Const.Injury.BurningBody;
 			_data.Target.onDamageReceived(_data.User, _data.Skill, hitInfo);
 		}, _data);
 	}
@@ -134,9 +130,10 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Skill = this,
 				User = _user,
 				TargetTile = targetTile,
-				Target = target
+				Target = target,
+				Delay = 100
 			};
-			this.applyEffect(data, 100);
+            this.Time.scheduleEvent(this.TimeUnit.Real, 100, this.onApply.bindenv(this), data);
 			potentialTargets = [];
 			potentialTiles = [];
 
@@ -154,7 +151,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 						potentialTiles.push(tile);
 					}
 
-					if (!tile.IsOccupiedByActor || !tile.getEntity().isAttackable() || tile.getEntity().isAlliedWith(_user) || selectedTargets.find(tile.getEntity().getID()) != null)
+					if (!tile.IsOccupiedByActor || !tile.getEntity().isAttackable() || tile.getEntity().isAlliedWith(_user) || selectedTargets.find(tile.getEntity().getID()) != null || tile.getEntity().getFaction() == this.Const.Faction.PlayerAnimals)
 					{
 					}
 					else
@@ -180,9 +177,10 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Skill = this,
 				User = _user,
 				TargetTile = targetTile,
-				Target = target
+				Target = target,
+                Delay = 350
 			};
-			this.applyEffect(data, 350);
+			this.Time.scheduleEvent(this.TimeUnit.Real, 350, this.onApply.bindenv(this), data);
 			potentialTargets = [];
 			potentialTiles = [];
 
@@ -200,7 +198,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 						potentialTiles.push(tile);
 					}
 
-					if (!tile.IsOccupiedByActor || !tile.getEntity().isAttackable() || tile.getEntity().isAlliedWith(_user) || selectedTargets.find(tile.getEntity().getID()) != null)
+					if (!tile.IsOccupiedByActor || !tile.getEntity().isAttackable() || tile.getEntity().isAlliedWith(_user) || selectedTargets.find(tile.getEntity().getID()) != null || tile.getEntity().getFaction() == this.Const.Faction.PlayerAnimals)
 					{
 					}
 					else
@@ -226,9 +224,10 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Skill = this,
 				User = _user,
 				TargetTile = targetTile,
-				Target = target
+				Target = target,
+                Delay = 550
 			};
-			this.applyEffect(data, 550);
+			this.Time.scheduleEvent(this.TimeUnit.Real, 550, this.onApply.bindenv(this), data);
 		}
 
 		return success;

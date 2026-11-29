@@ -6,9 +6,9 @@ this.named_wushiweapon29 <- this.inherit("scripts/items/weapons/named/named_weap
 		this.m.Variant = this.Math.rand(1, 5);
 		this.updateVariant();
 		this.m.ID = "weapon.named_wushiweapon29";
-		this.m.Name = "Воспламеняющий взрыв";
-		this.m.Description = "Тяжелая нодати, принадлежавшая одному из самых свирепых самураев. При использовании этой нодати, вырывается ревущее пламя!";
-		this.m.Categories = "Меч, двуручный";
+		this.m.Name = "Нокогири-гатана";
+		this.m.Description = "Редкий абордажный или осадный клинок с пилообразной заточкой обуха. Используется пиратами Вокоу и лазутчиками шиноби в качестве инструмента для перепиливания деревянных преград и как устрашающее оружие в тесной схватке.";
+		this.m.Categories = "Тесак, двуручное";
 		this.m.IconLarge = "weapons/melee/wushi_weapon_29.png";
 		this.m.Icon = "weapons/melee/wushi_weapon_29_70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -36,8 +36,8 @@ this.named_wushiweapon29 <- this.inherit("scripts/items/weapons/named/named_weap
 	function onEquip()
 	{
 		this.weapon.onEquip();
-		this.addSkill(this.new("scripts/skills/actives/overhead_strike"));
-		this.addSkill(this.new("scripts/skills/actives/swing"));
+		this.addSkill(this.new("scripts/skills/actives/cleave"));
+		this.addSkill(this.new("scripts/skills/actives/decapitate"));
 		this.addSkill(this.new("scripts/skills/actives/wushiweapon25_01"));
 		local skillToAdd = this.new("scripts/skills/actives/split_shield");
 		skillToAdd.setApplyAxeMastery(true);

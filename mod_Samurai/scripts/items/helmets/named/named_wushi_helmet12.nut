@@ -38,7 +38,7 @@ this.named_wushi_helmet12 <- this.inherit("scripts/items/helmets/named/named_hel
 			id = 15,
 			type = "text",
 			icon = "ui/icons/direct_damage.png",
-			text = "[Получает только [color=" + this.Const.UI.Color.NegativeValue + "]75%[/color] урона, игнорирующего броню"
+			text = "Получает только [color=" + this.Const.UI.Color.NegativeValue + "]75%[/color] урона, игнорирующего броню"
 		});
 		return result;
 	}

@@ -59,7 +59,7 @@ this.zhujiancun_contract <- this.inherit("scripts/contracts/contract", {
 
 	function getBattleResources()
 	{
-		local resources = [70, 110, 140, 165];
+		local resources = [90, 120, 160, 200];
 		return resources[this.m.Stage - 1] * this.getScaledDifficultyMult();
 	}
 
