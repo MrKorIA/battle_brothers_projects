@@ -585,8 +585,8 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	{
 		ID = this.Const.EntityType.HellPit,
 		Variant = 0,
-		Strength = 50,
-		Cost = 50,
+		Strength = 80,
+		Cost = 75,
 		Row = -1,
 		Script = "scripts/entity/tactical/enemies/hellpit",
 		TitleList = null
