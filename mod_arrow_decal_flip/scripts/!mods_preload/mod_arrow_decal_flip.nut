@@ -1,16 +1,14 @@
 ::ArrowDecalFlip <- {
 	ID = "mod_arrow_decal_flip",
 	Name = "Arrow Decal Flip",
-	Version = "1.0.1"
+	Version = "1.0.0"
 }
 
 ::ArrowDecalFlip.HooksMod <- ::Hooks.register(::ArrowDecalFlip.ID, ::ArrowDecalFlip.Version, ::ArrowDecalFlip.Name);
 ::ArrowDecalFlip.HooksMod.require(["mod_modern_hooks"]);
 
 ::ArrowDecalFlip.HooksMod.queue(">mod_modern_hooks", function() {
-	// Фикс ориентации декали промахнувшегося снаряда (стрелы/болты/дротики/метательные топоры).
-	// Зеркалим по фактическому положению тайла приземления относительно стрелка:
-	// горизонтальная составляющая декали всегда совпадает с направлением полёта.
+
 	::ArrowDecalFlip.HooksMod.hook("scripts/skills/skill", function(q) {
 		q.onScheduledProjectileSpawned = @(__original) { function onScheduledProjectileSpawned( _info )
 		{
