@@ -65,7 +65,7 @@ this.xxbloodring <- this.inherit("scripts/items/accessory/accessory", {
 	function onEquip()
 	{
 		this.accessory.onEquip();
-		this.addSkill(this.new("scripts/skills/actives/xxitem_bloodringaa_skill"));
+		this.addSkill(this.new("scripts/skills/actives/xxitem_bloodring_skill"));
 	}
 
 });

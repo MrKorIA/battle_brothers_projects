@@ -25,7 +25,7 @@ this.sb_revel_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ActionPointCost = 3;
 		this.m.FatigueCost = 1;
 		this.m.MinRange = 1;
-		this.m.MaxRange = 1;
+		this.m.MaxRange = 3;
 	}
 
 	function getTooltip()
@@ -97,7 +97,7 @@ this.sb_revel_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		local rr = 1;
+		local rr = 3;
 		if (this.getContainer().getActor().getSkills().hasSkill("perk.taunt"))
 		{
 			rr = rr + 1;
@@ -116,7 +116,7 @@ this.sb_revel_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local target = _targetTile.getEntity();
 		target.setFatigue(this.Math.max(0, target.getFatigue() - 30));
 		target.setMoraleState(this.Const.MoraleState.Confident);

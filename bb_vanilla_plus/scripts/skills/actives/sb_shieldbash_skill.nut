@@ -30,7 +30,7 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.3;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 2;
 		this.m.MaxLevelDifference = 4;
@@ -46,16 +46,10 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 	{
 		local ret = this.getDefaultTooltip();
 		ret.push({
-			id = 4,
+			id = 5,
 			type = "text",
 			icon = "ui/icons/vision.png",
 			text = "Has a range of " + this.getMaxRange() + " tiles"
-		});
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/hitchance.png",
-			text = "Attack hit chance is always fixed at 65%"
 		});
 		ret.push({
 			id = 6,
@@ -77,7 +71,7 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 		local myTile = actor.getTile();
 		local target = _targetTile.getEntity();
-		local hchc = 65;
+		local hchc = 68;
 		target.getSkills().removeByID("effects.shieldwall");
 		target.getSkills().removeByID("effects.spearwall");
 		target.getSkills().removeByID("effects.riposte");
@@ -87,7 +81,7 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 			if (_user.getTile().getDistanceTo(_targetTile) == 1)
 			{
 				this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectSwing);
-				if (this.Math.rand(1, 99) <= hchc)
+				if (this.Math.rand(1, 100) <= hchc)
 				{
 					this.attackEntity(_user, target);
 				}
@@ -103,7 +97,7 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 				local success = this.Tactical.spawnProjectileEffect(_user.getSprite("shield_icon").getBrush().Name, _user.getTile(), _targetTile, 1, this.m.ProjectileTimeScale, this.m.IsProjectileRotated, flip);
 				this.Time.scheduleEvent(this.TimeUnit.Virtual, success, function ( _skill )
 				{
-					if (target.isAlive() && this.Math.rand(1, 99) <= hchc)
+					if (target.isAlive() && this.Math.rand(1, 100) <= hchc)
 					{
 						_skill.attackEntity(_user, target);
 					}
@@ -120,7 +114,7 @@ this.sb_shieldbash_skill <- this.inherit("scripts/skills/skill", {
 		}
 		else
 		{
-			if (this.Math.rand(1, 99) <= hchc)
+			if (this.Math.rand(1, 100) <= hchc)
 			{
 				this.attackEntity(_user, target);
 			}

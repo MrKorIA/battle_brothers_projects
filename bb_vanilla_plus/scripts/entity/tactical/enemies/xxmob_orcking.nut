@@ -101,17 +101,16 @@ this.xxmob_orcking <- this.inherit("scripts/entity/tactical/actor", {
 	{
 		this.actor.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(this.Const.Tactical.Actor.Knight);
+		b.setValues(this.Const.Tactical.Actor.HedgeKnight);
 		b.IsSpecializedInAxes = true;
 		b.IsSpecializedInFlails = true;
 		b.IsAffectedByLosingHitpoints = false;
 		b.IsAffectedByFleeingAllies = false;
 		b.IsAffectedByDyingAllies = false;
 		b.Hitpoints += 500;
-		b.MeleeSkill += -10;
-		b.MeleeDefense += -10;
 		b.Bravery += 500;
 		b.Stamina += 200;
+		b.MeleeDefense -= 10;
 		b.FatigueRecoveryRate += 5;
 		b.ActionPoints += 3;
 		b.MovementAPCostAdditional += 1;
@@ -205,35 +204,7 @@ this.xxmob_orcking <- this.inherit("scripts/entity/tactical/actor", {
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		if (_tile != null)
-		{
-			for( local i = 0; i < this.Const.Tactical.KrakenDevourVictimParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.KrakenDevourVictimParticles[i].Brushes, _tile, this.Const.Tactical.KrakenDevourVictimParticles[i].Delay, this.Const.Tactical.KrakenDevourVictimParticles[i].Quantity, this.Const.Tactical.KrakenDevourVictimParticles[i].LifeTimeQuantity, this.Const.Tactical.KrakenDevourVictimParticles[i].SpawnRate, this.Const.Tactical.KrakenDevourVictimParticles[i].Stages);
-			}
-			for( local i = 0; i < this.Const.Tactical.GruesomeFeastParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
-			}
-			local flip = this.Math.rand(0, 100) < 50;
-			this.m.IsCorpseFlipped = flip;
-			this.spawnBloodPool(_tile, 1);
-			local decal = _tile.spawnDetail("bust_xxcorpse_0" + this.Math.rand(1, 2), this.Const.Tactical.DetailFlag.Corpse, flip, false);
-			decal.Scale = this.Math.rand(1, 10) * 0.01 + 1.1;
-			decal.varySaturation(0.2);
-			decal.varyColor(0.2, 0.2, 0.2);
-			this.spawnTerrainDropdownEffect(_tile);
-			local corpse = clone this.Const.Corpse;
-			corpse.Faction = this.getFaction();
-			corpse.CorpseName = this.getName();
-			corpse.Tile = _tile;
-			corpse.IsHeadAttached = true;
-			corpse.IsConsumable = true;
-			corpse.IsResurrectable = false;
-			_tile.Properties.set("Corpse", corpse);
-			this.Tactical.Entities.addCorpse(_tile);
-		}
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathB(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

@@ -39,7 +39,7 @@ this.xxmob_darkman <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.m.Skills.add(this.new("scripts/skills/actives/rotation"));
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_crippling_strikes"));
@@ -61,7 +61,7 @@ this.xxmob_darkman <- this.inherit("scripts/entity/tactical/human", {
 		local injury_body = this.getSprite("injury_body");
 		injury_body.Visible = false;
 		injury_body.setBrush("bust_naked_body_01_injured");
-		this.addSprite("surcoat").setHorizontalFlipping(true);
+		this.getSprite("surcoat").setHorizontalFlipping(true);
 		local weapons = [
 			"icon_named_mace_02_bloodied",
 			"icon_named_warhammer_01_bloodied",
@@ -356,12 +356,9 @@ this.xxmob_darkman <- this.inherit("scripts/entity/tactical/human", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 5)
-			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}

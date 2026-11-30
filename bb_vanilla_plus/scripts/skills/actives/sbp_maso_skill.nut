@@ -32,7 +32,7 @@ this.sbp_maso_skill <- this.inherit("scripts/skills/skill", {
 			id = 3,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Ваш урон увеличивается на 120% пропорционально потерянному ОЗ."
+			text = "Ваш урон увеличивается на 140% пропорционально потерянному ОЗ."
 		});
 		ret.push({
 			id = 4,
@@ -53,7 +53,7 @@ this.sbp_maso_skill <- this.inherit("scripts/skills/skill", {
 	{
 		local actor = this.getContainer().getActor();
 		local rr = 1 - actor.getHitpointsPct();
-		rr = rr * 1.2;
+		rr = rr * 1.4;
 		if (rr > 0)
 		{
 			_properties.DamageTotalMult += rr;

@@ -1,4 +1,5 @@
 this.ai_punch_throw <- this.inherit("scripts/skills/skill", {
+	//goblinking
 	m = {},
 	function create()
 	{
@@ -32,7 +33,7 @@ this.ai_punch_throw <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 4;
-		this.m.FatigueCost = 1;
+		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;
 		this.m.ChanceSmash = 4;

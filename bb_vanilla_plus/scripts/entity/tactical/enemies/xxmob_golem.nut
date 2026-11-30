@@ -77,7 +77,7 @@ this.xxmob_golem <- this.inherit("scripts/entity/tactical/human", {
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.BanditPoacher);
 		b.Vision += 10;
-		b.MeleeSkill += 20;
+		b.MeleeSkill += 25;
 		b.MeleeDefense += 5;
 		b.Hitpoints += 545;
 		b.Bravery += 500;

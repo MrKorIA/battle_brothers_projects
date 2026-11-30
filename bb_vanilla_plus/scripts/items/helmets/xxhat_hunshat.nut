@@ -4,8 +4,8 @@ this.xxhat_hunshat <- this.inherit("scripts/items/helmets/helmet", {
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.xxhat_hunshat";
-		this.m.Name = "Шляпа кочевника Востока";
-		this.m.Description = "Легкое снаряжение для защиты головы.";
+		this.m.Name = "Шляпа кочевника";
+		this.m.Description = "Лёгкое снаряжение для защиты головы.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.IsIndestructible = false;
 		this.m.ShowOnCharacter = true;

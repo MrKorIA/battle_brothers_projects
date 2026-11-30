@@ -25,7 +25,7 @@ this.ai_punch <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = true;
 		this.m.InjuriesOnBody = this.Const.Injury.CuttingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.CuttingHead;
-		this.m.DirectDamageMult = 0.3;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 5;
 		this.m.MinRange = 1;
@@ -33,6 +33,11 @@ this.ai_punch <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceDecapitate = 33;
 		this.m.ChanceDisembowel = 33;
 		this.m.ChanceSmash = 33;
+	}
+
+	function softReset()
+	{
+		//empty function for MSU
 	}
 
 	function onUse( _user, _targetTile )

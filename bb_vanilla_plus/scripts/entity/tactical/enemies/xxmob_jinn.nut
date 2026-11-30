@@ -33,39 +33,22 @@ this.xxmob_jinn <- this.inherit("scripts/entity/tactical/actor", {
 			"sounds/enemies/vampire_death_02.wav",
 			"sounds/enemies/vampire_death_03.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
+		this.m.Sound[this.Const.Sound.ActorEvent.Attack] = [
 			"sounds/enemies/vampire_idle_01.wav",
 			"sounds/enemies/vampire_idle_02.wav",
 			"sounds/enemies/vampire_idle_03.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
-		this.m.Sound[this.Const.Sound.ActorEvent.Move] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
-		this.m.Sound[this.Const.Sound.ActorEvent.Attack] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.DamageReceived] = 1.5;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Death] = 1.5;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Flee] = 1.5;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Idle] = 2.0;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Move] = 1.5;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Attack] = 1.0;
 		this.m.SoundPitch = this.Math.rand(95, 105) * 0.01;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/xxmonster_a_agent");
-		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
 		this.m.AIAgent.setActor(this);
 	}
 
 	function playAttackSound()
 	{
 		this.playSound(this.Const.Sound.ActorEvent.Attack, this.Const.Sound.Volume.Actor * this.m.SoundVolume[this.Const.Sound.ActorEvent.Attack] * (this.Math.rand(75, 100) * 0.01), this.m.SoundPitch * 1.15);
-	}
-
-	function playSound( _type, _volume, _pitch = 1.0 )
-	{
-		if (_type == this.Const.Sound.ActorEvent.Move && this.Math.rand(1, 100) <= 50)
-		{
-			return;
-		}
-
-		this.actor.playSound(_type, _volume, _pitch);
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
@@ -148,12 +131,9 @@ this.xxmob_jinn <- this.inherit("scripts/entity/tactical/actor", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 5)
-			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}
@@ -227,7 +207,7 @@ this.xxmob_jinn <- this.inherit("scripts/entity/tactical/actor", {
 		wtt.m.RangeMax = 3;
 		wtt.m.RangeIdeal = 3;
 		this.m.Items.equip(wtt);
-		this.m.Skills.add(this.new("scripts/skills/actives/ai_jinn_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_punch_jinn"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
 

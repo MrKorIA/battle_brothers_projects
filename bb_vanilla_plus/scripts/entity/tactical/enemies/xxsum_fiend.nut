@@ -5,11 +5,10 @@ this.xxsum_fiend <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Name = this.Const.Strings.FT.M81;
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Red;
-		this.m.XP = this.Const.Tactical.Actor.Direwolf.XP;
+		this.m.XP = 0;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
 		this.m.DecapitateSplatterOffset = this.createVec(-10, -25);
 		this.m.DecapitateBloodAmount = 1.0;
-		this.m.ConfidentMoraleBrush = "icon_confident_orcs";
 		this.actor.create();
 		this.m.Sound[this.Const.Sound.ActorEvent.Death] = [
 			"sounds/enemies/unhold_death_01.wav",
@@ -45,7 +44,6 @@ this.xxsum_fiend <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.SoundPitch = this.Math.rand(0.9, 1.1);
 		this.m.SoundVolumeOverall = 1.25;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/xxmonster_a_agent");
-		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
 		this.m.AIAgent.setActor(this);
 		this.m.IsActingImmediately = true;
 		this.getFlags().add("fiend_minion");
@@ -105,18 +103,18 @@ this.xxsum_fiend <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.FatigueCosts = this.Const.DefaultMovementFatigueCost;
 		this.addSprite("socket").setBrush("bust_base_beasts");
 		local body = this.addSprite("body");
-		body.setBrush("bust_eyemon_01");
-
-		if (this.Math.rand(0, 100) < 90)
+		if (this.Math.rand(1, 100) <= 80)
 		{
-			body.varySaturation(0.25);
+			body.setBrush("bust_eyemon_01");
 		}
-
-		if (this.Math.rand(0, 100) < 90)
+		else
 		{
-			body.varyColor(0.11, 0.11, 0.11);
+			body.setBrush("bust_eyemon_02");
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_colossus"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_devastating_strikes"));
 		}
-
+		body.varySaturation(0.1);
+		body.varyColor(0.1, 0.1, 0.1);
 		local injury = this.addSprite("injury");
 		injury.Visible = false;
 		injury.setBrush("bust_direwolf_injured");

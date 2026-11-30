@@ -73,13 +73,13 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 			return;
 		}
 		local damage = _hitInfo.DamageRegular * 0.5;
-		if (damage <= 2)
+		if (damage <= 5)
 		{
 			return;
 		}
-		this.m.Condition = this.Math.max(2, this.m.Condition - damage);
+		this.m.Condition = this.Math.max(1, this.m.Condition - damage);
 		local actor = this.getContainer().getActor();
-		if (this.m.Condition <= 2 && !this.m.IsIndestructible)
+		if (this.m.Condition <= 1 && !this.m.IsIndestructible)
 		{
 		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and has been struck down!");
 			this.Sound.play(this.m.SoundOnDestroyed[this.Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], this.Const.Sound.Volume.Skill, actor.getPos());
@@ -92,7 +92,7 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 				dead_drop.m.Variant = this.m.Variant;
 				dead_drop.updateVariant();
 			}
-			this.m.Condition = 1;
+			this.removeSelf();
 		}
 		else
 		{
@@ -105,16 +105,6 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 	function isDroppedAsLoot()
 	{
 		return this.item.isDroppedAsLoot();
-	}
-
-	function onCombatFinished()
-	{
-		this.item.onCombatFinished();
-		if (this.m.Condition < 10)
-		{
-			this.m.Condition = 10;
-		}
-		this.updateAppearance();
 	}
 
 	function applyShieldDamage( _damage, _playHitSound = true )
@@ -181,13 +171,13 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 		}
 		if (actor.isAlliedWithPlayer())
 		{
-			actor.setSpriteOffset("arms_icon", this.createVec(-15, 5));
-			this.moveActorSprites(actor, -10, 5);
+			actor.setSpriteOffset("arms_icon", this.createVec(-25, 10));
+			this.moveActorSprites(actor, -30, 10);
 		}
 		else
 		{
-			actor.setSpriteOffset("arms_icon", this.createVec(15, 5));
-			this.moveActorSprites(actor, 10, 5);
+			actor.setSpriteOffset("arms_icon", this.createVec(25, 10));
+			this.moveActorSprites(actor, 30, 10);
 		}
 		actor.setAlwaysApplySpriteOffset(true);
 	}
@@ -217,14 +207,16 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 		_properties.MeleeDefense += this.m.MeleeDefense;
 		_properties.RangedDefense += this.m.RangedDefense;
 		_properties.Stamina += this.m.StaminaModifier;
-		if (this.m.Condition == 1)
+	}
+
+	function onCombatFinished()
+	{
+		this.item.onCombatFinished();
+		if (this.m.Condition < 100)
 		{
-			local actor = this.getContainer().getActor();
-			if (actor != null && actor.isPlacedOnMap())
-		        {
-				actor.getItems().unequip(actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand));
-			}
+			this.m.Condition = 100;
 		}
+		this.updateAppearance();
 	}
 
 });

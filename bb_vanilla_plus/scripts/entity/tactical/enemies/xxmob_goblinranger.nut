@@ -18,7 +18,8 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.GoblinLeader);
 		b.TargetAttractionMult = 1.5;
-		b.Hitpoints += 30;
+		b.Hitpoints += 10;
+		b.RangedSkill -= 5;
 		local r = this.Math.rand(1, 2);
 		if (r == 1)
 		{
@@ -54,10 +55,6 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 		this.getSprite("head").setBrush("bust_goblin_01_head_0" + this.Math.rand(1, 3));
 		this.getSprite("quiver").Visible = true;
 		this.addDefaultStatusSprites();
-		if (!this.Tactical.State.isScenarioMode() && this.World.getTime().Days >= 180)
-		{
-			b.DamageDirectMult = 1.35;
-		}
 		this.m.Skills.add(this.new("scripts/skills/racial/goblin_ambusher_racial"));
 	}
 
@@ -91,7 +88,6 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
 		local flip = this.Math.rand(1, 100) < 50;
-
 		if (_tile != null)
 		{
 			this.m.IsCorpseFlipped = flip;
@@ -103,7 +99,6 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 			decal.setBrightness(0.9);
 			decal.Scale = 0.95;
 			_tile.spawnDetail(this.getItems().getAppearance().CorpseArmor, this.Const.Tactical.DetailFlag.Corpse, flip);
-
 			if (_fatalityType != this.Const.FatalityType.Decapitated)
 			{
 				if (!this.getItems().getAppearance().HideCorpseHead)
@@ -139,26 +134,14 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 					decap[1].setBrightness(0.9);
 				}
 			}
-
 			if (_fatalityType == this.Const.FatalityType.Disemboweled)
 			{
 				local decal = _tile.spawnDetail("bust_goblin_body_dead_guts", this.Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.95;
 			}
-			else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Arrow)
-			{
-				decal = _tile.spawnDetail(this.getItems().getAppearance().CorpseArmor + "_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
-				decal.Scale = 0.95;
-			}
-			else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Javelin)
-			{
-				decal = _tile.spawnDetail(this.getItems().getAppearance().CorpseArmor + "_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
-				decal.Scale = 0.95;
-			}
-
 			this.spawnTerrainDropdownEffect(_tile);
 			local corpse = clone this.Const.Corpse;
-			corpse.CorpseName = "A " + this.getName();
+			corpse.CorpseName = this.getName();
 			corpse.Tile = _tile;
 			corpse.IsResurrectable = false;
 			corpse.IsConsumable = true;
@@ -167,19 +150,19 @@ this.xxmob_goblinranger <- this.inherit("scripts/entity/tactical/goblin", {
 			_tile.Properties.set("Corpse", corpse);
 			this.Tactical.Entities.addCorpse(_tile);
 		}
-
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
-
 
 });
 

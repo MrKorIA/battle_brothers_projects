@@ -120,12 +120,12 @@ this.xxherocrimson_background <- this.inherit("scripts/skills/backgrounds/charac
 				20
 			],
 			MeleeDefense = [
-				5,
-				5
+				0,
+				0
 			],
 			RangedDefense = [
-				5,
-				5
+				0,
+				0
 			],
 			Initiative = [
 				10,

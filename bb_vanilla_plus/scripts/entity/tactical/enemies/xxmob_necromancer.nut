@@ -26,7 +26,7 @@ this.xxmob_necromancer <- this.inherit("scripts/entity/tactical/human", {
 		b.Hitpoints += this.Math.floor(this.World.getTime().Days * 0.5) + 300;
 		b.Bravery += 100;
 		b.Stamina += 100;
-		b.MeleeSkill += 15;
+		b.MeleeSkill += 30;
 		b.MeleeDefense += 15;
 		b.RangedDefense += 15;
 		b.TargetAttractionMult = 3.0;
@@ -46,7 +46,7 @@ this.xxmob_necromancer <- this.inherit("scripts/entity/tactical/human", {
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		this.human.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathH(_killer, _skill, _tile, _fatalityType);
 	}
 
 	function assignRandomEquipment()
@@ -75,9 +75,7 @@ this.xxmob_necromancer <- this.inherit("scripts/entity/tactical/human", {
 			hood.setVariant(63);
 			this.m.Items.equip(hood);
 		}
-		local weapons = this.new("scripts/items/weapons/named/named_sword");
-		weapons.m.IsDroppedAsLoot = false;
-		this.m.Items.equip(weapons);
+		this.m.Items.equip(this.new("scripts/items/weapons/named/named_sword"));
 		this.m.Items.addToBag(this.new("scripts/items/weapons/arming_sword"));
 		this.getSprite("miniboss").setBrush("bust_miniboss");
 		this.m.ActionPoints = 9;
@@ -118,11 +116,10 @@ this.xxmob_necromancer <- this.inherit("scripts/entity/tactical/human", {
 					spawn.m.XP = spawn.m.XP * 0;
 					spawn.assignRandomEquipment();
 					spawn.setFaction(this.getFaction());
-					spawn.riseFromGround();
 					local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
-					for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
+					for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
 					{		
-						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
+						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 					}
 					break;
 				}
@@ -207,12 +204,11 @@ this.xxmob_necromancer <- this.inherit("scripts/entity/tactical/human", {
 			spawn.m.XP = spawn.m.XP * 0;
 			spawn.assignRandomEquipment();
 			spawn.setFaction(this.getFaction());
-			spawn.riseFromGround();
 			spawn.getFlags().add("xomob_necromancer_sum");
 			local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
-			for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
+			for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
 			{		
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
+				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 			}
 			this.Sound.play(sounds[this.Math.rand(0, sounds.len() - 1)], 1.5, tile.Pos);
 		}

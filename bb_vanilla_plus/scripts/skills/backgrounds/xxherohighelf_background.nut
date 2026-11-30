@@ -109,20 +109,20 @@ this.xxherohighelf_background <- this.inherit("scripts/skills/backgrounds/charac
 				10
 			],
 			RangedSkill = [
-				25,
-				25
+				20,
+				20
 			],
 			MeleeDefense = [
-				5,
-				5
+				0,
+				0
 			],
 			RangedDefense = [
-				5,
-				5
+				0,
+				0
 			],
 			Initiative = [
-				15,
-				15
+				10,
+				10
 			]
 		};
 		return c;
@@ -137,12 +137,12 @@ this.xxherohighelf_background <- this.inherit("scripts/skills/backgrounds/charac
 		local tattoo_body = actor.getSprite("tattoo_body");
 		local tattoo_head = actor.getSprite("tattoo_head");
 		xbody.setBrush("bust_naked_body_78" + this.Math.rand(69, 70));
-		xhead.setBrush("bust_head_787" + this.Math.rand(0, 1));
+		xhead.setBrush("bust_head_78" + this.Math.rand(63, 71));
 		xhair.setBrush("hair_elf_0" + this.Math.rand(1, 6));
 		local pp = this.Math.rand(0, 3)
 		if (pp == 1)
 		{
-			tattoo_body.setBrush("warpaint_01_" + actor.getSprite("body").getBrush().Name);
+			tattoo_body.setBrush("warpaint_01_bust_naked_body_00");
 			tattoo_body.Visible = true;
 			tattoo_head.setBrush("warpaint_01_head");
 			tattoo_head.Visible = true;
@@ -150,7 +150,7 @@ this.xxherohighelf_background <- this.inherit("scripts/skills/backgrounds/charac
 		else
 		if (pp == 2)
 		{
-			tattoo_body.setBrush("tattoo_02_" + actor.getSprite("body").getBrush().Name);
+			tattoo_body.setBrush("tattoo_02_bust_naked_body_00");
 			tattoo_body.Visible = true;
 			tattoo_head.setBrush("tattoo_02_head");
 			tattoo_head.Visible = true;

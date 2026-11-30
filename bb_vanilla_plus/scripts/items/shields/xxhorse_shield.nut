@@ -2,21 +2,22 @@ this.xxhorse_shield <- this.inherit("scripts/items/shields/shield", {
 	m = {},
 	function create()
 	{
-		this.shield.create();
+		this.item.create();
 		this.m.ID = "shield.xxhorse_shield";
 		this.m.Name = "Боевой конь";
 		this.m.Description = "Лошади, выращенные для боевых целей. Обеспечивают высокую мобильность и боевую мощь. \n\n+5 к навыку ближнего боя, движение стоит на 1 AP меньше, не вызывает усталости от движения, -10 к защите от дальних атак, этот предмет классифицируется как щит.";
-		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
-		this.m.IsDroppedAsLoot = false;
+		this.m.IsDroppedAsLoot = true;
+		this.m.SlotType = this.Const.ItemSlot.Offhand;
+		this.m.ItemType = this.Const.Items.ItemType.Tool;
 		this.m.Variant = this.Math.rand(1, 3);
 		this.updateVariant();
 		this.m.Value = 5000;
 		this.m.MeleeDefense = 5;
 		this.m.RangedDefense = -10;
 		this.m.StaminaModifier = 0;
-		this.m.Condition = 35;
-		this.m.ConditionMax = 35;
+		this.m.Condition = 100;
+		this.m.ConditionMax = 100;
 		this.m.SoundOnHit = [
 			"sounds/fantasyhorse/fantasyhorse_hurt_01.wav",
 			"sounds/fantasyhorse/fantasyhorse_hurt_02.wav",
@@ -33,14 +34,89 @@ this.xxhorse_shield <- this.inherit("scripts/items/shields/shield", {
 	{
 		this.m.Sprite = "xxhorse_" + this.m.Variant;
 		this.m.SpriteDamaged = "xxhorse_" + this.m.Variant + "_damaged";
-		this.m.ShieldDecal = "";
 		this.m.IconLarge = "shields/inventory_xxhorse_shield_" + this.m.Variant + ".png";
 		this.m.Icon = "shields/icon_xxhorse_shield_" + this.m.Variant + ".png";
 	}
 
+	function updateAppearance()
+	{
+		if (this.getContainer() == null || !this.isEquipped())
+		{
+			return;
+		}
+		if (this.m.ShowOnCharacter)
+		{
+			local app = this.getContainer().getAppearance();
+			if (this.m.Condition == 0)
+			{
+				app.Shield = "";
+			}
+			else if (this.m.Condition <= 35)
+			{
+				app.Shield = this.m.SpriteDamaged;
+			}
+			else
+			{
+				app.Shield = this.m.Sprite;
+			}
+			this.getContainer().updateAppearance();
+		}
+	}
+
+	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )
+	{
+		if (this.getContainer() == null || !this.isEquipped())
+		{
+			return;
+		}
+		if (this.m.Condition <= 0)
+		{
+			return;
+		}
+		local damage = _hitInfo.DamageRegular * 0.5;
+		if (damage <= 5)
+		{
+			return;
+		}
+		this.m.Condition = this.Math.max(1, this.m.Condition - damage);
+		local actor = this.getContainer().getActor();
+		if (this.m.Condition <= 1 && !this.m.IsIndestructible)
+		{
+		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and has been struck down!");
+			this.Sound.play(this.m.SoundOnDestroyed[this.Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], this.Const.Sound.Volume.Skill, actor.getPos());
+			if (actor.getFaction() == this.Const.Faction.Player && this.Math.rand(1, 100) <= 65)
+			{
+				local dead_drop = this.new("scripts/items/shields/xxhorse_shield");
+				local tile = actor.getTile();
+				dead_drop.m.Condition = 0;
+				dead_drop.drop(tile);
+				dead_drop.m.Variant = this.m.Variant;
+				dead_drop.updateVariant();
+			}
+			this.removeSelf();
+		}
+		else
+		{
+			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage");
+			this.Sound.play(this.m.SoundOnHit[this.Math.rand(0, this.m.SoundOnHit.len() - 1)], this.Const.Sound.Volume.Skill * 0.5, actor.getPos());
+		}
+		this.updateAppearance();
+	}
+
+	function isDroppedAsLoot()
+	{
+		return this.item.isDroppedAsLoot();
+	}
+
+	function applyShieldDamage( _damage, _playHitSound = true )
+	{
+	}
+
 	function onEquip()
 	{
-		this.shield.onEquip();
+		this.item.onEquip();
+		this.addGenericItemSkill();
+		this.updateAppearance();
 		this.addSkill(this.new("scripts/skills/actives/xxitem_horse_skill"));
 		this.addSkill(this.new("scripts/skills/actives/xxitem_horseaa_skill"));
 		local actor = this.getContainer().getActor();
@@ -48,15 +124,15 @@ this.xxhorse_shield <- this.inherit("scripts/items/shields/shield", {
 		{
 			actor.getSkills().removeByID("effects.sb_wolfride_effect");
 		}
-		if (this.getContainer().getActor().isAlliedWithPlayer())
+		if (actor.isAlliedWithPlayer())
 		{
-			this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(-15, 0));
+			actor.setSpriteOffset("arms_icon", this.createVec(-15, 0));
 		}
 		else
 		{
-			this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(15, 0));
+			actor.setSpriteOffset("arms_icon", this.createVec(15, 0));
 		}
-		this.getContainer().getActor().setAlwaysApplySpriteOffset(true);
+		actor.setAlwaysApplySpriteOffset(true);
 	}
 
 	function onUnequip()
@@ -69,16 +145,20 @@ this.xxhorse_shield <- this.inherit("scripts/items/shields/shield", {
 			app.RaiseShield = false;
 			this.getContainer().updateAppearance();
 		}
-		this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(0, 0));
-		this.getContainer().getActor().setAlwaysApplySpriteOffset(false);
+		local actor = this.getContainer().getActor();
+		actor.setSpriteOffset("arms_icon", this.createVec(0, 0));
+		actor.setAlwaysApplySpriteOffset(false);
 	}
 
 	function onUpdateProperties( _properties )
 	{
-		this.shield.onUpdateProperties(_properties);
+		this.item.onUpdateProperties(_properties);
 		_properties.MeleeSkill += 5;
 		_properties.MovementAPCostAdditional -= 1;
 		_properties.MovementFatigueCostMult *= 0;
+		_properties.MeleeDefense += this.m.MeleeDefense;
+		_properties.RangedDefense += this.m.RangedDefense;
+		_properties.Stamina += this.m.StaminaModifier;
 	}
 
 });

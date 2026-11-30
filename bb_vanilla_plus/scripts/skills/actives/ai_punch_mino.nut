@@ -64,8 +64,6 @@ this.ai_punch_mino <- this.inherit("scripts/skills/skill", {
 			this.m.ChanceSmash = this.m.ChanceSmash + 10;
 			this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectSwing);
 		}
-
-
 		return success;
 	}
 

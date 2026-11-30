@@ -1,7 +1,6 @@
 this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 	m = {
-		BackupFaction = 0,
-		IsSpawningOnTile = false
+		BackupFaction = 0
 	},
 	function create()
 	{
@@ -124,7 +123,6 @@ this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 			this.m.IsCorpseFlipped = flip;
 			local decal = _tile.spawnDetail("bust_lindwurm_head_01_bloodpool", this.Const.Tactical.DetailFlag.Corpse, flip, false);
 			this.spawnTerrainDropdownEffect(_tile);
-
 			local freeTiles = [];
 			for( local i = 0; i < 6; i = ++i )
 			{
@@ -134,7 +132,6 @@ this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 				else
 				{
 					local nextTile = _tile.getNextTile(i);
-
 					if (nextTile.Level > _tile.Level + 1)
 					{
 					}
@@ -146,9 +143,8 @@ this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 			}
 			if (freeTiles.len() != 0)
 			{
-				local n = 2;
-				n = --n;
-				while (n >= 0 && freeTiles.len() >= 1)
+				local n = 6;
+				while (n > 0 && freeTiles.len() >= 1)
 				{
 					local r = this.Math.rand(0, freeTiles.len() - 1);
 					local tile = freeTiles[r];
@@ -162,32 +158,31 @@ this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 							this.Tactical.spawnParticleEffect(false, this.Const.Tactical.SandGolemParticles[i].Brushes, tile, this.Const.Tactical.SandGolemParticles[i].Delay, this.Const.Tactical.SandGolemParticles[i].Quantity, this.Const.Tactical.SandGolemParticles[i].LifeTimeQuantity, this.Const.Tactical.SandGolemParticles[i].SpawnRate, this.Const.Tactical.SandGolemParticles[i].Stages);
 						}
 					}
+					n = --n;
 				}
-				if (n > 0)
-				{
-					this.m.IsSpawningOnTile = true;
-				}
-			}
-			else
-			{
-				this.m.IsSpawningOnTile = true;
 			}
 		}
-		else
+		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
-			this.m.IsSpawningOnTile = true;
+			local loot;
+			if (this.Math.rand(1, 100) <= 20)
+			{
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
+				loot.drop(_tile);
+			}
 		}
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 
 	function onAfterDeath( _tile )
 	{
-		if (!this.m.IsSpawningOnTile)
+		if (_tile != null && _tile.IsEmpty)
 		{
-			return;
+			local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_b", _tile.Coords.X, _tile.Coords.Y);
+			rock.setFaction(this.m.BackupFaction);
 		}
-		local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_b", _tile.Coords.X, _tile.Coords.Y);
-		rock.setFaction(this.m.BackupFaction);
 	}
 
 	function onInit()
@@ -201,7 +196,7 @@ this.xxmob_slime_c <- this.inherit("scripts/entity/tactical/actor", {
 		b.IsImmuneToPoison = true;
 		b.IsAffectedByInjuries = false;
 		b.Hitpoints += 645;
-		b.MeleeSkill += 15;
+		b.MeleeSkill += 25;
 		b.Initiative += -55;
 		b.DamageRegularMin += 30;
 		b.DamageRegularMax += 50;

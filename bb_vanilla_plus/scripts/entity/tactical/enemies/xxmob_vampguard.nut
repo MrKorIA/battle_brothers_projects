@@ -70,8 +70,14 @@ this.xxmob_vampguard <- this.inherit("scripts/entity/tactical/enemies/vampire", 
 		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
-			local loot = this.new("scripts/items/misc/vampire_dust_item");
-			loot.drop(_tile);
+			local loot;
+			if (this.Math.rand(1, 100) <= 30)
+			{
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
+				loot.drop(_tile);
+			}
 		}
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}

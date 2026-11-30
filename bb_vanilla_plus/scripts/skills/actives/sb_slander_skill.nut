@@ -30,10 +30,11 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsActive = true;
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
-		this.m.IsAttack = false;
+		this.m.IsAttack = true;
+		this.m.IsIgnoredAsAOO = true;
 		this.m.IsUsingHitchance = false;
-		this.m.ActionPointCost = 3;
-		this.m.FatigueCost = 10;
+		this.m.ActionPointCost = 5;
+		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 3;
 	}
@@ -67,15 +68,15 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 			local rr = 2;
 			if (this.getContainer().getActor().getSkills().hasSkill("perk.taunt"))
 			{
-				rr = rr + 2;
+				rr = rr + 1;
 			}
 			if (this.getContainer().getActor().getSkills().hasSkill("perk.fortified_mind"))
 			{
-				rr = rr + 2;
+				rr = rr + 1;
 			}
 			if (this.getContainer().getActor().getSkills().hasSkill("perk.rally_the_troops"))
 			{
-				rr = rr + 2;
+				rr = rr + 1;
 			}
 			ret.push({
 				id = 6,
@@ -92,23 +93,32 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 		local rr = 2;
 		if (this.getContainer().getActor().getSkills().hasSkill("perk.taunt"))
 		{
-			rr = rr + 2;
+			rr = rr + 1;
 		}
 		if (this.getContainer().getActor().getSkills().hasSkill("perk.fortified_mind"))
 		{
-			rr = rr + 2;
+			rr = rr + 1;
 		}
 		if (this.getContainer().getActor().getSkills().hasSkill("perk.rally_the_troops"))
 		{
-			rr = rr + 2;
+			rr = rr + 1;
 		}
 		this.m.SkillchargeMax = rr;
+		this.m.MaxRange = rr + 1;
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local target = _targetTile.getEntity();
+		if (!target.getCurrentProperties().IsImmuneToDaze)
+		{
+			target.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
+			if (!target.isHiddenToPlayer())
+			{
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " is dazed");
+			}
+		}
 		if (this.Math.rand(3, 6) == 6)
 		{
 			target.checkMorale(-1, -15, this.Const.MoraleCheckType.MentalAttack);

@@ -40,10 +40,6 @@ this.xxmob_amazon <- this.inherit("scripts/entity/tactical/human", {
 		this.human.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.BanditPoacher);
-		if (!this.Tactical.State.isScenarioMode() && this.World.getTime().Days >= 155)
-		{
-			b.DamageTotalMult += 0.2;
-		}
 		b.Hitpoints += 70;
 		b.MeleeSkill += 10;
 		b.RangedSkill += 10;
@@ -125,8 +121,7 @@ this.xxmob_amazon <- this.inherit("scripts/entity/tactical/human", {
 		}
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_nopunch"));
-		local ssk = this.new("scripts/skills/actives/ai_punch_amazon");
-		this.m.Skills.add(ssk);
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_punch_amazon"));
 	}
 
 	function assignRandomEquipment()
@@ -397,7 +392,9 @@ this.xxmob_amazon <- this.inherit("scripts/entity/tactical/human", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}

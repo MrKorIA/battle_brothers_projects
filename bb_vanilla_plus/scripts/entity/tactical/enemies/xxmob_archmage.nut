@@ -32,12 +32,12 @@ this.xxmob_archmage <- this.inherit("scripts/entity/tactical/human", {
 		b.MeleeSkill += 20;
 		b.RangedSkill += 20;
 		b.MeleeDefense += 20;
-		b.Initiative += 5;
+		b.Initiative -= 300;
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.m.Items.equip(this.new("scripts/items/weapons/named/xx_mob_fakeweapon15"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_fast_adaption"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_anticipation"));

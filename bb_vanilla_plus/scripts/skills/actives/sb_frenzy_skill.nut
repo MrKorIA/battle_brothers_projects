@@ -72,15 +72,23 @@ this.sb_frenzy_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
+		if (!_targetTile.getEntity().getFlags().has("human"))
+		{
+			return false;
+		}
 		return true;
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
-		_user.getSkills().add(this.new("scripts/skills/effects/sb_frenzy_caster_effect"));
-		_targetTile.getEntity().getSkills().add(this.new("scripts/skills/effects/sb_frenzy_target_effect"));
-		_targetTile.getEntity().setMoraleState(this.Const.MoraleState.Breaking);
+		this.m.Skillcharge = this.m.Skillcharge - 1;
+		local a = _targetTile.getEntity();
+		if (a.getMoraleState() != this.Const.MoraleState.Ignore)
+		{
+			a.setMoraleState(this.Const.MoraleState.Breaking);
+			a.getSkills().add(this.new("scripts/skills/effects/sb_frenzy_target_effect"));
+			_user.getSkills().add(this.new("scripts/skills/effects/sb_frenzy_caster_effect"));
+		}
 		return true;
 	}
 

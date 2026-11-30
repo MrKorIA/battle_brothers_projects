@@ -7,6 +7,7 @@ this.xxtransmog_armor_out_lindwurm <- this.inherit("scripts/items/armor/named/na
 		this.m.Name = "Lindwurm Scales";
 		this.m.Description = "The sturdy scales of a fierce Lindwurm sewn together ontop a heavy chainmail. Not only is it a trophy to a great hunter, but it also deflects the fiercest of blows, and the shimmering scales remain untouched by any corroding Lindwurm blood.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 12;
 		this.m.Sprite = "bust_body_12";

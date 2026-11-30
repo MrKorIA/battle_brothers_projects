@@ -1,4 +1,5 @@
 this.ai_punch_swing <- this.inherit("scripts/skills/skill", {
+	//ghoul
 	m = {	
 		StunTime = 1,
 		StunChance = 35,

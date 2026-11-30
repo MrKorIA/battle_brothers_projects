@@ -1,6 +1,10 @@
 this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 	m = {
-		Info = null
+		BackupFaction = 0,
+		DistortTargetA = null,
+		DistortTargetPrevA = this.createVec(0, 0),
+		DistortAnimationStartTimeA = 0,
+		IsFlipping = false
 	},
 	function create()
 	{
@@ -31,25 +35,9 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 			"sounds/enemies/zombie_death_05.wav",
 			"sounds/enemies/zombie_death_06.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
-			"sounds/enemies/zombie_idle_01.wav",
-			"sounds/enemies/zombie_idle_02.wav",
-			"sounds/enemies/zombie_idle_03.wav",
-			"sounds/enemies/zombie_idle_04.wav",
-			"sounds/enemies/zombie_idle_05.wav",
-			"sounds/enemies/zombie_idle_06.wav",
-			"sounds/enemies/zombie_idle_07.wav",
-			"sounds/enemies/zombie_idle_08.wav",
-			"sounds/enemies/zombie_idle_09.wav",
-			"sounds/enemies/zombie_idle_10.wav",
-			"sounds/enemies/zombie_idle_11.wav",
-			"sounds/enemies/zombie_idle_12.wav",
-			"sounds/enemies/zombie_idle_13.wav",
-			"sounds/enemies/zombie_idle_14.wav",
-			"sounds/enemies/zombie_idle_15.wav",
-			"sounds/enemies/zombie_idle_16.wav"
-		];
-		this.m.Sound[this.Const.Sound.ActorEvent.NoDamageReceived] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
+		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
+		this.m.Sound[this.Const.Sound.ActorEvent.NoDamageReceived] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
+		this.m.Sound[this.Const.Sound.ActorEvent.Fatigue] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
 		this.getFlags().add("undead");
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/bounty_hunter_melee_agent");
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
@@ -61,6 +49,7 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 	function onInit()
 	{
 		this.human.onInit();
+		this.setRenderCallbackEnabled(true);
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.BanditPoacher);
 		b.IsImmuneToBleeding = true;
@@ -80,14 +69,15 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 		b.IsAffectedByFreshInjuries = false;
 		b.IsAffectedByInjuries = false;
 		b.IsAffectedByNight = false;
-		b.Hitpoints += 145;
+		b.Hitpoints += 245;
 		b.Bravery += 100;
 		b.Stamina += 200;
 		b.MeleeSkill += 20;
+		b.RangedSkill += 20;
 		b.MeleeDefense += 5;
 		b.Initiative += -50;
-		b.Armor[this.Const.BodyPart.Body] += 200;
-		b.ArmorMax[this.Const.BodyPart.Body] += 200;
+		b.Armor[this.Const.BodyPart.Body] += 400;
+		b.ArmorMax[this.Const.BodyPart.Body] += 400;
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
@@ -105,16 +95,48 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 		this.getSprite("body").varySaturation(0.2);
 		this.getSprite("body").varyColor(0.05, 0.05, 0.05);
 		this.getSprite("injury_body").setBrush(this.getSprite("body").getBrush().Name + "_damaged");
-		this.getSprite("head").setBrush("");
+		this.getSprite("injury_body").Color = this.getSprite("body").Color;
+		this.getSprite("injury_body").Saturation = this.getSprite("body").Saturation;
+		this.getSprite("surcoat").setBrush("bust_body_7" + this.Math.rand(4, 7));
+		this.getSprite("head").setBrush("zombify_no_head");
 		this.getSprite("head").Scale = 0.9;
-		this.getSprite("hair").setBrush("bust_ghosthead_" + this.Math.rand(1, 3));
+		this.getSprite("hair").setBrush("bust_ghosthead_01");
 		this.getSprite("hair").varySaturation(0.2);
 		this.getSprite("hair").varyColor(0.05, 0.05, 0.05);
+		this.getSprite("hair").Alpha = 200;
 		this.setSpriteOffset("arms_icon", this.createVec(10, 0));
 		this.setAlwaysApplySpriteOffset(true);
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_pathfinder"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_steel_brow"));
+		this.m.Skills.add(this.new("scripts/skills/perks/perk_fearsome"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
+	}
+
+	function onUpdateInjuryLayer()
+	{
+		local p = this.m.Hitpoints / this.getHitpointsMax();
+		this.getSprite("hair").Alpha = this.Math.max(p * 200, 20);
+		if (p < 0.5)
+		{
+			this.getSprite("injury_body").Visible = true;
+		}
+	}
+
+	function onRender()
+	{
+		this.actor.onRender();
+		if (this.m.DistortTargetA == null)
+		{
+			this.m.DistortTargetA = this.m.IsFlipping ? this.createVec(0, 1.0) : this.createVec(0, -1.0);
+			this.m.DistortAnimationStartTimeA = this.Time.getVirtualTimeF() - this.Math.rand(10, 100) * 0.01;
+		}
+		if (this.moveSpriteOffset("hair", this.m.DistortTargetPrevA, this.m.DistortTargetA, 2.0, this.m.DistortAnimationStartTimeA))
+		{
+			this.m.DistortAnimationStartTimeA = this.Time.getVirtualTimeF();
+			this.m.DistortTargetPrevA = this.m.DistortTargetA;
+			this.m.DistortTargetA = this.m.IsFlipping ? this.createVec(0, 1.0) : this.createVec(0, -1.0);
+			this.m.IsFlipping = !this.m.IsFlipping;
+		}
 	}
 
 	function assignRandomEquipment()
@@ -131,27 +153,15 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 		];
 		this.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]));
 		this.m.Items.equip(this.new("scripts/items/shields/named/xxmob_shield_elemental"));
-		this.m.Items.addToBag(this.new("scripts/items/weapons/barbarians/heavy_javelin"));
-		this.m.Items.addToBag(this.new("scripts/items/weapons/barbarians/heavy_throwing_axe"));
-	}
-
-	function onUpdateInjuryLayer()
-	{
-		local p = this.m.Hitpoints / this.getHitpointsMax();
-		if (p < 0.3 && !this.m.Skills.hasSkill("perk.fearsome"))
-		{
-			local b = this.m.BaseProperties;
-			this.m.Skills.add(this.new("scripts/skills/perks/perk_fearsome"));
-			b.Armor[this.Const.BodyPart.Body] = 200;
-			this.m.Hitpoints = this.getHitpointsMax();
-			this.getSprite("injury_body").Visible = true;
-			this.getSprite("head").setBrush("zombify_no_head");
-			this.getSprite("hair").setBrush("bust_ghosthead_0");
-		}
+		local ii = this.new("scripts/items/weapons/named/named_throwing_axe");
+		ii.m.Ammo = 10;
+		this.m.Items.addToBag(ii);
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
+		this.m.BackupFaction = this.getFaction();
+		this.Sound.play("sounds/enemies/horrific_scream_01.wav", this.Const.Sound.Volume.Skill * 0.8, this.getTile().Pos);
 		if (_tile != null)
 		{
 			this.m.BloodType = this.Const.BloodType.Ash;
@@ -183,53 +193,49 @@ this.xxmob_dullahan <- this.inherit("scripts/entity/tactical/human", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 5)
-			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-
-		this.m.Info = {
-			Tile = this.getTile(),
-			Faction = this.getFaction()
-		};
-		this.Sound.play("sounds/enemies/horrific_scream_01.wav", this.Const.Sound.Volume.Skill * 0.8, this.m.Info.Tile.Pos);
 	}
 
 	function onAfterDeath( _tile )
 	{
-		if (!this.m.Info.Tile.IsEmpty)
+		if (_tile != null && _tile.IsEmpty)
 		{
-			local changed = false;
-			for( local i = 0; i != 6; i = ++i )
-			{
-				if (!this.m.Info.Tile.hasNextTile(i))
-				{
-				}
-				else
-				{
-					local tile = this.m.Info.Tile.getNextTile(i);
-
-					if (tile.IsEmpty && this.Math.abs(tile.Level - this.m.Info.Tile.Level) <= 1)
-					{
-						this.m.Info.Tile = tile;
-						changed = true;
-						break;
-					}
-				}
-			}
-			if (!changed)
-			{
-				return;
-			}
+			local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/ghost", _tile.Coords);
+			rock.setFaction(this.m.BackupFaction);
 		}
-		local e = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/ghost", this.m.Info.Tile.Coords);
-		e.setFaction(this.m.Info.Faction);
+	}
+
+	function onTurnStart()
+	{
+		this.actor.onTurnStart();
+		if (this.Tactical.Entities.isEnemyRetreating() || this.Tactical.State.isAutoRetreat() || !this.m.IsAlive || this.m.IsDying || this.m.Skills.hasSkill("perk.head_hunter"))
+		{
+			return;
+		}
+		if (this.Math.rand(1, 100) <= 50)
+		{
+			return;
+		}
+		this.m.Items.equip(this.new("scripts/items/shields/named/xxmob_shield_elemental"));
+		this.m.Skills.add(this.new("scripts/skills/effects/stunned_effect"));
+		this.actor.setHitpoints(this.Math.max(this.actor.getHitpoints() - 30, 1));
+		if (this.actor.getTile().IsVisibleForPlayer)
+		{
+			for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
+			{
+				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, this.actor.getTile(), this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
+			}
+			this.actor.getSprite("shield_icon").Alpha = 0;
+			this.actor.getSprite("shield_icon").fadeIn(900);
+			this.Sound.play("sounds/enemies/zombie_rise_0" + this.Math.rand(1, 4) + ".wav", 1.0, this.actor.getTile().Pos);
+			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(this.actor) + " restored the broken shield");
+		}
 	}
 
 });

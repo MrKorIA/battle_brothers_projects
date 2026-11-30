@@ -5,7 +5,7 @@ this.xxitem_shurikenaa_skill <- this.inherit("scripts/skills/skill", {
 	},
 	function create()
 	{
-		this.m.ID = "actives.xx_a";
+		this.m.ID = "actives.stab";
 		this.m.Name = "Бросить сюрикен";
 		this.m.Description = "Бросает сюрикен в цель. Не может быть использовано во время ближнего боя.";
 		this.m.Icon = "ui/xx39.png";
@@ -60,6 +60,22 @@ this.xxitem_shurikenaa_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ProjectileType = mmid;
 		this.m.ProjectileTimeScale = 1.5;
 		this.m.IsProjectileRotated = false;
+	}
+
+	function onUpdate( _properties )
+	{
+		local aa = 0;
+		if (_properties.IsSpecializedInThrowing)
+		{
+			aa = aa + 1;
+		}
+		if (_properties.IsSpecializedInDaggers)
+		{
+			aa = aa + 1;
+		}
+		this.m.FatigueCostMult = 1 - (aa * 0.2);
+		this.m.ActionPointCost = 4 - aa;
+		this.m.AdditionalAccuracy = this.m.Item.getAdditionalAccuracy();
 	}
 
 	function getTooltip()
@@ -118,26 +134,9 @@ this.xxitem_shurikenaa_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
-	function onAfterUpdate( _properties )
-	{
-		local aa = 0;
-		if (_properties.IsSpecializedInThrowing)
-		{
-			aa = aa + 1;
-		}
-		if (_properties.IsSpecializedInDaggers)
-		{
-			aa = aa + 1;
-		}
-		this.m.FatigueCostMult = 1 - (aa * 0.2);
-		this.m.ActionPointCost = 4 - aa;
-		this.m.AdditionalAccuracy = this.m.Item.getAdditionalAccuracy();
-	}
-
 	function isUsable()
 	{
-		local actor = this.getContainer().getActor();
-		return actor.isAlive() && this.skill.isUsable() && this.getAmmo() > 0 && !actor.getTile().hasZoneOfControlOtherThan(actor.getAlliedFactions());
+		return this.skill.isUsable() && this.getAmmo() > 0;
 	}
 
 	function getAmmo()

@@ -35,7 +35,7 @@ this.xxblackstatuetown_location <- this.inherit("scripts/entity/world/location",
 	{
 		this.location.onInit();
 		this.addSprite("body").setBrush("world_ancient_statue");
-	this.getSprite("body").Color = this.createColor("#888894");
+		this.getSprite("body").Color = this.createColor("#888894");
 		this.getSprite("body").Saturation = 0.1;
 		this.addSprite("lightinga").setBrush("world_townhall_01_undead_lights");
 		this.getSprite("lightinga").Saturation = 1.2;

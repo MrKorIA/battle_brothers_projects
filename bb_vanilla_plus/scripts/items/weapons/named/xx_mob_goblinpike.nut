@@ -11,12 +11,11 @@ this.xx_mob_goblinpike <- this.inherit("scripts/items/weapons/named/named_weapon
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
-		this.m.IsDroppedAsLoot = true;
+		this.m.IsDroppedAsLoot = false;
 		this.m.ShowArmamentIcon = true;
 		this.m.ArmamentIcon = "icon_bladed_pike_01";
-		this.m.ShieldDamage = 1;
-		this.m.Condition = 70.0;
-		this.m.ConditionMax = 70.0;
+		this.m.Condition = 99.0;
+		this.m.ConditionMax = 99.0;
 		this.m.RangeMin = 1;
 		this.m.RangeMax = 1;
 		this.m.RangeIdeal = 1;

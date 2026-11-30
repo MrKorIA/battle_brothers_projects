@@ -5,7 +5,7 @@ this.sbq14p_dgambler_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbq14p_dgambler_skill";
 		this.m.Name = "121. Deadly Gambler (passive)";
 		this.m.Icon = "ui/xxp34.png";
-		this.m.Description = "+25% Damage. -10 Melee and Ranged Skill.";
+		this.m.Description = "+25% Damage. -7 Melee and Ranged Skill.";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -33,8 +33,8 @@ this.sbq14p_dgambler_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.MeleeSkill += -10;
-		_properties.RangedSkill += -10;
+		_properties.MeleeSkill -= 7;
+		_properties.RangedSkill -= 7;
 		_properties.DamageTotalMult += 0.25;
 	}
 

@@ -7,6 +7,9 @@ this.xxorc_axe_two_handed <- this.inherit("scripts/items/weapons/named/named_wea
 		this.m.Name = "Убийца огров";
 		this.m.Description = "Жестоко массивное, грубое и злобное кованое оружие из железа. Слишком тяжелое, чтобы его мог эффективно использовать обычный человек.";
 		this.m.Categories = "Axe, Two-Handed";
+		this.m.IconLarge = "xx_weapon_24.png";
+		this.m.Icon = "xx_weapon_24_70x70.png";
+		this.m.ArmamentIcon = "icon_xx_weapon_24";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
@@ -21,15 +24,12 @@ this.xxorc_axe_two_handed <- this.inherit("scripts/items/weapons/named/named_wea
 		this.m.Condition = 90;
 		this.m.ConditionMax = 90;
 		this.m.StaminaModifier = -30;
-		this.m.RegularDamage = 110;
+		this.m.RegularDamage = 100;
 		this.m.RegularDamageMax = 130;
 		this.m.ArmorDamageMult = 1.7;
-		this.m.DirectDamageMult = 0.5;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ChanceToHitHead = 5;
 		this.m.FatigueOnSkillUse = 5;
-		this.m.IconLarge = "xx_weapon_24.png";
-		this.m.Icon = "xx_weapon_24_70x70.png";
-		this.m.ArmamentIcon = "icon_xx_weapon_24";
 		this.randomizeValues();
 	}
 

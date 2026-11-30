@@ -7,6 +7,7 @@ this.xxtransmog_helmet_out_davkul <- this.inherit("scripts/items/helmets/helmet"
 		this.m.Name = "Glimpse of Davkul";
 		this.m.Description = "The Glimpse of Davkul is a gift bestowed upon man by ancient and dark powers, a helmet merged with human skin and bones through the most unspeakable of rituals. A glimpse of a future where man shall become one with creations from a realm beyond. It shall never break, but instead keep regrowing its scarred skin on the spot.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
 		this.m.HideCharacterHead = true;

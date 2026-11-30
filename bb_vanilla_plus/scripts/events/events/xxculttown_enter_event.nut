@@ -24,7 +24,6 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 						pp.LocationTemplate.Template[0] = "tactical.ruins";
 						pp.TerrainTemplate = "tactical.swamp";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -66,14 +65,6 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 							}
 							centerTile.spawnObject("entity/tactical/objects/barbarian_camp_altar");
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						pp.Entities.push({
 							ID = this.Const.EntityType.AlpShadow,
@@ -109,7 +100,7 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 								Faction = this.Const.Faction.Enemy
 							});
 						}
-						for( local i = 0; i < 10; i = ++i )
+						for( local i = 0; i < 8; i = ++i )
 						{
 							local unit = clone this.Const.World.Spawn.Troops.Cultist;
 							unit.Faction <- this.Const.Faction.Enemy;
@@ -147,10 +138,8 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это стоило того.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -249,7 +238,6 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

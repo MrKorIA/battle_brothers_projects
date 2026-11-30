@@ -51,7 +51,7 @@ this.sb_penshot_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
 		this.m.DirectDamageMult = 0.5;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 30;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 5;
 		this.m.MaxLevelDifference = 4;

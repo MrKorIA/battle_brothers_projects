@@ -9,6 +9,7 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 
 	function setDamage( _d )
 	{
+		this.m.Name = this.m.Name + " (" + _d + " Damage)";
 		this.m.Damage = _d;
 	}
 
@@ -18,7 +19,6 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 		this.m.Name = "Боль";
 		this.m.Icon = "skills/status_effect_01.png";
 		this.m.IconMini = "status_effect_01_mini";
-		this.m.Overlay = "status_effect_01";
 		this.m.Type = this.Const.SkillType.StatusEffect | this.Const.SkillType.DamageOverTime;
 		this.m.IsActive = false;
 		this.m.IsStacking = true;
@@ -41,10 +41,6 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 			{
 				indure = 1;
 			}
-			if (actor.getCurrentProperties().NegativeStatusEffectDuration < 0 || actor.getCurrentProperties().IsImmuneToBleeding)
-			{
-				indure = 1;
-			}
 			if (indure == 0)
 			{
 				if (!actor.isHiddenToPlayer())
@@ -60,6 +56,7 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " потеря " + dmg + " здоровье из-за болевого эффекта. (Применены эффекты сопротивления)");
 				}
 			}
+			this.spawnIcon("status_effect_01", actor.getTile());
 			actor.setHitpoints(this.Math.max(actor.getHitpoints() - dmg, 1));
 		}
 		this.removeSelf();
@@ -73,10 +70,6 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 		if (actor.isAlive() && actor.getCurrentProperties().DamageReceivedTotalMult > 0)
 		{
 			if (actor.getCurrentProperties().IsResistantToAnyStatuses && this.Math.rand(1, 100) <= 50)
-			{
-				indure = 1;
-			}
-			if (actor.getCurrentProperties().NegativeStatusEffectDuration < 0 || actor.getCurrentProperties().IsImmuneToBleeding)
 			{
 				indure = 1;
 			}
@@ -95,6 +88,7 @@ this.ai_pain_effect <- this.inherit("scripts/skills/skill", {
 					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " lost " + dmg + " здоровье из-за болевого эффекта. (Применены эффекты сопротивления)");
 				}
 			}
+			this.spawnIcon("status_effect_01", actor.getTile());
 			actor.setHitpoints(this.Math.max(actor.getHitpoints() - dmg, 1));
 		}
 		this.removeSelf();

@@ -95,10 +95,8 @@ this.xxitem_torch_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (this.getContainer().hasSkill("special.night"))
 		{
-			_properties.MeleeSkill += 10;
-			_properties.RangedSkill += 10;
-			_properties.MeleeDefense -= 15;
-			_properties.RangedDefense -= 15;
+			_properties.MeleeSkill += 5;
+			_properties.RangedSkill += 5;
 		}
 		_properties.IsAffectedByNight = false;
 	}
@@ -116,7 +114,7 @@ this.xxitem_torch_skill <- this.inherit("scripts/skills/skill", {
 		}
 
 		_user.getItems().unequip(_user.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand));
-		if (this.Math.rand(1, 100) > 71)
+		if (this.Math.rand(1, 100) > 75)
 		{
 			return true;
 		}

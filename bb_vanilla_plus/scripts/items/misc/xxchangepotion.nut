@@ -56,7 +56,7 @@ this.xxchangepotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by Right-clicking or Dragging on the body slot of the currently selected character. This item will be consumed in the process."
+			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
 		});
 		return result;
 	}

@@ -28,7 +28,7 @@ this.ai_psv_slime <- this.inherit("scripts/skills/skill", {
 				_targetEntity.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
 				if (!_targetEntity.isHiddenToPlayer())
 				{
-					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is dazed for 2 turns.");
+					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is dazed");
 				}
 			}
 		}
@@ -51,7 +51,7 @@ this.ai_psv_slime <- this.inherit("scripts/skills/skill", {
 				_targetEntity.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
 				if (!_targetEntity.isHiddenToPlayer())
 				{
-					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is dazed for 2 turns.");
+					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is dazed");
 				}
 			}
 		}

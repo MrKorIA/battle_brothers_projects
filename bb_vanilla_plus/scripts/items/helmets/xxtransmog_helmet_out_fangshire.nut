@@ -7,6 +7,7 @@ this.xxtransmog_helmet_out_fangshire <- this.inherit("scripts/items/helmets/helm
 		this.m.Name = "The Fangshire";
 		this.m.Description = "The Fangshire is a northern tiger\'s skull that nestles the faces of men deeply and darkly behind two ferocious fangs. Originally worn by Bjarund the Beastman, a fierce northern raider, it instilled fear into the hearts of his enemies as he went on bloody raids and burned down many a village along the coastline. When Bjarund was finally slain, Fangshire was taken as a trophy and went further south. Rumors proclaim that its wearer\'s eyes glow a sharpened yellow, allowing them to see through the very night.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideHair = false;
 		this.m.HideBeard = false;

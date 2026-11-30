@@ -1,7 +1,7 @@
 this.sb_firebomb_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 9,
-		Skillcool = 9
+		Cooldown = 8,
+		Skillcool = 8
 	},
 	function create()
 	{
@@ -232,7 +232,7 @@ this.sb_firebomb_skill <- this.inherit("scripts/skills/skill", {
 			}
 			if (!_entity.isHiddenToPlayer())
 			{
-				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_entity) + " suffered HP damage.");
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_entity) + " loses HP.");
 			}
 			_entity.setHitpoints(this.Math.max(_entity.getHitpoints() - dmg, 1));
 			local fakeb = this.new("scripts/skills/actives/ai_fakebuff");

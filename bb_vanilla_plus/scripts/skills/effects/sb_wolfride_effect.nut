@@ -1,6 +1,6 @@
 this.sb_wolfride_effect <- this.inherit("scripts/skills/skill", {
 	m = {
-		TurnsLeft = 3
+		TurnsLeft = 4
 	},
 	function create()
 	{
@@ -16,13 +16,13 @@ this.sb_wolfride_effect <- this.inherit("scripts/skills/skill", {
 	{
 		_properties.MovementAPCostAdditional -= 1;
 		_properties.MovementFatigueCostMult *= 0;
-		_properties.MeleeDefense -= 10;
-		_properties.RangedDefense -= 10;
+		_properties.MeleeDefense -= 7;
+		_properties.RangedDefense -= 7;
 	}
 
 	function onTurnEnd()
 	{
-		this.m.TurnsLeft = this.m.TurnsLeft - 1
+		this.m.TurnsLeft = this.m.TurnsLeft - 1;
 		if (this.m.TurnsLeft <= 0)
 		{
 			this.removeSelf();
@@ -67,6 +67,7 @@ this.sb_wolfride_effect <- this.inherit("scripts/skills/skill", {
 			actor.getItems().updateAppearance();
 		}
 		actor.setAlwaysApplySpriteOffset(true);
+		this.m.Container.add(this.new("scripts/skills/actives/sb2_wolfride_skill"));
 	}
 
 	function onRemoved()
@@ -92,6 +93,7 @@ this.sb_wolfride_effect <- this.inherit("scripts/skills/skill", {
 			actor.getSprite("permanent_injury_wolfride4").Visible = false;
 			actor.removeSprite("permanent_injury_wolfride4");
 		}
+		this.m.Container.removeByID("actives.sb2_wolfride_skill");
 	}
 
 });

@@ -33,7 +33,7 @@ this.sb_rock_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsDoingForwardMove = false;
 		this.m.DirectDamageMult = 0.5;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 5;
 		this.m.MaxLevelDifference = 4;

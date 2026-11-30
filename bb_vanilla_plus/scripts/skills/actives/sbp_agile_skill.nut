@@ -37,8 +37,8 @@ this.sbp_agile_skill <- this.inherit("scripts/skills/skill", {
 		{
 			if (this.getContainer().getActor().getInitiative() > _targetEntity.getInitiative())
 			{
-				_properties.MeleeSkill += 9;
-				_properties.RangedSkill += 9;
+				_properties.MeleeSkill += 11;
+				_properties.RangedSkill += 11;
 			}
 		}
 	}
@@ -47,8 +47,8 @@ this.sbp_agile_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill.isAttack() && this.getContainer().getActor().getInitiative() > _attacker.getInitiative())
 		{
-			_properties.MeleeDefense += 9;
-			_properties.RangedDefense += 9;
+			_properties.MeleeDefense += 11;
+			_properties.RangedDefense += 11;
 		}
 	}
 

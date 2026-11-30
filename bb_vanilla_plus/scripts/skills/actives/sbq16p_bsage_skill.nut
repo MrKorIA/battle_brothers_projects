@@ -5,7 +5,7 @@ this.sbq16p_bsage_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbq16p_bsage_skill";
 		this.m.Name = "123. Battle Sage (passive)";
 		this.m.Icon = "ui/xxp36.png";
-		this.m.Description = "When Resolve is 50 or higher, Melee and Ranged Skills gain a bonus. (Max : 30)";
+		this.m.Description = "For every point of current Resolve above 60, gain +0.5 Melee and Ranged Skill. (Max: 20)";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -16,6 +16,19 @@ this.sbq16p_bsage_skill <- this.inherit("scripts/skills/skill", {
 
 	function getTooltip()
 	{
+		local q = this.getContainer().getActor().getCurrentProperties().getBravery() - 60;
+		if (q >= 2)
+		{
+			q = this.Math.floor(q * 0.5);
+			if (q > 20)
+			{
+				q = 20;
+			}
+		}
+		else
+		{
+			q = 0;
+		}
 		local ret = [
 			{
 				id = 1,
@@ -26,6 +39,12 @@ this.sbq16p_bsage_skill <- this.inherit("scripts/skills/skill", {
 				id = 2,
 				type = "description",
 				text = this.getDescription()
+			},
+			{
+				id = 3,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Current Bonus : " + q
 			}
 		];
 		return ret;
@@ -33,16 +52,16 @@ this.sbq16p_bsage_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		local gg = this.getContainer().getActor().getCurrentProperties().getBravery();
-		if (gg >= 50)
+		local q = this.getContainer().getActor().getCurrentProperties().getBravery() - 60;
+		if (q >= 2)
 		{
-			gg = (gg - 48) / 2;
-			if (gg > 30)
+			q = this.Math.floor(q * 0.5);
+			if (q > 20)
 			{
-				gg = 30;
+				q = 20;
 			}
-			_properties.MeleeSkill += gg;
-			_properties.RangedSkill += gg;
+			_properties.MeleeSkill += q;
+			_properties.RangedSkill += q;
 		}
 	}
 

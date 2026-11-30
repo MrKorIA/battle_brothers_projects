@@ -36,12 +36,24 @@ this.xxitem_arcanespearaa_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAOE = true;
 		this.m.InjuriesOnBody = this.Const.Injury.BurningBody;
 		this.m.InjuriesOnHead = this.Const.Injury.BurningHead;
-		this.m.DirectDamageMult = 0.3;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 8;
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 4;
 		this.m.MaxLevelDifference = 4;
+	}
+
+	function onUpdate( _properties )
+	{
+		if (this.getContainer().getActor().isPlayerControlled())
+		{
+			this.m.MaxRange = 4;
+		}
+		else
+		{
+			this.m.MaxRange = 5;
+		}
 	}
 
 	function getTooltip()
@@ -202,27 +214,27 @@ this.xxitem_arcanespearaa_skill <- this.inherit("scripts/skills/skill", {
 				ttarget = xxtile[this.Math.rand(0, xxtile.len() - 1)];
 				if (ttarget.isAlive())
 				{
-					_skill.attackEntity(_user, ttarget);
+					_skill.attackEntity(_user, ttarget, false);
 				}
 				ttarget = xxtile[this.Math.rand(0, xxtile.len() - 1)];
 				if (ttarget.isAlive())
 				{
-					_skill.attackEntity(_user, ttarget);
+					_skill.attackEntity(_user, ttarget, false);
 				}
 				ttarget = xxtile[this.Math.rand(0, xxtile.len() - 1)];
 				if (ttarget.isAlive())
 				{
-					_skill.attackEntity(_user, ttarget);
+					_skill.attackEntity(_user, ttarget, false);
 				}
 				ttarget = xxtile[this.Math.rand(0, xxtile.len() - 1)];
 				if (ttarget.isAlive())
 				{
-					_skill.attackEntity(_user, ttarget);
+					_skill.attackEntity(_user, ttarget, false);
 				}
 				ttarget = xxtile[this.Math.rand(0, xxtile.len() - 1)];
 				if (ttarget.isAlive())
 				{
-					_skill.attackEntity(_user, ttarget);
+					_skill.attackEntity(_user, ttarget, false);
 				}
 			}
 		}.bindenv(this), this);
@@ -233,7 +245,6 @@ this.xxitem_arcanespearaa_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			_properties.RangedSkill += 5;
 			_properties.HitChanceAdditionalWithEachTile += -1;
 		}
 	}

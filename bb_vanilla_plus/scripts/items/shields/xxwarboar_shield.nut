@@ -4,8 +4,8 @@ this.xxwarboar_shield <- this.inherit("scripts/items/shields/shield", {
 	{
 		this.item.create();
 		this.m.ID = "shield.xxwarboar_shield";
-		this.m.Name = "Armored Warboar";
-		this.m.Description = "A warboar in heavy armor. It provides high mobility and combat power and is even sturdy.\nMovement costs 1 less AP\nCauses no fatigue from movement\n70% chance to be saved on death";
+		this.m.Name = "Warboar";
+		this.m.Description = "A wild beast tamed for war. It provides high mobility and combat power and is even sturdy.\n\nMovement costs 1 less AP\nCauses no fatigue from movement\n75% chance to be saved on death";
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.SlotType = this.Const.ItemSlot.Offhand;
@@ -73,17 +73,17 @@ this.xxwarboar_shield <- this.inherit("scripts/items/shields/shield", {
 			return;
 		}
 		local damage = _hitInfo.DamageRegular * 0.5;
-		if (damage <= 2)
+		if (damage <= 5)
 		{
 			return;
 		}
-		this.m.Condition = this.Math.max(2, this.m.Condition - damage);
+		this.m.Condition = this.Math.max(1, this.m.Condition - damage);
 		local actor = this.getContainer().getActor();
-		if (this.m.Condition <= 2 && !this.m.IsIndestructible)
+		if (this.m.Condition <= 1 && !this.m.IsIndestructible)
 		{
 		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and has been struck down!");
 			this.Sound.play(this.m.SoundOnDestroyed[this.Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], this.Const.Sound.Volume.Skill, actor.getPos());
-			if (actor.getFaction() == this.Const.Faction.Player && this.Math.rand(1, 100) <= 70)
+			if (actor.getFaction() == this.Const.Faction.Player && this.Math.rand(1, 100) <= 75)
 			{
 				local dead_drop = this.new("scripts/items/shields/xxwarboar_shield");
 				local tile = actor.getTile();
@@ -92,7 +92,7 @@ this.xxwarboar_shield <- this.inherit("scripts/items/shields/shield", {
 				dead_drop.m.Variant = this.m.Variant;
 				dead_drop.updateVariant();
 			}
-			this.m.Condition = 1;
+			this.removeSelf();
 		}
 		else
 		{
@@ -105,16 +105,6 @@ this.xxwarboar_shield <- this.inherit("scripts/items/shields/shield", {
 	function isDroppedAsLoot()
 	{
 		return this.item.isDroppedAsLoot();
-	}
-
-	function onCombatFinished()
-	{
-		this.item.onCombatFinished();
-		if (this.m.Condition < 10)
-		{
-			this.m.Condition = 10;
-		}
-		this.updateAppearance();
 	}
 
 	function applyShieldDamage( _damage, _playHitSound = true )
@@ -216,14 +206,6 @@ this.xxwarboar_shield <- this.inherit("scripts/items/shields/shield", {
 		_properties.MeleeDefense += this.m.MeleeDefense;
 		_properties.RangedDefense += this.m.RangedDefense;
 		_properties.Stamina += this.m.StaminaModifier;
-		if (this.m.Condition == 1)
-		{
-			local actor = this.getContainer().getActor();
-			if (actor != null && actor.isPlacedOnMap())
-		        {
-				actor.getItems().unequip(actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand));
-			}
-		}
 	}
 
 });

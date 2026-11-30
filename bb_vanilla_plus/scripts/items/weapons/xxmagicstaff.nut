@@ -46,7 +46,7 @@ this.xxmagicstaff <- this.inherit("scripts/items/weapons/weapon", {
 		local gg = this.getContainer().getActor().getCurrentProperties().getBravery();
 		if (gg >= 80)
 		{
-			_properties.DamageRegularMax += this.Math.min(gg * 0.5, 100);
+			_properties.DamageRegularMax += this.Math.min(gg * 0.5, 60);
 		}
 		_properties.MeleeSkill += 10;
 	}

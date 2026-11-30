@@ -58,7 +58,7 @@ this.sbp_prudence_skill <- this.inherit("scripts/skills/skill", {
 	function onTurnStart()
 	{
 		local actor = this.getContainer().getActor();
-		if (actor.getMoraleState() == this.Const.MoraleState.Fleeing && this.Math.rand(1, 100) <= 71)
+		if (actor.getMoraleState() == this.Const.MoraleState.Fleeing && this.Math.rand(1, 100) <= 75)
 		{
 			actor.setMoraleState(this.Const.MoraleState.Breaking);
 		}

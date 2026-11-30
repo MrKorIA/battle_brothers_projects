@@ -33,7 +33,7 @@ this.sb_pincer_skill <- this.inherit("scripts/skills/skill", {
 		this.m.HitChanceBonus = 50;
 		this.m.DirectDamageMult = 0.5;
 		this.m.ActionPointCost = 1;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}
@@ -45,7 +45,7 @@ this.sb_pincer_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+50%[/color] chance to hit"
+			text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] chance to hit"
 		});
 		ret.push({
 			id = 5,

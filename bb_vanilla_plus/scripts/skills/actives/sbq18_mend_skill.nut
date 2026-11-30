@@ -59,7 +59,7 @@ this.sbq18_mend_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local target = _targetTile.getEntity();
 		local helmet = target.getItems().getItemAtSlot(this.Const.ItemSlot.Head);
 		local armor = target.getItems().getItemAtSlot(this.Const.ItemSlot.Body);

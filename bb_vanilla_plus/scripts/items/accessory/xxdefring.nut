@@ -88,13 +88,12 @@ this.xxdefring <- this.inherit("scripts/items/accessory/accessory", {
 			local total = helm + armor;
 			if (total <= 350)
 			{
-				_properties.MeleeDefense += 15;
-				_properties.DamageReceivedArmorMult *= 0.8;
+				_properties.MeleeDefense += 9;
+				_properties.DamageReceivedArmorMult *= 0.9;
 			}
 			else
 			{
-				_properties.MeleeDefense += 9;
-				_properties.DamageReceivedArmorMult *= 0.9;
+				_properties.MeleeDefense += 5;
 			}
 		}
 	}

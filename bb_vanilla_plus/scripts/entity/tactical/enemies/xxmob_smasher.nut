@@ -49,7 +49,7 @@ this.xxmob_smasher <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		local armor = this.getSprite("armor");
 		local helmet = this.getSprite("helmet");
 		local tattoo_body = this.getSprite("tattoo_body");
@@ -95,7 +95,6 @@ this.xxmob_smasher <- this.inherit("scripts/entity/tactical/human", {
 			"weapons/warhammer"
 		];
 		w = this.new("scripts/items/" + w[this.Math.rand(0, w.len() - 1)]);
-		w.m.IsDroppedAsLoot = false;
 		this.m.Items.equip(w);
 		w = [
 			"armor/barbarians/rugged_scale_armor",
@@ -104,7 +103,6 @@ this.xxmob_smasher <- this.inherit("scripts/entity/tactical/human", {
 			"armor/barbarians/thick_plated_barbarian_armor"
 		];
 		w = this.new("scripts/items/" + w[this.Math.rand(0, w.len() - 1)]);
-		w.m.IsDroppedAsLoot = false;
 		this.m.Items.equip(w);
 		w = this.new("scripts/items/shields/wooden_shield");
 		w.setVariant(this.Math.rand(1, 2));
@@ -118,11 +116,13 @@ this.xxmob_smasher <- this.inherit("scripts/entity/tactical/human", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
-		this.human.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathH(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

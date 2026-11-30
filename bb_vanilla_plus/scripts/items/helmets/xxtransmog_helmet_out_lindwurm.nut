@@ -7,6 +7,7 @@ this.xxtransmog_helmet_out_lindwurm <- this.inherit("scripts/items/helmets/helme
 		this.m.Name = "Lindwurm Mask";
 		this.m.Description = "This helmet must have once belonged to a daring and skilled hunter for it is covered in the scales of a dreaded Lindwurm. Not only do the scales deflect blows and hits, but they also remain unscathed by the acidic Lindwurm blood.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideHair = false;
 		this.m.HideBeard = false;

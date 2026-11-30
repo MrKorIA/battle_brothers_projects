@@ -3,7 +3,7 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 	function create()
 	{
 		this.m.Type = this.Const.EntityType.XXMobAnkheg;
-		this.m.XP = this.Const.Tactical.Actor.SkeletonPhylactery.XP;
+		this.m.XP = 0;
 		this.m.BloodType = this.Const.BloodType.Red;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
 		this.m.DecapitateSplatterOffset = this.createVec(-10, -25);
@@ -105,8 +105,8 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 		b.setValues(this.Const.Tactical.Actor.BanditPoacher);
 		b.IsImmuneToDisarm = true;
 		b.Hitpoints += 50;
-		b.RangedSkill += 3;
-		b.MeleeDefense += 3;
+		b.RangedSkill += this.Math.rand(5, 10);
+		b.MeleeDefense += this.Math.rand(5, 10);
 		b.Bravery += 30;
 		b.DamageRegularMin += 30;
 		b.DamageRegularMax += 40;
@@ -123,17 +123,19 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.FatigueCosts = this.Const.DefaultMovementFatigueCost;
 		this.addSprite("socket").setBrush("bust_base_beasts");
 		local body = this.addSprite("body");
-		body.setBrush("bust_longbug_01");
 		body.Scale = 0.8;
-		if (this.Math.rand(0, 100) < 90)
+		if (this.Math.rand(1, 100) <= 80)
 		{
-			body.varySaturation(0.1);
+			body.setBrush("bust_longbug_01");
 		}
-		if (this.Math.rand(0, 100) < 90)
+		else
 		{
-			body.varyColor(0.05, 0.05, 0.05);
+			body.setBrush("bust_longbug_02");
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_colossus"));
+			this.m.Skills.add(this.new("scripts/skills/perks/perk_devastating_strikes"));
 		}
-
+		body.varySaturation(0.1);
+		body.varyColor(0.1, 0.1, 0.1);
 		local injury = this.addSprite("injury");
 		injury.Visible = false;
 		injury.setBrush("bust_direwolf_injured");
@@ -152,7 +154,7 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Items.equip(wtt);
 
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_pathfinder"));
-		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
+		this.m.Skills.add(this.new("scripts/skills/perks/perk_fast_adaption"));
 		local sk = this.new("scripts/skills/actives/ai_meleeshoot");
 		sk.m.Overlay = "active_85";
 		sk.m.DirectDamageMult = 0.4;
@@ -160,8 +162,8 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 		sk.m.MaxRange = 4;
 		sk.m.ChanceSmash = 4;
 		sk.m.SoundOnUse = [
-		"sounds/combat/javelin_hit_01.wav",
-		"sounds/combat/javelin_hit_03.wav"
+		    "sounds/combat/javelin_hit_01.wav",
+		    "sounds/combat/javelin_hit_03.wav"
 		];
 		sk.m.SoundOnHit = sk.m.SoundOnUse;
 		sk.setFireName("effect_thrust", 0.8);

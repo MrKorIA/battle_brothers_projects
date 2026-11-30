@@ -55,12 +55,9 @@ this.xxmob_vamp <- this.inherit("scripts/entity/tactical/actor", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 5)
-			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}

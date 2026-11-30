@@ -21,9 +21,8 @@ this.fantasy_monster_encounter_13_event <- this.inherit("scripts/events/event", 
 						switch(this.Math.rand(1, 4))
 						{
 							case 1:	return "B";
-							case 2:	return "B";
-							case 3:	return "C";
-							case 4:	return "D";
+							case 2:	return "C";
+							default:	return "B";
 						}
 					}
 				},
@@ -98,12 +97,6 @@ this.fantasy_monster_encounter_13_event <- this.inherit("scripts/events/event", 
 			function start( _event )
 			{
 				local actor = _event.m.HedgeKnight1;
-				local hair = actor.getSprite("hair");
-				hair.setBrush("");
-				local beard = actor.getSprite("beard");
-				beard.setBrush("");
-				local beard_top = actor.getSprite("beard_top");
-				beard_top.setBrush("");
 				this.Characters.push(actor.getImagePath());
 				local brothers = this.World.getPlayerRoster().getAll();
 				foreach( bro in brothers )
@@ -136,57 +129,6 @@ this.fantasy_monster_encounter_13_event <- this.inherit("scripts/events/event", 
 				actor.addLightInjury();
 			}
 		});
-		this.m.Screens.push({
-			ID = "D",
-			Text = "[img]gfx/ui/events/event_26.png[/img]{%hedgeknight1% подошел к вам с блюдом.%SPEECH_ON%Сегодня я приготовила особенное блюдо. Это специальный рецепт моей мамы. Мужчины в моем родном городе тоже очень любили это блюдо, поэтому каждый день поздно вечером приходили к моей маме.%SPEECH_OFF%Вы спросили, была ли у его матери паб или таверна.%SPEECH_ON%Нет. Мы с мамой жили в доме в отдаленном лесу, вдали от деревни. Мама была деревенской травницей. А отец? Я его никогда не видел. Наверное, он был негодяем, который бросил жену с ребенком и сбежал.%SPEECH_OFF%%hedgeknight1%\'s Специальное блюдо выглядело странно и даже пахло отвратительно. Вы задавались вопросом, можно ли это есть, но, увидев, что другие участники хорошо его едят, вы потихоньку попробовали. Сначала блюдо показалось отвратительным, но чем больше я его ел, тем больше оно мне нравилось. Вы спросили %hedgeknight1% если он когда-нибудь пытался найти своего отца.%SPEECH_ON%Нет. На самом деле, в моем родном городе было много мужчин, которые бросали своих детей и убегали. Поскольку все были в похожей ситуации, я не думал о том, чтобы их искать. Даже мужчины, которые приходили к моей матери посреди ночи и получали от них еду, вскоре бросали свои семьи и убегали куда-то. Большинство взрослых мужчин в моей деревне были ублюдками.%SPEECH_OFF%Тебе кажется странной история %hedgeknight1%\'s История. Женщина, живущая в отдаленной деревне, и мужчины из деревни, которые продолжают исчезать. Вам вспоминается история о Хексен, монстре, который принимает облик женщины и пожирает мужчин. Вы пытались думать дальше, но ваше сознание вскоре затуманилось от сильной усталости.....\n\n\n\n\nЧерез некоторое время вы и члены группы проснулись. %hedgeknight1% засмеялся и спросил, не устали ли все. Вы не совсем помните, что произошло, но, похоже, члены группы предлагали вам крепкие напитки. %hedgeknight1% сказал, что положил оставшиеся блюда в повозку. Какие блюда? Вы не помните. | %hedgeknight1% подошел к вам с блюдом.%SPEECH_ON%Босс, я приготовил сегодня особенное блюдо. Оно приготовлено по секретному рецепту из моего родного города. Попробуйте.%SPEECH_OFF%Блюдо выглядело отвратительно и даже пахло странно. Тем не менее, вы съели немного, думая о его искренности.%SPEECH_ON%В моем родном городе, когда я был обеспокоен или устал, я просто съедал тарелку этого блюда, и все проблемы решались. Как вам? Вкусно?%SPEECH_OFF%Сначала оно показалось отвратительным, но чем больше вы ели, тем больше оно вам нравилось. Во время еды вы внезапно погрузились в глубокий сон. В своем угасающем сознании вы видели, как другие члены команды тоже падали.%SPEECH_ON%Вы хорошо выспитесь и забудете все, когда проснетесь, босс.%SPEECH_OFF%\n\n\nЧерез некоторое время вы и члены группы проснулись. %hedgeknight1% засмеялся и спросил, не устали ли все. Вы не совсем помните, что произошло, но, похоже, члены группы предлагали вам крепкие напитки. %hedgeknight1% сказал, что положил оставшиеся блюда в повозку. Какие блюда? Вы не помните. | %hedgeknight1% подошел к вам с блюдом.%SPEECH_ON%Сегодня я был дежурным поваром, поэтому приготовил особенное блюдо. Оно будет очень вкусным.%SPEECH_OFF%Блюдо выглядело отвратительно и даже пахло странно. Тем не менее, вы съели немного, думая о его искренности.%SPEECH_ON%Как вам? Вкусно? Недавно я был в деревне, где старая бабушка продавала эту еду, и она мне понравилась, поэтому я узнал рецепт.%SPEECH_OFF%После того, как вы съели всю эту отвратительную еду, вам стало плохо и вы почувствовали усталость. Ваши глаза медленно закрываются.\n\n\n\n\nЧерез некоторое время вы и члены группы проснулись. %hedgeknight1% засмеялся и спросил, не устали ли все. Вы не совсем помните, что произошло, но, похоже, члены группы предлагали вам крепкие напитки. %hedgeknight1% сказал, что положил оставшиеся блюда в повозку. Какие блюда? Вы не помните.}",
-			Image = "",
-			List = [],
-			Characters = [],
-			Options = [
-				{
-					Text = "Я устал...",
-					function getResult( _event )
-					{
-						return 0;
-					}
-				}
-			],
-			function start( _event )
-			{
-				local actor = _event.m.HedgeKnight1;
-				this.Characters.push(actor.getImagePath());
-				local brothers = this.World.getPlayerRoster().getAll();
-				foreach( bro in brothers )
-				{
-					if (bro == actor)
-					{
-						bro.improveMood(1, "Чувствует себя лучше");
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-					else
-					{
-						bro.worsenMood(1, "Чувствует себя хуже");
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-				}
-				if (this.Math.rand(1, 100) <= 33)
-				{
-					this.World.Assets.getStash().add(this.new("scripts/items/supplies/strange_meat_item"));
-				}
-				else
-				{
-					this.World.Assets.getStash().add(this.new("scripts/items/supplies/black_marsh_stew_item"));
-				}
-			}
-		});
 	}
 
 	function onUpdateScore()
@@ -205,8 +147,7 @@ this.fantasy_monster_encounter_13_event <- this.inherit("scripts/events/event", 
 			{
 				continue;
 			}
-
-			if (!bro.getSkills().hasSkill("effects.xxzzfantasy_skill"))
+			if (!bro.getSkills().hasSkill("trait.lucky"))
 			{
 				candidates.push(bro);
 			}

@@ -37,5 +37,13 @@ this.sbq2p_honest_skill <- this.inherit("scripts/skills/skill", {
 		_properties.HitChance[this.Const.BodyPart.Head] *= 0;
 	}
 
+	function onAnySkillUsed( _skill, _targetEntity, _properties )
+	{
+		if (_skill.getID() == "actives.split_man")
+		{
+			_properties.DamageTotalMult -= 0.15;
+		}
+	}
+
 });
 

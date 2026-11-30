@@ -38,7 +38,7 @@ this.fantasy_faction <- this.inherit("scripts/factions/faction", {
 		character.setName(this.Const.Strings.SouthernNames[this.Math.rand(0, this.Const.Strings.SouthernNames.len() - 1)])
 		character.setTitle(this.Const.Strings.NomadChampionTitles[this.Math.rand(0, this.Const.Strings.NomadChampionTitles.len() - 1)]);
 		character.assignRandomEquipment();
-		character = roster.create("scripts/entity/tactical/humans/barbarian_champion");
+		character = roster.create("scripts/entity/tactical/humans/barbarian_marauder");
 		character.setFaction(this.Const.Faction.PlayerAnimals);
 		character.setAppearance();
 		character.setName(this.Const.Strings.BarbarianNames[this.Math.rand(0, this.Const.Strings.BarbarianNames.len() - 1)])

@@ -18,8 +18,8 @@ this.xxcestus <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Icon = "xx_weapon_20.png";
 		this.m.ArmamentIcon = "icon_xx_weapon_20";
 		this.m.Value = 150;
-		this.m.Condition = 50.0;
-		this.m.ConditionMax = 50.0;
+		this.m.Condition = 64.0;
+		this.m.ConditionMax = 64.0;
 		this.m.StaminaModifier = 0;
 		this.m.RegularDamage = 40;
 		this.m.RegularDamageMax = 80;
@@ -59,7 +59,7 @@ this.xxcestus <- this.inherit("scripts/items/weapons/weapon", {
 		if (!this.getContainer().getActor().getSkills().hasSkill("perk.quick_hands"))
 		{
 			_properties.Initiative += 20;
-			_properties.MeleeDefense += 10;
+			_properties.MeleeDefense += 5;
 		}
 	}
 

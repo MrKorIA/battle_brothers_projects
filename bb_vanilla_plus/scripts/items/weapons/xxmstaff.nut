@@ -1,7 +1,5 @@
 this.xxmstaff <- this.inherit("scripts/items/weapons/weapon", {
-	m = {
-		LastSkillUse = 0
-	},
+	m = {	},
 	function create()
 	{
 		this.weapon.create();
@@ -23,7 +21,7 @@ this.xxmstaff <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Condition = 50;
 		this.m.ConditionMax = 50;
 		this.m.StaminaModifier = -10;
-		this.m.RangeMin = 2;
+		this.m.RangeMin = 1;
 		this.m.RangeMax = 6;
 		this.m.RangeIdeal = 6;
 		this.m.RegularDamage = 40;

@@ -97,6 +97,7 @@ this.xxmob_dragon <- this.inherit("scripts/entity/tactical/actor", {
 
 		this.addDefaultStatusSprites();
 		this.setSpriteOffset("arrow", this.createVec(20, 190));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_boss"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_dragontail_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_dragonbreath_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_hold_out"));
@@ -154,7 +155,7 @@ this.xxmob_dragon <- this.inherit("scripts/entity/tactical/actor", {
 			local b = this.m.BaseProperties;
 			b.MeleeSkill += 5000;
 			b.MeleeDefense += 5000;
-			b.MeleeDamageMult = 5.0;
+			b.MeleeDamageMult = 2.0;
 			b.DamageReceivedTotalMult = 0.5;
 			this.actor.getSkills().add(this.new("scripts/skills/actives/ai_fakebuff"));
 			this.actor.getSprite("body").Color = this.createColor("#eb7373");

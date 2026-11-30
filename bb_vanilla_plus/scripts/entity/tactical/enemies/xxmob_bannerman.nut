@@ -42,7 +42,7 @@ this.xxmob_bannerman <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		if (this.Math.rand(1, 100) <= 66)
 		{
 			local r = this.Math.rand(1, 4);

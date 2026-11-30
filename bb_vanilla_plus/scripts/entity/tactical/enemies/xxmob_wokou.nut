@@ -26,7 +26,7 @@ this.xxmob_wokou <- this.inherit("scripts/entity/tactical/human", {
 		b.MeleeSkill += this.Math.rand(10, 20);
 		b.MeleeDefense += 20;
 		b.RangedDefense += 10;
-		b.Bravery += 20;
+		b.Bravery += 30;
 		b.Stamina += 20;
 		b.Initiative += 20;
 		b.Vision += 1;
@@ -130,13 +130,27 @@ this.xxmob_wokou <- this.inherit("scripts/entity/tactical/human", {
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
+			if (this.Math.rand(1, 100) <= 9)
+			{
+				if ("LegendMod" in this.Const) {}	else {
+					loot = [
+						"armor/xxwokoulightarmor",
+						"helmets/xxhat_hairband",
+						"helmets/xxhat_kasa"
+					];
+					loot = this.new("scripts/items/" + loot[this.Math.rand(0, loot.len() - 1)]);
+					loot.drop(_tile);
+				}
+			}
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
-		this.human.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathH(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

@@ -5,7 +5,7 @@ this.sbq10p_bluff_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbq10p_bluff_skill";
 		this.m.Name = "117. Тактический Блеф (пассивный)";
 		this.m.Icon = "ui/xxp32.png";
-		this.m.Description = "На 30% меньше получаемого урона и +30 к решимости в течение первых 3 ходов.";
+		this.m.Description = "На 30% меньше получаемого урона и +30 к решимости в течение первых 5 ходов.";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -33,7 +33,7 @@ this.sbq10p_bluff_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		if (this.Tactical.isActive() && this.Time.getRound() <= 3)
+		if (this.Tactical.isActive() && this.Time.getRound() <= 5)
 		{
 			_properties.DamageReceivedTotalMult *= 0.7;
 			_properties.Bravery += 30;

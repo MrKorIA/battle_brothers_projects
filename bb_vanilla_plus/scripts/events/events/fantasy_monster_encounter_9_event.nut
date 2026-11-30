@@ -51,9 +51,9 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 				local brothers = this.World.getPlayerRoster().getAll();
 				foreach( bro in brothers )
 				{
-					if (this.Math.rand(1, 100) <= 20)
+					if (this.Math.rand(1, 100) <= 50)
 					{
-						if (!bro.getFlags().get("IsPlayerCharacter") && !bro.getSkills().hasSkill("trait.player") && this.Math.rand(1, 100) <= 9)
+						if (!bro.getFlags().get("IsPlayerCharacter") && !bro.getSkills().hasSkill("trait.player") && this.Math.rand(1, 100) <= 2)
 						{
 							local fallen = {
 								Name = bro.getName(),
@@ -86,52 +86,14 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 						}
 					}
 				}
-
-				local items = this.World.Assets.getStash().getItems();
-				local noitem = true;
-				local candidates = [];
-				foreach( item in items )
-				{
-					if (item == null)
-					{
-						continue;
-					}
-					if (item.isItemType(this.Const.Items.ItemType.Legendary) || item.isIndestructible())
-					{
-						continue;
-					}
-					if (item.isItemType(this.Const.Items.ItemType.Weapon) || item.isItemType(this.Const.Items.ItemType.Shield) || item.isItemType(this.Const.Items.ItemType.Armor) || item.isItemType(this.Const.Items.ItemType.Helmet))
-					{
-						candidates.push(item);
-						noitem = false;
-					}
-				}
-				if (!noitem && this.Math.rand(1, 100) <= 20)
-				{
-					local iitem = candidates[this.Math.rand(0, candidates.len() - 1)];
-					this.World.Assets.getStash().remove(iitem);
-					this.List.push({
-						id = 11,
-						icon = "ui/items/" + iitem.getIcon(),
-						text = "Вы проиграли " + this.Const.Strings.getArticle(iitem.getName()) + iitem.getName()
-					});
-				}
-
-				if (this.World.Assets.getMoney() >= 100 && this.Math.rand(1, 100) <= 20)
-				{
-					local rr = this.Math.floor(this.World.Assets.getMoney() / 2);
-					if (rr >= 10000)
-					{
-						rr = 10000;
-					}
-					this.World.Assets.addMoney(-rr);
-					this.List.push({
-						id = 12,
-						icon = "ui/items/supplies/money.png",
-						text = "Вы потеряли. " + rr + " золота"
-					});
-				}
-
+				local rr = this.Math.floor(this.World.Assets.getMoney() / 2);
+				rr = this.Math.min(2000, rr);
+				this.World.Assets.addMoney(-rr);
+				this.List.push({
+					id = 12,
+					icon = "ui/items/supplies/money.png",
+					text = "You lost " + rr + " gold"
+				});
 				local weapons = [
 						"weapons/named/named_axe",
 						"weapons/named/named_billhook",
@@ -201,6 +163,10 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 	function onUpdateScore()
 	{
 		if (this.World.getTime().Days < 50)
+		{
+			return;
+		}
+		if (this.World.Assets.getMoney() < 9)
 		{
 			return;
 		}

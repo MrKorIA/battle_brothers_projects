@@ -21,10 +21,10 @@ this.xxmob_cosmictail <- this.inherit("scripts/entity/tactical/actor", {
 
 	function create()
 	{
-		this.m.Name = this.Const.Strings.FT.M22;
+		this.m.Name = this.Const.Strings.FT.M94;
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Dark;
-		this.m.XP = this.Const.Tactical.Actor.FlyingSkull.XP;
+		this.m.XP = 0;
 		this.m.MoraleState = this.Const.MoraleState.Ignore;
 		this.m.ConfidentMoraleBrush = "icon_confident_orcs";
 		this.actor.create();

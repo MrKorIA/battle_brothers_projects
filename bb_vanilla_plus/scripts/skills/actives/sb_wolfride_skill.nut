@@ -1,7 +1,7 @@
 this.sb_wolfride_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 7,
-		Skillcool = 7
+		Cooldown = 6,
+		Skillcool = 6
 	},
 	function create()
 	{
@@ -23,8 +23,8 @@ this.sb_wolfride_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsTargeted = false;
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
-		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 25;
+		this.m.ActionPointCost = 9;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 0;
 	}
@@ -86,6 +86,11 @@ this.sb_wolfride_skill <- this.inherit("scripts/skills/skill", {
 			{
 				return true;
 			}
+			local item = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
+			if (item != null && item.getID() == "shield.xxmantlet_shield")
+			{
+				return true;
+			}
 			return false;
 		}
 		return false;
@@ -106,7 +111,12 @@ this.sb_wolfride_skill <- this.inherit("scripts/skills/skill", {
 		if (actor.getSkills().hasSkill("effects.sb_wolfride_effect") || actor.getSkills().hasSkill("effects.xxitem_horse_skill"))
 		{
 			return false;
-		}		
+		}
+		local item = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
+		if (item != null && item.getID() == "shield.xxmantlet_shield")
+		{
+			return false;
+		}
 		return true;
 	}
 
@@ -118,19 +128,6 @@ this.sb_wolfride_skill <- this.inherit("scripts/skills/skill", {
 	function onCombatFinished()
 	{
 		this.m.Skillcool = this.m.Cooldown;
-	}
-
-	function onAdded()
-	{
-		if (!this.m.Container.hasSkill("actives.sb2_wolfride_skill"))
-		{
-			this.m.Container.add(this.new("scripts/skills/actives/sb2_wolfride_skill"));
-		}
-	}
-
-	function onRemoved()
-	{
-		this.m.Container.removeByID("actives.sb2_wolfride_skill");
 	}
 
 });

@@ -41,7 +41,7 @@ this.sb_holyspear_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = this.Const.Injury.BurningAndPiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.BurningAndPiercingHead;
 		this.m.DirectDamageMult = 0.5;
-		this.m.ActionPointCost = 9;
+		this.m.ActionPointCost = 8;
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;

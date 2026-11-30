@@ -39,7 +39,7 @@ this.xxmob_hellranger <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_quick_hands"));
 		this.m.Skills.add(this.new("scripts/skills/actives/rotation"));
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
@@ -107,34 +107,6 @@ this.xxmob_hellranger <- this.inherit("scripts/entity/tactical/human", {
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		if (_tile != null)
-		{
-			for( local i = 0; i < this.Const.Tactical.KrakenDevourVictimParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.KrakenDevourVictimParticles[i].Brushes, _tile, this.Const.Tactical.KrakenDevourVictimParticles[i].Delay, this.Const.Tactical.KrakenDevourVictimParticles[i].Quantity, this.Const.Tactical.KrakenDevourVictimParticles[i].LifeTimeQuantity, this.Const.Tactical.KrakenDevourVictimParticles[i].SpawnRate, this.Const.Tactical.KrakenDevourVictimParticles[i].Stages);
-			}
-			for( local i = 0; i < this.Const.Tactical.GruesomeFeastParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
-			}
-			local flip = this.Math.rand(0, 100) < 50;
-			this.m.IsCorpseFlipped = flip;
-			this.spawnBloodPool(_tile, 1);
-			local decal = _tile.spawnDetail("bust_xxcorpse_0" + this.Math.rand(1, 2), this.Const.Tactical.DetailFlag.Corpse, flip, false);
-			decal.Scale = this.Math.rand(1, 10) * 0.01 + 1.1;
-			decal.varySaturation(0.2);
-			decal.varyColor(0.2, 0.2, 0.2);
-			this.spawnTerrainDropdownEffect(_tile);
-			local corpse = clone this.Const.Corpse;
-			corpse.Faction = this.getFaction();
-			corpse.CorpseName = this.getName();
-			corpse.Tile = _tile;
-			corpse.IsHeadAttached = true;
-			corpse.IsConsumable = true;
-			corpse.IsResurrectable = false;
-			_tile.Properties.set("Corpse", corpse);
-			this.Tactical.Entities.addCorpse(_tile);
-		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
@@ -149,7 +121,7 @@ this.xxmob_hellranger <- this.inherit("scripts/entity/tactical/human", {
 				loot.drop(_tile);
 			}
 		}
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathB(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

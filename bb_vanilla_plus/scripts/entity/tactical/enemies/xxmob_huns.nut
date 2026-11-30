@@ -16,6 +16,7 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 		this.m.AIAgent.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_engage_ranged"));
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Retreat);
 		this.m.AIAgent.setActor(this);
+		this.getFlags().add("huns");
 	}
 
 	function onInit()
@@ -35,11 +36,11 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 		b.DamageTotalMult += 0.1;
 		b.DamageReceivedArmorMult *= 0.8;
 		b.FatigueDealtPerHitMult *= 1.5;
-		b.Hitpoints += 100;
+		b.Hitpoints += 80;
 		b.MeleeSkill += this.Math.rand(10, 20);
-		b.RangedSkill += this.Math.rand(10, 20);
-		b.MeleeDefense += 7;
-		b.RangedDefense += 1;
+		b.RangedSkill += this.Math.rand(10, 15);
+		b.MeleeDefense += 5;
+		b.RangedDefense += 5;
 		b.Bravery += 30;
 		b.Stamina += 50;
 		b.Initiative += 120;
@@ -84,7 +85,7 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_quick_hands"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_pathfinder"));
-		this.m.Skills.add(this.new("scripts/skills//actives/ai_damaged_move"));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_damaged_passive"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
 		local bh = this.new("scripts/skills/actives/footwork");
 		bh.m.ActionPointCost = 2;
@@ -97,12 +98,11 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 		{
 			this.m.Items.equip(this.new("scripts/items/helmets/xxhat_hunshat"));
 		}
-		this.m.Items.equip(this.new("scripts/items/weapons/named/xx_mob_hunsbow"));
+		this.m.Items.equip(this.new("scripts/items/shields/xxhorse_shield"));
 		this.m.Items.equip(this.new("scripts/items/ammo/quiver_of_arrows"));
-		local w = this.new("scripts/items/weapons/boar_spear");
-		w.m.IsDroppedAsLoot = false;
-		this.m.Items.addToBag(w);
-		w = [
+		this.m.Items.equip(this.new("scripts/items/weapons/named/xx_mob_hunsbow"));
+		this.m.Items.addToBag(this.new("scripts/items/weapons/boar_spear"));
+		local w = [
 			"armor/sackcloth",
 			"armor/leather_wraps",
 			"armor/ragged_surcoat",
@@ -111,7 +111,6 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 			"armor/worn_mail_shirt"
 		];
 		w = this.new("scripts/items/" + w[this.Math.rand(0, w.len() - 1)]);
-		w.m.IsDroppedAsLoot = false;
 		this.m.Items.equip(w);
 		if (this.Math.rand(1, 2) == 2)
 		{
@@ -125,31 +124,29 @@ this.xxmob_huns <- this.inherit("scripts/entity/tactical/human", {
 			}
 
 		}
-		w = this.new("scripts/items/shields/xxhorse_shield");
-		w.m.IsDroppedAsLoot = false;
-		this.m.Items.equip(w);
-	}
-
-	function onUpdate()
-	{
-		this.actor.onUpdate();
-		if (!this.m.Skills.hasSkill("effects.xxitem_horse_skill") && this.m.Skills.hasSkill("effects.ai_damaged_move"))
-		{
-			this.m.Skills.removeByID("effects.ai_damaged_move");
-		}
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
+			local loot;
+			if (this.Math.rand(1, 100) <= 9)
+			{
+				if ("LegendMod" in this.Const) {}	else {
+					loot = this.new("scripts/items/helmets/xxhat_hunshat");
+					loot.drop(_tile);
+				}
+			}
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				local loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
-		this.human.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathH(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

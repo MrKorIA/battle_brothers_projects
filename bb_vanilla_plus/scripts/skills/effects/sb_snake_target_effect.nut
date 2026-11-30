@@ -52,7 +52,7 @@ this.sb_snake_target_effect <- this.inherit("scripts/skills/skill", {
 				id = 5,
 				type = "text",
 				icon = "ui/icons/action_points.png",
-				text = "[color=" + this.Const.UI.Color.NegativeValue + "]When attacking an enemy, hit chance decreases by -70%[/color]"
+				text = "[color=" + this.Const.UI.Color.NegativeValue + "]-50%[/color] Chance to Hit."
 			}
 		];
 	}
@@ -76,7 +76,7 @@ this.sb_snake_target_effect <- this.inherit("scripts/skills/skill", {
 				}
 				if (!target.isHiddenToPlayer())
 				{
-					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " suffered HP damage.");
+					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " loses HP.");
 				}
 				target.setHitpoints(this.Math.max(target.getHitpoints() - dmg, 1));
 				local fakeb = this.new("scripts/skills/actives/ai_fakebuff");
@@ -126,10 +126,10 @@ this.sb_snake_target_effect <- this.inherit("scripts/skills/skill", {
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
-		if (_skill.isAttack() && _targetEntity != null && _targetEntity.getID() != this.getContainer().getActor().getID() && _targetEntity.getFaction() != this.getContainer().getActor().getFaction())
+		if (_skill.isAttack())
 		{
-			_properties.MeleeSkillMult *= 0.3;
-			_properties.RangedSkillMult *= 0.3;
+			_properties.MeleeSkillMult *= 0.5;
+			_properties.RangedSkillMult *= 0.5;
 		}
 	}
 

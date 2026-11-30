@@ -74,31 +74,19 @@ this.xxsc_armor <- this.inherit("scripts/items/item", {
 
 	function onUse( _actor, _item = null )
 	{
-		local mitem = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Body) : _item;
-		local citem;
 		this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
+		local mitem = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Body) : _item;
+		local citem = this.new("scripts/items/armor/xxsc_armor_out");
 		if (mitem == null)
 		{
-			citem = this.new("scripts/items/armor/xxsc_armor_outx");
 		}
 		else
 		{
-			citem = this.new("scripts/items/armor/xxsc_armor_outz");
 			citem.m.Sprite = mitem.m.Sprite;
 			citem.m.SpriteDamaged = mitem.m.SpriteDamaged;
 			citem.m.SpriteCorpse = mitem.m.SpriteCorpse;
 			citem.m.IconLarge = mitem.m.IconLarge;
 			citem.m.Icon = mitem.m.Icon;
-			
-			citem.m.VariantString = mitem.m.VariantString;
-			if (mitem.m.Variant <= 0)
-			{
-				citem.setVariant(this.Math.rand(1, 35));
-			}
-			else
-			{
-				citem.setVariant(mitem.m.Variant);
-			}
 		}
 		this.World.Assets.getStash().add(citem);
 		return true;

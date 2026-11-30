@@ -21,7 +21,6 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 						pp.CombatID = "Event";
 						pp.Music = this.Const.Music.NobleTracks;
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -46,16 +45,7 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
-
 						for( local i = 0; i < 3; i = ++i )
 						{
 							pp.Entities.push({
@@ -205,22 +195,11 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 
 						///
 
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 0,
-							Script = "scripts/entity/tactical/enemies/xxmob_horseman_b",
-							Faction = this.Const.Faction.PlayerAnimals
-						});
 						for( local i = 0; i < 4; i = ++i )
 						{
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 0,
-								Script = "scripts/entity/tactical/enemies/xxmob_horseman_a",
-								Faction = this.Const.Faction.PlayerAnimals
-							});
+							local unit = clone this.Const.World.Spawn.Troops.Mercenary;
+							unit.Faction <- this.Const.Faction.PlayerAnimals;
+							pp.Entities.push(unit);
 						}
 						pp.Entities.push({
 							ID = this.Const.EntityType.AlpShadow,
@@ -288,7 +267,7 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 								Faction = this.Const.Faction.PlayerAnimals
 							});
 						}
-						_event.registerToShowAfterCombat("VictoryA", "Defeat");
+						_event.registerToShowAfterCombat("Victory", "Defeat");
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;
 					}
@@ -310,31 +289,17 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 			}
 		});
 		this.m.Screens.push({
-			ID = "VictoryA",
-			Text = "[img]gfx/ui/events/event_26.png[/img]{Злобное чудовище, которое пыталось уничтожить человечество, было убито. Немногие выжившие враги бежали, а герои закатили пир отпраздновать славную победу. Когда пир был в самом разгаре, невесть откуда взявшаяся высокий эльф, которая была впечатлена вашими наемниками, выражает желание присоединиться к вашей группе.}",
+			ID = "Victory",
+			Text = "[img]gfx/ui/events/event_04.png[/img]{Злобное чудовище, которое пыталось уничтожить человечество, было убито. Немногие выжившие враги бежали, а герои закатили пир отпраздновать славную победу. Когда пир был в самом разгаре, невесть откуда взявшаяся высокий эльф, которая была впечатлена вашими наемниками, выражает желание присоединиться к вашей группе.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Приглашаем присоединиться. (Необходимо иметь свободное место в списке наемников)",
+					Text = "It was worth it.",
 					function getResult( _event )
 					{
-						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
-						{
-							return "VictoryB";
-						}
-						else
-						{
-							return "VictoryC";
-						}
-					}
-				},
-				{
-					Text = "Нет, я не хочу, чтобы в нашей группе были посторонние люди.",
-					function getResult( _event )
-					{
-						return "VictoryC";
+						return 0;
 					}
 				}
 			],
@@ -345,78 +310,6 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 				{
 					this.World.State.getLastLocation().die();
 				}
-			}
-
-		});
-		this.m.Screens.push({
-			ID = "VictoryB",
-			Text = "[img]gfx/ui/events/event_04.png[/img]{Поесть и выпить достаточно пива и еды, чтобы смыть усталость от сражения. После того, как вы достаточно отдохнули, ваша группа получает награды за сражение и отправляется в следующее путешествие.}",
-			Image = "",
-			List = [],
-			Characters = [],
-			Options = [
-				{
-					Text = "Это того стоило.",
-					function getResult( _event )
-					{
-						this.Const.Sound.Volume.Arena = 0.6;
-						return 0;
-					}
-
-				}
-			],
-			function start( _event )
-			{
-				local roster = this.World.getPlayerRoster();
-				local xxlonexx = roster.create("scripts/entity/tactical/player");
-				xxlonexx.setStartValuesEx([
-					"xxherohighelf_background"
-				]);
-				xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
-				xxlonexx.m.PerkPoints = 1;
-				xxlonexx.m.LevelUps = 1;
-				xxlonexx.m.Level = 2;
-				xxlonexx.m.Talents = [];
-				xxlonexx.m.Attributes = [];
-				xxlonexx.getBaseProperties().Hitpoints += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Bravery += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Stamina += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().MeleeSkill += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().RangedSkill += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().MeleeDefense += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().RangedDefense += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Initiative += this.Math.rand(0, 5);
-				local talents = xxlonexx.getTalents();
-				talents.resize(this.Const.Attributes.COUNT, 0);
-				talents[this.Const.Attributes.Hitpoints] = 3;
-				talents[this.Const.Attributes.Bravery] = 3;
-				talents[this.Const.Attributes.Fatigue] = 3;
-				talents[this.Const.Attributes.MeleeSkill] = 3;
-				talents[this.Const.Attributes.RangedSkill] = 3;
-				talents[this.Const.Attributes.MeleeDefense] = 3;
-				talents[this.Const.Attributes.RangedDefense] = 3;
-				talents[this.Const.Attributes.Initiative] = 3;
-				xxlonexx.fillAttributeLevelUpValues(this.Const.XP.MaxLevelWithPerkpoints - 1);
-
-				this.World.Assets.getStash().makeEmptySlots(1);
-				local item = this.new("scripts/items/accessory/xxgoldtrophy");
-				this.World.Assets.getStash().add(item);
-				this.List.push({
-					id = 10,
-					icon = "ui/items/" + item.getIcon(),
-					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
-				});
-				this.World.Assets.addMoney(50000);
-				this.List.push({
-					id = 11,
-					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете 50000 крон"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/perks/perk_28_active.png",
-					text = "Новый брат присоединился к вашему отряду"
-				});
 				local brothers = this.World.getPlayerRoster().getAll();
 				foreach( bro in brothers )
 				{
@@ -431,30 +324,7 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 						});
 					}
 				}
-				return 0;
-			}
-		});
-
-		this.m.Screens.push({
-			ID = "VictoryC",
-			Text = "[img]gfx/ui/events/event_04.png[/img]{Поесть и выпить достаточно пива и еды, чтобы смыть усталость от сражения. После того, как вы достаточно отдохнули, ваша группа получает награды за сражение и отправляется в следующее путешествие.}",
-			Image = "",
-			List = [],
-			Characters = [],
-			Options = [
-				{
-					Text = "Это того стоило.",
-					function getResult( _event )
-					{
-						this.Const.Sound.Volume.Arena = 0.6;
-						return 0;
-					}
-
-				}
-			],
-			function start( _event )
-			{
-				this.World.Assets.getStash().makeEmptySlots(1);
+				this.World.Assets.getStash().makeEmptySlots(2);
 				local item = this.new("scripts/items/accessory/xxgoldtrophy");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
@@ -462,26 +332,19 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 					icon = "ui/items/" + item.getIcon(),
 					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
-				this.World.Assets.addMoney(100000);
+				item = this.new("scripts/items/misc/xxreforged");
+				this.World.Assets.getStash().add(item);
+				this.List.push({
+					id = 11,
+					icon = "ui/items/" + item.getIcon(),
+					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+				});
+				this.World.Assets.addMoney(30000);
 				this.List.push({
 					id = 12,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете 100000 крон"
+					text = "You gain 30000 gold"
 				});
-				local brothers = this.World.getPlayerRoster().getAll();
-				foreach( bro in brothers )
-				{
-					bro.improveMood(10, "Воодушевление.");
-
-					if (bro.getMoodState() >= this.Const.MoodState.Neutral)
-					{
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-				}
 			}
 		});
 		this.m.Screens.push({
@@ -495,7 +358,6 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не следовало сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

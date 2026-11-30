@@ -32,14 +32,12 @@ this.ai_dragontail_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAOE = true;
 		this.m.InjuriesOnBody = this.Const.Injury.BluntBody;
 		this.m.InjuriesOnHead = this.Const.Injury.BluntHead;
-		this.m.DirectDamageMult = 0.2;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 5;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
-		this.m.ChanceDecapitate = 0;
-		this.m.ChanceDisembowel = 0;
-		this.m.ChanceSmash = 66;
+		this.m.ChanceSmash = 50;
 	}
 
 	function findTileToKnockBackTo( _userTile, _targetTile )
@@ -149,10 +147,9 @@ this.ai_dragontail_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			_properties.DamageRegularMin += 80;
-			_properties.DamageRegularMax += 100;
-			_properties.DamageArmorMult *= 0.5;
-
+			_properties.DamageRegularMin += 100;
+			_properties.DamageRegularMax += 150;
+			_properties.DamageArmorMult *= 1.5;
 			if (_targetEntity.getFlags().has("human"))
 			{
 				if (this.Math.rand(1, 100) <= 15)

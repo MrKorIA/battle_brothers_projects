@@ -65,6 +65,8 @@ this.xxmob_basilisk <- this.inherit("scripts/entity/tactical/actor", {
 		this.getFlags().add("head_immune_to_acid");
 		this.getFlags().add("lindwurm");
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/lindwurm_agent");
+		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
+		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Retreat);
 		this.m.AIAgent.setActor(this);
 	}
 

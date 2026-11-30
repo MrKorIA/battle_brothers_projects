@@ -6,7 +6,7 @@ this.xxmob_fungal_a <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Dark;
 		this.m.MoraleState = this.Const.MoraleState.Ignore;
-		this.m.XP = this.Const.Tactical.Actor.FlyingSkull.XP;
+		this.m.XP = 0;
 		this.m.ConfidentMoraleBrush = "icon_confident_orcs";
 		this.actor.create();
 		this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived] = [
@@ -162,15 +162,17 @@ this.xxmob_fungal_a <- this.inherit("scripts/entity/tactical/actor", {
 							target.onDamageReceived(this, null, hitInfo);
 							hitInfo.BodyPart = this.Const.BodyPart.Head;
 							target.onDamageReceived(this, null, hitInfo);
-
 							target.playSound(this.Const.Sound.ActorEvent.DamageReceived, 0.8);
 							this.Tactical.getShaker().shake(target, target.getTile(), 4);
-
 							dmg = 10;
 							if (target.getHitpoints() <= dmg)
 							{
 								target.getSkills().add(this.new("scripts/skills/effects/bleeding_effect"));
 								target.getSkills().add(this.new("scripts/skills/effects/ai_stun_effect"));
+							}
+							if (!target.isHiddenToPlayer())
+							{
+								this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " loses HP.");
 							}
 							target.setHitpoints(this.Math.max(target.getHitpoints() - dmg, 1));
 						}

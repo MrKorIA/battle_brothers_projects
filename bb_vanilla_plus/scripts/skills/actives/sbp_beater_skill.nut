@@ -7,7 +7,7 @@ this.sbp_beater_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbp_beater_skill";
 		this.m.Name = "Месть";
 		this.m.Icon = "ui/xxp25.png";
-		this.m.Description = "Один раз за ход, когда этот персонаж успешно атакует или уклоняется, наносит 5 единиц урона. (Этот урон не может убить цель)";
+		this.m.Description = "Один раз за ход, когда этот персонаж успешно атакует или уклоняется, наносит 20 единиц урона. (Этот урон не может убить цель)";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -42,8 +42,8 @@ this.sbp_beater_skill <- this.inherit("scripts/skills/skill", {
 
 		this.m.IsSpent = true;
 		this.spawnIcon("status_effect_01", _attacker.getTile());
-		_attacker.setHitpoints(this.Math.max(_attacker.getHitpoints() - 5, 1));
-		this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " takes 5 damage");
+		_attacker.setHitpoints(this.Math.max(_attacker.getHitpoints() - 20, 1));
+		this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " takes 20 damage");
 		return true;
 	}
 
@@ -56,24 +56,14 @@ this.sbp_beater_skill <- this.inherit("scripts/skills/skill", {
 
 		this.m.IsSpent = true;
 		this.spawnIcon("status_effect_01", _targetEntity.getTile());
-		_targetEntity.setHitpoints(this.Math.max(_targetEntity.getHitpoints() - 5, 1));
-		this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " takes 5 damage");
+		_targetEntity.setHitpoints(this.Math.max(_targetEntity.getHitpoints() - 20, 1));
+		this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " takes 20 damage");
 		return true;
 	}
 
 	function onNewRound()
 	{
 		this.m.IsSpent = false;
-	}
-
-	function onUpdate( _properties )
-	{
-		if (!this.getContainer().getActor().isPlacedOnMap())
-		{
-			this.m.IsHidden = true;
-			return;
-		}
-		this.m.IsHidden = false;
 	}
 
 });

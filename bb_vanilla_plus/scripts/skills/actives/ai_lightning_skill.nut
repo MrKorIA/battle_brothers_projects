@@ -31,7 +31,7 @@ this.ai_lightning_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAOE = true;
 		this.m.InjuriesOnBody = this.Const.Injury.BurningBody;
 		this.m.InjuriesOnHead = this.Const.Injury.BurningHead;
-		this.m.DirectDamageMult = 0.3;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 5;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
@@ -216,8 +216,8 @@ this.ai_lightning_skill <- this.inherit("scripts/skills/skill", {
 				local d = this.getContainer().getActor().getTile().getDistanceTo(_targetEntity.getTile());
 				if (d <= 2)
 				{
-					_properties.DamageRegularMin += 50;
-					_properties.DamageRegularMax += 50;
+					_properties.DamageRegularMin += 70;
+					_properties.DamageRegularMax += 70;
 					_properties.RangedSkill += 20;
 				}
 				else if (d <= 4)

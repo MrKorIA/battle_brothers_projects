@@ -46,21 +46,6 @@ this.sb_mark_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
-	function onVerifyTarget( _originTile, _targetTile )
-	{
-		if (!this.skill.onVerifyTarget(_originTile, _targetTile))
-		{
-			return false;
-		}
-
-		if (this.m.Container.getActor().isAlliedWith(_targetTile.getEntity()))
-		{
-			return false;
-		}
-
-		return true;
-	}
-
 	function onUse( _user, _targetTile )
 	{
 		local rr = 20;

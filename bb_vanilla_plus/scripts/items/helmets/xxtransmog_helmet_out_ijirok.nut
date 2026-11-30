@@ -7,6 +7,7 @@ this.xxtransmog_helmet_out_ijirok <- this.inherit("scripts/items/helmets/helmet"
 		this.m.Name = "Helmet of the Ijirok";
 		this.m.Description = "Once a barbarian helmet broken in battle, this piece has been bathed in the blood of the legendary Ijirok. Powers beyond your understanding mended it whole again, and will likewise mend any wounds of the wearer as well.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
 		this.m.HideCharacterHead = true;

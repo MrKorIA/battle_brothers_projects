@@ -9,7 +9,7 @@ this.xxmob_cosmicsummoner <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.None;
 		this.m.MoraleState = this.Const.MoraleState.Ignore;
-		this.m.XP = this.Const.Tactical.Actor.FlyingSkull.XP;
+		this.m.XP = 0;
 		this.human.create();
 		this.m.Faces = null;
 		this.m.Hairs = null;
@@ -184,7 +184,6 @@ this.xxmob_cosmicsummoner <- this.inherit("scripts/entity/tactical/human", {
 				{
 					a.getBaseProperties().Hitpoints = 500;
 					a.getBaseProperties().Initiative = 2222;
-					a.setMoraleState(this.Const.MoraleState.Fleeing);
 					a.getSkills().add(this.new("scripts/skills/actives/ai_fakebuff"));
 					a.getSkills().add(this.new("scripts/skills/effects/adrenaline_effect"));
 					a.getSkills().add(this.new("scripts/skills/effects/stunned_effect"));

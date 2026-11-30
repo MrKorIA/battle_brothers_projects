@@ -6,8 +6,7 @@ this.xxhat_hwaranghat <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.ID = "armor.head.xxhat_hwaranghat";
 		this.m.Name = "Шлем Хваранга";
 		this.m.Description = "Богато украшенный шлем с перьями по обеим сторонам.";
-		this.m.IsDroppedAsLoot = false;
-		this.m.IsIndestructible = false;
+		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideCorpseHead = false;

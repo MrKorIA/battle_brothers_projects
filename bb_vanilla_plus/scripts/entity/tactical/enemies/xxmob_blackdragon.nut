@@ -63,12 +63,17 @@ this.xxmob_blackdragon <- this.inherit("scripts/entity/tactical/actor", {
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.BanditPoacher);
 		b.Vision = 50;
-		b.Hitpoints += 1000;
+		b.Hitpoints += 2000;
 		b.Bravery += 500;
 		b.Stamina += 500;
 		b.MeleeSkill += 20;
 		b.RangedSkill += 20;
 		b.Initiative -= 300;
+		local an = 900;
+		b.Armor[this.Const.BodyPart.Head] += an;
+		b.ArmorMax[this.Const.BodyPart.Head] += an;
+		b.Armor[this.Const.BodyPart.Body] += an;
+		b.ArmorMax[this.Const.BodyPart.Body] += an;
 		b.IsAffectedByNight = false;
 		b.IsAffectedByFreshInjuries = false;
 		b.IsAffectedByInjuries = false;
@@ -93,25 +98,12 @@ this.xxmob_blackdragon <- this.inherit("scripts/entity/tactical/actor", {
 		injury_body.setBrush("bust_ghoul_03_injured");
 		this.addDefaultStatusSprites();
 		this.setSpriteOffset("arrow", this.createVec(20, 190));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_boss"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_blackdragon_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_blackdragonbreath_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_hold_out"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_fast_adaption"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_berserk"));
-	}
-
-	function assignRandomEquipment()
-	{
-		local itt = this.new("scripts/items/armor/named/black_leather_armor");
-		itt.m.ShowOnCharacter = false;
-		itt.m.Condition = this.Math.rand(800, 900);
-		itt.m.ConditionMax = itt.m.Condition;
-		this.m.Items.equip(itt);
-		local htt = this.new("scripts/items/helmets/named/wolf_helmet");
-		htt.m.ShowOnCharacter = false;
-		htt.m.Condition = this.Math.rand(800, 900);
-		htt.m.ConditionMax = htt.m.Condition;
-		this.m.Items.equip(htt);
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )

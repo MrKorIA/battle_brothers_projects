@@ -23,7 +23,6 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 						pp.LocationTemplate = clone this.Const.Tactical.LocationTemplate;
 						pp.LocationTemplate.Template[0] = "tactical.xxtactical_ruintown";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -48,14 +47,6 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						local unit;
 						for( local i = 0; i < 1; i = ++i )
@@ -107,15 +98,35 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 								ID = this.Const.EntityType.OrcWarlord,
 								Variant = 0,
 								Row = 3,
-								Script = "scripts/entity/tactical/enemies/xxmob_syndicate",
+								Script = "scripts/entity/tactical/enemies/xxmob_rogue",
 								Faction = this.Const.Faction.Enemy
 							});
 						}
 						for( local i = 0; i < 2; i = ++i )
 						{
-							unit = clone this.Const.World.Spawn.Troops.StandardBearer;
-							unit.Faction <- this.Const.Faction.Enemy;
-							pp.Entities.push(unit);
+							pp.Entities.push({
+							ID = this.Const.EntityType.AlpShadow,
+							Variant = 0,
+							Row = 2,
+							Script = "scripts/entity/tactical/humans/standard_bearer",
+							Faction = this.Const.Faction.Enemy,
+							function Callback( _entity, _tag )
+								{
+								_entity.assignRandomEquipment = function() {};
+								_entity.getItems().clear();
+								_entity.getSprite("surcoat").setBrush("surcoat_09");
+								_entity.getSprite("surcoat").Visible = true;
+								local item = this.new("scripts/items/helmets/padded_kettle_hat");
+								item.setVariant(110);
+								_entity.getItems().equip(item);
+								item = this.new("scripts/items/tools/faction_banner");
+								item.setVariant(9);
+								_entity.getItems().equip(item);
+								item = this.new("scripts/items/armor/mail_hauberk");
+								item.setVariant(40);
+								_entity.getItems().equip(item);
+								}
+							});
 							unit = clone this.Const.World.Spawn.Troops.BanditRaider;
 							unit.Faction <- this.Const.Faction.Enemy;
 							pp.Entities.push(unit);
@@ -164,7 +175,6 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -186,10 +196,8 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Мы будем их хорошо использовать. Покойтесь с миром.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -287,7 +295,6 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

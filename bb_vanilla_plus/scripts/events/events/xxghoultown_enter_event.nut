@@ -36,125 +36,31 @@ this.xxghoultown_enter_event <- this.inherit("scripts/events/event", {
 							}
 						};
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.Entities = [];
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 3,
-							Script = "scripts/entity/tactical/enemies/xxmob_ghoul",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 2,
-								Script = "scripts/entity/tactical/enemies/xxmob_spiderhag",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 2,
-							Script = "scripts/entity/tactical/enemies/xxmob_fungal_b",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-								Script = "scripts/entity/tactical/enemies/lindwurm",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = "scripts/entity/tactical/enemies/unhold",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = "scripts/entity/tactical/enemies/unhold_bog",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = "scripts/entity/tactical/enemies/ghoul_high",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = "scripts/entity/tactical/enemies/ghoul_medium",
-							Faction = this.Const.Faction.Enemy
-						});
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = "scripts/entity/tactical/enemies/ghoul",
-							Faction = this.Const.Faction.Enemy
-						});
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 2, Script = "scripts/entity/tactical/enemies/xxmob_ghoul", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/xxmob_spiderhag", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_fungal_b", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/lindwurm", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/unhold", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/unhold_bog", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/ghoul_high", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/ghoul_medium", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/ghoul", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_bat", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_bloodsucker", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_toad", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_beetle", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/xxmob_spider", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_spiderdemon", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_spiderman", Faction = ::Const.Faction.Enemy });
+						pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_fungal_a", Faction = ::Const.Faction.Enemy });
 						for( local i = 0; i < 2; i = ++i )
 						{
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 1,
-								Script = "scripts/entity/tactical/enemies/xxmob_longbug",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 0,
-								Script = "scripts/entity/tactical/enemies/xxmob_slime_b",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = this.Math.rand(0, 1),
-								Script = "scripts/entity/tactical/enemies/xxmob_bat",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = this.Math.rand(0, 1),
-								Script = "scripts/entity/tactical/enemies/xxmob_spiderdemon",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = this.Math.rand(0, 1),
-								Script = "scripts/entity/tactical/enemies/xxmob_spider",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = this.Math.rand(0, 1),
-								Script = "scripts/entity/tactical/enemies/xxmob_spiderman",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = this.Math.rand(0, 1),
-								Script = "scripts/entity/tactical/enemies/xxmob_fungal_a",
-								Faction = this.Const.Faction.Enemy
-							});
+							pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 1, Script = "scripts/entity/tactical/enemies/xxmob_longbug", Faction = ::Const.Faction.Enemy });
+							pp.Entities.push({ ID = ::Const.EntityType.AlpShadow, Variant = 0, Row = 0, Script = "scripts/entity/tactical/enemies/xxmob_slime_b", Faction = ::Const.Faction.Enemy });
 						}
 						_event.registerToShowAfterCombat("Victory", "Defeat");
 						this.World.State.startScriptedCombat(pp, false, false, true);
@@ -190,7 +96,6 @@ this.xxghoultown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )

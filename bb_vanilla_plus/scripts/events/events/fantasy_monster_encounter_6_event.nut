@@ -27,7 +27,6 @@ this.fantasy_monster_encounter_6_event <- this.inherit("scripts/events/event", {
 					{
 						return "C";
 					}
-
 				}
 			],
 			function start( _event )
@@ -64,19 +63,6 @@ this.fantasy_monster_encounter_6_event <- this.inherit("scripts/events/event", {
 					body.varyColor(0.05, 0.05, 0.05);
 					head.Saturation = body.Saturation;
 					head.Color = body.Color;
-					tattoo_head.setBrush("zombify_0" + this.Math.rand(1, 4));
-					tattoo_head.setBrightness(0.9);
-				}
-				else
-				{
-					body.Saturation = 0.5;
-					body.varySaturation(0.2);
-					body.Color = this.createColor("#ddd2aa");
-					body.varyColor(0.05, 0.05, 0.05);
-					head.Saturation = body.Saturation;
-					head.Color = body.Color;
-					tattoo_head.setBrush("bust_skeleton_face_0" + this.Math.rand(1, 6));
-					tattoo_head.setBrightness(0.9);
 				}
 				local r = this.Math.rand(1, 4);
 				if (r == 1)

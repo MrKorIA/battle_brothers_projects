@@ -430,7 +430,7 @@ this.ai_punch_basilisk <- this.inherit("scripts/skills/skill", {
 			{
 				this.m.Name = "Bite";
 				this.m.IsRanged = false;
-				this.m.DirectDamageMult = 0.5;
+				this.m.DirectDamageMult = 0.8;
 				this.spawnIcon("active_107", _user.getTile());
 				this.Sound.play("sounds/enemies/lindwurm_gorge_01.wav", this.Const.Sound.Volume.Skill * 1.0, _targetTile.Pos);
 				_user.getCurrentProperties().DamageTotalMult += 1;
@@ -459,7 +459,7 @@ this.ai_punch_basilisk <- this.inherit("scripts/skills/skill", {
 		{
 			this.m.Name = "Bite";
 			this.m.IsRanged = false;
-			this.m.DirectDamageMult = 0.5;
+			this.m.DirectDamageMult = 0.8;
 			this.spawnIcon("active_107", _user.getTile());
 			this.Sound.play("sounds/enemies/lindwurm_gorge_01.wav", this.Const.Sound.Volume.Skill * 1.0, _targetTile.Pos);
 			_user.getCurrentProperties().DamageTotalMult += 1;
@@ -525,8 +525,8 @@ this.ai_punch_basilisk <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			_properties.DamageRegularMin = 40;
-			_properties.DamageRegularMax = 75;
+			_properties.DamageRegularMin = 70;
+			_properties.DamageRegularMax = 90;
 			_properties.DamageArmorMult = 0.9;
 		}
 	}

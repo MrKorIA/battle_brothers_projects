@@ -1,7 +1,5 @@
 this.xxmob_ogre <- this.inherit("scripts/entity/tactical/actor", {
-	m = {
-		Rage = 0
-	},
+	m = {	},
 	function create()
 	{
 		this.m.Name = this.Const.Strings.FT.M57;
@@ -68,9 +66,9 @@ this.xxmob_ogre <- this.inherit("scripts/entity/tactical/actor", {
 		b.Hitpoints += 6000;
 		b.Bravery += 500;
 		b.Stamina += 500;
-		b.MeleeSkill += 10;
+		b.MeleeSkill += 20;
 		b.Initiative -= 300;
-		b.DamageRegularMin += 80;
+		b.DamageRegularMin += 100;
 		b.DamageRegularMax += 150;
 		b.DamageArmorMult *= 1.1;
 		b.MovementAPCostAdditional += 2;
@@ -97,23 +95,19 @@ this.xxmob_ogre <- this.inherit("scripts/entity/tactical/actor", {
 		body.setBrush("bust_ogre_01");
 		local injury_body = this.addSprite("injury");
 		injury_body.Visible = false;
-		injury_body.setBrush("bust_ghoul_03_injured");
-		injury_body.Scale = 1.1;
+		injury_body.setBrush("bust_direwolf_injured");
+		injury_body.Scale = 1.3;
 
 		this.addDefaultStatusSprites();
-		this.setSpriteOffset("injury", this.createVec(0, 90));
 		this.setSpriteOffset("arrow", this.createVec(20, 190));
 		this.setAlwaysApplySpriteOffset(true);
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_fearsome"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_pathfinder"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_berserk"));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_boss"));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_punch_ogre"));
 		local bh = this.new("scripts/skills/actives/ai_bonushit");
 		bh.m.HitChanceBonus = 5;
-		this.m.Skills.add(bh);
-		bh = this.new("scripts/skills/actives/ai_punch_swing");
-		bh.m.Name = "Overwhelming Strike";
-		bh.setStunTime(3);
-		bh.setStunChance(55);
 		this.m.Skills.add(bh);
 	}
 
@@ -147,36 +141,21 @@ this.xxmob_ogre <- this.inherit("scripts/entity/tactical/actor", {
 		{
 			return;
 		}
-		this.m.Rage = this.m.Rage + 1;
-		if (this.m.Rage >= 1)
+		local mytile = this.actor.getTile();
+		local actors = this.Tactical.Entities.getAllInstances();
+		local yes = 0;
+		foreach( i in actors )
 		{
-			local mytile = this.actor.getTile();
-			local actors = this.Tactical.Entities.getAllInstances();
-			local yes = 0;
-			foreach( i in actors )
+			foreach( a in i )
 			{
-				foreach( a in i )
+				if (a.getID() == this.actor.getID())
 				{
-					if (a.getID() == this.actor.getID())
-					{
-						continue;
-					}
-					if (!a.isAlliedWith(this.actor) && mytile.getDistanceTo(a.getTile()) <= 3)
-					{
-						a.getSkills().add(this.new("scripts/skills/effects/ai_ogre_effect"));
-						if (this.m.Rage >= 2)
-						{
-							yes = 1;
-							a.checkMorale(-1, 0, this.Const.MoraleCheckType.MentalAttack);
-						}
-					}
+					continue;
 				}
-			}
-			if (mytile.IsVisibleForPlayer && yes == 1)
-			{
-				this.Tactical.spawnIconEffect("status_effect_106", mytile, this.Const.Tactical.Settings.SkillIconOffsetX, this.Const.Tactical.Settings.SkillIconOffsetY, this.Const.Tactical.Settings.SkillIconScale, this.Const.Tactical.Settings.SkillIconFadeInDuration, this.Const.Tactical.Settings.SkillIconStayDuration, this.Const.Tactical.Settings.SkillIconFadeOutDuration, this.Const.Tactical.Settings.SkillIconMovement);
-				this.Sound.play("sounds/enemies/orc_idle_0" + this.Math.rand(4, 5) + ".wav", this.Const.Sound.Volume.Skill * 0.8, mytile.Pos);
-				this.m.Rage = 0;
+				if (!a.isAlliedWith(this.actor) && mytile.getDistanceTo(a.getTile()) <= 4)
+				{
+					a.getSkills().add(this.new("scripts/skills/effects/ai_ogre_effect"));
+				}
 			}
 		}
 	}

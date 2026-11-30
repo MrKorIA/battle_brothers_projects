@@ -6,6 +6,9 @@ this.xxscythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.m.ID = "weapon.xxscythe";
 		this.m.Description = "Это волшебное оружие древних, известное тем, что оно пожирает жизнь.";
 		this.m.Categories = "Polearm, Two-Handed";
+		this.m.IconLarge = "xx_weapon_11.png";
+		this.m.Icon = "xx_weapon_11_70x70.png";
+		this.m.ArmamentIcon = "icon_xx_weapon_11";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
@@ -25,10 +28,6 @@ this.xxscythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.m.ArmorDamageMult = 0.9;
 		this.m.DirectDamageMult = 0.3;
 		this.m.ChanceToHitHead = 10;
-		this.m.IconLarge = "xx_weapon_11.png";
-		this.m.Icon = "xx_weapon_11_70x70.png";
-		this.m.ArmamentIcon = "icon_xx_weapon_11";
-		this.m.Name = "Death\'s Scythe";
 		this.randomizeValues();
 	}
 
@@ -45,7 +44,7 @@ this.xxscythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		reap.m.IconDisabled = "skills/active_201_sw.png";
 		reap.m.Overlay = "active_201";
 		this.addSkill(reap);
-		this.addSkill(this.new("scripts/skills/actives/xxitem_scytheaa_skill"));
+		this.addSkill(this.new("scripts/skills/actives/xxitem_scythe_skill"));
 	}
 
 	function getTooltip()

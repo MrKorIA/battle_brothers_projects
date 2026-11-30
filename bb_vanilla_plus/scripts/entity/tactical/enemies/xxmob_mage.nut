@@ -127,9 +127,11 @@ this.xxmob_mage <- this.inherit("scripts/entity/tactical/human", {
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
-			if (this.Math.rand(1, 100) <= 15)
+			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}

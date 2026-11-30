@@ -22,7 +22,7 @@ this.sb_unlrage_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.MeleeDamageMult += 0.3;
+		_properties.DamageTotalMult += 0.3;
 		_properties.DamageReceivedTotalMult *= 0.7;
 	}
 
@@ -49,7 +49,7 @@ this.sb_unlrage_effect <- this.inherit("scripts/skills/skill", {
 
 	function onTurnEnd()
 	{
-		this.m.TurnsLeft = this.m.TurnsLeft - 1
+		this.m.TurnsLeft = this.m.TurnsLeft - 1;
 		if (this.m.TurnsLeft <= 0)
 		{
 			this.removeSelf();

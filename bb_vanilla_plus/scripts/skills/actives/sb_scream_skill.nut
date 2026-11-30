@@ -202,7 +202,6 @@ this.sb_scream_skill <- this.inherit("scripts/skills/skill", {
 	function onTargetSelected( _targetTile )
 	{
 		local affectedTiles = this.getAffectedTiles(_targetTile);
-
 		foreach( t in affectedTiles )
 		{
 			this.Tactical.getHighlighter().addOverlayIcon(this.Const.Tactical.Settings.AreaOfEffectIcon, t, t.Pos.X, t.Pos.Y);

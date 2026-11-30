@@ -24,7 +24,7 @@ this.xxitem_horseaa_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = false;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsDisengagement = true;
-		this.m.ActionPointCost = 0;
+		this.m.ActionPointCost = 1;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
@@ -86,7 +86,6 @@ this.xxitem_horseaa_skill <- this.inherit("scripts/skills/skill", {
 		if (this.skill.isUsable() && !this.m.IsSpent && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()) && !this.getContainer().getActor().getCurrentProperties().IsRooted)
 		{
 			local myTile = this.getContainer().getActor().getTile();
-
 			for( local i = 0; i < 6; i = ++i )
 			{
 				if (!myTile.hasNextTile(i))
@@ -95,14 +94,12 @@ this.xxitem_horseaa_skill <- this.inherit("scripts/skills/skill", {
 				else
 				{
 					local nextTile = myTile.getNextTile(i);
-
 					if (!nextTile.IsOccupiedByActor || this.Math.abs(nextTile.Level - myTile.Level) > 1)
 					{
 					}
 					else
 					{
 						local entity = nextTile.getEntity();
-
 						if (!entity.getCurrentProperties().IsStunned && !entity.isAlliedWith(this.getContainer().getActor()))
 						{
 							return true;

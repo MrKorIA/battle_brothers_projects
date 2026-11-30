@@ -65,7 +65,7 @@ this.sbq25_battlescar_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		_targetTile.getEntity().getSkills().add(this.new("scripts/skills/effects/sbq25_battlescar_effect"));
 		return true;
 	}

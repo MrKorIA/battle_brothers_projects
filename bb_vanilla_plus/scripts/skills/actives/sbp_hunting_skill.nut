@@ -1,11 +1,13 @@
 this.sbp_hunting_skill <- this.inherit("scripts/skills/skill", {
-	m = {},
+	m = {
+		Skillcharge = 0
+	},
 	function create()
 	{
 		this.m.ID = "actives.sbp_hunting_skill";
 		this.m.Name = "92. Оружие бедняка (пассивное)";
 		this.m.Icon = "ui/xxp3.png";
-		this.m.Description = "Получите дополнительные преимущества при использовании слабого оружия.";
+		this.m.Description = "Weapons priced at 900 crowns or below: +10 Melee and Ranged Skills. 50% chance to gain +10–200% Random Damage Bonus at the start of each turn.";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -28,19 +30,20 @@ this.sbp_hunting_skill <- this.inherit("scripts/skills/skill", {
 				text = this.getDescription()
 			}
 		];
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Оружие стоимостью 900 крон и ниже: +10% к урону, +17 к навыкам ближнего и дальнего боя."
-		});
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "При использовании ремня для персонала / шипованных болас: максимальный урон увеличивается с уровнем (максимум 50)."
-		});
 		return ret;
+	}
+
+	function onNewRound()
+	{
+		if (this.getContainer().getActor().isPlacedOnMap() && this.getContainer().getActor().isAlive() && this.Math.rand(1, 100) <= 50)
+		{
+			this.m.Skillcharge = this.Math.rand(10, 200) * 0.01;
+			this.spawnIcon("perk_36", this.getContainer().getActor().getTile());
+		}
+		else
+		{
+			this.m.Skillcharge = 0;
+		}
 	}
 
 	function onUpdate( _properties )
@@ -49,18 +52,9 @@ this.sbp_hunting_skill <- this.inherit("scripts/skills/skill", {
 		local item = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
 		if (item != null && item.m.Value <= 900)
 		{
-			_properties.DamageTotalMult += 0.1;
-			_properties.MeleeSkill += 17;
-			_properties.RangedSkill += 17;
-		}
-	}
-
-	function onAnySkillUsed( _skill, _targetEntity, _properties )
-	{
-		local a = _skill.getID();
-		if (a == "actives.sling_stone" || a == "actives.throw_balls")
-		{
-			_properties.DamageRegularMax += this.Math.min(this.getContainer().getActor().getLevel() * 2, 50);
+			_properties.MeleeSkill += 10;
+			_properties.RangedSkill += 10;
+			_properties.DamageTotalMult += this.m.Skillcharge;
 		}
 	}
 

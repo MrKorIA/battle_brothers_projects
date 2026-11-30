@@ -69,7 +69,7 @@ this.sbq19_sumvenomorph_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local entity = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxsum_venomorph", _targetTile.Coords);
 		entity.setFaction(this.Const.Faction.PlayerAnimals);
 		if (_user.getLevel() >= 10)
@@ -77,22 +77,14 @@ this.sbq19_sumvenomorph_skill <- this.inherit("scripts/skills/skill", {
 			local sk = this.new("scripts/skills/actives/ai_poisonbleed_passive");
 			sk.setDamage(10);
 			entity.m.Skills.add(sk);
-			entity.getSprite("body").setBrush("bust_longbug_02");
 			entity.getBaseProperties().DamageRegularMin += 10;
 			entity.getBaseProperties().DamageRegularMax += 10;
 			entity.getBaseProperties().RangedSkill += this.Math.max(1, this.Math.floor(_user.getBaseProperties().RangedSkill * 0.3));
 			entity.setName("Frenzied " + entity.getName());
 		}
-		if (this.Const.Tactical.RaiseUndeadParticles.len() != 0)
-		{
-			for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, _targetTile, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
-			}
-			for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, _user.getTile(), this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
-			}
+		for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
+		{		
+			this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, _targetTile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 		}
 		entity.storeSpriteColors();
 		entity.fadeTo(this.createColor("fc080800"), 0);

@@ -1,7 +1,7 @@
 this.sb_acidbomb_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 9,
-		Skillcool = 9,
+		Cooldown = 8,
+		Skillcool = 8,
 		SoundOnPoison = [
 			"sounds/combat/poison_applied_01.wav",
 			"sounds/combat/poison_applied_02.wav"
@@ -69,7 +69,7 @@ this.sb_acidbomb_skill <- this.inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Cooldown : 9 turn \nCooldown left: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] turn"
+			text = "Cooldown : 8 turn \nCooldown left: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] turn"
 		});
 		if (this.Tactical.isActive())
 		{

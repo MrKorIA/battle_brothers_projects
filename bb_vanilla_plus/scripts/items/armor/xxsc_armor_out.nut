@@ -55,14 +55,14 @@ this.xxsc_armor_out <- this.inherit("scripts/items/armor/named/named_armor", {
 
 	function xxnameditem()
 	{
-		if (this.Math.rand(0, 2) == 2)
+		if (this.Math.rand(1, 100) <= 20)
 		{
-			this.m.StaminaModifier = this.Math.rand(-40, -10);
+			this.m.StaminaModifier = this.Math.rand(-50, -10);
 			this.m.Condition = this.Math.rand(100, 400);
 		}
 		else
 		{
-			this.m.StaminaModifier = this.Math.rand(-40, -20);
+			this.m.StaminaModifier = this.Math.rand(-50, -20);
 			this.m.Condition = this.Math.rand(100, 350);
 		}
 		this.m.ConditionMax = this.m.Condition;

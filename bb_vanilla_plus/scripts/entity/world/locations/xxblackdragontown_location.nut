@@ -35,7 +35,7 @@ this.xxblackdragontown_location <- this.inherit("scripts/entity/world/location",
 	{
 		this.location.onInit();
 		this.addSprite("body").setBrush("world_unknown_02");
-	this.getSprite("body").Color = this.createColor("#888894");
+		this.getSprite("body").Color = this.createColor("#888894");
 		this.getSprite("body").Saturation = 0.1;
 	}
 

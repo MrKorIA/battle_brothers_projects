@@ -71,7 +71,7 @@ this.xxgoldtrophy <- this.inherit("scripts/items/accessory/accessory", {
 	function onUpdateProperties( _properties )
 	{
 		this.accessory.onUpdateProperties(_properties);
-		_properties.XPGainMult *= 1.5;
+		_properties.XPGainMult *= 2;
 		_properties.Hitpoints += 7;
 		_properties.Stamina += 7;
 		_properties.Bravery += 7;

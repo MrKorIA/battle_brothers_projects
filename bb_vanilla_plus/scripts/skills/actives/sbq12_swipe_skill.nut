@@ -1,6 +1,7 @@
 this.sbq12_swipe_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Skillcharge = 2
+		Skillcharge = 3,
+		SkillchargeMax = 3
 	},
 	function create()
 	{
@@ -93,7 +94,7 @@ this.sbq12_swipe_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectClaws);
 		this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectThresh);
 		local targets = [];
@@ -159,7 +160,7 @@ this.sbq12_swipe_skill <- this.inherit("scripts/skills/skill", {
 
 	function onCombatFinished()
 	{
-		this.m.Skillcharge = 3;
+		this.m.Skillcharge = this.m.SkillchargeMax;
 	}
 
 });

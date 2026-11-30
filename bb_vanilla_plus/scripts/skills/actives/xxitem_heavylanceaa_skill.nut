@@ -28,8 +28,7 @@ this.xxitem_heavylanceaa_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsWeaponSkill = true;
 		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
-		this.m.HitChanceBonus = 10;
-		this.m.DirectDamageMult = 0.4;
+		this.m.DirectDamageMult = 0.2;
 		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
@@ -43,7 +42,7 @@ this.xxitem_heavylanceaa_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "While Single Grip: +30 Damage, +10% Chance to Hit"
+			text = "+50 Damage"
 		});
 		ret.push({
 			id = 5,
@@ -72,15 +71,8 @@ this.xxitem_heavylanceaa_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			local ii = this.getContainer().getActor().getItems();
-			local main = ii.getItemAtSlot(this.Const.ItemSlot.Mainhand);
-			local off = ii.getItemAtSlot(this.Const.ItemSlot.Offhand);
-			if (main != null && off == null && main.isDoubleGrippable()) {} else
-			{
-				_properties.MeleeSkill += 10;
-				_properties.DamageRegularMin += 30;
-				_properties.DamageRegularMax += 30;
-			}
+			_properties.DamageRegularMin += 50;
+			_properties.DamageRegularMax += 50;
 		}
 	}
 

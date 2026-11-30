@@ -22,9 +22,9 @@ this.ai_punch_cosmictail <- this.inherit("scripts/skills/skill", {
 		this.m.IsDoingForwardMove = false;
 		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
-		this.m.DirectDamageMult = 0.2;
+		this.m.DirectDamageMult = 0.3;
 		this.m.ActionPointCost = 6;
-		this.m.FatigueCost = 10;
+		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 5;
 		this.m.MaxLevelDifference = 4;

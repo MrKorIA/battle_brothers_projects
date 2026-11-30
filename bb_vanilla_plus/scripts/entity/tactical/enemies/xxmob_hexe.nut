@@ -544,7 +544,6 @@ this.xxmob_hexe <- this.inherit("scripts/entity/tactical/actor", {
 			local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/skeleton_medium", tile.Coords);
 			spawn.setFaction(this.getFaction());
 			spawn.m.XP = spawn.m.XP * 0;
-			spawn.riseFromGround();
 			spawn.setName("Summoned Skeleton");
 			spawn.getFlags().add("xomob_skel_sum");
 			local weapons = [

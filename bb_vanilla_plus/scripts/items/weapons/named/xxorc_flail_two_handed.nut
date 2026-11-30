@@ -6,6 +6,9 @@ this.xxorc_flail_two_handed <- this.inherit("scripts/items/weapons/named/named_w
 		this.m.ID = "weapon.xxorc_flail_two_handed";
 		this.m.Description = "Оружие, которое жестоко раздробило тысячи человеческих голов. Это оружие содержит в себе злобу умерших.";
 		this.m.Categories = "Flail, Two-Handed";
+		this.m.IconLarge = "xx_weapon_23.png";
+		this.m.Icon = "xx_weapon_23_70x70.png";
+		this.m.ArmamentIcon = "icon_xx_weapon_23";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
@@ -21,14 +24,10 @@ this.xxorc_flail_two_handed <- this.inherit("scripts/items/weapons/named/named_w
 		this.m.StaminaModifier = -30;
 		this.m.RegularDamage = 50;
 		this.m.RegularDamageMax = 120;
-		this.m.ArmorDamageMult = 1.3;
-		this.m.DirectDamageMult = 0.4;
+		this.m.ArmorDamageMult = 1.4;
+		this.m.DirectDamageMult = 0.3;
 		this.m.ChanceToHitHead = 25;
 		this.m.FatigueOnSkillUse = 5;
-		this.m.IconLarge = "xx_weapon_23.png";
-		this.m.Icon = "xx_weapon_23_70x70.png";
-		this.m.ArmamentIcon = "icon_xx_weapon_23";
-		this.m.Name = "Overlord\'s Human Crusher";
 		this.randomizeValues();
 	}
 

@@ -25,11 +25,11 @@ this.xxshuriken <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ShowArmamentIcon = true;
 		this.m.ArmamentIcon = "icon_xx_weapon_12";
 		this.m.Value = 300;
-		this.m.Ammo = 10;
-		this.m.AmmoMax = 10;
-		this.m.RangeMin = 2;
-		this.m.RangeMax = 5;
-		this.m.RangeIdeal = 5;
+		this.m.Ammo = 20;
+		this.m.AmmoMax = 20;
+		this.m.RangeMin = 1;
+		this.m.RangeMax = 4;
+		this.m.RangeIdeal = 4;
 		this.m.StaminaModifier = 0;
 		this.m.RegularDamage = 5;
 		this.m.RegularDamageMax = 50;
@@ -81,7 +81,7 @@ this.xxshuriken <- this.inherit("scripts/items/weapons/weapon", {
 		{
 			return;
 		}
-		if (_skill.getID() == "actives.xx_a")
+		if (_skill.getID() == "actives.stab")
 		{
 			local offh = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
 			if (offh == null)

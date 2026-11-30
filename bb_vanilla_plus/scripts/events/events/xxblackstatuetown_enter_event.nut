@@ -24,7 +24,6 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 						pp.LocationTemplate.Template[0] = "tactical.ruins";
 						pp.TerrainTemplate = "tactical.quarry";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -40,14 +39,6 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						for( local i = 0; i < 5; i = ++i )
 						{
@@ -106,7 +97,6 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это того стоило.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 
@@ -116,7 +106,15 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 			{
 				_event.m.Title = "После битвы...";
 				this.World.Assets.getStash().makeEmptySlots(2);
-				local item = this.new("scripts/items/special/trade_jug_02_item");
+				local item;
+				if ("LegendMod" in this.Const)
+				{
+					item = this.new("scripts/items/misc/xx11_lvlpotion");
+				}
+				else
+				{
+					item = this.new("scripts/items/helmets/named/xxinvisiblehat");
+				}
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 12,
@@ -154,7 +152,6 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

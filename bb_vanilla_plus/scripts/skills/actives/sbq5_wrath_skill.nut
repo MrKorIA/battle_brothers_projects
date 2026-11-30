@@ -62,7 +62,7 @@ this.sbq5_wrath_skill <- this.inherit("scripts/skills/skill", {
 	function onUse( _user, _targetTile )
 	{
 		this.m.SkillFire = 1;
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		this.World.Assets.addMoney(-299);
 		local stun = this.new("scripts/skills/effects/ai_stun_effect");
 		_user.getSkills().add(stun);
@@ -133,7 +133,6 @@ this.sbq5_wrath_skill <- this.inherit("scripts/skills/skill", {
 				{
 					local dmg = this.Math.rand(10, 50);
 					local effect = this.new("scripts/skills/effects/ai_pain_effect");
-					effect.m.Name = "Pain (" + dmg + " Damage)";
 					effect.setDamage(dmg);
 					target.getSkills().add(effect);
 				}

@@ -1,7 +1,7 @@
 this.sb_flamewave_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 9,
-		Skillcool = 9
+		Cooldown = 8,
+		Skillcool = 8
 	},
 	function create()
 	{
@@ -48,7 +48,7 @@ this.sb_flamewave_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Восстановление: 9 ходов \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ходов"
+			text = "Восстановление: 8 ходов \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ходов"
 		});
 		return ret;
 	}
@@ -64,7 +64,7 @@ this.sb_flamewave_skill <- this.inherit("scripts/skills/skill", {
 			_target.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
 			if (!_target.isHiddenToPlayer())
 			{
-				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_target) + " gained the negative effect (Dazed)");
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_target) + " is dazed");
 			}
 		}
 	}

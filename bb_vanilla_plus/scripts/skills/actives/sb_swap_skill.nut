@@ -68,14 +68,7 @@ this.sb_swap_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-
 		local target = _targetTile.getEntity();
-
-		if (target.isAlliedWith(this.getContainer().getActor()))
-		{
-			return false;
-		}
-
 		return this.skill.onVerifyTarget(_originTile, _targetTile) && !target.getCurrentProperties().IsImmuneToRotation && !target.getCurrentProperties().IsImmuneToKnockBackAndGrab && !target.getCurrentProperties().IsImmuneToRoot && !target.getCurrentProperties().IsRooted && target.getCurrentProperties().IsMovable;
 	}
 
@@ -88,9 +81,11 @@ this.sb_swap_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.Skillcool = 0;
 		local target = _targetTile.getEntity();
-		this.applyFatigueDamage(target, 15);
+		if (!target.isAlliedWith(_user))
+		{
+			this.applyFatigueDamage(target, 15);
+		}
 		this.Tactical.getNavigator().switchEntities(_user, target, null, null, 1.0);
-		this.getContainer().getActor().getSkills().add(this.new("scripts/skills/effects/taunt_effect"));
 		return true;
 	}
 

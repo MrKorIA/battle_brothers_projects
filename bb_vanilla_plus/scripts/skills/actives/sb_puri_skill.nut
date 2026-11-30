@@ -30,7 +30,7 @@ this.sb_puri_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAOE = true;
 		this.m.DirectDamageMult = 1.0;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 35;
+		this.m.FatigueCost = 30;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.MaxLevelDifference = 4;
@@ -306,7 +306,7 @@ this.sb_puri_skill <- this.inherit("scripts/skills/skill", {
 			fakeb.m.Overlay = "";
 			target.getSkills().add(fakeb);
 
-			if (this.Math.rand(1, 99) <= 65)
+			if (this.Math.rand(1, 100) <= 65)
 			{
 				this.attackEntity(user, target, false);
 			}

@@ -6,7 +6,7 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ID = "weapon.xxkusarigama";
 		this.m.Name = "Кусаригама";
 		this.m.Description = "Это оружие для самообороны, модифицированное из сельскохозяйственного инструмента. Оно сложно в обращении, но очень мощно в руках профессионалов.";
-		this.m.Categories = "тесак/цеп, двуручное";
+		this.m.Categories = "Тесак/цеп, двуручное";
 		this.m.IconLarge = "xx_weapon_17.png";
 		this.m.Icon = "xx_weapon_17_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -17,16 +17,16 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ShowArmamentIcon = true;
 		this.m.ArmamentIcon = "icon_xx_weapon_17";
 		this.m.Value = 2000;
-		this.m.Condition = 80.0;
-		this.m.ConditionMax = 80.0;
+		this.m.Condition = 70.0;
+		this.m.ConditionMax = 70.0;
 		this.m.StaminaModifier = -12;
 		this.m.RangeMin = 1;
 		this.m.RangeMax = 2;
 		this.m.RangeIdeal = 2;
-		this.m.RegularDamage = 40;
-		this.m.RegularDamageMax = 70;
-		this.m.ArmorDamageMult = 0.9;
-		this.m.DirectDamageMult = 0.3;
+		this.m.RegularDamage = 50;
+		this.m.RegularDamageMax = 80;
+		this.m.ArmorDamageMult = 1.0;
+		this.m.DirectDamageMult = 0.2;
 	}
 
 	function getTooltip()
@@ -50,14 +50,17 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 	function onEquip()
 	{
 		this.weapon.onEquip();
-		local ttt = this.new("scripts/skills/actives/decapitate");
-		ttt.m.ID = "actives.cleave";
-		ttt.m.IsIgnoredAsAOO = false;
-		ttt.m.FatigueCost = 15;
-		this.addSkill(ttt);
-		ttt = this.new("scripts/skills/actives/lash_skill");
-		ttt.m.ID = "actives.flail";
+		local ttt = this.new("scripts/skills/actives/flail_skill");
+		ttt.m.ActionPointCost = 6;
+		ttt.m.FatigueCost = 22;
 		ttt.m.MaxRange = 2;
+		ttt.m.DirectDamageMult = 0.2;
+		this.addSkill(ttt);
+		ttt = this.new("scripts/skills/actives/decapitate");
+		ttt.m.ID = "actives.xxkusarigama";
+		ttt.m.ActionPointCost = 6;
+		ttt.m.FatigueCost = 15;
+		ttt.m.DirectDamageMult = 0.5;
 		this.addSkill(ttt);
 	}
 
@@ -74,13 +77,13 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 		{
 			return;
 		}
-		if (_skill.getID() == "actives.cleave" || _skill.getID() == "actives.flail")
+		if (_skill.getID() == "actives.flail" || _skill.getID() == "actives.xxkusarigama")
 		{
 			if (this.Math.rand(1, 100) <= 15)
 			{
-				local effect = this.new("scripts/skills/effects/bleeding_effect");
-				effect.setDamage(250);
-				_target.getSkills().add(effect);
+				local dmg = this.new("scripts/skills/effects/ai_pain_effect");
+				dmg.setDamage(150);
+				_target.getSkills().add(dmg);
 			}
 		}
 	}

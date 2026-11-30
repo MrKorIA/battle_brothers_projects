@@ -376,11 +376,12 @@ this.xxmob_minder <- this.inherit("scripts/entity/tactical/human", {
 			local loot;
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
-
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 

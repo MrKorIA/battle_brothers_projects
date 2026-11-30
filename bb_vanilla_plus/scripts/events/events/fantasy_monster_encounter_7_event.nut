@@ -21,7 +21,6 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 					{
 						return "B";
 					}
-
 				},
 				{
 					Text = "С уважением относитесь к их личной жизни.",
@@ -29,7 +28,6 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -51,7 +49,6 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )

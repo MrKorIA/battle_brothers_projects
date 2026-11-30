@@ -23,7 +23,7 @@ this.sb_great_effect <- this.inherit("scripts/skills/skill", {
 
 	function onTurnEnd()
 	{
-		this.m.TurnsLeft = this.m.TurnsLeft - 1
+		this.m.TurnsLeft = this.m.TurnsLeft - 1;
 		if (this.m.TurnsLeft <= 0)
 		{
 			this.removeSelf();
@@ -59,6 +59,9 @@ this.sb_great_effect <- this.inherit("scripts/skills/skill", {
 			actor.getSprite("permanent_injury_xx1").Visible = false;
 			actor.removeSprite("permanent_injury_xx1");
 		}
+		local ss = this.new("scripts/skills/effects/ai_confuse_effect");
+		ss.m.TurnsLeft = 1;
+		actor.getSkills().add(ss);
 	}
 
 });

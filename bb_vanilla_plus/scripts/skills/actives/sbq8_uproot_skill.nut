@@ -1,7 +1,7 @@
 this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Skillcharge = 1,
-		SkillchargeMax = 1
+		Skillcharge = 2,
+		SkillchargeMax = 2
 	},
 	function create()
 	{
@@ -58,7 +58,7 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
 		this.m.DirectDamageMult = 0.5;
-		this.m.ActionPointCost = 3;
+		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 30;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
@@ -101,9 +101,9 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 			}
 			this.Time.scheduleEvent(this.TimeUnit.Virtual, 200, function ( _tag )
 			{
-				if (this.attackEntity(_user, _targetTile.getEntity(), false) && !_targetTile.IsEmpty)
+				if (!_targetTile.IsEmpty)
 				{
-					this.applyEffectToTarget(_user, _targetTile.getEntity(), _targetTile);
+					this.applyEffectToTarget(_user, _targetTile.getEntity());
 				}
 			}.bindenv(this), null);
 		}
@@ -130,9 +130,9 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 			{
 				this.Time.scheduleEvent(this.TimeUnit.Virtual, 400, function ( _tag )
 				{
-					if (this.attackEntity(_user, forwardTile.getEntity(), false) && !forwardTile.IsEmpty)
+					if (!forwardTile.IsEmpty)
 					{
-						this.applyEffectToTarget(_user, forwardTile.getEntity(), forwardTile);
+						this.applyEffectToTarget(_user, forwardTile.getEntity());
 					}
 				}.bindenv(this), null);
 			}
@@ -159,9 +159,9 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 				{
 					this.Time.scheduleEvent(this.TimeUnit.Virtual, 600, function ( _tag )
 					{
-						if (this.attackEntity(_user, furtherForwardTile.getEntity(), false) && !furtherForwardTile.IsEmpty)
+						if (!furtherForwardTile.IsEmpty)
 						{
-							this.applyEffectToTarget(_user, furtherForwardTile.getEntity(), furtherForwardTile);
+							this.applyEffectToTarget(_user, furtherForwardTile.getEntity());
 						}
 					}.bindenv(this), null);
 				}
@@ -170,12 +170,16 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 		return true;
 	}
 
-	function applyEffectToTarget( _user, _target, _targetTile )
+	function applyEffectToTarget( _user, _target)
 	{
-		_target.getSkills().add(this.new("scripts/skills/effects/staggered_effect"));
-		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
+		if (_user.isAlive() && _target.isAttackable() && !_target.isAlliedWith(_user))
 		{
-			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " потрясен " + this.Const.UI.getColorizedEntityName(_target) + " на один ход");
+			_target.getSkills().add(this.new("scripts/skills/effects/staggered_effect"));
+			if (!_target.isHiddenToPlayer())
+			{
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " потрясен " + this.Const.UI.getColorizedEntityName(_target) + " for one turn");
+			}
+			this.attackEntity(_user, _target, false);
 		}
 	}
 
@@ -202,34 +206,20 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-//	function onUpdate( _properties )
-//	{
-//        _properties.HitChanceMult[this.Const.BodyPart.Head] = 0;
-//        _properties.HitChanceMult[this.Const.BodyPart.Body] = 1;
-//        _properties.DamageDirectAdd = 0;
-//        _properties.DamageDirectMeleeAdd = 0;
-//        _properties.DamageDirectRangedAdd = 0;
-//        _properties.DamageDirectMult = 1;
-//        _properties.DamageRegularMin = 10;
-//        _properties.DamageRegularMax = 90;
-//        _properties.DamageArmorMult = 1.0;
-//        _properties.RangedAttackBlockedChanceMult *= 0;
-//	}
-
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
 		if (_skill == this)
 		{
-            _properties.HitChanceMult[this.Const.BodyPart.Head] = 0;
-            _properties.HitChanceMult[this.Const.BodyPart.Body] = 1;
-            _properties.DamageDirectAdd = 0;
-            _properties.DamageDirectMeleeAdd = 0;
-            _properties.DamageDirectRangedAdd = 0;
-            _properties.DamageDirectMult = 1;
-            _properties.DamageRegularMin = 10;
-            _properties.DamageRegularMax = 90;
-            _properties.DamageArmorMult = 1.0;
-            _properties.RangedAttackBlockedChanceMult *= 0;
+			_properties.HitChanceMult[this.Const.BodyPart.Head] = 0;
+			_properties.HitChanceMult[this.Const.BodyPart.Body] = 1;
+			_properties.DamageDirectAdd = 0;
+			_properties.DamageDirectMeleeAdd = 0;
+			_properties.DamageDirectRangedAdd = 0;
+			_properties.DamageDirectMult = 1;
+			_properties.DamageRegularMin = 10;
+			_properties.DamageRegularMax = 90;
+			_properties.DamageArmorMult = 1.0;
+			_properties.RangedAttackBlockedChanceMult *= 0;
 		}
 	}
 

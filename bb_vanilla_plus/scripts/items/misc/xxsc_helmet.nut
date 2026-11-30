@@ -74,33 +74,21 @@ this.xxsc_helmet <- this.inherit("scripts/items/item", {
 
 	function onUse( _actor, _item = null )
 	{
-		local mitem = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Head) : _item;
-		local citem;
 		this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
+		local mitem = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Head) : _item;
+		local citem = this.new("scripts/items/helmets/xxsc_helmet_out");
 		if (mitem == null)
 		{
-			citem = this.new("scripts/items/helmets/xxsc_helmet_outx");
 		}
 		else
 		{
-			citem = this.new("scripts/items/helmets/xxsc_helmet_outz");
+			citem.m.ShowOnCharacter = mitem.m.ShowOnCharacter;
 			citem.m.HideHair = mitem.m.HideHair;
 			citem.m.HideBeard = mitem.m.HideBeard;
 			citem.m.Sprite = mitem.m.Sprite;
 			citem.m.SpriteDamaged = mitem.m.SpriteDamaged;
 			citem.m.SpriteCorpse = mitem.m.SpriteCorpse;
-			citem.m.IconLarge = mitem.m.IconLarge;
 			citem.m.Icon = mitem.m.Icon;
-
-			citem.m.VariantString = mitem.m.VariantString;
-			if (mitem.m.Variant <= 0)
-			{
-				citem.setVariant(this.Math.rand(1, 35));
-			}
-			else
-			{
-				citem.setVariant(mitem.m.Variant);
-			}
 		}
 		this.World.Assets.getStash().add(citem);
 		return true;

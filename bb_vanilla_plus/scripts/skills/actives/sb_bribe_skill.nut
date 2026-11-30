@@ -7,6 +7,7 @@ this.sb_bribe_skill <- this.inherit("scripts/skills/skill", {
 		this.m.Description = "Подкупите противника. Получивший взятку противник имеет шанс отказаться от боя или дезертировать. \n[color=#8f1e1e]Требования:[/color] 149 Крон";
 		this.m.Icon = "ui/xx24.png";
 		this.m.IconDisabled = "ui/xx25_sw.png";
+		this.m.Overlay = "active_99";
 		this.m.SoundOnUse = [
 			"sounds/combat/taunt_01.wav",
 			"sounds/combat/taunt_02.wav",
@@ -21,13 +22,13 @@ this.sb_bribe_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsActive = true;
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
-		this.m.IsAttack = false;
+		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsUsingHitchance = false;
 		this.m.ActionPointCost = 8;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
-		this.m.MaxRange = 3;
+		this.m.MaxRange = 2;
 	}
 
 	function getTooltip()
@@ -37,7 +38,7 @@ this.sb_bribe_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=#135213]70%[/color] шанс на успех"
+			text = "[color=#135213]77%[/color] шанс на успех"
 		});
 		ret.push({
 			id = 5,
@@ -71,62 +72,37 @@ this.sb_bribe_skill <- this.inherit("scripts/skills/skill", {
 		return true;
 	}
 
-	function onVerifyTarget( _originTile, _targetTile )
-	{
-		local target = _targetTile.getEntity();
-		if (!this.skill.onVerifyTarget(_originTile, _targetTile))
-		{
-			return false;
-		}
-		if (target.isAlliedWith(this.getContainer().getActor()))
-		{
-			return false;
-		}
-		if (!target.getFlags().has("human") && !target.getFlags().has("goblin"))
-		{
-			return false;
-		}
-		if (target.getSkills().hasSkill("actives.insects"))
-		{
-			return false;
-		}
-		if (target.getBaseProperties().Bravery > 71)
-		{
-			return false;
-		}
-		return true;
-	}
-
 	function onUse( _user, _targetTile )
 	{
-		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
-		{
-			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + this.Const.UI.getColorizedEntityName(_targetTile.getEntity()));
-		}
 		local target = _targetTile.getEntity();
-		local rr = 70;
+		local rr = 77;
 		this.World.Assets.addMoney(-149);
-		this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectSlash);
-		if (target.getBaseProperties().Bravery > 70)
+		if (target.getBaseProperties().Bravery > 75)
 		{
-			rr = 40;
+			rr = 47;
 		}
-		if (this.Math.rand(1, 99) <= rr)
+		if (this.Math.rand(1, 100) <= rr)
 		{
 			this.Tactical.spawnIconEffect("status_effect_107", _targetTile, this.Const.Tactical.Settings.SkillIconOffsetX, this.Const.Tactical.Settings.SkillIconOffsetY, this.Const.Tactical.Settings.SkillIconScale, this.Const.Tactical.Settings.SkillIconFadeInDuration, this.Const.Tactical.Settings.SkillIconStayDuration, this.Const.Tactical.Settings.SkillIconFadeOutDuration, this.Const.Tactical.Settings.SkillIconMovement);
-			target.playSound(this.Const.Sound.ActorEvent.DamageReceived, 2.2);
-			if (this.Math.rand(1, 100) <= 50)
+			target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+			target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+			target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+			target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+			target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+			if (!target.getCurrentProperties().IsImmuneToStun)
 			{
-				target.setFaction(this.Const.Faction.PlayerAnimals);
+				local stun = this.new("scripts/skills/effects/stunned_effect");
+				target.getSkills().add(stun);
+				stun.setTurns(3);
 			}
-			else
+			if (_targetTile.IsVisibleForPlayer)
 			{
-				target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
-				target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
-				target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
-				target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
-				target.checkMorale(-100, -100, this.Const.MoraleCheckType.MentalAttack);
+				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(target) + " A is bribed");
 			}
+		}
+		else if (_targetTile.IsVisibleForPlayer)
+		{
+			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(target) + " A is not bribed");
 		}
 		return true;
 	}

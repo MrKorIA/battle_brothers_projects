@@ -55,16 +55,16 @@ this.xxsc_helmet_out <- this.inherit("scripts/items/helmets/named/named_helmet",
 
 	function xxnameditem()
 	{
-		if (this.Math.rand(0, 2) == 2)
+		if (this.Math.rand(1, 100) <= 20)
 		{
 			this.m.Vision = this.Math.rand(-3, 0);
-			this.m.StaminaModifier = this.Math.rand(-20, -5);
+			this.m.StaminaModifier = this.Math.rand(-40, -5);
 			this.m.Condition = this.Math.rand(100, 400);
 		}
 		else
 		{
-			this.m.Vision = -3;
-			this.m.StaminaModifier = this.Math.rand(-20, -10);
+			this.m.Vision = this.Math.rand(-3, -2);
+			this.m.StaminaModifier = this.Math.rand(-40, -10);
 			this.m.Condition = this.Math.rand(100, 350);
 		}
 		this.m.ConditionMax = this.m.Condition;

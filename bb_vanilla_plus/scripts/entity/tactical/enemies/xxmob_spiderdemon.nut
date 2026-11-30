@@ -246,12 +246,6 @@ this.xxmob_spiderdemon <- this.inherit("scripts/entity/tactical/actor", {
 				local loot;
 				if (this.Math.rand(1, 100) <= 30)
 				{
-					loot = this.new("scripts/items/supplies/strange_meat_item");
-					loot.randomizeAmount()
-					loot.drop(_tile);
-				}
-				if (this.Math.rand(1, 100) <= 30)
-				{
 					loot = this.new("scripts/items/loot/webbed_valuables_item");
 					loot.drop(_tile);
 				}

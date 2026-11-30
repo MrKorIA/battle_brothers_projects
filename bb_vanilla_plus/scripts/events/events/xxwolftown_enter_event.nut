@@ -21,7 +21,6 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 						pp.CombatID = "Event";
 						pp.Music = this.Const.Music.BeastsTracks;
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -118,7 +117,6 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -144,7 +142,6 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",

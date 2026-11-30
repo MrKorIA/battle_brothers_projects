@@ -31,7 +31,7 @@ this.xxitem_deadbookaa_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ActionPointCost = 1;
 		this.m.FatigueCost = 10;
 		this.m.MinRange = 1;
-		this.m.MaxRange = 3;
+		this.m.MaxRange = 4;
 		this.m.MaxLevelDifference = 4;
 	}
 
@@ -42,7 +42,7 @@ this.xxitem_deadbookaa_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Мгновенно убивает при использовании против цели с менее чем 100 единицами здоровья."
+			text = "Мгновенно убивает при использовании против цели с менее чем 120 единицами здоровья."
 		});
 		ret.push({
 			id = 6,
@@ -77,7 +77,7 @@ this.xxitem_deadbookaa_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-		if (_targetTile.getEntity().getHitpoints() > 100)
+		if (_targetTile.getEntity().getHitpoints() > 120)
 		{
 			return false;
 		}
@@ -119,7 +119,7 @@ this.xxitem_deadbookaa_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local myTile = this.getContainer().getActor().getTile();
 		for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
 		{

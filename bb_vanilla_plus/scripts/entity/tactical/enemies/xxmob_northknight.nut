@@ -26,6 +26,7 @@ this.xxmob_northknight <- this.inherit("scripts/entity/tactical/human", {
 		b.Hitpoints += 200;
 		b.Bravery += 500;
 		b.Stamina += 200;
+		b.MeleeSkill += 5;
 		b.Armor[this.Const.BodyPart.Head] += 300;
 		b.ArmorMax[this.Const.BodyPart.Head] += 300;
 		b.Armor[this.Const.BodyPart.Body] += 400;

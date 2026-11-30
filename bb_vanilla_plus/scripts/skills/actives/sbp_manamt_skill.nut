@@ -5,7 +5,7 @@ this.sbp_manamt_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbp_manamt_skill";
 		this.m.Name = "84. Mana Mastery (passive)";
 		this.m.Icon = "ui/xxp26.png";
-		this.m.Description = "+20% Damage when both hands are empty or when wearing a Cestus. The effect is enhanced if Resolve is 90 or higher.";
+		this.m.Description = "For every point of current Bravery above 60, gain +0.8% Damage. (Max: +40%)";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -16,6 +16,19 @@ this.sbp_manamt_skill <- this.inherit("scripts/skills/skill", {
 
 	function getTooltip()
 	{
+		local q = this.getContainer().getActor().getCurrentProperties().getBravery() - 60;
+		if (q >= 2)
+		{
+			if (q > 50)
+			{
+				q = 50;
+			}
+			q = this.Math.round(q * 0.8);
+		}
+		else
+		{
+				q = 0;
+		}
 		local ret = [
 			{
 				id = 1,
@@ -26,32 +39,27 @@ this.sbp_manamt_skill <- this.inherit("scripts/skills/skill", {
 				id = 2,
 				type = "description",
 				text = this.getDescription()
+			},
+			{
+				id = 3,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = "Current Bonus : " + q + "%"
 			}
 		];
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Max number of skills that can be learned through skill books becomes 3."
-		});
 		return ret;
 	}
 
 	function onUpdate( _properties )
 	{
-		local actor = this.getContainer().getActor();
-		local mainh = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-		local offh = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
-		if ((mainh == null && offh == null) || this.getContainer().hasSkill("actives.xxitem_cestusaa_skill"))
+		local q = this.getContainer().getActor().getCurrentProperties().getBravery() - 60;
+		if (q >= 2)
 		{
-			if (actor.getCurrentProperties().getBravery() >= 90)
+			if (q > 50)
 			{
-				_properties.DamageTotalMult += 0.35;
+				q = 50;
 			}
-			else
-			{
-				_properties.DamageTotalMult += 0.2;
-			}
+			_properties.DamageTotalMult += q * 0.008;
 		}
 	}
 

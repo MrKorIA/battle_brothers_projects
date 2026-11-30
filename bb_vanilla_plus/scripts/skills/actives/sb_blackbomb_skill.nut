@@ -1,7 +1,7 @@
 this.sb_blackbomb_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 9,
-		Skillcool = 9
+		Cooldown = 8,
+		Skillcool = 8
 	},
 	function create()
 	{
@@ -296,6 +296,10 @@ this.sb_blackbomb_skill <- this.inherit("scripts/skills/skill", {
 							{
 								tss.add(this.new("scripts/skills/effects/ai_stun_effect"));
 								tss.add(this.new("scripts/skills/effects/ai_mortalwound_effect"));
+							}
+							if (!tg.isHiddenToPlayer())
+							{
+								this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(tg) + " loses HP.");
 							}
 							tg.setHitpoints(this.Math.max(tg.getHitpoints() - dmg, 1));
 							tg.playSound(this.Const.Sound.ActorEvent.DamageReceived, 0.8);

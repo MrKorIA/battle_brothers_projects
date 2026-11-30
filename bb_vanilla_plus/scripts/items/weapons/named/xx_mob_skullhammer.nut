@@ -9,17 +9,14 @@ this.xx_mob_skullhammer <- this.inherit("scripts/items/weapons/named/named_weapo
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
-		this.m.IsAgainstShields = true;
-		this.m.IsAoE = true;
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
-		this.m.IsDroppedAsLoot = true;
+		this.m.IsDroppedAsLoot = false;
 		this.m.ShowArmamentIcon = true;
-		this.m.Value = 3200;
-		this.m.ShieldDamage = 26;
-		this.m.Condition = 120.0;
-		this.m.ConditionMax = 120.0;
-		this.m.StaminaModifier = -16;
+		this.m.ArmamentIcon = "icon_wildmen_06_named_01";
+		this.m.IsAoE = true;
+		this.m.Condition = 99.0;
+		this.m.ConditionMax = 99.0;
 		this.m.RangeMin = 1;
 		this.m.RangeMax = 2;
 		this.m.RangeIdeal = 2;
@@ -28,7 +25,6 @@ this.xx_mob_skullhammer <- this.inherit("scripts/items/weapons/named/named_weapo
 		this.m.ArmorDamageMult = 2.0;
 		this.m.DirectDamageMult = 0.5;
 		this.m.ChanceToHitHead = 0;
-		this.m.ArmamentIcon = "icon_wildmen_06_named_01";
 		this.randomizeValues();
 	}
 

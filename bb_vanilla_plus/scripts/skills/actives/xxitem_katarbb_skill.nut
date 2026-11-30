@@ -23,7 +23,7 @@ this.xxitem_katarbb_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
 		this.m.IsWeaponSkill = true;
-		this.m.ActionPointCost = 6;
+		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 0;
@@ -52,7 +52,7 @@ this.xxitem_katarbb_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "+30% Damage on Riposte"
+			text = "+20% Damage on Riposte"
 		});
 		ret.push({
 			id = 6,

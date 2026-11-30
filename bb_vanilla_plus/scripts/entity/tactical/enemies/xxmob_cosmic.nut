@@ -70,7 +70,7 @@ this.xxmob_cosmic <- this.inherit("scripts/entity/tactical/actor", {
 		b.Stamina += 500;
 		b.MeleeSkill += 20;
 		b.RangedSkill += 20;
-		b.Initiative += -300;
+		b.Initiative -= 300;
 		b.MovementAPCostAdditional += 1;
 		b.IsAffectedByNight = false;
 		b.IsAffectedByFreshInjuries = false;
@@ -120,6 +120,7 @@ this.xxmob_cosmic <- this.inherit("scripts/entity/tactical/actor", {
 				}
 			}
 		}
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_boss"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_deathwind_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_pathfinder"));
 		local rrr = this.Math.rand(1800, 1900);

@@ -20,7 +20,7 @@ this.xxmob_jinn_tail <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.XP = this.Const.Tactical.Actor.OrcBerserker.XP;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
 		this.m.DecapitateSplatterOffset = this.createVec(-10, -25);
-		this.m.DecapitateBloodAmount = 1.0;
+		this.m.DecapitateBloodAmount = 2.0;
 		this.m.ConfidentMoraleBrush = "icon_confident_orcs";
 		this.actor.create();
 		this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived] = [
@@ -28,21 +28,21 @@ this.xxmob_jinn_tail <- this.inherit("scripts/entity/tactical/actor", {
 			"sounds/enemies/vampire_hurt_02.wav",
 			"sounds/enemies/vampire_hurt_03.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
+		this.m.Sound[this.Const.Sound.ActorEvent.Death] = [
+			"sounds/enemies/vampire_death_01.wav",
+			"sounds/enemies/vampire_death_02.wav",
+			"sounds/enemies/vampire_death_03.wav"
+		];
+		this.m.Sound[this.Const.Sound.ActorEvent.Attack] = [
 			"sounds/enemies/vampire_idle_01.wav",
 			"sounds/enemies/vampire_idle_02.wav",
 			"sounds/enemies/vampire_idle_03.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Attack] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.DamageReceived] = 1.5;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Death] = 1.5;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Flee] = 1.5;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Idle] = 2.0;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Move] = 1.5;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Attack] = 1.0;
 		this.m.SoundPitch = this.Math.rand(95, 105) * 0.01;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/xxmonster_a_agent");
-		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
 		this.m.AIAgent.setActor(this);
 		this.getFlags().add("firejinn");
 	}
@@ -50,16 +50,6 @@ this.xxmob_jinn_tail <- this.inherit("scripts/entity/tactical/actor", {
 	function playAttackSound()
 	{
 		this.playSound(this.Const.Sound.ActorEvent.Attack, this.Const.Sound.Volume.Actor * this.m.SoundVolume[this.Const.Sound.ActorEvent.Attack] * (this.Math.rand(75, 100) * 0.01), this.m.SoundPitch * 1.15);
-	}
-
-	function playSound( _type, _volume, _pitch = 1.0 )
-	{
-		if (_type == this.Const.Sound.ActorEvent.Move && this.Math.rand(1, 100) <= 50)
-		{
-			return;
-		}
-
-		this.actor.playSound(_type, _volume, _pitch);
 	}
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
@@ -212,7 +202,7 @@ this.xxmob_jinn_tail <- this.inherit("scripts/entity/tactical/actor", {
 		wtt.m.RangeMax = 3;
 		wtt.m.RangeIdeal = 3;
 		this.m.Items.equip(wtt);
-		this.m.Skills.add(this.new("scripts/skills/actives/ai_jinn_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/ai_punch_jinn"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
 		this.m.Skills.add(this.new("scripts/skills/actives/recover_skill"));
 	}

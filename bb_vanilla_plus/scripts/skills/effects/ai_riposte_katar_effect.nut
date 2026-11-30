@@ -35,7 +35,7 @@ this.ai_riposte_katar_effect <- this.inherit("scripts/skills/skill", {
 			{
 				_properties.MeleeSkill += 20;
 			}
-			_properties.MeleeDamageMult += 0.3;
+			_properties.MeleeDamageMult += 0.2;
 		}
 	}
 

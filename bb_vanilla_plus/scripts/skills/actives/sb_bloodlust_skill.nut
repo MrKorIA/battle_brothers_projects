@@ -26,7 +26,7 @@ this.sb_bloodlust_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ActionPointCost = 1;
 		this.m.FatigueCost = 5;
 		this.m.MinRange = 0;
-		this.m.MaxRange = 2;
+		this.m.MaxRange = 4;
 	}
 
 	function getTooltip()

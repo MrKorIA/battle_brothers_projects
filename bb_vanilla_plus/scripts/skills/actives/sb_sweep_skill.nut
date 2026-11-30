@@ -56,8 +56,8 @@ this.sb_sweep_skill <- this.inherit("scripts/skills/skill", {
 	function onUse( _user, _targetTile )
 	{
 		local target = _targetTile.getEntity();
-		local rr = this.getContainer().getActor().getSkills().hasSkill("perk.backstabber") ? 100 : 71;
-		if (this.Math.rand(1, 99) <= rr)
+		local rr = this.getContainer().getActor().getSkills().hasSkill("perk.backstabber") ? 100 : 75;
+		if (this.Math.rand(1, 100) <= rr)
 		{
 			if (!target.getCurrentProperties().IsStunned && !target.getCurrentProperties().IsImmuneToDisarm)
 			{

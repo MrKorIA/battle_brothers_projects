@@ -3,12 +3,34 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		ChaosItem = 0,
 		ChaosPoint = 0,
 		DivinePoint = 0,
-		GodPoint = 0,
 		TimePoint = 100,
 		TimeDay = 0,
-		GambleMoney = 0,
 		OutCheck = 0
 	},
+	function addStatusList( _screen, _event )
+	{
+		_screen.List.push({
+			id = 10,
+			icon = "ui/icons/asset_money.png",
+			text = "You have [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] crowns"
+		});
+		_screen.List.push({
+			id = 11,
+			icon = "ui/icons/asset_money.png",
+			text = "You have [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] chaos crystals"
+		});
+		_screen.List.push({
+			id = 12,
+			icon = "ui/icons/asset_money.png",
+			text = "You have [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] divine crystals"
+		});
+		_screen.List.push({
+			id = 12,
+			icon = "ui/icons/asset_money.png",
+			text = "You have [color=#abf2a7]" + _event.m.TimePoint + "[/color] daily action point"
+		});
+	}
+
 	function create()
 	{
 		this.m.ID = "event.xxzzarena_event";
@@ -91,26 +113,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					_event.m.TimeDay = this.World.getTime().Days;
 					_event.m.TimePoint = 100;
 				}
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
@@ -123,26 +126,10 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Побалуйте себя %companyname%",
 					function getResult( _event )
 					{
-						if (this.World.Assets.getMoney() >= 500)
-						{
-							this.World.Assets.addMoney(-500);
-							return "Start2B";
-						}
-						else
-						{
-							return "Getout";
-						}
-					}
-				},
-				{
-					Text = "Ставки на бойца",
-					function getResult( _event )
-					{
-						if (this.World.Assets.getMoney() >= 500 && _event.m.TimePoint >= 40)
+						if (this.World.Assets.getMoney() >= 100 && _event.m.TimePoint >= 40)
 						{
 							_event.m.TimePoint = _event.m.TimePoint - 40;
-							this.World.Assets.addMoney(-500);
-							return "Start2C1";
+							return "Start2B1";
 						}
 						else
 						{
@@ -154,7 +141,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Божественный магазин",
 					function getResult( _event )
 					{
-						return "Start2D1";
+						return "Start2C1";
 					}
 				},
 				{
@@ -174,26 +161,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 //ChaosShop////
@@ -211,8 +179,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						local stash = this.World.Assets.getStash().getItems();
 						local ticketA = 0;
 						local ticketAX = 1;
-						local ticketB = 0;
-						local ticketBX = 1;
 						foreach( item in stash )
 						{
 							if (item != null)
@@ -221,14 +187,9 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								{
 									ticketA = ++ticketA;
 								}
-								else
-								if (item.getID() == "misc.xxsbook")
-								{
-									ticketB = ++ticketB;
-								}
 							}
 						}
-						if (ticketA >= ticketAX && ticketB >= ticketBX)
+						if (ticketA >= ticketAX)
 						{
 							foreach( item in stash )
 							{
@@ -239,16 +200,10 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 										ticketAX = ticketAX - 1;
 										this.World.Assets.getStash().removeByID("misc.xxchaospotion");
 									}
-									else
-									if (item.getID() == "misc.xxsbook" && ticketBX >= 1)
-									{
-										ticketBX = ticketBX - 1;
-										this.World.Assets.getStash().removeByID("misc.xxsbook");
-									}
 								}
 							}
 						}
-						if (ticketAX <= 0 && ticketBX <= 0)
+						if (ticketAX <= 0)
 						{
 							return "Battle2";
 						}
@@ -261,27 +216,8 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
-				local rr = this.World.Statistics.getFlags().getAsInt("aaaxx") * 1000 + 9000;
+				_event.addStatusList(this, _event);
+				local rr = 3000;
 				this.Options.push({
 					Text =  rr + " Крон",
 					function getResult( _event )
@@ -316,10 +252,10 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "500 Крон (100)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 100)
+						if (_event.m.ChaosPoint >= 30)
 						{
-							_event.m.ChaosPoint = _event.m.ChaosPoint - 100;
-							this.World.Assets.addMoney(500);
+							_event.m.ChaosPoint = _event.m.ChaosPoint - 30;
+							this.World.Assets.addMoney(1000);
 							this.Sound.play(this.Const.Sound.MoneyTransaction[this.Math.rand(0, this.Const.Sound.MoneyTransaction.len() - 1)], 1.2);
 							return "Start1C1";
 						}
@@ -333,9 +269,9 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Свиток усиления (1000)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 1000)
+						if (_event.m.ChaosPoint >= 100)
 						{
-							_event.m.ChaosPoint = _event.m.ChaosPoint - 1000;
+							_event.m.ChaosPoint = _event.m.ChaosPoint - 100;
 							_event.m.ChaosItem = 1;
 							return "ChaosGo";
 						}
@@ -349,9 +285,9 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Редкие расходные материалы (1500)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 1500)
+						if (_event.m.ChaosPoint >= 150)
 						{
-							_event.m.ChaosPoint = _event.m.ChaosPoint - 1500;
+							_event.m.ChaosPoint = _event.m.ChaosPoint - 150;
 							_event.m.ChaosItem = 2;
 							return "ChaosGo";
 						}
@@ -365,9 +301,9 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Именованный предмет (1000)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 1000)
+						if (_event.m.ChaosPoint >= 100)
 						{
-							_event.m.ChaosPoint = _event.m.ChaosPoint - 1000;
+							_event.m.ChaosPoint = _event.m.ChaosPoint - 100;
 							_event.m.ChaosItem = 3;
 							return "ChaosGo";
 						}
@@ -394,26 +330,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
@@ -426,9 +343,9 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Многообещающий наемник (3500)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 3500)
+						if (_event.m.ChaosPoint >= 350)
 						{
-							_event.m.ChaosPoint = _event.m.ChaosPoint - 3500;
+							_event.m.ChaosPoint = _event.m.ChaosPoint - 350;
 							return "NewbroA";
 						}
 						else
@@ -438,10 +355,10 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Аудиенция с Гранд Финалом (9999)",
+					Text = "An audience with the Grand Finale (999)",
 					function getResult( _event )
 					{
-						if (_event.m.ChaosPoint >= 9999)
+						if (_event.m.ChaosPoint >= 999)
 						{
 							return "FinaleBattle";
 						}
@@ -468,89 +385,18 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 //DivineShop + MakingItem////
 		this.m.Screens.push({
-			ID = "Start2D1",
-			Text = "Что вы будете делать?",
+			ID = "Start2C1",
+			Text = "Purchasing Divine Crystals costs 5000 Crowns. The drop rates are as follows:\n\n50% chance to get 1–100\n50% chance to get 1\n\nAlso you can use Divine Crystals to purchase special items.",
 			Image = "",
 			List = [],
 			Options = [
 				{
 					Text = "Пожертвовать",
-					function getResult( _event )
-					{
-						return "Start2D2";
-					}
-				},
-				{
-					Text = "Buy",
-					function getResult( _event )
-					{
-						return "Start2D3";
-					}
-				},
-				{
-					Text = "Выход",
-					function getResult( _event )
-					{
-						return _event.BackHome( _event );
-					}
-				}
-			],
-			function start( _event )
-			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
-			}
-		});
-		this.m.Screens.push({
-			ID = "Start2D2",
-			Text = "Вы можете заработать как минимум 1 Божественный кристалл через пожертвования, а больше Божественных кристаллов будет заработано на основе следующих условий.\n\n[color=#56e64c]Пожертвуйте 5000 крон[/color]: 50% шанс получить от 1 до 100 Божественных кристаллов.\n\n[color=#56e64c]Пожертвуйте книгу навыков[/color]: 25% шанс получить 200 Божественных кристаллов.",
-			Image = "",
-			List = [],
-			Options = [
-				{
-					Text = "Пожертвуйте 5000 Крон",
 					function getResult( _event )
 					{
 						if (this.World.Assets.getMoney() >= 5000)
@@ -561,8 +407,11 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							{
 								_event.m.DivinePoint = _event.m.DivinePoint + this.Math.rand(1, 100);
 							}
-							_event.m.DivinePoint = _event.m.DivinePoint + 1;
-							return "Start2D2";
+							else
+							{
+								_event.m.DivinePoint = _event.m.DivinePoint + 1;
+							}
+							return "Start2C1";
 						}
 						else
 						{
@@ -571,50 +420,10 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Пожертвуйте книгу навыков",
+					Text = "Buy",
 					function getResult( _event )
 					{
-						local stash = this.World.Assets.getStash().getItems();
-						local ticketA = 0;
-						local ticketAX = 1;
-						foreach( item in stash )
-						{
-							if (item != null)
-							{
-								if (item.getID() == "misc.xxsbook")
-								{
-									ticketA = ++ticketA;
-								}
-							}
-						}
-						if (ticketA >= ticketAX)
-						{
-							foreach( item in stash )
-							{
-								if (item != null)
-								{
-									if (item.getID() == "misc.xxsbook" && ticketAX >= 1)
-									{
-										ticketAX = ticketAX - 1;
-										this.World.Assets.getStash().removeByID("misc.xxsbook");
-									}
-								}
-							}
-						}
-						if (ticketAX <= 0)
-						{
-							this.Sound.play(this.Const.Sound.MoneyTransaction[this.Math.rand(0, this.Const.Sound.MoneyTransaction.len() - 1)], 1.2);
-							if (this.Math.rand(1, 4) == 3)
-							{
-								_event.m.DivinePoint = _event.m.DivinePoint + 200;
-							}
-							_event.m.DivinePoint = _event.m.DivinePoint + 1;
-							return "Start2D2";
-						}
-						else
-						{
-							return "Getout";
-						}
+						return "Start2C2";
 					}
 				},
 				{
@@ -627,41 +436,22 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
-			ID = "Start2D3",
-			Text = "Вы можете использовать Божественные кристаллы для покупки специальных предметов.",
+			ID = "Start2C2",
+			Text = "Вы можете заработать как минимум 1 Божественный кристалл через пожертвования, а больше Божественных кристаллов будет заработано на основе следующих условий.\n\n[color=#56e64c]Пожертвуйте 5000 крон[/color]: 50% шанс получить от 1 до 100 Божественных кристаллов.\n\n[color=#56e64c]Пожертвуйте книгу навыков[/color]: 25% шанс получить 200 Божественных кристаллов.",
 			Image = "",
 			List = [],
 			Options = [
 				{
-					Text = "Таинственная коробка (25)",
+					Text = "Mystery Box (20)",
 					function getResult( _event )
 					{
-						if (_event.m.DivinePoint >= 25)
+						if (_event.m.DivinePoint >= 20)
 						{
-							_event.m.DivinePoint = _event.m.DivinePoint - 25;
+							_event.m.DivinePoint = _event.m.DivinePoint - 20;
 							_event.m.ChaosItem = 100;
 							return "ChaosGo";
 						}
@@ -672,12 +462,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Эпическая книга навыков (800)",
+					Text = "Epic Skill BooK (600)",
 					function getResult( _event )
 					{
-						if (_event.m.DivinePoint >= 800)
+						if (_event.m.DivinePoint >= 600)
 						{
-							_event.m.DivinePoint = _event.m.DivinePoint - 800;
+							_event.m.DivinePoint = _event.m.DivinePoint - 600;
 							_event.m.ChaosItem = 101;
 							return "ChaosGo";
 						}
@@ -688,12 +478,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Панацея Бутылка воды (400)",
+					Text = "Panacea Waterskin (350)",
 					function getResult( _event )
 					{
-						if (_event.m.DivinePoint >= 400)
+						if (_event.m.DivinePoint >= 350)
 						{
-							_event.m.DivinePoint = _event.m.DivinePoint - 400;
+							_event.m.DivinePoint = _event.m.DivinePoint - 350;
 							_event.m.ChaosItem = 102;
 							return "ChaosGo";
 						}
@@ -704,7 +494,39 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Выход",
+					Text = "Limit Break Potion (1000)",
+					function getResult( _event )
+					{
+						if (_event.m.DivinePoint >= 1000)
+						{
+							_event.m.DivinePoint = _event.m.DivinePoint - 1000;
+							_event.m.ChaosItem = 103;
+							return "ChaosGo";
+						}
+						else
+						{
+							return "Getout";
+						}
+					}
+				},
+				{
+					Text = "Mysterious Jug (1500)",
+					function getResult( _event )
+					{
+						if (_event.m.DivinePoint >= 1500)
+						{
+							_event.m.DivinePoint = _event.m.DivinePoint - 1500;
+							_event.m.ChaosItem = 104;
+							return "ChaosGo";
+						}
+						else
+						{
+							return "Getout";
+						}
+					}
+				},
+				{
+					Text = "Exit",
 					function getResult( _event )
 					{
 						return _event.BackHome( _event );
@@ -713,26 +535,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.List.push({
-					id = 10,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] Крон"
-				});
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллы хаоса"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественные кристаллы"
-				});
-				this.List.push({
-					id = 12,
-					icon = "ui/icons/asset_money.png",
-					text = "У вас есть [color=#abf2a7]" + _event.m.TimePoint + "[/color] дневных очков действия"
-				});
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
@@ -749,7 +552,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						if (_event.m.ChaosItem >= 100)
 						{
 							_event.m.ChaosItem = 0;
-							return "Start2D3";
+							return "Start2C2";
 						}
 						else
 						{
@@ -763,15 +566,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			{
 				this.World.Assets.getStash().makeEmptySlots(1);
 				local weapons = [
-					"misc/xxu_armor",
-					"misc/xxu_helmet",
-					"misc/xxu_weapon"
+					"misc/xxuscroll"
 				];
 				if (_event.m.ChaosItem == 2)
 				{
 					weapons = [
 					"misc/xx11_lvlpotion",
-					"misc/xxpotion_of_oblivion_item",
+					"misc/xxpotion_of_oblivion",
 					"special/fountain_of_youth_item",
 					"accessory/xx_potion_nice",
 					"special/spiritual_reward_item"
@@ -780,6 +581,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				else if (_event.m.ChaosItem == 3)
 				{
 					weapons = [
+						"shields/xxwarboar_shield",
 						"weapons/named/named_axe",
 						"weapons/named/named_billhook",
 						"weapons/named/named_cleaver",
@@ -853,6 +655,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						"helmets/named/sallet_green_helmet",
 						"helmets/named/red_and_gold_band_helmet",
 						"helmets/named/wolf_helmet",
+						"armor/xxsteelarmor",
 						"armor/named/black_and_gold_armor",
 						"armor/named/black_leather_armor",
 						"armor/named/blue_studded_mail_armor",
@@ -898,11 +701,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					"accessory/recovery_potion_item",
 					"misc/happy_powder_item",
 					"misc/potion_of_knowledge_item",
+					"special/bodily_reward_item",
 					"misc/xxrecallstone",
 					"misc/xx11_lvlpotion",
-					"misc/xxpotion_of_oblivion_item",
+					"misc/xxpotion_of_oblivion",
 					"special/fountain_of_youth_item",
-					"special/bodily_reward_item"
+					"accessory/xx_potion_nice",
+					"special/spiritual_reward_item"
 					];
 				}
 				else if (_event.m.ChaosItem == 101)
@@ -915,6 +720,19 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				{
 					weapons = [
 					"special/fountain_of_youth_item"
+					];
+				}
+				else if (_event.m.ChaosItem == 103)
+				{
+					weapons = [
+					"misc/xxlimitpotion"
+					];
+				}
+				else if (_event.m.ChaosItem == 104)
+				{
+					weapons = [
+					"special/trade_jug_01_item",
+					"special/trade_jug_02_item"
 					];
 				}
 				local item = this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]);
@@ -1427,7 +1245,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						}
 
 						pp.Entities = [];
-						local bbb = this.Math.rand(1, 8);
+						local bbb = this.Math.rand(1, 7);
 						local moba;
 						if (bbb == 1 || bbb == 2)
 						{
@@ -1437,7 +1255,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								moba = [
 									"scripts/entity/tactical/enemies/xxmob_clone",
 									"scripts/entity/tactical/enemies/xxmob_darkman",
-									"scripts/entity/tactical/enemies/xxmob_syndicate",
+									"scripts/entity/tactical/enemies/xxmob_rogue",
 									"scripts/entity/tactical/enemies/xxmob_hunscaptain",
 									"scripts/entity/tactical/enemies/xxmob_wokousamurai",
 									"scripts/entity/tactical/enemies/xxmob_cultchamp",
@@ -1451,6 +1269,21 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 									"scripts/entity/tactical/enemies/xxmob_battlemaster",
 									"scripts/entity/tactical/enemies/xxmob_minderking"
 								];
+								if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
+								{
+									moba.extend([
+										"scripts/entity/tactical/enemies/xxmob_barbarian_elder",
+										"scripts/entity/tactical/enemies/xxmob_hexe",
+										"scripts/entity/tactical/humans/swordmaster",
+										"scripts/entity/tactical/humans/master_archer",
+										"scripts/entity/tactical/humans/barbarian_champion",
+										"scripts/entity/tactical/humans/barbarian_chosen",
+										"scripts/entity/tactical/humans/desert_devil",
+										"scripts/entity/tactical/humans/desert_stalker",
+										"scripts/entity/tactical/humans/gladiator",
+										"scripts/entity/tactical/humans/assassin"
+									]);
+								}
 							}
 							else
 							{
@@ -1470,8 +1303,27 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 									"scripts/entity/tactical/enemies/xxmob_jinn",
 									"scripts/entity/tactical/enemies/xxmob_vamp",
 									"scripts/entity/tactical/enemies/xxmob_mino",
+									"scripts/entity/tactical/enemies/xxmob_beetle",
+									"scripts/entity/tactical/enemies/xxmob_necromancer",
 									"scripts/entity/tactical/enemies/xxmob_minderking"
 								];
+								if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
+								{
+									moba.extend([
+										"scripts/entity/tactical/enemies/orc_warlord",
+										"scripts/entity/tactical/enemies/goblin_shaman",
+										"scripts/entity/tactical/enemies/skeleton_priest",
+										"scripts/entity/tactical/enemies/lindwurm",
+										"scripts/entity/tactical/enemies/unhold",
+										"scripts/entity/tactical/enemies/unhold_bog",
+										"scripts/entity/tactical/enemies/unhold_frost",
+										"scripts/entity/tactical/enemies/unhold_armored",
+										"scripts/entity/tactical/enemies/unhold_frost_armored",
+										"scripts/entity/tactical/enemies/sand_golem_high",
+										"scripts/entity/tactical/enemies/schrat",
+										"scripts/entity/tactical/enemies/hexe"
+									]);
+								}
 							}
 							moba = moba[this.Math.rand(0, moba.len() - 1)];
 							for( local i = 0; i < 1; i = ++i )
@@ -1487,6 +1339,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							if (ivi == 3 || ivi == 4)
 							{
 								moba = [
+									"scripts/entity/tactical/enemies/xxmob_amazon",
 									"scripts/entity/tactical/enemies/xxmob_execut",
 									"scripts/entity/tactical/enemies/xxmob_cultist",
 									"scripts/entity/tactical/enemies/xxmob_smasher",
@@ -1502,6 +1355,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 									"scripts/entity/tactical/humans/noble_footman",
 									"scripts/entity/tactical/humans/noble_billman",
 									"scripts/entity/tactical/humans/noble_greatsword",
+									"scripts/entity/tactical/enemies/xxmob_bandit",
 									"scripts/entity/tactical/enemies/xxmob_minder"
 								];
 								if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
@@ -1544,6 +1398,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								];
 								if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
 								{
+									moba.push("scripts/entity/tactical/enemies/serpent");
 									moba.push("scripts/entity/tactical/enemies/hyena_high");
 								}
 							}
@@ -1562,6 +1417,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								"scripts/entity/tactical/enemies/xxmob_longbug",
 								"scripts/entity/tactical/enemies/xxmob_bat",
 								"scripts/entity/tactical/enemies/xxmob_boar",
+								"scripts/entity/tactical/enemies/xxmob_amazon",
 								"scripts/entity/tactical/enemies/xxmob_execut",
 								"scripts/entity/tactical/enemies/xxmob_cultist",
 								"scripts/entity/tactical/enemies/xxmob_smasher",
@@ -1611,12 +1467,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							];
 							if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
 							{
-								moba.push("scripts/entity/tactical/humans/conscript_polearm");
-								moba.push("scripts/entity/tactical/humans/barbarian_marauder");
-								moba.push("scripts/entity/tactical/enemies/sand_golem");
-								moba.push("scripts/entity/tactical/enemies/sand_golem_medium");
-								moba.push("scripts/entity/tactical/enemies/serpent");
-								moba.push("scripts/entity/tactical/enemies/hyena_high");
+								moba.extend([
+									"scripts/entity/tactical/humans/conscript_polearm",
+									"scripts/entity/tactical/humans/barbarian_marauder",
+									"scripts/entity/tactical/enemies/serpent",
+									"scripts/entity/tactical/enemies/hyena_high"
+								]);
 							}
 							moba = moba[this.Math.rand(0, moba.len() - 1)];
 							for( local i = 0; i < this.Math.rand(2, 4); i = ++i )
@@ -1646,7 +1502,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								"scripts/entity/tactical/enemies/xxmob_fungal_b",
 								"scripts/entity/tactical/enemies/xxmob_shaolin",
 								"scripts/entity/tactical/enemies/xxmob_hunscaptain",
-								"scripts/entity/tactical/enemies/xxmob_syndicate",
+								"scripts/entity/tactical/enemies/xxmob_rogue",
 								"scripts/entity/tactical/enemies/xxmob_goblin",
 								"scripts/entity/tactical/enemies/xxmob_vampguard",
 								"scripts/entity/tactical/enemies/xxmob_abomi",
@@ -1655,7 +1511,8 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								"scripts/entity/tactical/enemies/xxmob_cultchamp",
 								"scripts/entity/tactical/enemies/xxmob_mage",
 								"scripts/entity/tactical/enemies/xxmob_beast",
-								"scripts/entity/tactical/enemies/xxmob_mino"
+								"scripts/entity/tactical/enemies/xxmob_mino",
+								"scripts/entity/tactical/enemies/xxmob_beetle"
 							];
 							moba = moba[this.Math.rand(0, moba.len() - 1)];
 							for( local i = 0; i < this.Math.rand(6, 7); i = ++i )
@@ -1672,16 +1529,16 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						else if (bbb == 5 || bbb == 6)
 						{
 							moba = [
-								"scripts/entity/tactical/enemies/xxmob_longbug",
-								"scripts/entity/tactical/enemies/xxmob_bat",
-								"scripts/entity/tactical/enemies/xxmob_boar",
+								"scripts/entity/tactical/enemies/xxmob_amazon",
 								"scripts/entity/tactical/enemies/xxmob_execut",
-								"scripts/entity/tactical/enemies/xxmob_cultist",
 								"scripts/entity/tactical/humans/mercenary_ranged",
 								"scripts/entity/tactical/humans/mercenary_ranged",
 								"scripts/entity/tactical/enemies/xxmob_witchhunter",
 								"scripts/entity/tactical/enemies/xxmob_goblinranger",
 								"scripts/entity/tactical/enemies/xxmob_orclong",
+								"scripts/entity/tactical/enemies/xxmob_longbug",
+								"scripts/entity/tactical/enemies/xxmob_bat",
+								"scripts/entity/tactical/enemies/xxmob_boar",
 								"scripts/entity/tactical/enemies/xxmob_whitewolf",
 								"scripts/entity/tactical/enemies/xxmob_minder",
 								"scripts/entity/tactical/enemies/xxmob_horseman_a",
@@ -1709,16 +1566,16 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								});
 							}
 							moba = [
-								"scripts/entity/tactical/enemies/xxmob_longbug",
-								"scripts/entity/tactical/enemies/xxmob_bat",
-								"scripts/entity/tactical/enemies/xxmob_boar",
-								"scripts/entity/tactical/enemies/xxmob_execut",
+								"scripts/entity/tactical/enemies/xxmob_amazon",
 								"scripts/entity/tactical/enemies/xxmob_cultist",
 								"scripts/entity/tactical/enemies/xxmob_smasher",
 								"scripts/entity/tactical/enemies/xxmob_wokou",
 								"scripts/entity/tactical/humans/mercenary",
 								"scripts/entity/tactical/enemies/xxmob_wrider_wolf",
 								"scripts/entity/tactical/enemies/orc_warrior",
+								"scripts/entity/tactical/enemies/xxmob_longbug",
+								"scripts/entity/tactical/enemies/xxmob_bat",
+								"scripts/entity/tactical/enemies/xxmob_boar",
 								"scripts/entity/tactical/enemies/xxmob_whitewolf",
 								"scripts/entity/tactical/enemies/xxmob_minder",
 								"scripts/entity/tactical/enemies/xxmob_horseman_a",
@@ -1740,73 +1597,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 									ID = this.Const.EntityType.AlpShadow,
 									Variant = 0,
 									Row = 0,
-									Script = moba,
-									Faction = this.Const.Faction.Enemy
-								});
-							}
-						}
-						else if (bbb == 7 && this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
-						{
-							moba = [
-								"scripts/entity/tactical/enemies/orc_warlord",
-								"scripts/entity/tactical/enemies/goblin_shaman",
-								"scripts/entity/tactical/enemies/xxmob_barbarian_elder",
-								"scripts/entity/tactical/humans/barbarian_chosen",
-								"scripts/entity/tactical/enemies/xxmob_necromancer",
-								"scripts/entity/tactical/enemies/necromancer",
-								"scripts/entity/tactical/enemies/xxmob_hexe",
-								"scripts/entity/tactical/enemies/hexe",
-								"scripts/entity/tactical/enemies/skeleton_priest"
-							];
-							local ivi = this.Math.rand(0, moba.len() - 1);
-							moba = moba[ivi];
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 2,
-								Script = moba,
-								Faction = this.Const.Faction.Enemy
-							});
-							moba = [
-								"scripts/entity/tactical/enemies/orc_warrior",
-								"scripts/entity/tactical/enemies/orc_warrior",
-								"scripts/entity/tactical/humans/barbarian_marauder",
-								"scripts/entity/tactical/humans/barbarian_marauder",
-								"scripts/entity/tactical/enemies/zombie_knight",
-								"scripts/entity/tactical/enemies/zombie_knight",
-								"scripts/entity/tactical/enemies/bandit_raider_wolf",
-								"scripts/entity/tactical/enemies/bandit_raider_wolf",
-								"scripts/entity/tactical/enemies/zombie_treasure_hunter"
-							];
-							moba = moba[ivi];
-							for( local i = 0; i < this.Math.rand(7, 8); i = ++i )
-							{
-								pp.Entities.push({
-									ID = this.Const.EntityType.AlpShadow,
-									Variant = 0,
-									Row = this.Math.rand(0, 1),
-									Script = moba,
-									Faction = this.Const.Faction.Enemy
-								});
-							}
-							moba = [
-								"scripts/entity/tactical/enemies/xxmob_goblinranger",
-								"scripts/entity/tactical/enemies/xxmob_goblinranger",
-								"scripts/entity/tactical/humans/barbarian_champion",
-								"scripts/entity/tactical/humans/barbarian_champion",
-								"scripts/entity/tactical/enemies/zombie_betrayer",
-								"scripts/entity/tactical/enemies/zombie_betrayer",
-								"scripts/entity/tactical/enemies/skeleton_heavy_polearm",
-								"scripts/entity/tactical/enemies/skeleton_heavy_polearm",
-								"scripts/entity/tactical/enemies/xxmob_vampguard"
-							];
-							moba = moba[ivi];
-							for( local i = 0; i < this.Math.rand(4, 5); i = ++i )
-							{
-								pp.Entities.push({
-									ID = this.Const.EntityType.AlpShadow,
-									Variant = 0,
-									Row = this.Math.rand(0, 1),
 									Script = moba,
 									Faction = this.Const.Faction.Enemy
 								});
@@ -1843,11 +1633,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							}
 							this.Const.World.Common.addUnitsToCombat(pp.Entities, xtroops[this.Math.rand(0, xtroops.len() - 1)], this.Math.rand(300, 600), this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getID());
 						}
-						if (this.World.Statistics.getFlags().getAsInt("XXADVWIN") > 5 && this.Math.rand(1, 100) <= 16)
-						{
-							_event.registerToShowAfterCombat("FightThiefRdy", "Defeat");
-						}
-						else	if (this.Math.rand(1, 100) <= 20)
+						if (this.Math.rand(1, 100) <= 25)
 						{
 							_event.registerToShowAfterCombat("Victory_A", "Defeat");
 						}
@@ -1996,7 +1782,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Это того стоило.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 
@@ -2004,15 +1789,19 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.World.Statistics.getFlags().increment("XXADVWIN", 1);
 				local weapons;
 				local item;
 				this.World.Assets.getStash().makeEmptySlots(2);
-				weapons = [
-					"misc/xxsbook",
-					"misc/xxchaospotion"
-				];
-				item = this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]);
+				if (this.World.Statistics.getFlags().getAsInt("xxreward") < 9)
+				{
+					this.World.Statistics.getFlags().increment("xxreward", 1);
+					item = this.new("scripts/items/misc/xxchaospotion");
+				}
+				else
+				{
+					this.World.Statistics.getFlags().remove("xxreward");
+					item = this.new("scripts/items/special/spiritual_reward_item");
+				}
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
@@ -2031,25 +1820,8 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						"misc/xxrecallstone",
 						"misc/xxrecallstone",
 						"misc/xxrecallstone",
-						"special/fountain_of_youth_item",
 						"special/bodily_reward_item"
 				];
-				if ("LegendMod" in this.Const) {}	else
-				{
-					weapons.extend([
-						"helmets/xxhat_hairband",
-						"helmets/xxhat_hunshat",
-						"helmets/xxhat_hunshelm",
-						"helmets/xxhat_hwaranghat",
-						"helmets/xxhat_kasa",
-						"helmets/xxhat_samurai",
-						"helmets/xxknighthelm",
-						"armor/xxdress"
-						"armor/xxmonkrobe",
-						"armor/xxwokoulightarmor",
-						"armor/xxsamuraiarmor"
-					]);
-				}
 				weapons.push("misc/potion_of_knowledge_item");
 				item = this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]);
 				this.World.Assets.getStash().add(item);
@@ -2071,7 +1843,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Черт возьми!",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}
@@ -2100,7 +1871,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							foreach( bro in brothers )
 							{
 								bro.getSkills().removeByID("effects.ai_ddebuff_effect");
-								local debuff = this.new("scripts/skills/effects/ai_ddebuff_effect");
+								local debuff = this.new("scripts/skills/effects/ai_ddebuff_effect");								
 								bro.getSkills().add(debuff);
 								debuff.setTurns(aaaxx - 1);
 							}
@@ -2218,14 +1989,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						pp.IsAutoAssigningBases = false;
 						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 				//stage boss///
 		if (aaaxx == 9111)
@@ -2251,6 +2014,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							"scripts/entity/tactical/enemies/xxmob_longbug",
 							"scripts/entity/tactical/enemies/xxmob_bat",
 							"scripts/entity/tactical/enemies/xxmob_boar",
+							"scripts/entity/tactical/enemies/xxmob_amazon",
 							"scripts/entity/tactical/enemies/xxmob_execut",
 							"scripts/entity/tactical/enemies/xxmob_cultist",
 							"scripts/entity/tactical/enemies/xxmob_smasher",
@@ -2273,7 +2037,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							"scripts/entity/tactical/enemies/xxmob_goblinranger",
 							"scripts/entity/tactical/enemies/goblin_fighter",
 							"scripts/entity/tactical/enemies/goblin_wolfrider",
-							"scripts/entity/tactical/enemies/xxmob_kraken_tentacle",
 							"scripts/entity/tactical/enemies/orc_berserker",
 							"scripts/entity/tactical/enemies/orc_warrior",
 							"scripts/entity/tactical/enemies/orc_young",
@@ -2360,7 +2123,8 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						//1+2///
 						moba.extend([
 							"scripts/entity/tactical/enemies/unhold",
-							"scripts/entity/tactical/enemies/unhold_bog"
+							"scripts/entity/tactical/enemies/unhold_bog",
+							"scripts/entity/tactical/enemies/xxmob_finger"
 						]);
 						bbb = this.Math.max(1, aaaxx) + 1;
 						if (bbb >= 35)
@@ -2377,51 +2141,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								Faction = this.Const.Faction.Enemy
 							});
 						}
-						//s1///
-						moba = [
-							"scripts/entity/tactical/enemies/xxmob_minderking",
-							"scripts/entity/tactical/enemies/goblin_leader",
-							"scripts/entity/tactical/enemies/goblin_shaman",
-							"scripts/entity/tactical/enemies/skeleton_priest",
-							"scripts/entity/tactical/enemies/necromancer",
-							"scripts/entity/tactical/enemies/xxmob_necromancer",
-							"scripts/entity/tactical/enemies/xxmob_barbarian_elder",
-							"scripts/entity/tactical/enemies/xxmob_bannerman",
-							"scripts/entity/tactical/enemies/orc_warlord",
-							"scripts/entity/tactical/humans/swordmaster",
-							"scripts/entity/tactical/humans/master_archer",
-							"scripts/entity/tactical/enemies/lindwurm"
-						];
-						if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
-						{
-							moba.extend([
-							"scripts/entity/tactical/humans/barbarian_drummer",
-							"scripts/entity/tactical/enemies/unhold_armored",
-							"scripts/entity/tactical/enemies/unhold_frost_armored",
-							"scripts/entity/tactical/enemies/xxmob_hexe"
-							"scripts/entity/tactical/enemies/hexe",
-							"scripts/entity/tactical/enemies/schrat",
-							"scripts/entity/tactical/humans/desert_devil",
-							"scripts/entity/tactical/humans/desert_stalker",
-							"scripts/entity/tactical/enemies/sand_golem_high"
-							]);
-						}
-						if (this.Const.Serialization.Version >= 65)
-						{
-							moba.extend([
-							"scripts/entity/tactical/enemies/fault_finder",
-							"scripts/entity/tactical/enemies/lesser_flesh_golem_unarmed",
-							"scripts/entity/tactical/enemies/lesser_flesh_golem",
-							"scripts/entity/tactical/enemies/greater_flesh_golem"
-							]);
-						}
-						pp.Entities.push({
-							ID = this.Const.EntityType.AlpShadow,
-							Variant = 0,
-							Row = 1,
-							Script = moba[this.Math.rand(0, moba.len() - 1)],
-							Faction = this.Const.Faction.Enemy
-						});
 						//ss///
 						moba = [
 							"scripts/entity/tactical/enemies/xxmob_orchunter",
@@ -2437,7 +2156,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							"scripts/entity/tactical/enemies/xxmob_fungal_b",
 							"scripts/entity/tactical/enemies/xxmob_shaolin",
 							"scripts/entity/tactical/enemies/xxmob_hunscaptain",
-							"scripts/entity/tactical/enemies/xxmob_syndicate",
+							"scripts/entity/tactical/enemies/xxmob_rogue",
 							"scripts/entity/tactical/enemies/xxmob_goblin",
 							"scripts/entity/tactical/enemies/xxmob_vampguard",
 							"scripts/entity/tactical/humans/knight",
@@ -2453,6 +2172,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							"scripts/entity/tactical/enemies/xxmob_jinn",
 							"scripts/entity/tactical/enemies/xxmob_vamp",
 							"scripts/entity/tactical/enemies/xxmob_mino",
+							"scripts/entity/tactical/enemies/xxmob_beetle",
 							"scripts/entity/tactical/enemies/xxmob_battlemaster"
 						];
 						bbb = this.Math.max(1, aaaxx);
@@ -2470,13 +2190,61 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 								Faction = this.Const.Faction.Enemy
 							});
 						}
+						//only1///
+						moba.extend([
+							"scripts/entity/tactical/enemies/goblin_leader",
+							"scripts/entity/tactical/enemies/goblin_shaman",
+							"scripts/entity/tactical/enemies/skeleton_priest",
+							"scripts/entity/tactical/enemies/necromancer",
+							"scripts/entity/tactical/enemies/orc_warlord",
+							"scripts/entity/tactical/humans/swordmaster",
+							"scripts/entity/tactical/humans/master_archer",
+							"scripts/entity/tactical/enemies/lindwurm"
+						]);
+						if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
+						{
+							moba.extend([
+							"scripts/entity/tactical/humans/barbarian_drummer",
+							"scripts/entity/tactical/humans/barbarian_champion",
+							"scripts/entity/tactical/humans/barbarian_chosen",
+							"scripts/entity/tactical/humans/desert_devil",
+							"scripts/entity/tactical/humans/desert_stalker",
+							"scripts/entity/tactical/humans/gladiator",
+							"scripts/entity/tactical/humans/assassin",
+							"scripts/entity/tactical/enemies/unhold_frost",
+							"scripts/entity/tactical/enemies/unhold_armored",
+							"scripts/entity/tactical/enemies/unhold_frost_armored",
+							"scripts/entity/tactical/enemies/sand_golem_high",
+							"scripts/entity/tactical/enemies/schrat"
+							]);
+						}
+						if (this.Const.Serialization.Version >= 65)
+						{
+							moba.extend([
+							"scripts/entity/tactical/enemies/lesser_flesh_golem_unarmed",
+							"scripts/entity/tactical/enemies/lesser_flesh_golem",
+							"scripts/entity/tactical/enemies/greater_flesh_golem"
+							]);
+						}
+						pp.Entities.push({
+							ID = this.Const.EntityType.AlpShadow,
+							Variant = 0,
+							Row = 1,
+							Script = moba[this.Math.rand(0, moba.len() - 1)],
+							Faction = this.Const.Faction.Enemy
+						});
 						//b///
 						moba = [
 							"scripts/entity/tactical/enemies/skeleton_boss",
+							"scripts/entity/tactical/enemies/xxmob_basilisk",
+							"scripts/entity/tactical/enemies/xxmob_minderking",
+							"scripts/entity/tactical/enemies/xxmob_necromancer",
 							"scripts/entity/tactical/enemies/xxmob_unknown",
 							"scripts/entity/tactical/enemies/xxmob_spiderhag",
 							"scripts/entity/tactical/enemies/xxmob_skeleton_lich",
 							"scripts/entity/tactical/enemies/xxmob_swordmaster",
+							"scripts/entity/tactical/enemies/xxmob_northknight",
+							"scripts/entity/tactical/enemies/xxmob_ddancer",
 							"scripts/entity/tactical/enemies/xxmob_slime_c",
 							"scripts/entity/tactical/enemies/xxmob_wendigo",
 							"scripts/entity/tactical/enemies/xxmob_elfqueen",
@@ -2495,6 +2263,8 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						if (this.Const.DLC.Unhold && this.Const.DLC.Wildmen && this.Const.DLC.Desert)
 						{
 							moba.extend([
+							"scripts/entity/tactical/enemies/xxmob_barbarian_elder",
+							"scripts/entity/tactical/enemies/xxmob_hexe",
 							"scripts/entity/tactical/enemies/zombie_boss",
 							"scripts/entity/tactical/humans/barbarian_madman"
 							]);
@@ -2502,7 +2272,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						if (this.Const.Serialization.Version >= 65)
 						{
 							moba.extend([
-							"scripts/entity/tactical/enemies/grand_diviner"
+							"scripts/entity/tactical/enemies/xxmob_diviner"
 							]);
 						}
 						pp.Entities.push({
@@ -2514,7 +2284,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 						});
 		}
 						//end///
-						_event.registerToShowAfterCombat("Victory2", "Defeat");
+						_event.registerToShowAfterCombat("Victory2", "Defeat2");
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;
 					}
@@ -2524,6 +2294,37 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			{
 				local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
 				_event.m.Title = "Chaos Portal : Level " + (aaaxx + 0) + "";
+			}
+		});
+		this.m.Screens.push({
+			ID = "Defeat2",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{%companyname% was defeated in the battle, and the surviving members barely fled.}",
+			Image = "",
+			List = [],
+			Characters = [],
+			Options = [
+				{
+					Text = "Decrease difficulty",
+					function getResult( _event )
+					{
+						local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
+						if (aaaxx > 1)
+						{
+							this.World.Statistics.getFlags().increment("aaaxx", -1);
+						}
+						return 0;
+					}
+				},
+				{
+					Text = "Maintain difficulty",
+					function getResult( _event )
+					{
+						return 0;
+					}
+				}
+			],
+			function start( _event )
+			{
 			}
 		});
 		this.m.Screens.push({
@@ -2562,7 +2363,36 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Сохраните сложность",
+					Text = "Decrease difficulty",
+					function getResult( _event )
+					{
+						local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
+						if (aaaxx > 1)
+						{
+							this.World.Statistics.getFlags().increment("aaaxx", -1);
+						}
+						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
+						{
+							local ZZADVWIN = this.World.Statistics.getFlags().getAsInt("ZZADVWIN");
+							if (ZZADVWIN >= 10)
+							{
+								this.World.Statistics.getFlags().increment("ZZADVWIN", -10);
+								return "NewbroA";
+							}
+							else
+							{
+								this.World.Statistics.getFlags().increment("ZZADVWIN", 1);
+								return 0;
+							}
+						}
+						else
+						{
+							return 0;
+						}
+					}
+				},
+				{
+					Text = "Maintain difficulty",
 					function getResult( _event )
 					{
 						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
@@ -2588,20 +2418,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.Const.Sound.Volume.Arena = 0.6;
-				local rr = this.World.Statistics.getFlags().getAsInt("aaaxx") * 1000 + 4000;
-				this.World.Assets.addMoney(rr);
+				local rr = this.World.Statistics.getFlags().getAsInt("aaaxx") * 25 + 125;
+				_event.m.ChaosPoint = _event.m.ChaosPoint + rr;
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете " + rr + " Крон"
-				});
-				rr = this.World.Statistics.getFlags().getAsInt("aaaxx") * 250 + 1250;
-				_event.m.ChaosPoint = _event.m.ChaosPoint + rr;
-				this.List.push({
-					id = 12,
-					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете " + rr + " Кристаллы хаоса (currently " + _event.m.ChaosPoint + ")."
+					text = "You gain " + rr + " Chaos Crystals (currently " + _event.m.ChaosPoint + ")."
 				});
 			}
 		});
@@ -2624,13 +2446,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							if (this.Math.rand(1, 100) <= 2)
 							{
 								xxlonexx.setStartValuesEx([
-								"xxhero_baku_background",
-								"xxhero_elf_background",
-								"xxhero_female_background",
-								"xxhero_goblin_background",
-								"xxhero_male_background",
-								"xxhero_orc_background",
-								"xxhero_undead_background",
+								"xxhero_background",
 								"adventurous_noble_background",
 								"gladiator_background",
 								"hunter_background",
@@ -2643,13 +2459,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 							else
 							{
 								xxlonexx.setStartValuesEx([
-								"xxhero_baku_background",
-								"xxhero_elf_background",
-								"xxhero_female_background",
-								"xxhero_goblin_background",
-								"xxhero_male_background",
-								"xxhero_orc_background",
-								"xxhero_undead_background",
+								"xxhero_background",
 								"adventurous_noble_background",
 								"anatomist_background",
 								"apprentice_background",
@@ -2774,167 +2584,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "Отказ (Получить 3000 крон)",
 					function getResult( _event )
 					{
-						this.World.Assets.addMoney(3000);
+						this.World.Assets.addMoney(5000);
 						return 0;
 					}
 				}
 			],
 			function start( _event )
 			{
-			}
-		});
-		this.m.Screens.push({
-			ID = "NewbroB",
-			Text = "[img]gfx/ui/events/event_90.png[/img]{Ваша группа спешно покидает это место.}",
-			Image = "",
-			List = [],
-			Characters = [],
-			Options = [
-				{
-					Text = "Давайте, все, поторопитесь!",
-					function getResult( _event )
-					{
-						return 0;
-					}
-				}
-			],
-			function start( _event )
-			{
-				local roster = this.World.getPlayerRoster();
-				local xxlonexx = roster.create("scripts/entity/tactical/player");
-				if (this.Math.rand(1, 100) <= 20)
-				{
-					xxlonexx.setStartValuesEx([
-			"xxhero_baku_background",
-			"xxhero_elf_background",
-			"xxhero_female_background",
-			"xxhero_goblin_background",
-			"xxhero_male_background",
-			"xxhero_orc_background",
-			"xxhero_undead_background"
-					]);
-				}
-				else
-				{
-					xxlonexx.setStartValuesEx([
-			"adventurous_noble_background",
-			"anatomist_background",
-			"apprentice_background",
-			"assassin_background",
-			"assassin_southern_background",
-			"barbarian_background",
-			"bastard_background",
-			"beast_hunter_background",
-			"beggar_background",
-			"beggar_southern_background",
-			"belly_dancer_background",
-			"bowyer_background",
-			"brawler_background",
-			"butcher_background",
-			"butcher_southern_background",
-			"caravan_hand_background",
-			"caravan_hand_southern_background",
-			"companion_1h_background",
-			"companion_1h_southern_background",
-			"companion_2h_background",
-			"companion_2h_southern_background",
-			"companion_ranged_background",
-			"companion_ranged_southern_background",
-			"cripple_background",
-			"cripple_southern_background",
-			"cultist_background",
-			"daytaler_background",
-			"daytaler_southern_background",
-			"deserter_background",
-			"disowned_noble_background",
-			"eunuch_background",
-			"eunuch_southern_background",
-			"farmhand_background",
-			"fisherman_background",
-			"fisherman_southern_background",
-			"flagellant_background",
-			"gambler_background",
-			"gambler_southern_background",
-			"gladiator_background",
-			"gravedigger_background",
-			"graverobber_background",
-			"hedge_knight_background",
-			"historian_background",
-			"houndmaster_background",
-			"hunter_background",
-			"juggler_background",
-			"juggler_southern_background",
-			"killer_on_the_run_background",
-			"lindwurm_slayer_background",
-			"lumberjack_background",
-			"manhunter_background",
-			"mason_background",
-			"messenger_background",
-			"militia_background",
-			"miner_background",
-			"minstrel_background",
-			"monk_background",
-			"nomad_background",
-			"nomad_ranged_background",
-			"paladin_background",
-			"peddler_background",
-			"peddler_southern_background",
-			"pimp_background",
-			"poacher_background",
-			"raider_background",
-			"ratcatcher_background",
-			"refugee_background",
-			"retired_soldier_background",
-			"sellsword_background",
-			"servant_background",
-			"servant_southern_background",
-			"shepherd_background",
-			"shepherd_southern_background",
-			"slave_background",
-			"slave_barbarian_background",
-			"slave_southern_background",
-			"squire_background",
-			"swordmaster_background",
-			"tailor_background",
-			"tailor_southern_background",
-			"thief_background",
-			"thief_southern_background",
-			"vagabond_background",
-			"wildman_background",
-			"witchhunter_background"
-					]);
-				}
-				xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
-				xxlonexx.m.PerkPoints = 1;
-				xxlonexx.m.LevelUps = 1;
-				xxlonexx.m.Level = 2;
-				xxlonexx.m.Talents = [];
-				xxlonexx.m.Attributes = [];
-				xxlonexx.getBaseProperties().Hitpoints += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Bravery += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Stamina += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().MeleeSkill += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().RangedSkill += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().MeleeDefense += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().RangedDefense += this.Math.rand(0, 5);
-				xxlonexx.getBaseProperties().Initiative += this.Math.rand(0, 5);
-				local talents = xxlonexx.getTalents();
-				talents.resize(this.Const.Attributes.COUNT, 0);
-				talents[this.Const.Attributes.Hitpoints] = 3;
-				talents[this.Const.Attributes.Bravery] = 3;
-				talents[this.Const.Attributes.Fatigue] = 3;
-				talents[this.Const.Attributes.MeleeSkill] = 3;
-				talents[this.Const.Attributes.RangedSkill] = 3;
-				talents[this.Const.Attributes.MeleeDefense] = 3;
-				talents[this.Const.Attributes.RangedDefense] = 3;
-				talents[this.Const.Attributes.Initiative] = 3;
-				xxlonexx.fillAttributeLevelUpValues(this.Const.XP.MaxLevelWithPerkpoints - 1);
-				this.List.push({
-					id = 11,
-					icon = "ui/perks/perk_28_active.png",
-					text = "A new brother joins the party"
-				});
-				return 0;
 			}
 		});
 //FfinalBbattle////
@@ -2949,7 +2605,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					Text = "За самую славную битву!",
 					function getResult( _event )
 					{
-						_event.m.ChaosPoint = _event.m.ChaosPoint - 9999;
+						_event.m.ChaosPoint = _event.m.ChaosPoint - 999;
 						local pp = this.World.State.getLocalCombatProperties(this.World.State.getPlayer().getPos());
 						pp.Music = this.Const.Music.NobleTracks;
 						pp.Entities = [];
@@ -3175,171 +2831,59 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				local brothers = this.World.getPlayerRoster().getAll();
-				foreach( bro in brothers )
-				{
-					local rr = this.Math.rand(1, 15)
-					if (rr == 1)
-					{
-						bro.worsenMood(1, "was disappointed with this")
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-					else
-					if (rr == 2)
-					{
-						bro.worsenMood(this.Math.rand(2, 3), "was furious with the company\'s decision")
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-					else
-					if (rr == 3)
-					{
-						local effect = this.new("scripts/skills/effects_world/exhausted_effect");
-						bro.getSkills().add(effect);
-						this.List.push({
-							id = 10,
-							icon = effect.getIcon(),
-							text = bro.getName() + " is exhausted"
-						});
-					}
-					else
-					if (rr == 4)
-					{
-						local effect = this.new("scripts/skills/effects_world/hangover_effect");
-						effect.m.Name = "Изможденный";
-						effect.m.Description = "Этот персонаж в последнее время переутомлялся и испытывает мышечные боли.";
-						bro.getSkills().add(effect);
-						this.List.push({
-							id = 10,
-							icon = effect.getIcon(),
-							text = bro.getName() + " is overworked"
-						});
-					}
-					else
-					if (rr == 5)
-					{
-						local injury;
-						if (this.Math.rand(1, 100) <= 50)
-						{
-							injury = bro.addInjury(this.Const.Injury.Brawl);
-						}
-						else
-						{
-							injury = bro.addInjury(this.Const.Injury.PiercingBody);
-						}
-						bro.addLightInjury();
-						this.List.push({
-							id = 10,
-							icon = injury.getIcon(),
-							text = bro.getName() + " suffers " + injury.getNameOnly()
-						});
-					}
-				}
-				local gmoney = this.Math.rand(100, 400);
+				local gmoney = this.Math.rand(50, 200);
 				this.World.Assets.addMoney(gmoney);
 				this.List.push({
 					id = 10,
-					icon = "ui/items/supplies/money.png",
-					text = "Заработок [color=#56e64c]" + gmoney + "[/color] Крон"
+					text = "Earned [color=#56e64c]" + gmoney + "[/color]crowns"
 				});
+				local bro = this.World.getPlayerRoster().getAll();
+				local rr = this.Math.rand(0, bro.len() - 1);
+				bro = bro[rr];
+				rr = this.Math.rand(1, 8);
+				if (rr == 1)
+				{
+					bro.worsenMood(this.Math.rand(1, 3), "was disappointed")
+					this.List.push({
+						id = 10,
+						icon = this.Const.MoodStateIcon[bro.getMoodState()],
+						text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
+					});
+				}
+				else if (rr == 2)
+				{
+					local effect = this.new("scripts/skills/effects_world/exhausted_effect");
+					bro.getSkills().add(effect);
+					this.List.push({
+						id = 10,
+						icon = effect.getIcon(),
+						text = bro.getName() + " is exhausted"
+					});
+				}
+				else if (rr == 3)
+				{
+					local injury;
+					if (this.Math.rand(1, 100) <= 50)
+					{
+						injury = bro.addInjury(this.Const.Injury.Brawl);
+					}
+					else
+					{
+						injury = bro.addInjury(this.Const.Injury.PiercingBody);
+					}
+					bro.addLightInjury();
+					this.List.push({
+						id = 10,
+						icon = injury.getIcon(),
+						text = bro.getName() + " suffers " + injury.getNameOnly()
+					});
+				}
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
-			ID = "Start2B",
-			Text = "[img]gfx/ui/events/event_24.png[/img]{Члены %companyname% ели и пили за ваш счет и весело и горячо провели время.}",
-			Image = "",
-			Characters = [],
-			List = [],
-			Options = [
-				{
-					Text = "Веселитесь.",
-					function getResult( _event )
-					{
-						return "Start2";
-					}
-				}
-			],
-			function start( _event )
-			{
-				local brothers = this.World.getPlayerRoster().getAll();
-				foreach( bro in brothers )
-				{
-					local rr = this.Math.rand(1, 25);
-					if (rr == 1)
-					{
-						bro.improveMood(10, "Celebrated with the company");
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-					else
-					if (rr == 2)
-					{
-						bro.improveMood(this.Math.rand(1, 5), "Celebrated with the company");
-						local effect = this.new("scripts/skills/effects_world/drunk_effect");
-						bro.getSkills().add(effect);
-						this.List.push({
-							id = 10,
-							icon = effect.getIcon(),
-							text = bro.getName()  + " is now drunk."
-						});
-					}
-					else
-					if (rr == 3)
-					{
-						bro.improveMood(this.Math.rand(1, 5), "Celebrated with the company");
-						local effect = this.new("scripts/skills/effects_world/exhausted_effect");
-						bro.getSkills().add(effect);
-						this.List.push({
-							id = 10,
-							icon = effect.getIcon(),
-							text = bro.getName() + " is exhausted"
-						});
-					}
-					else
-					if (rr == 4)
-					{
-						bro.improveMood(this.Math.rand(1, 5), "Celebrated with the company");
-						bro.getSkills().removeByType(this.Const.SkillType.TemporaryInjury);
-						bro.getSkills().removeByID("effects.hangover");
-						bro.getSkills().removeByID("effects.exhausted");
-						bro.setHitpoints(bro.getHitpointsMax());
-						bro.getSkills().update();
-						this.List.push({
-							id = 10,
-							icon = "ui/icons/asset_business_reputation.png",
-							text = bro.getName()  + " is fully recovered!"
-						});
-					}
-					else
-					{
-						bro.improveMood(this.Math.rand(1, 5), "Celebrated with the company");
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-				}
-				this.List.push({
-					id = 11,
-					icon = "ui/icons/asset_money.png",
-					text = "Вы тратите [color=" + this.Const.UI.Color.NegativeEventValue + "]" + 500 + "[/color] Крон"
-				});
-			}
-		});
-		this.m.Screens.push({
-			ID = "Start2C1",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{На кого бы вы хотели поставить?}",
+			ID = "Start2B1",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{Who would you like to bet on?}",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -3356,55 +2900,52 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				sname.extend(this.Const.Strings.GoblinTitles);
 				local xfname = fname[this.Math.rand(0, fname.len() - 1)];
 				local xsname = sname[this.Math.rand(0, sname.len() - 1)];
-				local champ1c = this.Math.rand(501, 1000);
 				local champ1 = xfname + " " + xsname;
 				xfname = fname[this.Math.rand(0, fname.len() - 1)];
 				xsname = sname[this.Math.rand(0, sname.len() - 1)];
-				local champ2c = this.Math.rand(501, 1000);
-				local champ2 = xfname + " " + xsname + " (" + champ2c + " Crowns)";
-				local btype = this.Math.rand(7, 11);
-				champ1 = champ1 + " (" + champ1c + " Crowns)";
+				local champ2 = xfname + " " + xsname;
+				local btype = this.Math.rand(1, 5);
 				this.Options.push({
 					Text = champ1,
 					function getResult( _event )
 					{
-						if (btype == 7 || btype == 8)
+						if (btype == 1 || btype == 2)
 						{
-							_event.m.GambleMoney = champ1c;
+							return "Start2B2";
 						}
 						else
 						{
-							_event.m.GambleMoney = 0;
+							return "Start2B3";
 						}
-						return "Start2C2";
+						return "Start2B2";
 					}
 				});
 				this.Options.push({
 					Text = champ2,
 					function getResult( _event )
 					{
-						if (btype == 9 || btype == 10)
+						if (btype == 3 || btype == 4)
 						{
-							_event.m.GambleMoney = champ2c;
+							return "Start2B2";
 						}
 						else
 						{
-							_event.m.GambleMoney = 0;
+							return "Start2B3";
 						}
-						return "Start2C2";
 					}
 				});
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
-			ID = "Start2C2",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{Вы были поглощены ставками и не замечали, как летит время.}",
+			ID = "Start2B2",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{Victory! You won 100 Crowns.}",
 			Image = "",
 			Characters = [],
 			List = [],
 			Options = [
 				{
-					Text = "{Ставки – это как жизнь. Выигрываешь или проигрываешь. | Ставки всегда приносят вознаграждение или уроки. | Потерял счет времени.}",
+					Text = "Yes!",
 					function getResult( _event )
 					{
 						return "Start2";
@@ -3413,12 +2954,29 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.World.Assets.addMoney(_event.m.GambleMoney);
-				this.List.push({
-					id = 10,
-					icon = "ui/items/supplies/money.png",
-					text = "Вы использовали 500 крон и теперь у вас есть [color=#56e64c]" + _event.m.GambleMoney + "[/color] Крон"
-				});
+				this.World.Assets.addMoney(100);
+				_event.addStatusList(this, _event);
+			}
+		});
+		this.m.Screens.push({
+			ID = "Start2B3",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{Defeat... You lost 100 Crowns.}",
+			Image = "",
+			Characters = [],
+			List = [],
+			Options = [
+				{
+					Text = "No...",
+					function getResult( _event )
+					{
+						return "Start2";
+					}
+				}
+			],
+			function start( _event )
+			{
+				this.World.Assets.addMoney(-100);
+				_event.addStatusList(this, _event);
 			}
 		});
 		this.m.Screens.push({
@@ -3461,7 +3019,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		local closest = null;
 		foreach (s in settlements)
 		{
-			if (s.m.Name != "Fantasy Town" || s.m.VisibilityMult != 1.5)
+			if (s.m.Name != this.Const.Strings.FT.FantasyTownName || s.m.VisibilityMult != 1.5)
 			{
 				continue;
 			}
@@ -3492,7 +3050,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 	{
 		_out.writeF32(this.m.ChaosPoint);
 		_out.writeF32(this.m.DivinePoint);
-		_out.writeF32(this.m.GodPoint);
 		_out.writeF32(this.m.TimePoint);
 		_out.writeF32(this.m.TimeDay);
 	}
@@ -3501,7 +3058,6 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 	{
 		this.m.ChaosPoint = _in.readF32();
 		this.m.DivinePoint = _in.readF32();
-		this.m.GodPoint = _in.readF32();
 		this.m.TimePoint = _in.readF32();
 		this.m.TimeDay = _in.readF32();
 	}

@@ -1,5 +1,5 @@
 this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
-	//used demon9
+	//demon, ddancer
 	m = {
 		FireName = "bust_horror",
 		FireScale = 1.1
@@ -16,6 +16,7 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 			"sounds/combat/bash_hit_02.wav",
 			"sounds/combat/bash_hit_03.wav"
 		];
+		this.m.Overlay = "active_154";
 		this.m.Type = this.Const.SkillType.Active;
 		this.m.Order = this.Const.SkillOrder.OffensiveTargeted;
 		this.m.Delay = 100;
@@ -27,7 +28,7 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 		this.m.IsRanged = false;
 		this.m.InjuriesOnBody = this.Const.Injury.BluntBody;
 		this.m.InjuriesOnHead = this.Const.Injury.BluntHead;
-		this.m.DirectDamageMult = 0.5;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
@@ -36,6 +37,10 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 		this.m.MaxLevelDifference = 4;
 		this.m.ProjectileTimeScale = 0.9;
 		this.setFireName(this.m.FireName, this.m.FireScale);
+	}
+
+	function softReset()
+	{
 	}
 
 	function setFireName( _n, _c )
@@ -74,13 +79,17 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
+		local aef = this.Const.Tactical.AttackEffectSlash;
+		if (this.m.Name == "Demon Attack")
+		{
+			aef = this.Const.Tactical.AttackEffectThrust;
+		}
 		if (this.Tactical.TurnSequenceBar.getActiveEntity().getID() == _user.getID())
 		{
 			if (_user.getTile().getDistanceTo(_targetTile) == 1)
 			{
 				this.m.IsRanged = false;
-				this.spawnIcon("active_154", _user.getTile());
-				this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectThrust);
+				this.spawnAttackEffect(_targetTile, aef);
 				return this.attackEntity(_user, _targetTile.getEntity());
 			}
 			else
@@ -91,8 +100,11 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 				{
 					this.Tactical.spawnProjectileEffect(this.Const.ProjectileSprite[this.m.ProjectileType], _user.getTile(), _targetTile, this.m.FireScale, this.m.ProjectileTimeScale, this.m.IsProjectileRotated, flip);
 				}
-				this.Sound.play("sounds/enemies/vampire_landing_01.wav", this.Const.Sound.Volume.Skill * 1.4, _targetTile.Pos);
-				this.Sound.play("sounds/enemies/vampire_takeoff_01.wav", this.Const.Sound.Volume.Skill * 1.4, _targetTile.Pos);
+				if (this.m.Name == "Demon Attack")
+				{
+					this.Sound.play("sounds/enemies/vampire_landing_01.wav", this.Const.Sound.Volume.Skill * 1.4, _targetTile.Pos);
+					this.Sound.play("sounds/enemies/vampire_takeoff_01.wav", this.Const.Sound.Volume.Skill * 1.4, _targetTile.Pos);
+				}
 				this.attackEntity(_user, _targetTile.getEntity(), false);
 				this.m.IsRanged = false;
 				return true;
@@ -101,8 +113,7 @@ this.ai_punch_hybrid <- this.inherit("scripts/skills/skill", {
 		else
 		{
 			this.m.IsRanged = false;
-			this.spawnIcon("active_154", _user.getTile());
-			this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectThrust);
+			this.spawnAttackEffect(_targetTile, aef);
 			return this.attackEntity(_user, _targetTile.getEntity());
 		}
 	}

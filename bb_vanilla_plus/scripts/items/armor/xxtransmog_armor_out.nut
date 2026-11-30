@@ -42,8 +42,8 @@ this.xxtransmog_armor_out <- this.inherit("scripts/items/armor/armor", {
 		_out.writeString(this.m.Description);
 		_out.writeU32(this.m.ItemType);
 		_out.writeBool(this.m.ShowOnCharacter);
-		_out.writeF32(this.m.ConditionMax);
 		_out.writeF32(this.m.Condition);
+		_out.writeF32(this.m.ConditionMax);
 		_out.writeI32(this.m.StaminaModifier);
 		_out.writeString(this.m.Sprite);
 		_out.writeString(this.m.SpriteDamaged);

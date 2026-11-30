@@ -52,7 +52,7 @@ this.sb_sguard_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.Skillcool = 0;
 		local offh = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
-		local qq = offh.m.Condition - (offh.m.ConditionMax * 0.25);
+		local qq = offh.m.Condition - (offh.m.ConditionMax * 0.2);
 		if (qq <= 1)
 		{
 			offh.m.Condition = 1;

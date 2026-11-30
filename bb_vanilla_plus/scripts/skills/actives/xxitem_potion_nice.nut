@@ -20,6 +20,7 @@ this.xxitem_potion_nice <- this.inherit("scripts/skills/skill", {
 			"sounds/combat/drink_02.wav",
 			"sounds/combat/drink_03.wav"
 		];
+		this.m.SoundVolume = 1.5;
 		this.m.Type = this.Const.SkillType.Active;
 		this.m.Order = this.Const.SkillOrder.Any;
 		this.m.IsSerialized = false;
@@ -31,22 +32,12 @@ this.xxitem_potion_nice <- this.inherit("scripts/skills/skill", {
 		this.m.ActionPointCost = 0;
 		this.m.FatigueCost = 1;
 		this.m.MinRange = 0;
-		this.m.MaxRange = 1;
+		this.m.MaxRange = 2;
 	}
 
 	function getTooltip()
 	{
-		local ret = this.getDefaultUtilityTooltip();
-		if (this.Tactical.isActive() && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
-		{
-			ret.push({
-				id = 5,
-				type = "text",
-				icon = "ui/tooltips/warning.png",
-				text = "[color=" + this.Const.UI.Color.NegativeValue + "]Не может быть использован, поскольку этот персонаж участвует в ближнем бою.[/color]"
-			});
-		}
-		return ret;
+		return this.getDefaultUtilityTooltip();
 	}
 
 	function getCursorForTile( _tile )
@@ -59,17 +50,6 @@ this.xxitem_potion_nice <- this.inherit("scripts/skills/skill", {
 		{
 			return this.Const.UI.Cursor.Give;
 		}
-	}
-
-	function isUsable()
-	{
-		if (!this.Tactical.isActive())
-		{
-			return false;
-		}
-
-		local tile = this.getContainer().getActor().getTile();
-		return this.skill.isUsable() && !tile.hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions());
 	}
 
 	function onVerifyTarget( _originTile, _targetTile )
@@ -93,6 +73,9 @@ this.xxitem_potion_nice <- this.inherit("scripts/skills/skill", {
 		local weapon = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
 		local shield = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
 		local ammo = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Ammo);
+		this.CureT(actor);
+		actor.getSkills().removeByType(this.Const.SkillType.TemporaryInjury);
+		actor.getSkills().removeByType(this.Const.SkillType.SemiInjury);
 		actor.setHitpoints(actor.getHitpointsMax());
 		actor.setFatigue(0);
 		if (helmet != null)
@@ -127,6 +110,8 @@ this.xxitem_potion_nice <- this.inherit("scripts/skills/skill", {
 		local fakeb = this.new("scripts/skills/actives/ai_fakebuff");
 		fakeb.m.Overlay = "status_effect_90";
 		actor.getSkills().add(fakeb);
+		actor.setDirty(true);
+		actor.onUpdateInjuryLayer();
 		return true;
 	}
 

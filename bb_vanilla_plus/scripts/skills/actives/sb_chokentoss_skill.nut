@@ -35,7 +35,7 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsVisibleTileNeeded = true;
 		this.m.IsUsingHitchance = false;
 		this.m.ActionPointCost = 7;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.MaxLevelDifference = 1;
@@ -75,6 +75,28 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 			});
 		}
 		return ret;
+	}
+
+	function onUpdate( _properties )
+	{
+		if (this.m.TossTarget == null)
+		{
+			this.m.Icon = "ui/xx45.png";
+			this.m.IsTargetingActor = true;
+			this.m.IsVisibleTileNeeded = true;
+			this.m.ActionPointCost = 7;
+			this.m.FatigueCost = 20;
+			this.m.MaxRange = 1;
+		}
+		else
+		{
+			this.m.Icon = "ui/xx45b.png";
+			this.m.IsTargetingActor = false;
+			this.m.IsVisibleTileNeeded = false;
+			this.m.ActionPointCost = 0;
+			this.m.FatigueCost = 0;
+			this.m.MaxRange = 2 + (this.getContainer().getActor().getLevel() >= 10 ? 2 : 0);
+		}
 	}
 
 	function onVerifyTarget( _originTile, _targetTile )
@@ -129,14 +151,7 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 				target.removeSprite("permanent_injury_toss1");
 			}
 		}
-		this.m.Icon = "ui/xx45.png";
 		this.m.TossTarget = null;
-		this.m.IsTargetingActor = true;
-		this.m.IsVisibleTileNeeded = true;
-		this.m.ActionPointCost = 7;
-		this.m.FatigueCost = 25;
-		this.m.MinRange = 1;
-		this.m.MaxRange = 1;
 	}
 
 	function onUse( _user, _targetTile )
@@ -146,7 +161,7 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 			this.m.Skillcool = 0;
 			local target = _targetTile.getEntity();
 			this.Tactical.getShaker().shake(target, _user.getTile(), 4);
-			if (this.Math.rand(1, 99) > 77)
+			if (this.Math.rand(1, 100) > 77)
 			{
 				local overwhelm = this.getContainer().getSkillByID("perk.overwhelm");
 				if (overwhelm != null)
@@ -163,7 +178,6 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 			{
 				this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + this.Const.UI.getColorizedEntityName(target));
 			}
-			this.m.Icon = "ui/xx45b.png";
 			this.m.TossTarget = target;
 			if (target.hasSprite("permanent_injury_toss1"))
 			{
@@ -176,12 +190,6 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 			target.getSprite("permanent_injury_toss1").Color = this.createColor("#ff6a19");
 			target.setSpriteOffset("permanent_injury_toss1", this.createVec(30, 15));
 			target.getSprite("permanent_injury_toss1").Rotation = -45.0;
-			this.m.IsTargetingActor = false;
-			this.m.IsVisibleTileNeeded = false;
-			this.m.ActionPointCost = 0;
-			this.m.FatigueCost = 0;
-			this.m.MinRange = 1;
-			this.m.MaxRange = 2 + (this.getContainer().getActor().getLevel() >= 10 ? 2 : 0);
 			return true;
 		}
 		local target = this.m.TossTarget;
@@ -301,18 +309,6 @@ this.sb_chokentoss_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.clearTossTarget();
 		this.m.Skillcool = this.m.Cooldown;
-	}
-
-	function onAfterUpdate( _properties )
-	{
-		if (this.m.TossTarget != null)
-		{
-			this.m.MaxRange = 2 + (this.getContainer().getActor().getLevel() >= 10 ? 2 : 0);
-		}
-		else
-		{
-			this.m.MaxRange = 1;
-		}
 	}
 
 });

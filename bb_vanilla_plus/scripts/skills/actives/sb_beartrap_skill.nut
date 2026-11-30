@@ -36,7 +36,7 @@ this.sb_beartrap_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsShowingProjectile = true;
 		this.m.IsUsingHitchance = false;
 		this.m.IsDoingForwardMove = true;
-		this.m.ActionPointCost = 4;
+		this.m.ActionPointCost = 3;
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 2;
@@ -125,7 +125,7 @@ this.sb_beartrap_skill <- this.inherit("scripts/skills/skill", {
 		}
 		if (_entity.getCurrentProperties().DamageReceivedTotalMult > 0)
 		{
-			local dmg = this.Math.rand(50, 90);
+			local dmg = this.Math.rand(70, 90);
 			if (_entity.getHitpoints() <= dmg)
 			{
 				_entity.getSkills().add(this.new("scripts/skills/effects/ai_stun_effect"));
@@ -135,6 +135,10 @@ this.sb_beartrap_skill <- this.inherit("scripts/skills/skill", {
 			if (!_entity.getSkills().hasSkill("effects.stunned") && !_entity.getCurrentProperties().IsImmuneToStun)
 			{
 				_entity.getSkills().add(this.new("scripts/skills/effects/stunned_effect"));
+			}
+			if (!_entity.isHiddenToPlayer())
+			{
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_entity) + " теряет ОЗ.");
 			}
 			_entity.setHitpoints(this.Math.max(_entity.getHitpoints() - dmg, 1));
 			local fakeb = this.new("scripts/skills/actives/ai_fakebuff");

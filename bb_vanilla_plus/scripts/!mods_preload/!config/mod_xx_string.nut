@@ -98,4 +98,5 @@ gt.Const.Strings.FT <- {
 	M91 = "Jade Armored Amazon"
 	M92 = "Blade Mistress"
 	M93 = "Northern Knight"
+	M94 = "Tentacle"
 };

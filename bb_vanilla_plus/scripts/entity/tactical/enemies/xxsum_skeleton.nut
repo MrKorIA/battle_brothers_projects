@@ -4,7 +4,7 @@ this.xxsum_skeleton <- this.inherit("scripts/entity/tactical/human", {
 	{
 		this.m.Name = this.Const.Strings.FT.M82;
 		this.m.Type = this.Const.EntityType.AlpShadow;
-		this.m.XP = this.Const.Tactical.Actor.SkeletonPhylactery.XP;
+		this.m.XP = 0;
 		this.m.BloodType = this.Const.BloodType.Bones;
 		this.m.MoraleState = this.Const.MoraleState.Ignore;
 		this.human.create();
@@ -135,7 +135,7 @@ this.xxsum_skeleton <- this.inherit("scripts/entity/tactical/human", {
 			b.ArmorMax[this.Const.BodyPart.Head] += rr;
 			b.ArmorMax[this.Const.BodyPart.Body] += rr;
 		}
-		if (this.Math.rand(1, 100) <= 15 && this.World.getTime().Days >= 100)
+		if (this.Math.rand(1, 100) <= 25 && this.World.getTime().Days >= 100)
 		{
 			if (this.Math.rand(1, 100) <= 50)
 			{

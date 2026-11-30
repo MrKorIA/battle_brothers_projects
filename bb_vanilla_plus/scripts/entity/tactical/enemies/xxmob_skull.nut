@@ -204,7 +204,8 @@ this.xxmob_skull <- this.inherit("scripts/entity/tactical/actor", {
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
 		local myTile = this.getTile();
-		if (this.Tactical.TurnSequenceBar.getActiveEntity().getID() == this.actor.getID())
+		local atvE = this.Tactical.TurnSequenceBar.getActiveEntity();
+		if (atvE != null && atvE.getID() == this.actor.getID())
 		{
 			local effect = {
 				Delay = 0,
@@ -272,7 +273,7 @@ this.xxmob_skull <- this.inherit("scripts/entity/tactical/actor", {
 				]
 			};
 			this.Tactical.spawnParticleEffect(false, effect.Brushes, myTile, effect.Delay, effect.Quantity, effect.LifeTimeQuantity, effect.SpawnRate, effect.Stages, this.createVec(0, 50));
-			this.Time.scheduleEvent(this.TimeUnit.Virtual, 50, this.onTriggerExplosionDamage.bindenv(this), {
+			this.onTriggerExplosionDamage({
 				Tile = myTile,
 				User = this
 			});
@@ -321,7 +322,7 @@ this.xxmob_skull <- this.inherit("scripts/entity/tactical/actor", {
 						hitInfo.BodyPart = 0;
 						hitInfo.FatalityChanceMult = 0.0;
 						hitInfo.Injuries = this.Const.Injury.PiercingBody;
-						target.onDamageReceived(_data.User, null, hitInfo);
+						target.onDamageReceived(target, null, hitInfo);
 					}
 				}
 			}

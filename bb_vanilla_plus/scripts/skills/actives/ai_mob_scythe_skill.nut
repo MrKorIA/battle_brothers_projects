@@ -1,10 +1,11 @@
 this.ai_mob_scythe_skill <- this.inherit("scripts/skills/skill", {
-	m = {},
+	m = {
+		Angry = false
+	},
 	function create()
 	{
 		this.m.ID = "actives.ai_punch";
-		this.m.Name = "Специальная атака";
-		this.m.Description = "aa";
+		this.m.Name = "Devotion to the Old God";
 		this.m.Overlay = "active_100";
 		this.m.SoundOnUse = [
 			"sounds/combat/reap_01.wav",
@@ -33,6 +34,40 @@ this.ai_mob_scythe_skill <- this.inherit("scripts/skills/skill", {
 		this.m.MinRange = 1;
 		this.m.MaxRange = 3;
 		this.m.ChanceDecapitate = 100;
+	}
+
+	function onTurnStart()
+	{
+		local actor = this.getContainer().getActor();
+		if (!actor.isAlive() || !actor.isPlacedOnMap() || this.m.Angry) return;
+		local gg = 0;
+		local actors = this.Tactical.Entities.getInstancesOfFaction(actor.getFaction());
+		foreach( i in actors )
+		{
+			gg += 1;
+		}
+		if (gg <= 3)
+		{
+			this.m.Angry = true;
+			this.Sound.play("sounds/enemies/horrific_scream_01.wav", this.Const.Sound.Volume.Skill * 1.0, actor.getTile().Pos);
+			actor.getBaseProperties().MeleeSkill += 30;
+			actor.getBaseProperties().Hitpoints += 700;
+			if (actor.hasSprite("permanent_injury_x5"))
+			{
+				actor.getSprite("permanent_injury_x5").Color = this.createColor("#212121");
+				actor.getSprite("permanent_injury_x5").Saturation = 0.1;
+			}
+			actor.getSprite("head").Saturation = 0.1;
+			actor.getSprite("body").Saturation = 0.1;
+			actor.getSprite("beard").Saturation = 0.1;
+			actor.getSprite("hair").Saturation = 0.1;
+			actor.getSprite("beard").setBrush("hair_grey_zombie_07");
+			actor.getSprite("hair").setBrush("hair_grey_zombie_03");
+			actor.addSprite("permanent_injury_x6").setHorizontalFlipping(true);
+			actor.getSprite("permanent_injury_x6").setBrush("tattoo_01_head");
+			actor.getSprite("permanent_injury_x6").Saturation = 0.1;
+			this.Tactical.EventLog.log("An unspeakable force shrouds " + this.Const.UI.getColorizedEntityName(actor));
+		}
 	}
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )

@@ -12,7 +12,7 @@ this.xxreforged <- this.inherit("scripts/items/item", {
 		this.m.IsDroppedAsLoot = true;
 		this.m.IsAllowedInBag = false;
 		this.m.IsUsable = true;
-		this.m.Value = 2500;
+		this.m.Value = 1000;
 	}
 
 	function getTooltip()
@@ -71,7 +71,6 @@ this.xxreforged <- this.inherit("scripts/items/item", {
 		local mm = _item == null ? _actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand) : _item;
 		if (mm != null && !mm.isItemType(this.Const.Items.ItemType.Named) && mm.isItemType(this.Const.Items.ItemType.Weapon))
 		{
-
 			if (mm.m.ID == "weapon.firelance")
 			{
 				 _actor.getItems().unequip(mm);
@@ -107,6 +106,12 @@ this.xxreforged <- this.inherit("scripts/items/item", {
 				 _actor.getItems().unequip(mm);
 				this.World.Assets.getStash().remove(mm);
 				 _actor.getItems().equip(::new("scripts/items/weapons/named/uq_lightbringer_sword"));
+			}
+			else if (mm.m.ID == "weapon.lute")
+			{
+				 _actor.getItems().unequip(mm);
+				this.World.Assets.getStash().remove(mm);
+				 _actor.getItems().equip(::new("scripts/items/weapons/named/uq_lute"));
 			}
 			else if (mm.m.ID == "weapon.miasma_flail")
 			{

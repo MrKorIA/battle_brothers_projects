@@ -37,7 +37,7 @@ this.sb_sguard_effect <- this.inherit("scripts/skills/skill", {
 
 	function onUpdate( _properties )
 	{
-		_properties.DamageReceivedTotalMult *= 0.11;
+		_properties.DamageReceivedTotalMult *= 0.01;
 		_properties.TargetAttractionMult *= 0.5;
 	}
 

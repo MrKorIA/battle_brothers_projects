@@ -1,8 +1,5 @@
 this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
-	m = {
-		Cooldown = 1,
-		Skillcool = 1
-	},
+	m = {	},
 	function create()
 	{
 		this.m.ID = "actives.sb_backstab_skill";
@@ -30,11 +27,11 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
-		this.m.IsWeaponSkill = true;
 		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
+		this.m.HitChanceBonus = 10;
 		this.m.DirectDamageMult = 0.5;
-		this.m.ActionPointCost = 4;
+		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
@@ -46,20 +43,14 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 		ret.push({
 			id = 4,
 			type = "text",
-			icon = "ui/icons/special.png",
-			text = "[color=#135213]+25%[/color] бонусный урон брони за раунд (максимум 10 раундов)"
+			icon = "ui/icons/hitchance.png",
+			text = "Has +10% chance to hit"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Если у цели есть дебафф \'Перегруженность\', она оглушается."
-		});
-		ret.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Cooldown: 1 turn \nCooldown left: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] turn"
+			text = "+1 Bonus damage per round (Max at 51 rounds)"
 		});
 		return ret;
 	}
@@ -74,7 +65,6 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcool = 0;
 		local target = _targetTile.getEntity();
 		local effect = {
 		Delay = 0,
@@ -181,13 +171,17 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 			{
 				if (_tag.Attacker.isAlive() && !_tag.Attacker.isDying() && _tag.Target.isAlive() && !_tag.Target.isDying() && _tag.Target.isAttackable())
 				{
-					if (_tag.Target.getSkills().hasSkill("effects.overwhelmed") && !_tag.Target.getCurrentProperties().IsImmuneToStun && !_tag.Target.getSkills().hasSkill("effects.stunned"))
-					{
-						_tag.Target.getSkills().add(this.new("scripts/skills/effects/stunned_effect"));
-					}
 					_tag.Attacker.restoreSpriteColors();
+					if (!_tag.Target.getCurrentProperties().IsImmuneToDaze)
+					{
+						_tag.Target.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
+						if (!_tag.Target.isHiddenToPlayer())
+						{
+							this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_tag.Target) + " dazed");
+						}
+					}
 					_tag.Skill.spawnAttackEffect(_tag.TTile, this.Const.Tactical.AttackEffectSlash);
-					_tag.Skill.attackEntity(_tag.Attacker, _tag.Target, false)
+					_tag.Skill.attackEntity(_tag.Attacker, _tag.Target, false);
 				}
 			}.bindenv(this), this);
 		}
@@ -197,13 +191,12 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this && this.getContainer().getActor().isPlacedOnMap())
 		{
-			local r = this.Time.getRound() * 0.25;
-			if (this.Time.getRound() >= 10)
-			{
-				r = 2.5;
-			}
-			_properties.DamageArmorMult *= 1 + r;
+			local r = this.Math.min(51, this.Time.getRound() * 1);
+			_properties.DamageRegularMin = 49 + r;
+			_properties.DamageRegularMax = 49 + r;
+			_properties.DamageArmorMult = 1.0;
 			_properties.HitChance[this.Const.BodyPart.Head] += 100.0;
+			_properties.MeleeSkill += 10;
 		}
 	}
 
@@ -269,10 +262,6 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-		else if (this.m.Skillcool < this.m.Cooldown)
-		{
-			return false;
-		}
 		else if (this.getContainer().getActor().getCurrentProperties().IsRooted)
 		{
 			return false;
@@ -289,7 +278,10 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return true;
 		}
-
+		else if (this.getContainer().hasSkill("actives.estoc_stab"))
+		{
+			return true;
+		}
 		return false;
 	}
 
@@ -298,23 +290,13 @@ this.sb_backstab_skill <- this.inherit("scripts/skills/skill", {
 		if (this.getContainer().getActor().isPlacedOnMap())
 		{
 			local actorsk = this.getContainer().getActor().getSkills();
-			if (!actorsk.hasSkill("actives.stab") && !actorsk.hasSkill("actives.puncture") && !actorsk.hasSkill("actives.deathblow"))
+			if (!actorsk.hasSkill("actives.stab") && !actorsk.hasSkill("actives.puncture") && !actorsk.hasSkill("actives.deathblow") && !actorsk.hasSkill("actives.estoc_stab"))
 			{
 				return true;
 			}
 			return false;
 		}
 		return false;
-	}
-
-	function onTurnStart()
-	{
-		this.m.Skillcool = this.m.Skillcool + 1;
-	}
-
-	function onCombatFinished()
-	{
-		this.m.Skillcool = this.m.Cooldown;
 	}
 
 });

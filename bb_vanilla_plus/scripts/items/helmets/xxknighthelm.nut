@@ -7,13 +7,12 @@ this.xxknighthelm <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.Name = "Рыцарский шлем";
 		this.m.Description = "Средства защиты головы.";
 		this.m.IsDroppedAsLoot = true;
-		this.m.IsIndestructible = false;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;
 		this.m.HideCorpseHead = true;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
-		this.m.Variant = this.Math.rand(100, 101);
+		this.m.Variant = this.Math.rand(100, 103);
 		this.updateVariant();
 		this.m.ImpactSound = this.Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.Const.Sound.ArmorHalfplateImpact;

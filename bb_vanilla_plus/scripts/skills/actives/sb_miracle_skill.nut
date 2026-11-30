@@ -23,8 +23,8 @@ this.sb_miracle_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
 		this.m.IsVisibleTileNeeded = false;
-		this.m.ActionPointCost = 9;
-		this.m.FatigueCost = 35;
+		this.m.ActionPointCost = 8;
+		this.m.FatigueCost = 25;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}
@@ -35,27 +35,26 @@ this.sb_miracle_skill <- this.inherit("scripts/skills/skill", {
 		ret.push({
 			id = 4,
 			type = "text",
-			icon = "ui/icons/vision.png",
-			text = "Этот навык действует на союзников в радиусе 2 клеток."
+			icon = "ui/icons/special.png",
+			text = "When your reputation is Dreaded(0-9) or Saintly(90-100): Both the actual AoE and effects of this skill are doubled. (Current reputation score: " + this.World.Assets.getMoralReputation() + ")"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Восстановить [color=" + this.Const.UI.Color.PositiveValue + "]20[/color] здоровья и уменьшить усталость"
-		});
-		ret.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Можно использовать 1 раз за бой"
+			text = "Can be used [color=#8f1e1e]" + this.m.Skillcharge + "[/color] more times in this battle."
 		});
 		return ret;
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
+		local bb = 1;
+		if (this.World.Assets.getMoralReputation() <= 9.0 || this.World.Assets.getMoralReputation() >= 90.0)
+		{
+			bb = 2;
+		}
 		local myTile = _user.getTile();
 		local actors = this.Tactical.Entities.getInstancesOfFaction(_user.getFaction());
 		local effect = {
@@ -124,21 +123,21 @@ this.sb_miracle_skill <- this.inherit("scripts/skills/skill", {
 				continue;
 			}
 
-			if (myTile.getDistanceTo(a.getTile()) > 2)
+			if (myTile.getDistanceTo(a.getTile()) > 2 * bb)
 			{
 				continue;
 			}
 
 			if (a.getFaction() == _user.getFaction())
 			{
-				a.setHitpoints(this.Math.min(a.getHitpointsMax(), a.getHitpoints() + 20));
-				a.setFatigue(this.Math.max(0, a.getFatigue() - 20));
+				a.setHitpoints(this.Math.min(a.getHitpointsMax(), a.getHitpoints() + 30 * bb));
+				a.setFatigue(this.Math.max(0, a.getFatigue() - 30 * bb));
 				a.setDirty(true);
 				a.onUpdateInjuryLayer();
 				this.spawnIcon("status_effect_73", a.getTile());
 			}
 		}
-		this.Tactical.spawnSpriteEffect("effect_pentagram_01", this.createColor("#ffffff"), myTile, 0, 20, 0.5, 2.5, 1, 100, 500);
+		this.Tactical.spawnSpriteEffect("effect_pentagram_01", this.createColor("#ffffff"), myTile, 0, 50, 0.5, 2.5, 1, 100, 500);
 		this.Tactical.spawnParticleEffect(false, effect.Brushes, myTile, effect.Delay, effect.Quantity, effect.LifeTimeQuantity, effect.SpawnRate, effect.Stages, this.createVec(0, 40));
 		return true;
 	}

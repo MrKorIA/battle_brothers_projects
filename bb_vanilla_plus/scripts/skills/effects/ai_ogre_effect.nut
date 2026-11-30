@@ -5,7 +5,7 @@ this.ai_ogre_effect <- this.inherit("scripts/skills/skill", {
 	},
 	function create()
 	{
-		this.m.ID = "effects.spider_poison";
+		this.m.ID = "effects.ai_ogre_effect";
 		this.m.Name = "Болезнь огров (" + this.m.Damage + " Stack)";
 		this.m.KilledString = "Умер от болезни огров";
 		this.m.Icon = "skills/status_effect_54.png";
@@ -19,7 +19,7 @@ this.ai_ogre_effect <- this.inherit("scripts/skills/skill", {
 
 	function getDescription()
 	{
-		return "This character loses [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] очков здоровья в конце каждого хода. Этот эффект исчезнет в конце хода, если в радиусе 3 клеток поблизости не будет ни одного огра.";
+		return "At 5 or more stacks, deals 7 damage per stack at turn end. Removed if The Ogre is not within 4 tiles.";
 	}
 
 	function applyDamage()
@@ -27,32 +27,37 @@ this.ai_ogre_effect <- this.inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 		local mytile = actor.getTile();
 		local actors = this.Tactical.Entities.getAllInstances();
-		local yes = 0;
-		foreach( i in actors )
+		local hasNearbyOgre = false;
+		foreach (i in actors)
 		{
-			foreach( a in i )
+			foreach (a in i)
 			{
 				if (a.getID() == actor.getID())
 				{
 					continue;
 				}
-				if (!a.isAlliedWith(actor) && a.getFlags().has("xxmob_ogre") && mytile.getDistanceTo(a.getTile()) > 3)
+				if (!a.isAlliedWith(actor) && a.getFlags().has("xxmob_ogre") && mytile.getDistanceTo(a.getTile()) <= 4)
 				{
-					yes = 1;
+					hasNearbyOgre = true;
 					break;
 				}
 			}
+			if (hasNearbyOgre)
+			{
+				break;
+			}
 		}
-		if (yes == 1)
+		if (!hasNearbyOgre)
 		{
 			this.removeSelf();
+			return;
 		}
-		else if (this.m.LastRoundApplied != this.Time.getRound())
+		else if (this.m.LastRoundApplied != this.Time.getRound() && this.m.Damage >= 5)
 		{
 			this.m.LastRoundApplied = this.Time.getRound();
 			this.spawnIcon("status_effect_54", actor.getTile());
 			local hitInfo = clone this.Const.Tactical.HitInfo;
-			hitInfo.DamageRegular = this.m.Damage;
+			hitInfo.DamageRegular = this.m.Damage * 7;
 			hitInfo.DamageDirect = 1.0;
 			hitInfo.BodyPart = this.Const.BodyPart.Body;
 			hitInfo.BodyDamageMult = 1.0;

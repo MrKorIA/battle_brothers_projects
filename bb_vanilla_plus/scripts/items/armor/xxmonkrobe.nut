@@ -13,8 +13,8 @@ this.xxmonkrobe <- this.inherit("scripts/items/armor/armor", {
 		this.m.ImpactSound = this.Const.Sound.ArmorLeatherImpact;
 		this.m.InventorySound = this.Const.Sound.ClothEquip;
 		this.m.Value = 50;
-		this.m.Condition = 20;
-		this.m.ConditionMax = 20;
+		this.m.Condition = 31;
+		this.m.ConditionMax = 31;
 		this.m.StaminaModifier = 0;
 	}
 
@@ -24,7 +24,7 @@ this.xxmonkrobe <- this.inherit("scripts/items/armor/armor", {
 		this.m.Sprite = "xxcloth_" + variant;
 		this.m.SpriteDamaged = "xxcloth_" + variant + "_damaged";
 		this.m.SpriteCorpse = "";
-		this.m.IconLarge = "";
+		this.m.IconLarge = "armor/inventory_xxcloth_" + variant + "_L.png";
 		this.m.Icon = "armor/inventory_xxcloth_" + variant + ".png";
 	}
 

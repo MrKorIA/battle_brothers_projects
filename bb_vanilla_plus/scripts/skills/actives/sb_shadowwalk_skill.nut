@@ -1,7 +1,7 @@
 this.sb_shadowwalk_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 7,
-		Skillcool = 7
+		Cooldown = 6,
+		Skillcool = 6
 	},
 	function create()
 	{
@@ -32,7 +32,7 @@ this.sb_shadowwalk_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = false;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.ActionPointCost = 4;
-		this.m.FatigueCost = 15;
+		this.m.FatigueCost = 10;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 6;
 		this.m.MaxLevelDifference = 1;
@@ -77,7 +77,7 @@ this.sb_shadowwalk_skill <- this.inherit("scripts/skills/skill", {
 
 	function onAfterUpdate( _properties )
 	{
-		this.m.MaxRange = 6 + (this.getContainer().getActor().getSkills().hasSkill("perk.reach_advantage") ? 1 : 0);
+		this.m.MaxRange = 6 + (this.getContainer().getActor().getSkills().hasSkill("perk.reach_advantage") ? 2 : 0);
 	}
 
 	function onUse( _user, _targetTile )
@@ -196,22 +196,18 @@ this.sb_shadowwalk_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-		else
-		if (this.m.Skillcool < this.m.Cooldown)
+		else if (this.m.Skillcool < this.m.Cooldown)
 		{
 			return false;
 		}
-		else
-		if (this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
+		else if (this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
 		{
 			return false;
 		}
-		else
-		if (this.getContainer().getActor().getCurrentProperties().IsRooted)
+		else if (this.getContainer().getActor().getCurrentProperties().IsRooted)
 		{
 			return false;
 		}
-
 		return true;
 	}
 

@@ -35,7 +35,7 @@ this.xxarena_building <- this.inherit("scripts/entity/world/settlements/building
 				Volume = 0.75,
 				Pitch = 1.0
 			},
-		{
+			{
 				File = "ambience/buildings/tavern_laugh_03.wav",
 				Volume = 0.75,
 				Pitch = 1.0
@@ -66,63 +66,7 @@ this.xxarena_building <- this.inherit("scripts/entity/world/settlements/building
 				Pitch = 1.0
 			}
 		];
-		this.m.SoundsAtNight = [
-			{
-				File = "ambience/buildings/tavern_laugh_00.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_01.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_02.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_03.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_04.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_05.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_06.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_08.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_laugh_09.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_drunk_00.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/tavern_drunk_01.wav",
-				Volume = 0.5,
-				Pitch = 1.0
-			}
-		];
+		this.m.SoundsAtNight = this.m.Sounds;
 	}
 
 	function onClicked( _townScreen )

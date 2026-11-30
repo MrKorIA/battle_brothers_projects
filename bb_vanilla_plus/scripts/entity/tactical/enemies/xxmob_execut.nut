@@ -38,7 +38,7 @@ this.xxmob_execut <- this.inherit("scripts/entity/tactical/human", {
 		this.getSprite("helmet_damage").Color = this.createColor("#e0e0e0");
 		this.getSprite("helmet_damage").Saturation = 0;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_nimble"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_crippling_strikes"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_coup_de_grace"));

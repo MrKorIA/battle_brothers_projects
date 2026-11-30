@@ -206,11 +206,10 @@ this.xxmob_archlich <- this.inherit("scripts/entity/tactical/human", {
 		}
 
 		// summon undead
-		local mapSize = this.Tactical.getMapSize();
-		local tiles = [];
-		this.Tactical.queryTilesInRange(this.getTile(), 1, 3, false, [], this.onQueryTargetTile, tiles);
-		for( local i = 0; i < 1; i = ++i )
+		for( local i = 0; i < 2; i = ++i )
 		{
+			local tiles = [];
+			this.Tactical.queryTilesInRange(this.getTile(), 1, 3, false, [], this.onQueryTargetTile, tiles);
 			if (tiles.len() > 0)
 			{
 				local tile = tiles.remove(this.Math.rand(0, tiles.len() - 1));
@@ -220,109 +219,64 @@ this.xxmob_archlich <- this.inherit("scripts/entity/tactical/human", {
 					"sounds/enemies/gruesome_feast_03.wav"
 				];
 				local spawn;
-				if (this.Time.getRound() % 3 == 0)
+				if (i == 1)
 				{
-					if (this.Time.getRound() % 2 == 0)
-					{
-						spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/skeleton_light", tile.Coords);
-					}
-					else
-					{
-						spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/zombie_nomad", tile.Coords);
-					}
-
-					spawn.m.Items.unequip(this.m.Items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
-					local weapons = [
-						"weapons/scimitar",
-						"weapons/shamshir",
-						"weapons/oriental/two_handed_saif",
-						"weapons/oriental/two_handed_scimitar"
-					];
-					spawn.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]));
-
-					weapons = [
-						"armor/oriental/assassin_robe",
-						"armor/oriental/plated_nomad_mail",
-						"armor/oriental/stitched_nomad_armor",
-						"armor/oriental/leather_nomad_robe",
-						"armor/oriental/nomad_robe",
-						"armor/oriental/thick_nomad_robe"
-					];
-					spawn.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]));
-
-					weapons = [
-						"helmets/oriental/assassin_head_wrap",
-						"helmets/oriental/nomad_leather_cap",
-						"helmets/oriental/nomad_light_helmet",
-						"helmets/oriental/nomad_reinforced_helmet",
-						"helmets/oriental/leather_head_wrap",
-						"helmets/oriental/nomad_head_wrap",
-						"helmets/oriental/nomad_head_wrap"
-					];
-					spawn.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]))
-					spawn.riseFromGround();
+					spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_skull", tile.Coords);
 				}
 				else
 				{
-					if (this.Time.getRound() % 2 == 0)
-					{
-						spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_skull", tile.Coords);
-					}
-					else
-					{
-						spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxsum_skeleton", tile.Coords);
-						spawn.getSkills().add(this.new("scripts/skills/effects/adrenaline_effect"));
-						spawn.riseFromGround();
+					spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/skeleton_heavy", tile.Coords);
+					spawn.m.Items.unequip(this.m.Items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
+					local wps = [
+						"pike",
+						"longaxe",
+						"scimitar",
+						"shamshir",
+						"oriental/two_handed_saif",
+						"oriental/two_handed_scimitar"
+					];
+					wps = this.new("scripts/items/weapons/" + wps[this.Math.rand(0, wps.len() - 1)]);
+					wps.m.IsDroppedAsLoot = false;
+					spawn.m.Items.equip(wps);
+					wps = [
+						"oriental/assassin_robe",
+						"oriental/plated_nomad_mail",
+						"oriental/stitched_nomad_armor",
+						"oriental/leather_nomad_robe",
+						"oriental/nomad_robe",
+						"oriental/thick_nomad_robe"
+					];
+					wps = this.new("scripts/items/armor/" + wps[this.Math.rand(0, wps.len() - 1)]);
+					wps.m.IsDroppedAsLoot = false;
+					spawn.m.Items.equip(wps);
+					wps = [
+						"oriental/assassin_head_wrap",
+						"oriental/nomad_leather_cap",
+						"oriental/nomad_light_helmet",
+						"oriental/nomad_reinforced_helmet",
+						"oriental/leather_head_wrap",
+						"oriental/nomad_head_wrap",
+						"oriental/nomad_head_wrap"
+					];
+					wps = this.new("scripts/items/helmets/" + wps[this.Math.rand(0, wps.len() - 1)]);
+					wps.m.IsDroppedAsLoot = false;
+					spawn.m.Items.equip(wps);
+					spawn.getSkills().add(this.new("scripts/skills/effects/adrenaline_effect"));
+					spawn.m.Name = this.Const.Strings.FT.M82;
+					for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
+					{		
+						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 					}
 				}
 				spawn.setFaction(this.getFaction());
-				spawn.m.XP = spawn.m.XP * 0;
+				spawn.m.XP = 0;
 				local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
 				local selfkill = this.new("scripts/skills/effects/ai_selfkill_effect");
 				spawn.m.Skills.add(selfkill);
 				selfkill.setTurns(5);
-				for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-				{		
-					this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
-				}
 				this.Sound.play(sounds[this.Math.rand(0, sounds.len() - 1)], 1.5, tile.Pos);
 			}
 			else
-			{
-				break;
-			}
-		}
-
-		// revive undead
-		local corpses = clone this.Tactical.Entities.getCorpses();
-		local nn = 0;
-		foreach( c in corpses )
-		{
-			if (!c.IsEmpty)
-			{
-				continue;
-			}
-			if (!c.IsCorpseSpawned || !c.Properties.get("Corpse").IsResurrectable)
-			{
-				continue;
-			}
-			if (c.IsVisibleForPlayer)
-			{
-				for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-				{
-					this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, c, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
-				}
-			}
-			if (c.IsVisibleForPlayer)
-			{
-				for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-				{
-					this.Tactical.spawnParticleEffect(true, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, c, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
-				}
-			}
-			local e = this.spawnUndead(this.actor, c);
-			nn = ++nn;
-			if (nn >= 1)
 			{
 				break;
 			}
@@ -348,46 +302,6 @@ this.xxmob_archlich <- this.inherit("scripts/entity/tactical/human", {
 			return;
 		}
 		_tag.push(_tile);
-	}
-
-	function spawnUndead( _actor, _tile )
-	{
-		local p = _tile.Properties.get("Corpse");
-		p.Faction = _actor.getFaction();
-		local e = this.Tactical.Entities.onResurrect(p, true);
-		if (e != null)
-		{
-			e.getSprite("socket").setBrush(_actor.getSprite("socket").getBrush().Name);
-		}
-		if (e.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand) == null)
-		{
-			local item;
-			if (e.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand) == null && this.Math.rand(1, 100) <= 70)
-			{
-				local w = [
-					"pike",
-					"longaxe",
-					"longsword"
-				];
-				item = this.new("scripts/items/weapons/" + w[this.Math.rand(0, w.len() - 1)]);
-			}
-			else
-			{
-				local w = [
-					"boar_spear",
-					"hand_axe",
-					"morning_star",
-					"arming_sword"
-				];
-				item = this.new("scripts/items/weapons/" + w[this.Math.rand(0, w.len() - 1)]);
-			}
-			item.m.IsDroppedAsLoot = false;
-			e.getItems().equip(item);
-		}
-		local selfkill = this.new("scripts/skills/effects/ai_selfkill_effect");
-		e.m.Skills.add(selfkill);
-		selfkill.setTurns(5);
-		return e;
 	}
 
 });

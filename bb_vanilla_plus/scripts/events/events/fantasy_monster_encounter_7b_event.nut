@@ -24,7 +24,6 @@ this.fantasy_monster_encounter_7b_event <- this.inherit("scripts/events/event", 
 						_event.m.SwornBroA = null;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )

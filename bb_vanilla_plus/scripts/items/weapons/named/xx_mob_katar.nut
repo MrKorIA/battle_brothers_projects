@@ -14,10 +14,9 @@ this.xx_mob_katar <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowArmamentIcon = true;
 		this.m.ArmamentIcon = "icon_xx_weapon_01";
-		this.m.Value = 5000;
-		this.m.Condition = 100;
-		this.m.ConditionMax = 100;
-		this.m.StaminaModifier = 0;
+		this.m.IsAoE = true;
+		this.m.Condition = 99.0;
+		this.m.ConditionMax = 99.0;
 		this.m.RegularDamage = 70;
 		this.m.RegularDamageMax = 80;
 		this.m.ArmorDamageMult = 1.0;
@@ -27,7 +26,7 @@ this.xx_mob_katar <- this.inherit("scripts/items/weapons/named/named_weapon", {
 
 	function onEquip()
 	{
-		this.weapon.onEquip();
+		this.named_weapon.onEquip();
 		local ww;
 		ww = this.new("scripts/skills/actives/xxitem_kataraa_skill");
 		ww.m.DirectDamageMult = 0.3;

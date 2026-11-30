@@ -1,4 +1,4 @@
-this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/buildings/marketplace_building", {
+this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/buildings/building", {
 	m = {
 		Stash = null
 	},
@@ -14,8 +14,8 @@ this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/bu
 		this.m.Name = "Рынок воров";
 		this.m.Description = "Здесь вы можете покупать и продавать предметы или ремонтировать оборудование.";
 		this.m.UIImage = "ui/settlements/building_06";
-		this.m.UIImageNight = "ui/settlements/building_06_night";
-		this.m.Tooltip = "world-town-screen.main-dialog-module.ThievesMarket";
+		this.m.UIImageNight = "ui/settlements/building_06";
+		this.m.Tooltip = "world-town-screen.main-dialog-module.GrandBazaar";
 		this.m.TooltipIcon = "ui/icons/special.png";
 		this.m.IsRepairOffered = true;
 		this.m.Stash = this.new("scripts/items/stash_container");
@@ -35,7 +35,7 @@ this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/bu
 			{
 				File = "ambience/buildings/market_people_02.wav",
 				Volume = 0.8,
-			Pitch = 1.0
+				Pitch = 1.0
 			},
 			{
 				File = "ambience/buildings/market_people_03.wav",
@@ -153,7 +153,8 @@ this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/bu
 				Pitch = 1.0
 			}
 		];
-		this.m.SoundsAtNight = [];
+		this.m.SoundsAtNight = this.m.Sounds;
+		this.m.IsClosedAtNight = false;
 	}
 
 
@@ -179,203 +180,134 @@ this.xxmarketplace_building <- this.inherit("scripts/entity/world/settlements/bu
 	{
 		local list = [
 			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxarcanespear"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxdragonsw"
-			},
-			{
-				R = 24,
-				P = 1.0,
-				S = "weapons/xxheavylance"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxkatar"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxkusarigama"
-			},
-			{
-				R = 24,
-				P = 1.0,
-				S = "weapons/xxlefts"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxmagicstaff"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxmeteor"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxmstaff"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxnodachi"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxrifle"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxringblade"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxruneblade"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "misc/xxsc_helmet"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "misc/xxsc_armor"
-			},
-			{
-				R = 10,
-				P = 1.0,
-				S = "special/bodily_reward_item"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "shields/xxhorse_shield"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "shields/xxheavyhorse_shield"
-			}
-		];
-		list.extend(list);
-		list.extend([
-			{
-				R = 20,
-				P = 1.0,
-				S = "accessory/falcon_item"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "ammo/quiver_of_arrows"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "ammo/quiver_of_bolts"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "ammo/powder_bag"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "accessory/bandage_item"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "accessory/antidote_item"
-			},
-			{
-				R = 20,
-				P = 1.0,
-				S = "tools/throwing_net"
-			},
-			{
-				R = 0,
-				P = 1.0,
-				S = "supplies/ground_grains_item"
-			},
-			{
-				R = 10,
-				P = 1.0,
-				S = "supplies/medicine_item"
-			},
-			{
-				R = 10,
-				P = 1.0,
-				S = "supplies/ammo_item"
-			},
-			{
-				R = 10,
-				P = 1.0,
-				S = "supplies/armor_parts_item"
-			}
-		]);
-		list.extend([
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxtorch"
-			},
-			{
-				R = 25,
-				P = 1.0,
-				S = "weapons/xxbamboospear"
-			},
-			{
-				R = 25,
-				P = 1.0,
 				S = "weapons/xxcestus"
 			},
 			{
-				R = 25,
-				P = 1.0,
 				S = "weapons/xxcestusb"
 			},
 			{
-				R = 25,
-				P = 1.0,
 				S = "weapons/xxshuriken"
 			},
 			{
-				R = 25,
-				P = 1.0,
+				S = "weapons/xxtorch"
+			},
+			{
+				S = "weapons/xxarcanespear"
+			},
+			{
+				S = "weapons/xxbamboospear"
+			},
+			{
+				S = "weapons/xxdragonsw"
+			},
+			{
+				S = "weapons/xxheavylance"
+			},
+			{
+				S = "weapons/xxkatar"
+			},
+			{
+				S = "weapons/xxkusarigama"
+			},
+			{
+				S = "weapons/xxlefts"
+			},
+			{
+				S = "weapons/xxmagicstaff"
+			},
+			{
+				S = "weapons/xxmeteor"
+			},
+			{
+				S = "weapons/xxmstaff"
+			},
+			{
+				S = "weapons/xxnodachi"
+			},
+			{
+				S = "weapons/xxrifle"
+			},
+			{
+				S = "weapons/xxringblade"
+			},
+			{
+				S = "weapons/xxruneblade"
+			},
+			{
+				S = "shields/xxhorse_shield"
+			},
+			{
+				S = "shields/xxheavyhorse_shield"
+			},
+			{
+				S = "shields/xxmantlet_shield"
+			},
+			{
+				S = "special/bodily_reward_item"
+			}
+		];
+		list.extend([
+			{
 				S = "accessory/xxdefring"
 			},
 			{
-				R = 25,
-				P = 1.0,
-				S = "accessory/xxatkring"
-			},
-			{
-				R = 25,
-				P = 1.0,
 				S = "accessory/xxbloodring"
 			},
 			{
-				R = 25,
-				P = 1.0,
-				S = "misc/xxsbook"
+				S = "accessory/falcon_item"
+			},
+			{
+				S = "ammo/quiver_of_arrows"
+			},
+			{
+				S = "ammo/quiver_of_bolts"
+			},
+			{
+				S = "ammo/powder_bag"
+			},
+			{
+				S = "accessory/bandage_item"
+			},
+			{
+				S = "accessory/antidote_item"
+			},
+			{
+				S = "tools/throwing_net"
+			},
+			{
+				S = "supplies/ground_grains_item"
+			},
+			{
+				S = "supplies/medicine_item"
+			},
+			{
+				S = "supplies/ammo_item"
+			},
+			{
+				S = "supplies/armor_parts_item"
 			}
 		]);
 		this.m.Settlement.onUpdateShopList(this.m.ID, list);
-		this.fillStash(list, this.m.Stash, 0.92, false);
+		this.XfillStash(list, this.m.Stash);
+	}
+
+	function fillStash( _list, _stash, _priceMult, _allowDamagedEquipment )
+	{
+		return;
+	}
+
+	function XfillStash( _list, _stash)
+	{
+		_stash.clear();
+		foreach( i in _list )
+		{
+			for (local num = 0; num < 5; ++num)
+			{
+				local item = this.new("scripts/items/" + i.S);
+				_stash.add(item);
+			}
+		}
+		_stash.sort();
 	}
 
 	function onSerialize( _out )

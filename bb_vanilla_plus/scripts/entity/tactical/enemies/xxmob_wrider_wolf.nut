@@ -1,8 +1,6 @@
 this.xxmob_wrider_wolf <- this.inherit("scripts/entity/tactical/goblin", {
 	m = {
-		Variant = 1,
-		LastBodyPartHit = false,
-		Info = null
+		BackupFaction = 0
 	},
 	function create()
 	{
@@ -143,164 +141,90 @@ this.xxmob_wrider_wolf <- this.inherit("scripts/entity/tactical/goblin", {
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		this.m.Info = {
-			Tile = this.getTile(),
-			Faction = this.getFaction(),
-			Body = this.getSprite("body").getBrush().Name,
-			Head = this.getSprite("head").getBrush().Name,
-			Color = this.getSprite("body").Color,
-			Saturation = this.getSprite("body").Saturation
-		};
-
-		if (this.Math.rand(1, 100) <= 55)
+		this.m.BackupFaction = this.getFaction();
+		local flip = this.Math.rand(1, 100) < 50;
+		if (_tile != null)
 		{
-			this.m.LastBodyPartHit = true;
-			this.spawnDeadWolf(_killer, _skill, _tile, _fatalityType);
-		}
-		else
-		{
-			this.goblin.onDeath(_killer, _skill, _tile, _fatalityType);
-		}
+			this.m.IsCorpseFlipped = flip;
+			local decal;
+			local skin = this.getSprite("body");
+			decal = _tile.spawnDetail("bust_goblin_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+			decal.Color = skin.Color;
+			decal.Saturation = skin.Saturation;
+			decal.setBrightness(0.9);
+			decal.Scale = 0.95;
+			_tile.spawnDetail(this.getItems().getAppearance().CorpseArmor, this.Const.Tactical.DetailFlag.Corpse, flip);
+			if (_fatalityType != this.Const.FatalityType.Decapitated)
+			{
+				if (!this.getItems().getAppearance().HideCorpseHead)
+				{
+					decal = _tile.spawnDetail(this.getSprite("head").getBrush().Name + "_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+					decal.Color = skin.Color;
+					decal.Saturation = skin.Saturation;
+					decal.setBrightness(0.9);
+					decal.Scale = 0.95;
+				}
 
+				if (this.getItems().getAppearance().HelmetCorpse != "")
+				{
+					decal = _tile.spawnDetail(this.getItems().getAppearance().HelmetCorpse, this.Const.Tactical.DetailFlag.Corpse, flip);
+					decal.setBrightness(0.9);
+					decal.Scale = 0.95;
+				}
+			}
+			else if (_fatalityType == this.Const.FatalityType.Decapitated)
+			{
+				local layers = [
+					this.getSprite("head").getBrush().Name + "_dead",
+					this.getItems().getAppearance().HelmetCorpse
+				];
+				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(-50, 30), 180.0, this.getSprite("head").getBrush().Name + "_dead_bloodpool");
+				decap[0].Color = skin.Color;
+				decap[0].Saturation = skin.Saturation;
+				decap[0].setBrightness(0.9);
+				decap[0].Scale = 0.95;
+
+				if (decap.len() >= 2)
+				{
+					decap[1].setBrightness(0.9);
+				}
+			}
+			if (_fatalityType == this.Const.FatalityType.Disemboweled)
+			{
+				local decal = _tile.spawnDetail("bust_goblin_body_dead_guts", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Scale = 0.95;
+			}
+			this.spawnTerrainDropdownEffect(_tile);
+			local corpse = clone this.Const.Corpse;
+			corpse.CorpseName = this.getName();
+			corpse.Tile = _tile;
+			corpse.IsResurrectable = false;
+			corpse.IsConsumable = true;
+			corpse.Items = this.getItems();
+			corpse.IsHeadAttached = _fatalityType != this.Const.FatalityType.Decapitated;
+			_tile.Properties.set("Corpse", corpse);
+			this.Tactical.Entities.addCorpse(_tile);
+		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
 			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
+		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 
 	function onAfterDeath( _tile )
 	{
-		if (this.Tactical.Entities.getHostilesNum() == 0)
+		if (_tile != null && _tile.IsEmpty)
 		{
-			return;
-		}
-
-		if (!this.m.Info.Tile.IsEmpty)
-		{
-			local changed = false;
-
-			for( local i = 0; i != 6; i = ++i )
-			{
-				if (!this.m.Info.Tile.hasNextTile(i))
-				{
-				}
-				else
-				{
-					local tile = this.m.Info.Tile.getNextTile(i);
-
-					if (tile.IsEmpty && this.Math.abs(tile.Level - this.m.Info.Tile.Level) <= 1)
-					{
-						this.m.Info.Tile = tile;
-						changed = true;
-						break;
-					}
-				}
-			}
-
-			if (!changed)
-			{
-				return;
-			}
-		}
-
-		if (this.m.LastBodyPartHit)
-		{
-			this.spawnGoblin(this.m.Info);
-		}
-		else
-		{
-			this.spawnWolf(this.m.Info);
-		}
-	}
-
-	function spawnDeadWolf( _killer, _skill, _tile, _fatalityType )
-	{
-		if (_tile == null)
-		{
-			return;
-		}
-
-		local flip = this.Math.rand(0, 100) < 50;
-		local decal;
-		this.m.IsCorpseFlipped = flip;
-		decal = _tile.spawnDetail("bust_direwolf_01_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
-		decal.setBrightness(0.9);
-		decal.Scale = 0.95;
-		decal = _tile.spawnDetail("bust_wolf_02_armor_01_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
-		decal.setBrightness(0.9);
-		decal.Scale = 0.95;
-
-		if (_fatalityType != this.Const.FatalityType.Decapitated)
-		{
-			decal = _tile.spawnDetail(this.getSprite("wolf_head").getBrush().Name + "_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
-			decal.setBrightness(0.9);
-			decal.Scale = 0.95;
-		}
-		else if (_fatalityType == this.Const.FatalityType.Decapitated)
-		{
-			local layers = [
-				this.getSprite("wolf_head").getBrush().Name + "_dead"
-			];
-			local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(-20, 15), 0.0, "bust_wolf_head_bloodpool");
-			decap[0].setBrightness(0.9);
-			decap[0].Scale = 0.95;
-		}
-		else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Arrow)
-		{
-			decal = _tile.spawnDetail(this.getSprite("wolf").getBrush().Name + "_dead_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
-			decal.Scale = 0.95;
-		}
-		else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Javelin)
-		{
-			decal = _tile.spawnDetail(this.getSprite("wolf").getBrush().Name + "_dead_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
-			decal.Scale = 0.95;
-		}
-
-		this.spawnTerrainDropdownEffect(_tile);
-		local corpse = clone this.Const.Corpse;
-		corpse.CorpseName = "A Frenzied Dire Wolf";
-		corpse.IsHeadAttached = _fatalityType != this.Const.FatalityType.Decapitated;
-		corpse.IsResurrectable = false;
-		_tile.Properties.set("Corpse", corpse);
-		this.Tactical.Entities.addCorpse(_tile);
-	}
-
-	function spawnWolf( _info )
-	{
-		this.Sound.play(this.m.Sound[this.Const.Sound.ActorEvent.Death][this.Math.rand(0, this.m.Sound[this.Const.Sound.ActorEvent.Death].len() - 1)], this.Const.Sound.Volume.Actor * this.m.SoundVolume[this.Const.Sound.ActorEvent.Death], _info.Tile.Pos, 1.0);
-		local entity = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/direwolf_high", _info.Tile.Coords.X, _info.Tile.Coords.Y);
-		if (entity != null)
-		{
-			entity.setFaction(_info.Faction);
-			entity.setMoraleState(this.Const.MoraleState.Steady);
-		}
-	}
-
-	function spawnGoblin( _info )
-	{
-		this.Sound.play(this.m.Sound[this.Const.Sound.ActorEvent.Other1][this.Math.rand(0, this.m.Sound[this.Const.Sound.ActorEvent.Other1].len() - 1)], this.Const.Sound.Volume.Actor * this.m.SoundVolume[this.Const.Sound.ActorEvent.Other1], _info.Tile.Pos, 1.0);
-		local entity = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_wrider_goblin", _info.Tile.Coords.X, _info.Tile.Coords.Y);
-		if (entity != null)
-		{
-			local newBody = entity.getSprite("body");
-			newBody.setBrush(_info.Body);
-			newBody.Color = _info.Color;
-			newBody.Saturation = _info.Saturation;
-			local newHead = entity.getSprite("head");
-			newHead.setBrush(_info.Head);
-			newHead.Color = _info.Color;
-			newHead.Saturation = _info.Saturation;
-			entity.setFaction(_info.Faction);
-			entity.getItems().clear();
-			this.m.Items.transferTo(entity.getItems());
-			entity.setMoraleState(this.Const.MoraleState.Steady);
-			entity.setHitpoints(entity.getHitpointsMax() * 1);
-			entity.onUpdateInjuryLayer();
+			local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/direwolf_high", _tile.Coords);
+			rock.setFaction(this.m.BackupFaction);
 		}
 	}
 

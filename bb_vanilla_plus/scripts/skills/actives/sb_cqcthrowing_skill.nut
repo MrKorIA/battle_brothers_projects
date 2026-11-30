@@ -34,7 +34,7 @@ this.sb_cqcthrowing_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.1;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 3;
 		this.m.MaxRange = 3;
 		this.m.ProjectileType = this.Const.ProjectileType.Axe;
@@ -52,19 +52,13 @@ this.sb_cqcthrowing_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "+5 к защите в ближнем и дальнем бою при выполнении требований"
-		});
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
 			text = "Мастерство броска: +20% к шансу попадания"
 		});
 		local ammo = this.getAmmo();
 		if (ammo > 0)
 		{
 			ret.push({
-				id = 6,
+				id = 5,
 				type = "text",
 				icon = "ui/icons/ammo.png",
 				text = "Осталось [color=#135213]" + ammo + "[/color] метательное оружие"
@@ -73,7 +67,7 @@ this.sb_cqcthrowing_skill <- this.inherit("scripts/skills/skill", {
 		else
 		{
 			ret.push({
-				id = 6,
+				id = 5,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
 				text = "[color=#8f1e1e]Метательного оружия не осталось[/color]"
@@ -89,39 +83,29 @@ this.sb_cqcthrowing_skill <- this.inherit("scripts/skills/skill", {
 		local item = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
 		if (item != null)
 		{
-			local rr = 0; 
 			if (ak.hasSkill("actives.throw_balls"))
 			{
 				this.m.ProjectileType = this.Const.ProjectileType.Bola;
 				this.m.ProjectileTimeScale = 1.5;
 				this.m.IsProjectileRotated = false;
-				rr = 1;
 			}
 			else if (ak.hasSkill("actives.sling_stone"))
 			{
 				this.m.ProjectileType = this.Const.ProjectileType.Stone;
 				this.m.ProjectileTimeScale = 1.2;
 				this.m.IsProjectileRotated = true;
-				rr = 1;
 			}
 			else if (ak.hasSkill("actives.throw_axe"))
 			{
 				this.m.ProjectileType = this.Const.ProjectileType.Axe;
 				this.m.ProjectileTimeScale = 1.5;
 				this.m.IsProjectileRotated = false;
-				rr = 1;
 			}
 			else if (ak.hasSkill("actives.throw_javelin") || item.getID() == "weapon.throwing_spear")
 			{
 				this.m.ProjectileType = this.Const.ProjectileType.Javelin;
 				this.m.ProjectileTimeScale = 1.0;
 				this.m.IsProjectileRotated = true;
-				rr = 1;
-			}
-			if (rr == 1)
-			{
-				_properties.MeleeDefense += 5;
-				_properties.RangedDefense += 5;
 			}
 		}
 	}

@@ -32,7 +32,7 @@ this.sb_devablow_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.2;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.ChanceDecapitate = 55;
@@ -69,7 +69,7 @@ this.sb_devablow_skill <- this.inherit("scripts/skills/skill", {
 		local target = _targetTile.getEntity();
 		local success = this.attackEntity(_user, target);
 		local mainh = this.m.Container.getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-		local qq = mainh.m.Condition - (mainh.m.ConditionMax * 0.3);
+		local qq = mainh.m.Condition - (mainh.m.ConditionMax * 0.26);
 		if (qq <= 1)
 		{
 			mainh.m.Condition = 1;

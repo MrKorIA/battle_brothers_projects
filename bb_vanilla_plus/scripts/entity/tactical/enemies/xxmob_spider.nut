@@ -15,7 +15,7 @@ this.xxmob_spider <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Name = this.Const.Strings.FT.M66;
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Green;
-		this.m.XP = this.Const.Tactical.Actor.FlyingSkull.XP;
+		this.m.XP = 0;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
 		this.m.DecapitateSplatterOffset = this.createVec(20, -15);
 		this.m.DecapitateBloodAmount = 1.0;

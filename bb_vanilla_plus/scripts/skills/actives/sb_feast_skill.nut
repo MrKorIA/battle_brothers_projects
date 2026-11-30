@@ -21,10 +21,9 @@ this.sb_feast_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsVisibleTileNeeded = true;
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
-		this.m.IsIgnoredAsAOO = true;
 		this.m.IsAudibleWhenHidden = false;
 		this.m.IsUsingActorPitch = true;
-		this.m.ActionPointCost = 5;
+		this.m.ActionPointCost = 4;
 		this.m.FatigueCost = 1;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 0;
@@ -56,12 +55,6 @@ this.sb_feast_skill <- this.inherit("scripts/skills/skill", {
 			},
 			{
 				id = 5,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "15% вероятность получить отрицательный эффект."
-			},
-			{
-				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
 				text = "Можно использовать, когда на тайле заклинателя находится труп."
@@ -138,24 +131,6 @@ this.sb_feast_skill <- this.inherit("scripts/skills/skill", {
 		_user.getSkills().removeByType(this.Const.SkillType.TemporaryInjury);
 		_user.setDirty(true);
 		_user.onUpdateInjuryLayer();
-		if (this.Math.rand(1, 100) <= 15)
-		{
-			local effect = _user.getSkills().getSkillByID("effects.insect_swarm");
-			if (effect != null)
-			{
-				effect.resetTime();
-			}
-			else
-			{
-				_user.getSkills().add(this.new("scripts/skills/effects/insect_swarm_effect"));
-			}
-			if (!_user.getCurrentProperties().IsImmuneToDaze)
-			{
-				_user.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
-			}
-			_user.getSkills().add(this.new("scripts/skills/effects/distracted_effect"));
-			_user.getSkills().add(this.new("scripts/skills/effects/staggered_effect"));
-		}
 		return true;
 	}
 

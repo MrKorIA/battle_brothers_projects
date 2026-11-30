@@ -75,7 +75,7 @@ this.sb_cure_skill <- this.inherit("scripts/skills/skill", {
 		{
 			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + this.Const.UI.getColorizedEntityName(_targetTile.getEntity()));
 		}
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		this.World.Assets.addMoney(-99);
 		local target = _targetTile.getEntity();
 		local itemz = _user.m.Items;
@@ -83,38 +83,7 @@ this.sb_cure_skill <- this.inherit("scripts/skills/skill", {
 		local checkerb = 0;
 		local checkerai;
 		local checkerbi;
-		while (target.getSkills().hasSkill("effects.bleeding"))
-		{
-			target.getSkills().removeByID("effects.bleeding");
-		}
-		while (target.getSkills().hasSkill("effects.spider_poison"))
-		{
-			target.getSkills().removeByID("effects.spider_poison");
-		}
-		while (target.getSkills().hasSkill("effects.goblin_poison"))
-		{
-			target.getSkills().removeByID("effects.goblin_poison");
-		}
-		while (target.getSkills().hasSkill("effects.acid"))
-		{
-			target.getSkills().removeByID("effects.acid");
-		}
-		target.getSkills().removeByType(this.Const.SkillType.DamageOverTime);
-		target.getSkills().removeByID("effects.stunned");
-		target.getSkills().removeByID("effects.dazed");
-		target.getSkills().removeByID("effects.staggered");
-		target.getSkills().removeByID("effects.chilled");
-		target.getSkills().removeByID("effects.charmed");
-		target.getSkills().removeByID("effects.disarmed");
-		target.getSkills().removeByID("effects.distracted");
-		target.getSkills().removeByID("effects.hex_slave");
-		target.getSkills().removeByID("effects.horrified");
-		target.getSkills().removeByID("effects.insect_swarm");
-		target.getSkills().removeByID("effects.overwhelmed");
-		target.getSkills().removeByID("effects.withered");
-		target.getSkills().removeByID("effects.ai_weak_effect");
-		target.getSkills().removeByID("effects.ai_soaked_effect");
-		target.getSkills().removeByID("effects.sbq8_domi_effect");
+		this.CureT(target);
 		for( local i = 0; i < this.Const.ItemSlot.COUNT; i = ++i )
 		{
 			for( local j = 0; j < this.Const.ItemSlotSpaces[i]; j = ++j )
@@ -137,7 +106,6 @@ this.sb_cure_skill <- this.inherit("scripts/skills/skill", {
 		}
 		if (checkera == 1 && checkerb == 1)
 		{
-			local target = _targetTile.getEntity();
 			target.getSkills().removeByType(this.Const.SkillType.TemporaryInjury);
 			target.getSkills().removeByType(this.Const.SkillType.SemiInjury);
 			target.setHitpoints(this.Math.min(target.getHitpointsMax(), target.getHitpoints() + 50));

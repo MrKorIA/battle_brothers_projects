@@ -99,6 +99,7 @@ this.ai_raise_undead <- this.inherit("scripts/skills/skill", {
 				];
 				item = this.new("scripts/items/weapons/" + w[this.Math.rand(0, w.len() - 1)]);
 			}
+			item.m.IsDroppedAsLoot = false;
 			e.getItems().equip(item);
 		}
 	}

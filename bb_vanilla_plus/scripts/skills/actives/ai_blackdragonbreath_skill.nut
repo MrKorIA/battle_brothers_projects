@@ -124,7 +124,7 @@ this.ai_blackdragonbreath_skill <- this.inherit("scripts/skills/skill", {
 			Callback = onApplyPoisonCloud,
 			function Applicable( _a )
 			{
-				return !_a.getFlags().has("undead");
+				return _a.getFlags().has("human");
 			}
 
 		};
@@ -199,29 +199,17 @@ this.ai_blackdragonbreath_skill <- this.inherit("scripts/skills/skill", {
 
 	function onApplyPoisonCloud( _tile, _entity )
 	{
-		if (_entity.getFlags().has("undead"))
+		if (!_entity.getFlags().has("human"))
 		{
 			return;
 		}
 		this.Tactical.spawnIconEffect("status_effect_00", _tile, this.Const.Tactical.Settings.SkillIconOffsetX, this.Const.Tactical.Settings.SkillIconOffsetY, this.Const.Tactical.Settings.SkillIconScale, this.Const.Tactical.Settings.SkillIconFadeInDuration, this.Const.Tactical.Settings.SkillIconStayDuration, this.Const.Tactical.Settings.SkillIconFadeOutDuration, this.Const.Tactical.Settings.SkillIconMovement);
-		local sounds = [];
-		if (_entity.getFlags().has("human"))
-		{
-			sounds = [
-				"sounds/humans/human_coughing_01.wav",
-				"sounds/humans/human_coughing_02.wav",
-				"sounds/humans/human_coughing_03.wav",
-				"sounds/humans/human_coughing_04.wav"
-			];
-		}
-		else
-		{
-			sounds = [
-				"sounds/enemies/miasma_appears_01.wav",
-				"sounds/enemies/miasma_appears_02.wav",
-				"sounds/enemies/miasma_appears_03.wav"
-			];
-		}
+		local sounds = [
+			"sounds/humans/human_coughing_01.wav",
+			"sounds/humans/human_coughing_02.wav",
+			"sounds/humans/human_coughing_03.wav",
+			"sounds/humans/human_coughing_04.wav"
+		];
 		this.Sound.play(sounds[this.Math.rand(0, sounds.len() - 1)], this.Const.Sound.Volume.Actor, _entity.getPos());
 		local damage = this.Math.rand(10, 30);
 		local hitInfo = clone this.Const.Tactical.HitInfo;
@@ -244,7 +232,7 @@ this.ai_blackdragonbreath_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			_properties.DamageRegularMin = 20;
+			_properties.DamageRegularMin = 40;
 			_properties.DamageRegularMax = 50;
 			_properties.DamageArmorMult = 0.5;
 			_properties.RangedAttackBlockedChanceMult *= 0;
@@ -257,7 +245,7 @@ this.ai_blackdragonbreath_skill <- this.inherit("scripts/skills/skill", {
 					_properties.DamageRegularMax += 50;
 				}
 			}
-			if (this.Math.rand(1, 100) <= 11)
+			if (this.Math.rand(1, 100) <= 15)
 			{
 				_properties.RangedSkill += 500;
 			}

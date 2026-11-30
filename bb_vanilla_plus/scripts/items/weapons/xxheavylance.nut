@@ -6,24 +6,23 @@ this.xxheavylance <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ID = "weapon.xxheavylance";
 		this.m.Name = "Тяжелая копьё";
 		this.m.Description = "Огромное копье в форме конуса. Хорошее оружие для кавалерии в тяжелых доспехах.";
-		this.m.Categories = "Оружие, одноручное";
+		this.m.Categories = "Копьё/Древковое, одноручное";
 		this.m.IconLarge = "xx_weapon_13.png";
 		this.m.Icon = "xx_weapon_13_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.OneHanded;
-		this.m.IsDoubleGrippable = true;
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
 		this.m.ShowArmamentIcon = true;
 		this.m.ArmamentIcon = "icon_xx_weapon_13";
-		this.m.Value = 2000;
+		this.m.Value = 2500;
 		this.m.Condition = 70;
 		this.m.ConditionMax = 70;
 		this.m.StaminaModifier = -15;
 		this.m.RegularDamage = 30;
 		this.m.RegularDamageMax = 50;
 		this.m.ArmorDamageMult = 1.0;
-		this.m.DirectDamageMult = 0.4;
+		this.m.DirectDamageMult = 0.2;
 	}
 
 	function getTooltip()
@@ -69,7 +68,7 @@ this.xxheavylance <- this.inherit("scripts/items/weapons/weapon", {
 		}
 		if (xxhead + xxbody >= 500)
 		{
-			_properties.DamageArmorMult += 0.5;
+			_properties.DamageArmorMult += 0.7;
 		}
 	}
 

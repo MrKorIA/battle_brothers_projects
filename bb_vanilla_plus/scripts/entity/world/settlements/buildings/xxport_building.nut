@@ -3,7 +3,7 @@ this.xxport_building <- this.inherit("scripts/entity/world/settlements/buildings
 	function create()
 	{
 		this.building.create();
-		this.m.ID = "building.port";
+		this.m.ID = "building.xxport";
 		this.m.Name = this.Const.Strings.FT.PortalGateName;
 		this.m.Description = this.Const.Strings.FT.PortalGateText;
 		this.m.UIImage = "ui/xbuilding_02";
@@ -153,18 +153,7 @@ this.xxport_building <- this.inherit("scripts/entity/world/settlements/buildings
 				Pitch = 1.0
 			}
 		];
-		this.m.SoundsAtNight = [
-			{
-				File = "ambience/buildings/docks_rope_00.wav",
-				Volume = 1.0,
-				Pitch = 1.0
-			},
-			{
-				File = "ambience/buildings/docks_rope_01.wav",
-				Volume = 1.0,
-				Pitch = 1.0
-			}
-		];
+		this.m.SoundsAtNight = this.m.Sounds;
 	}
 
 	function onClicked( _townScreen )
@@ -225,7 +214,7 @@ this.xxport_building <- this.inherit("scripts/entity/world/settlements/buildings
 		settlements = this.World.EntityManager.getLocations();
 		foreach( s in settlements )
 		{
-			if (s.m.Name != "Fantasy Town" || s.m.VisibilityMult != 1.5)
+			if (s.m.Name != this.Const.Strings.FT.FantasyTownName || s.m.VisibilityMult != 1.5)
 			{
 				continue;
 			}

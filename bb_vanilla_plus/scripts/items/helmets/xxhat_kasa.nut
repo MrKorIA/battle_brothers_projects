@@ -7,7 +7,6 @@ this.xxhat_kasa <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.Name = "Каса";
 		this.m.Description = "Это доспех, защищающий голову от дождя и стрел.";
 		this.m.IsDroppedAsLoot = true;
-		this.m.IsIndestructible = false;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideCorpseHead = false;
@@ -18,9 +17,9 @@ this.xxhat_kasa <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.ImpactSound = this.Const.Sound.ArmorHalfplateImpact;
 		this.m.InventorySound = this.Const.Sound.ArmorHalfplateImpact;
 		this.m.Value = 50;
-		this.m.Condition = 75;
-		this.m.ConditionMax = 75;
-		this.m.StaminaModifier = -4;
+		this.m.Condition = 105;
+		this.m.ConditionMax = 105;
+		this.m.StaminaModifier = -5;
 		this.m.Vision = -1;
 	}
 

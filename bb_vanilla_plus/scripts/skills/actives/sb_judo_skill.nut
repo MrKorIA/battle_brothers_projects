@@ -31,7 +31,7 @@ this.sb_judo_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}
@@ -58,8 +58,8 @@ this.sb_judo_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.Skillcool = 0;
 		local target = _targetTile.getEntity();
-		local rr = 65;
-		if (this.Math.rand(1, 99) > rr)
+		local rr = 68;
+		if (this.Math.rand(1, 100) > rr)
 		{
 			this.Tactical.getShaker().shake(_targetTile.getEntity(), _user.getTile(), 4);
 			local overwhelm = this.getContainer().getSkillByID("perk.overwhelm");
@@ -120,7 +120,7 @@ this.sb_judo_skill <- this.inherit("scripts/skills/skill", {
 			local actor = this.getContainer().getActor();
 			local rr = this.TakedownNum(actor);
 			_properties.DamageRegularMin = 30;
-			_properties.DamageRegularMax = 50 + (rr * 50);
+			_properties.DamageRegularMax = 100 + (rr * 50);
 			_properties.DamageArmorMult = 1.5;
 			_properties.HitChanceMult[this.Const.BodyPart.Head] = 0;
 			_properties.HitChanceMult[this.Const.BodyPart.Body] = 1;

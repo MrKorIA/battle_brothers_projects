@@ -21,7 +21,7 @@ this.xxmob_knight <- this.inherit("scripts/entity/tactical/human", {
 	{
 		this.human.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(this.Const.Tactical.Actor.Knight);
+		b.setValues(this.Const.Tactical.Actor.HedgeKnight);
 		b.IsSpecializedInSwords = true;
 		b.IsSpecializedInAxes = true;
 		b.IsSpecializedInMaces = true;
@@ -34,11 +34,12 @@ this.xxmob_knight <- this.inherit("scripts/entity/tactical/human", {
 		b.Hitpoints += 500;
 		b.Bravery += 500;
 		b.Stamina += 200;
+		b.MeleeSkill += 5;
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_battle_forged"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_reach_advantage"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_underdog"));

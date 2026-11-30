@@ -61,20 +61,6 @@ this.xxitem_leftsaa_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
-	function isHidden()
-	{
-		local mainh = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-		if (mainh != null && mainh.isDoubleGrippable() && mainh.getID() != "weapon.xxringblade" && mainh.getID() != "weapon.xxheavylance")
-		{
-			return false;
-		}
-		else if (this.m.Skillcool < this.m.Cooldown)
-		{
-			return false;
-		}
-		return true;
-	}
-
 	function onUse( _user, _targetTile )
 	{
 		this.m.Skillcool = 0;
@@ -123,7 +109,12 @@ this.xxitem_leftsaa_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-		return true;
+		local mainh = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
+		if (mainh != null && mainh.isDoubleGrippable() && mainh.getID() != "weapon.xxheavylance")
+		{
+			return true;
+		}
+		return false;
 	}
 
 	function onTurnStart()

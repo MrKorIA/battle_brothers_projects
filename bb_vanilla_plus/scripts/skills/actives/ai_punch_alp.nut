@@ -140,7 +140,6 @@ this.ai_punch_alp <- this.inherit("scripts/skills/skill", {
 		if (Mtile != null)
 		{
 			local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_alps", Mtile.Coords);
-			spawn.riseFromGround();
 			spawn.setFaction(_user.getFaction());
 			spawn.m.XP = spawn.m.XP * 0;
 			spawn.getFlags().add("xxalpson");

@@ -34,7 +34,7 @@ this.sb_linebreaker_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.BluntHead;
 		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}
@@ -61,7 +61,7 @@ this.sb_linebreaker_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.Skillcool = 0;
 		local target = _targetTile.getEntity();
-		if (this.Math.rand(1, 99) > this.getHitchance(target))
+		if (this.Math.rand(1, 100) > this.getHitchance(target))
 		{
 			this.Tactical.getShaker().shake(_targetTile.getEntity(), _user.getTile(), 4);
 			local overwhelm = this.getContainer().getSkillByID("perk.overwhelm");

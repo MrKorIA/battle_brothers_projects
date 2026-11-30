@@ -7,7 +7,6 @@ this.xxhat_samurai <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.Name = "Шлем самурая";
 		this.m.Description = "Нарядный шлем для защиты головы.";
 		this.m.IsDroppedAsLoot = true;
-		this.m.IsIndestructible = false;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideCorpseHead = false;

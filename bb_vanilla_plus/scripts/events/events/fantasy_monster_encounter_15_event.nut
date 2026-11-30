@@ -109,7 +109,7 @@ this.fantasy_monster_encounter_15_event <- this.inherit("scripts/events/event", 
 				_event.m.HedgeKnight1.getSkills().update();
 				this.List.push({
 					id = 11,
-					icon = "ui/icons/plus.png",
+					icon = "ui/icons/special.png",
 					text = _event.m.HedgeKnight1.getName() + "Все характеристики увеличены на +3."
 				});
 			}

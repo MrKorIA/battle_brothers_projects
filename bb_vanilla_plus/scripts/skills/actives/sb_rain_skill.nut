@@ -20,7 +20,7 @@ this.sb_rain_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsTargeted = false;
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
-		this.m.ActionPointCost = 9;
+		this.m.ActionPointCost = 8;
 		this.m.FatigueCost = 25;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 0;
@@ -37,57 +37,48 @@ this.sb_rain_skill <- this.inherit("scripts/skills/skill", {
 		local weather = this.Tactical.getWeather();
 		local rain = weather.createRainSettings();
 		local clouds = weather.createCloudSettings();
-		local everyone = this.Tactical.Entities.getAllInstances();
-		local sk = this.new("scripts/skills/actives/sb_rain_skill");
-		sk.m.Skillcharge = 0;
-		foreach( ever in everyone )
+		foreach(e in this.Tactical.Entities.getAllInstancesAsArray())
 		{
-			foreach( e in ever )
+			if (!_user.isAlliedWith(e))
 			{
-				if (!_user.isAlliedWith(e))
-				{
-					e.getSkills().add(this.new("scripts/skills/effects/sb_rain_effect"));
-				}
-				else if (e.getSkills().hasSkill("actives.sb_rain_skill"))
-				{
-					e.getSkills().removeByID("actives.sb_rain_skill");
-					e.getSkills().add(sk);
-				}
+				e.getSkills().add(this.new("scripts/skills/effects/sb_rain_effect"));
 			}
 		}
-		if (this.Math.rand(1, 100) <= 50)
+		weather.setAmbientLightingColor(this.createColor(this.Const.Tactical.AmbientLightingColor.Storm));
+		weather.setAmbientLightingSaturation(this.Const.Tactical.AmbientLightingSaturation.Storm);
+		rain.MinDrops = 250;
+		rain.MaxDrops = 250;
+		rain.NumSplats = 100;
+		rain.MinVelocity = 700.0;
+		rain.MaxVelocity = 900.0;
+		rain.MinAlpha = 1.0;
+		rain.MaxAlpha = 1.0;
+		rain.SplatAlpha = 0.8;
+		rain.MinScale = 2.5;
+		rain.MaxScale = 3.0;
+		weather.buildRain(rain);
+		clouds.Type = this.getconsttable().CloudType.Custom;
+		clouds.MinClouds = 150;
+		clouds.MaxClouds = 150;
+		clouds.MinVelocity = 400.0;
+		clouds.MaxVelocity = 500.0;
+		clouds.MinAlpha = 0.6;
+		clouds.MaxAlpha = 1.0;
+		clouds.MinScale = 1.0;
+		clouds.MaxScale = 4.0;
+		clouds.Sprite = "wind_01";
+		clouds.RandomizeDirection = false;
+		clouds.RandomizeRotation = false;
+		clouds.Direction = this.createVec(-1.0, -0.7);
+		weather.buildCloudCover(clouds);
+		this.Time.scheduleEvent(this.TimeUnit.Virtual, 2000, function ( _tag )
 		{
-			weather.setAmbientLightingColor(this.createColor(this.Const.Tactical.AmbientLightingColor.Storm));
-			weather.setAmbientLightingSaturation(this.Const.Tactical.AmbientLightingSaturation.Storm);
-			rain.MinDrops = 250;
-			rain.MaxDrops = 250;
-			rain.NumSplats = 100;
-			rain.MinVelocity = 700.0;
-			rain.MaxVelocity = 900.0;
-			rain.MinAlpha = 1.0;
-			rain.MaxAlpha = 1.0;
-			rain.SplatAlpha = 0.8;
-			rain.MinScale = 2.5;
-			rain.MaxScale = 3.0;
-			weather.buildRain(rain);
-			clouds.Type = this.getconsttable().CloudType.Custom;
-			clouds.MinClouds = 0;
-			clouds.MaxClouds = 0;
-			clouds.MinVelocity = 0;
-			clouds.MaxVelocity = 0;
-			clouds.MinAlpha = 0;
-			clouds.MaxAlpha = 0;
-			clouds.MinScale = 0;
-			clouds.MaxScale = 0;
-			clouds.Sprite = "";
-			weather.buildCloudCover(clouds);
-			this.Sound.setAmbience(0, this.Const.SoundAmbience.Rain, this.Const.Sound.Volume.Ambience * 1.2, 0);
-
-		}
-		else
-		{
-			weather.setAmbientLightingColor(this.createColor(this.Const.Tactical.AmbientLightingColor.LightRain));
-			weather.setAmbientLightingSaturation(this.Const.Tactical.AmbientLightingSaturation.LightRain);
+			if (!this.Tactical.isActive())
+			{
+				return;
+			}
+			local weather = this.Tactical.getWeather();
+			local rain = weather.createRainSettings();
 			rain.MinDrops = 200;
 			rain.MaxDrops = 200;
 			rain.NumSplats = 0;
@@ -102,22 +93,36 @@ this.sb_rain_skill <- this.inherit("scripts/skills/skill", {
 			rain.addDropBrush("snow_particle_03");
 			rain.addDropBrush("snow_particle_04");
 			weather.buildRain(rain);
+		}.bindenv(this), null);
+		this.Time.scheduleEvent(this.TimeUnit.Virtual, 4000, function ( _tag )
+		{
+			if (!this.Tactical.isActive())
+			{
+				return;
+			}
+			local weather = this.Tactical.getWeather();
+			local rain = weather.createRainSettings();
+			local clouds = weather.createCloudSettings();
+			rain.MinDrops = 0;
+			rain.MaxDrops = 0;
+			rain.NumSplats = 0;
+			weather.buildRain(rain);
 			clouds.Type = this.getconsttable().CloudType.Custom;
-			clouds.MinClouds = 150;
-			clouds.MaxClouds = 150;
-			clouds.MinVelocity = 400.0;
-			clouds.MaxVelocity = 500.0;
-			clouds.MinAlpha = 0.6;
-			clouds.MaxAlpha = 1.0;
-			clouds.MinScale = 1.0;
-			clouds.MaxScale = 4.0;
-			clouds.Sprite = "wind_01";
-			clouds.RandomizeDirection = false;
-			clouds.RandomizeRotation = false;
-			clouds.Direction = this.createVec(-1.0, -0.7);
+			clouds.MinClouds = 0;
+			clouds.MaxClouds = 0;
+			clouds.MinVelocity = 0;
+			clouds.MaxVelocity = 0;
+			clouds.MinAlpha = 0;
+			clouds.MaxAlpha = 0;
+			clouds.MinScale = 0;
+			clouds.MaxScale = 0;
+			clouds.Sprite = "";
 			weather.buildCloudCover(clouds);
-			this.Sound.setAmbience(0, this.Const.SoundAmbience.Blizzard, this.Const.Sound.Volume.Ambience * 1.2, 0);
-		}
+			local time = this.World.getTime().TimeOfDay;
+			weather.setAmbientLightingColor(this.createColor(this.Const.Tactical.AmbientLightingColor.Time[time]));
+			weather.setAmbientLightingSaturation(this.Const.Tactical.AmbientLightingSaturation.Time[time]);
+		}.bindenv(this), null);
+		return true;		
 	}
 
 	function isUsable()

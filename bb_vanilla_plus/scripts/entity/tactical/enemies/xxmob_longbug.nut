@@ -2,7 +2,8 @@ this.xxmob_longbug <- this.inherit("scripts/entity/tactical/actor", {
 	m = {	},
 	function create()
 	{
-		this.m.Type = this.Const.EntityType.XXMobAnkheg;
+		this.m.Name = this.Const.Strings.FT.M87;
+		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Red;
 		this.m.XP = this.Const.Tactical.Actor.OrcBerserker.XP;
 		this.m.BloodSplatterOffset = this.createVec(0, 0);
@@ -208,20 +209,9 @@ this.xxmob_longbug <- this.inherit("scripts/entity/tactical/actor", {
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
-			if (this.Math.rand(1, 100) <= 30)
-			{
-				loot = this.new("scripts/items/supplies/strange_meat_item");
-				loot.randomizeAmount()
-				loot.drop(_tile);
-			}
 			if (this.Math.rand(1, 100) <= 20)
 			{
 				loot = this.new("scripts/items/loot/growth_pearls_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 40)
-			{
-				loot = this.new("scripts/items/misc/ankheg_shell_item");
 				loot.drop(_tile);
 			}
 		}

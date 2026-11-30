@@ -87,16 +87,6 @@ this.xxlefts <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.onEquip();
 		this.addSkill(this.new("scripts/skills/actives/xxitem_leftsaa_skill"));
-		if (this.getContainer().getActor().isAlliedWithPlayer())
-		{
-			this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(-15, 0));
-		}
-		else
-		{
-			this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(15, 0));
-		}
-		this.getContainer().getActor().setAlwaysApplySpriteOffset(true);
-		this.updateAppearance();
 	}
 
 	function onUnequip()
@@ -116,12 +106,46 @@ this.xxlefts <- this.inherit("scripts/items/weapons/weapon", {
 			}
 		}
 		this.getContainer().getActor().setSpriteOffset("arms_icon", this.createVec(0, 0));
+		this.getContainer().getActor().setSpriteOffset("shield_icon", this.createVec(0, 0));
+		this.getContainer().updateAppearance();
+	}
+
+	function updateDV()
+	{
+		local actor = this.getContainer().getActor();
+		local mainhand = this.getContainer().getItemAtSlot(this.Const.ItemSlot.Mainhand);
+		if (actor.isAlliedWithPlayer())
+		{
+			actor.setSpriteOffset("arms_icon", this.createVec(-25, 0));
+		}
+		else
+		{
+			actor.setSpriteOffset("arms_icon", this.createVec(25, 0));
+		}
+		if (mainhand != null)
+		{
+			this.getContainer().getAppearance().Shield = this.getContainer().getAppearance().Weapon;
+			if (actor.isAlliedWithPlayer())
+			{
+				actor.setSpriteOffset("shield_icon", this.createVec(4, 0));
+			}
+			else
+			{
+				actor.setSpriteOffset("shield_icon", this.createVec(-4, 0));
+			}
+		}
+		actor.setAlwaysApplySpriteOffset(true);
 		this.getContainer().updateAppearance();
 	}
 
 	function onUpdateProperties( _properties )
 	{
 		this.weapon.onUpdateProperties(_properties);
+		local app = this.getContainer().getAppearance();
+		if (app.Weapon != "" && app.Weapon != app.Shield)
+		{
+			this.updateDV();
+		}
 		_properties.MeleeDefense += 5;
 		_properties.MeleeDamageMult += 0.15;
 	}

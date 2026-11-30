@@ -31,7 +31,7 @@ this.sb_pull2_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsUsingHitchance = false;
 		this.m.ActionPointCost = 4;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 4;
 		this.m.MaxLevelDifference = 4;
@@ -117,6 +117,11 @@ this.sb_pull2_skill <- this.inherit("scripts/skills/skill", {
 		rooted_back.Visible = true;
 		target.setDirty(true);
 
+		if (target.getCurrentProperties().IsImmuneToKnockBackAndGrab)
+		{
+			return true;
+		}
+
 		if (knockToTile == null)
 		{
 			knockToTile = _targetTile;
@@ -127,6 +132,7 @@ this.sb_pull2_skill <- this.inherit("scripts/skills/skill", {
 			KnockToTile = knockToTile,
 			Skill = this
 		});
+		return true;
 	}
 
 	function onDone( _data )
@@ -195,7 +201,7 @@ this.sb_pull2_skill <- this.inherit("scripts/skills/skill", {
 			return false;
 		}
 
-		if (_targetTile.getEntity().getCurrentProperties().IsImmuneToKnockBackAndGrab || _targetTile.getEntity().getCurrentProperties().IsRooted || _targetTile.getEntity().getCurrentProperties().IsImmuneToRoot)
+		if (_targetTile.getEntity().getCurrentProperties().IsRooted || _targetTile.getEntity().getCurrentProperties().IsImmuneToRoot)
 		{
 			return false;
 		}

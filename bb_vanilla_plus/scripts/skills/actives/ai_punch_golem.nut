@@ -23,9 +23,9 @@ this.ai_punch_golem <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
-		this.m.DirectDamageMult = 0.3;
-		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 6;
+		this.m.DirectDamageMult = 0.4;
+		this.m.ActionPointCost = 6;
+		this.m.FatigueCost = 15;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 3;
 		this.m.InjuriesOnBody = this.Const.Injury.BluntBody;
@@ -92,8 +92,8 @@ this.ai_punch_golem <- this.inherit("scripts/skills/skill", {
 		if (_skill == this)
 		{
 			_properties.DamageRegularMin = 100;
-			_properties.DamageRegularMax = 120;
-			_properties.DamageArmorMult = 1.1;
+			_properties.DamageRegularMax = 200;
+			_properties.DamageArmorMult = 1.4;
 		}
 	}
 

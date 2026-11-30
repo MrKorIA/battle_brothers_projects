@@ -5,7 +5,7 @@ this.xxmob_spiderman <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Name = this.Const.Strings.FT.M69;
 		this.m.Type = this.Const.EntityType.AlpShadow;
 		this.m.BloodType = this.Const.BloodType.Red;
-		this.m.XP = this.Const.Tactical.Actor.FlyingSkull.XP;
+		this.m.XP = 0;
 		this.human.create();
 		this.m.Faces = this.Const.Faces.AllMale;
 		this.m.Hairs = null;
@@ -182,87 +182,7 @@ this.xxmob_spiderman <- this.inherit("scripts/entity/tactical/human", {
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		local appearance = this.getItems().getAppearance();
-		local flip = this.Math.rand(0, 100) < 50;
-		this.m.IsCorpseFlipped = flip;
-
-		if (_tile != null)
-		{
-			local sprite_body = this.getSprite("body");
-			local sprite_head = this.getSprite("head");
-			local decal = _tile.spawnDetail(sprite_body.getBrush().Name + "_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false, this.Const.Combat.HumanCorpseOffset);
-			decal.Color = sprite_head.Color;
-			decal.Saturation = sprite_head.Saturation;
-			decal.Scale = 0.9;
-			decal.setBrightness(0.9);
-
-			if (appearance.CorpseArmor != "")
-			{
-				decal = _tile.spawnDetail(appearance.CorpseArmor, this.Const.Tactical.DetailFlag.Corpse, flip, false, this.Const.Combat.HumanCorpseOffset);
-				decal.Scale = 0.9;
-				decal.setBrightness(0.9);
-			}
-
-			if (_fatalityType == this.Const.FatalityType.None && (!_skill || _skill.getProjectileType() == this.Const.ProjectileType.None) && this.Math.rand(1, 100) <= 33)
-			{
-				decal = _tile.spawnDetail("dead_body_splatter", this.Const.Tactical.DetailFlag.Corpse, flip, false, this.Const.Combat.HumanCorpseOffset);
-				decal.Alpha = 160;
-			}
-
-			if (_fatalityType == this.Const.FatalityType.Disemboweled)
-			{
-				decal = _tile.spawnDetail("bust_body_guts_0" + this.Math.rand(1, 3), this.Const.Tactical.DetailFlag.Corpse, flip, false, this.Const.Combat.HumanCorpseOffset);
-				decal.Scale = 0.9;
-			}
-
-
-			if (_fatalityType != this.Const.FatalityType.Decapitated)
-			{
-				local decal = _tile.spawnDetail(sprite_head.getBrush().Name + "_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false, this.Const.Combat.HumanCorpseOffset);
-				decal.Color = sprite_head.Color;
-				decal.Saturation = sprite_head.Saturation;
-				decal.Scale = 0.9;
-				decal.setBrightness(0.9);
-
-			}
-			else if (_fatalityType == this.Const.FatalityType.Decapitated)
-			{
-				local layers = [];
-
-				if (!appearance.HideCorpseHead)
-				{
-					layers.push(sprite_head.getBrush().Name + "_dead");
-				}
-
-				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(0, 0), -90.0, "bust_head_dead_bloodpool");
-				local idx = 0;
-
-				if (!appearance.HideCorpseHead)
-				{
-					decap[idx].Color = sprite_head.Color;
-					decap[idx].Saturation = sprite_head.Saturation;
-					decap[idx].Scale = 0.9;
-					decap[idx].setBrightness(0.9);
-					idx = ++idx;
-				}
-			}
-
-			this.spawnTerrainDropdownEffect(_tile);
-			this.spawnBloodPool(_tile, 1);
-			this.spawnFlies(_tile);
-
-			local corpse = clone this.Const.Corpse;
-			corpse.Type = "scripts/entity/tactical/enemies/zombie_player";
-			corpse.Faction = this.getFaction();
-			corpse.CorpseName = this.getName();
-			corpse.Tile = _tile;
-			corpse.IsHeadAttached = _fatalityType != this.Const.FatalityType.Decapitated;
-			corpse.IsConsumable = true;
-			corpse.IsResurrectable = false;
-			_tile.Properties.set("Corpse", corpse);
-			this.Tactical.Entities.addCorpse(_tile);
-		}
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathH(_killer, _skill, _tile, _fatalityType);
 	}
 
 	function onTurnEnd()

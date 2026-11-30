@@ -35,6 +35,7 @@ this.sb2_wolfride_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceDecapitate = 0;
 		this.m.ChanceDisembowel = 33;
 		this.m.ChanceSmash = 0;
+		this.m.IsRemovedAfterBattle = true;
 	}
 
 	function getTooltip()
@@ -73,20 +74,6 @@ this.sb2_wolfride_skill <- this.inherit("scripts/skills/skill", {
 	function onTurnStart()
 	{
 		this.m.IsSpent = false;
-	}
-
-	function onCombatFinished()
-	{
-		this.m.IsSpent = false;
-	}
-
-	function isHidden()
-	{
-		if (this.getContainer().getActor().getSkills().hasSkill("effects.sb_wolfride_effect"))
-		{
-			return false;
-		}
-		return true;
 	}
 
 });

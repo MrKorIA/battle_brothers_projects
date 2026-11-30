@@ -113,12 +113,10 @@ this.sbq4_dragonkick_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (this.getContainer().getActor().getSkills().hasSkill("actives.sb_kick_skill"))
 		{
-			this.m.Name = "111. 화룡각";
 			this.m.Sklevel = 2;
 		}
 		else
 		{
-			this.m.Name = "111. 용아각";
 			this.m.Sklevel = 1;
 		}
 	}

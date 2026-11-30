@@ -1,7 +1,7 @@
 this.sb_warcry_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 7,
-		Skillcool = 7
+		Cooldown = 6,
+		Skillcool = 6
 	},
 	function create()
 	{

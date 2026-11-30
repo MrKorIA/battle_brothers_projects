@@ -38,6 +38,12 @@ this.sb_demon_skill <- this.inherit("scripts/skills/skill", {
 			text = "+100 HP. +50% к урону. Броня и шлем выпадают или ломаются, оставшаяся прочность образует живую броню."
 		});
 		ret.push({
+			id = 4,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "When you have Unspeakable Ritual(73) skill : Further increases the damage of this skill."
+		});
+		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/tooltips/warning.png",
@@ -48,7 +54,7 @@ this.sb_demon_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local actor = this.getContainer().getActor();
 		local myTile = _user.getTile();
 		local helmet = _user.getItems().getItemAtSlot(this.Const.ItemSlot.Head);
@@ -62,7 +68,7 @@ this.sb_demon_skill <- this.inherit("scripts/skills/skill", {
 				headr = helmet.getCondition();
 				helmet.setCondition(1);
 			}
-			if (this.Math.rand(1, 100) <= 80 && armor.m.IsDroppedAsLoot)
+			if (helmet.m.IsDroppedAsLoot)
 			{
 				myTile.Items.push(helmet);
 				myTile.IsContainingItems = true;
@@ -77,7 +83,7 @@ this.sb_demon_skill <- this.inherit("scripts/skills/skill", {
 				bodyr = armor.getCondition();
 				armor.setCondition(1);
 			}
-			if (this.Math.rand(1, 100) <= 80 && armor.m.IsDroppedAsLoot)
+			if (armor.m.IsDroppedAsLoot && this.Math.rand(1, 2) <= 3)
 			{
 				myTile.Items.push(armor);
 				myTile.IsContainingItems = true;

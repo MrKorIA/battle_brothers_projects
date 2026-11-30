@@ -34,7 +34,7 @@ this.sb_fonature_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsDoingForwardMove = false;
 		this.m.DirectDamageMult = 1.0;
 		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 3;
 		this.m.IsUsingHitchance = false;
@@ -69,7 +69,7 @@ this.sb_fonature_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 
 		local effect1 = {
 		Delay = 0,

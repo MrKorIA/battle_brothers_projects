@@ -23,10 +23,10 @@ this.xxruneblade <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.RangeMin = 1;
 		this.m.RangeMax = 2;
 		this.m.RangeIdeal = 2;
-		this.m.RegularDamage = 60;
-		this.m.RegularDamageMax = 70;
-		this.m.ArmorDamageMult = 1.0;
-		this.m.DirectDamageMult = 0.4;
+		this.m.RegularDamage = 50;
+		this.m.RegularDamageMax = 80;
+		this.m.ArmorDamageMult = 1.4;
+		this.m.DirectDamageMult = 0.3;
 	}
 
 	function getTooltip()
@@ -44,12 +44,11 @@ this.xxruneblade <- this.inherit("scripts/items/weapons/weapon", {
 	function onEquip()
 	{
 		this.weapon.onEquip();
-		local ww;
-		ww = this.new("scripts/skills/actives/cleave");
+		local ww = this.new("scripts/skills/actives/cleave");
 		ww.m.FatigueCost = 15;
 		ww.m.MaxRange = 2;
 		ww.m.ActionPointCost = 6;
-		ww.m.DirectDamageMult = 0.4;
+		ww.m.DirectDamageMult = 0.3;
 		ww.m.SoundOnUse = [
 			"sounds/combat/strike_01.wav",
 			"sounds/combat/strike_02.wav",
@@ -60,10 +59,6 @@ this.xxruneblade <- this.inherit("scripts/items/weapons/weapon", {
 			"sounds/combat/strike_hit_02.wav",
 			"sounds/combat/strike_hit_03.wav"
 		];
-		this.addSkill(ww);
-		ww = this.new("scripts/skills/actives/split");
-		ww.m.FatigueCost = 25;
-		ww.m.DirectDamageMult = 0.4;
 		this.addSkill(ww);
 	}
 

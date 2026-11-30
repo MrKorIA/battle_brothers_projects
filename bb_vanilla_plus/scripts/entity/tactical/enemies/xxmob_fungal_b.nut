@@ -167,15 +167,17 @@ this.xxmob_fungal_b <- this.inherit("scripts/entity/tactical/actor", {
 							target.onDamageReceived(this, null, hitInfo);
 							hitInfo.BodyPart = this.Const.BodyPart.Head;
 							target.onDamageReceived(this, null, hitInfo);
-
 							target.playSound(this.Const.Sound.ActorEvent.DamageReceived, 0.8);
 							this.Tactical.getShaker().shake(target, target.getTile(), 4);
-
 							dmg = 10;
 							if (target.getHitpoints() <= dmg)
 							{
 								target.getSkills().add(this.new("scripts/skills/effects/bleeding_effect"));
 								target.getSkills().add(this.new("scripts/skills/effects/ai_stun_effect"));
+							}
+							if (!target.isHiddenToPlayer())
+							{
+								this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " loses HP.");
 							}
 							target.setHitpoints(this.Math.max(target.getHitpoints() - dmg, 1));
 						}
@@ -192,7 +194,6 @@ this.xxmob_fungal_b <- this.inherit("scripts/entity/tactical/actor", {
 				else
 				{
 					local nextTile = _tile.getNextTile(i);
-
 					if (nextTile.Level > _tile.Level + 1)
 					{
 					}
@@ -204,16 +205,13 @@ this.xxmob_fungal_b <- this.inherit("scripts/entity/tactical/actor", {
 			}
 			if (freeTiles.len() != 0)
 			{
-				local spawnmax = 2;
 				local n = 2;
-				n = --n;
-				while (n >= 0 && freeTiles.len() >= 1 && spawnmax > 0)
+				while (n > 0 && freeTiles.len() >= 1)
 				{
-					spawnmax = spawnmax - 1;
 					local r = this.Math.rand(0, freeTiles.len() - 1);
 					local tile = freeTiles[r];
 					freeTiles.remove(r);
-					local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_fungal_a", tile.Coords.X, tile.Coords.Y);
+					local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_fungal_a", tile.Coords);
 					rock.setFaction(this.getFaction());
 					if (tile.IsVisibleForPlayer)
 					{
@@ -222,32 +220,18 @@ this.xxmob_fungal_b <- this.inherit("scripts/entity/tactical/actor", {
 							this.Tactical.spawnParticleEffect(false, this.Const.Tactical.SandGolemParticles[i].Brushes, tile, this.Const.Tactical.SandGolemParticles[i].Delay, this.Const.Tactical.SandGolemParticles[i].Quantity, this.Const.Tactical.SandGolemParticles[i].LifeTimeQuantity, this.Const.Tactical.SandGolemParticles[i].SpawnRate, this.Const.Tactical.SandGolemParticles[i].Stages);
 						}
 					}
-				}
-				if (n > 0)
-				{
-					this.m.IsSpawningOnTile = true;
+					n = --n;
 				}
 			}
-			else
-			{
-				this.m.IsSpawningOnTile = true;
-			}
-		}
-		else
-		{
-			this.m.IsSpawningOnTile = true;
 		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
-				loot.drop(_tile);
-			}
-			if (this.Math.rand(1, 100) <= 5)
-			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}
@@ -256,12 +240,11 @@ this.xxmob_fungal_b <- this.inherit("scripts/entity/tactical/actor", {
 
 	function onAfterDeath( _tile )
 	{
-		if (!this.m.IsSpawningOnTile)
+		if (_tile != null && _tile.IsEmpty)
 		{
-			return;
+			local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_fungal_a", _tile.Coords);
+			rock.setFaction(this.m.BackupFaction);
 		}
-		local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_fungal_a", _tile.Coords.X, _tile.Coords.Y);
-		rock.setFaction(this.m.BackupFaction);
 	}
 
 	function onInit()

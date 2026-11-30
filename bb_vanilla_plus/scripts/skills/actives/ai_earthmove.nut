@@ -98,7 +98,6 @@ this.ai_earthmove <- this.inherit("scripts/skills/skill", {
 
 	function onTeleportDone( _entity, _tag )
 	{
-		_entity.riseFromGround(0.75);
 		if (!_entity.isHiddenToPlayer())
 		{
 			for( local i = 0; i < this.Const.Tactical.DustParticles.len(); i = ++i )

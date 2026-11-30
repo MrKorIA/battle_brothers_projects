@@ -56,7 +56,7 @@ this.xxpotion_of_oblivion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Right-click or drag onto the currently selected character in order to drink. This item will be consumed in the process."
+			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
 		});
 		return result;
 	}

@@ -7,6 +7,7 @@ this.xxtransmog_armor_out_davkul <- this.inherit("scripts/items/armor/named/name
 		this.m.Name = "Aspect of Davkul";
 		this.m.Description = "A grisly aspect of Davkul, an ancient power not from this world, and the last remnants of %sacrifice% from whose body it has been fashioned. It shall never break, but instead keep regrowing its scarred skin on the spot.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 12;
 		this.m.Sprite = "bust_body_12";

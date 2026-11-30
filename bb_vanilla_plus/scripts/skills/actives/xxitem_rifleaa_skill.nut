@@ -87,8 +87,7 @@ this.xxitem_rifleaa_skill <- this.inherit("scripts/skills/skill", {
 
 	function isUsable()
 	{
-		local actor = this.getContainer().getActor();
-		return actor.isAlive() && this.skill.isUsable() && this.getAmmo() > 0;
+		return this.skill.isUsable() && this.getAmmo() > 0;
 	}
 
 	function getAmmo()

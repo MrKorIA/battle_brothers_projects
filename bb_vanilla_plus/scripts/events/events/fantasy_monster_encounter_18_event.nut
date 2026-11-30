@@ -99,14 +99,12 @@ this.fantasy_monster_encounter_18_event <- this.inherit("scripts/events/event", 
 						"xxi_female_background"
 					]);
 					xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
-					xxlonexx.getBackground().m.RawDescription = "Вы отрезали головы родителям, которые пытались продать %name% прямо на ее глазах. Она последовала за вами, убив своих родителей, и теперь является членом%companyname%.";
-					xxlonexx.getBackground().buildDescription(true);
-					if (xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body) != null)
-					{
-						xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body).removeSelf();
-						xxlonexx.getItems().equip(this.new("scripts/items/armor/tattered_sackcloth"));
-					}
+					xxlonexx.getItems().unequip(xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body));
+					xxlonexx.getItems().equip(this.new("scripts/items/armor/tattered_sackcloth"));
 					this.Characters.push(xxlonexx.getImagePath());
+					xxlonexx.getBaseProperties().Bravery += this.Math.rand(0, 10);
+					xxlonexx.getBaseProperties().DailyWage -= xxlonexx.getDailyCost() - 1;
+					xxlonexx.getSkills().update();
 				}
 			}
 		});
@@ -136,20 +134,11 @@ this.fantasy_monster_encounter_18_event <- this.inherit("scripts/events/event", 
 						"xxi_female_background"
 					]);
 					xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
-					local background = this.new("scripts/skills/backgrounds/slave_background");
-					xxlonexx.getSkills().removeByID("background.messenger");
-					xxlonexx.getSkills().add(background);
-					xxlonexx.getSkills().add(this.new("scripts/skills/actives/xxzzvoice_skill"));
-					xxlonexx.getFlags().add("xxzzvoice_girl");
-					xxlonexx.m.Background = background;
-					xxlonexx.getBackground().m.RawDescription = "%name% плакала от отчаяния, узнав, что ее родители продали ее за несколько крон, но вскоре ей пришлось приспособиться к %companyname%.";
-					xxlonexx.getBackground().buildDescription(true);
-					if (xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body) != null)
-					{
-						xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body).removeSelf();
-						xxlonexx.getItems().equip(this.new("scripts/items/armor/tattered_sackcloth"));
-					}
+					xxlonexx.getItems().unequip(xxlonexx.getItems().getItemAtSlot(this.Const.ItemSlot.Body));
+					xxlonexx.getItems().equip(this.new("scripts/items/armor/tattered_sackcloth"));
 					this.Characters.push(xxlonexx.getImagePath());
+					xxlonexx.getBaseProperties().DailyWage -= xxlonexx.getDailyCost();
+					xxlonexx.getSkills().update();
 				}
 			}
 		});

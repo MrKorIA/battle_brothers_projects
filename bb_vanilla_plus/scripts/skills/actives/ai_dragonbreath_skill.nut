@@ -188,10 +188,6 @@ this.ai_dragonbreath_skill <- this.inherit("scripts/skills/skill", {
 				if (this.Math.rand(1, 100) <= 55)
 				{
 					tile.getEntity().checkMorale(-1, -15, this.Const.MoraleCheckType.MentalAttack);
-					if (!tile.getEntity().getCurrentProperties().IsImmuneToDaze)
-					{
-						tile.getEntity().getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
-					}
 				}
 				this.attackEntity(_data.User, tile.getEntity(), false);
 			}
@@ -203,7 +199,7 @@ this.ai_dragonbreath_skill <- this.inherit("scripts/skills/skill", {
 		if (_skill == this)
 		{
 			_properties.DamageRegularMin = 50;
-			_properties.DamageRegularMax = 70;
+			_properties.DamageRegularMax = 80;
 			_properties.DamageArmorMult = 0.5;
 			_properties.RangedAttackBlockedChanceMult *= 0;
 			if (_targetEntity != null)
@@ -215,7 +211,7 @@ this.ai_dragonbreath_skill <- this.inherit("scripts/skills/skill", {
 					_properties.DamageRegularMax += 50;
 				}
 			}
-			if (this.Math.rand(1, 100) <= 11)
+			if (this.Math.rand(1, 100) <= 15)
 			{
 				_properties.RangedSkill += 500;
 			}

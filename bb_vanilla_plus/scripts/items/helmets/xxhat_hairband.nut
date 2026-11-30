@@ -21,8 +21,8 @@ this.xxhat_hairband <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.ImpactSound = this.Const.Sound.ArmorLeatherImpact;
 		this.m.InventorySound = this.Const.Sound.ClothEquip;
 		this.m.Value = 50;
-		this.m.Condition = 20;
-		this.m.ConditionMax = 20;
+		this.m.Condition = 40;
+		this.m.ConditionMax = 40;
 		this.m.StaminaModifier = 0;
 	}
 

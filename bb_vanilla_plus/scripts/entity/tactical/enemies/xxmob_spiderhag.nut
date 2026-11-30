@@ -100,9 +100,9 @@ this.xxmob_spiderhag <- this.inherit("scripts/entity/tactical/actor", {
 		b.IsAffectedByFreshInjuries = false;
 		b.IsAffectedByInjuries = false;
 		b.Hitpoints += 700;
-		b.RangedSkill += this.Math.rand(25, 30);
+		b.MeleeSkill += 35;
+		b.RangedSkill += 35;
 		b.MeleeDefense += 15;
-		b.MeleeSkill += 30;
 		b.Bravery += 500;
 		b.Vision += 2;
 		b.DamageRegularMin += 80;

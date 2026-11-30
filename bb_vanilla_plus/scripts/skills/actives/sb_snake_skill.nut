@@ -20,7 +20,7 @@ this.sb_snake_skill <- this.inherit("scripts/skills/skill", {
 			"sounds/enemies/lindwurm_flee_03.wav",
 			"sounds/enemies/lindwurm_flee_04.wav"
 		];
-		this.m.SoundVolume = 1.2,
+		this.m.SoundVolume = 1.2;
 		this.m.Type = this.Const.SkillType.Active;
 		this.m.Order = this.Const.SkillOrder.OffensiveTargeted + 228;
 		this.m.IsSerialized = true;
@@ -31,7 +31,7 @@ this.sb_snake_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsUsingHitchance = false;
 		this.m.ActionPointCost = 9;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;
 	}
@@ -102,6 +102,7 @@ this.sb_snake_skill <- this.inherit("scripts/skills/skill", {
 			ScaleBackup4 = scaleBackup4,
 			Skill = this
 		});
+		return true;
 	}
 
 	function onDone( _data )

@@ -22,18 +22,9 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 						pp.Music = this.Const.Music.GoblinsTracks;
 						pp.TerrainTemplate = "tactical.forest";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Center;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Circle;
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						pp.Entities.push({
 							ID = this.Const.EntityType.AlpShadow,
@@ -99,7 +90,6 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().setVisited(false);
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Victory",
@@ -112,10 +102,8 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это того стоило.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -147,7 +135,6 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
@@ -160,7 +147,6 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

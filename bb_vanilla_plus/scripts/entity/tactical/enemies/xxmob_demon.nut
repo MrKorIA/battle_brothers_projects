@@ -26,11 +26,6 @@ this.xxmob_demon <- this.inherit("scripts/entity/tactical/human", {
 			"sounds/enemies/orc_death_07.wav",
 			"sounds/enemies/orc_death_08.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = [
-			"sounds/enemies/orc_flee_01.wav",
-			"sounds/enemies/orc_flee_02.wav",
-			"sounds/enemies/orc_flee_03.wav"
-		];
 		this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived] = [
 			"sounds/enemies/orc_hurt_01.wav",
 			"sounds/enemies/orc_hurt_02.wav",
@@ -40,50 +35,12 @@ this.xxmob_demon <- this.inherit("scripts/entity/tactical/human", {
 			"sounds/enemies/orc_hurt_06.wav",
 			"sounds/enemies/orc_hurt_07.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
-			"sounds/enemies/orc_idle_01.wav",
-			"sounds/enemies/orc_idle_02.wav",
-			"sounds/enemies/orc_idle_03.wav",
-			"sounds/enemies/orc_idle_04.wav",
-			"sounds/enemies/orc_idle_05.wav",
-			"sounds/enemies/orc_idle_06.wav",
-			"sounds/enemies/orc_idle_07.wav",
-			"sounds/enemies/orc_idle_08.wav",
-			"sounds/enemies/orc_idle_09.wav",
-			"sounds/enemies/orc_idle_10.wav",
-			"sounds/enemies/orc_idle_11.wav",
-			"sounds/enemies/orc_idle_12.wav",
-			"sounds/enemies/orc_idle_13.wav",
-			"sounds/enemies/orc_idle_14.wav",
-			"sounds/enemies/orc_idle_15.wav",
-			"sounds/enemies/orc_idle_16.wav",
-			"sounds/enemies/orc_idle_17.wav",
-			"sounds/enemies/orc_idle_18.wav",
-			"sounds/enemies/orc_idle_19.wav",
-			"sounds/enemies/orc_idle_20.wav",
-			"sounds/enemies/orc_idle_21.wav",
-			"sounds/enemies/orc_idle_22.wav",
-			"sounds/enemies/orc_idle_23.wav",
-			"sounds/enemies/orc_idle_24.wav",
-			"sounds/enemies/orc_idle_25.wav",
-			"sounds/enemies/orc_idle_26.wav",
-			"sounds/enemies/orc_idle_27.wav",
-			"sounds/enemies/orc_idle_28.wav",
-			"sounds/enemies/orc_idle_29.wav",
-			"sounds/enemies/orc_fatigue_01.wav",
-			"sounds/enemies/orc_fatigue_02.wav",
-			"sounds/enemies/orc_fatigue_03.wav"
-		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Move] = [
-			"sounds/enemies/orc_fatigue_01.wav",
-			"sounds/enemies/orc_fatigue_02.wav",
-			"sounds/enemies/orc_fatigue_03.wav"
-		];
-		this.m.Sound[this.Const.Sound.ActorEvent.NoDamageReceived] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
+		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
+		this.m.Sound[this.Const.Sound.ActorEvent.NoDamageReceived] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
+		this.m.Sound[this.Const.Sound.ActorEvent.Fatigue] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
 		this.m.SoundPitch = 0.95;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Death] = 0.9;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.DamageReceived] = 0.9;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Idle] = 1.25;
 	}
 
 	function onInit()
@@ -99,14 +56,15 @@ this.xxmob_demon <- this.inherit("scripts/entity/tactical/human", {
 		b.IsAffectedByNight = false;
 		b.Hitpoints += 700;
 		b.Bravery += 500;
-		b.RangedSkill += 25;
+		b.MeleeSkill += 5;
+		b.RangedSkill += 35;
 		b.DamageRegularMin += 90;
-		b.DamageRegularMax += 100;
-		b.DamageArmorMult *= 1.3;
+		b.DamageRegularMax += 140;
+		b.DamageArmorMult *= 1.4;
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		local wtt = this.new("scripts/items/weapons/named/xx_mob_fakeweapon15");
 		wtt.m.RangeMax = 5;
 		wtt.m.RangeIdeal = 5;
@@ -114,7 +72,10 @@ this.xxmob_demon <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_steel_brow"));
 		this.m.Skills.add(this.new("scripts/skills/actives/ai_bonushit"));
 		this.m.Skills.removeByID("actives.hand_to_hand");
-		this.m.Skills.add(this.new("scripts/skills/actives/ai_punch_hybrid"));
+		local bh = this.new("scripts/skills/actives/ai_punch_hybrid");
+		bh.m.Name = "Demon Attack";
+		this.m.Skills.add(bh);
+
 		local head = this.getSprite("head")
 		local body = this.getSprite("body");
 		local hair = this.getSprite("hair");

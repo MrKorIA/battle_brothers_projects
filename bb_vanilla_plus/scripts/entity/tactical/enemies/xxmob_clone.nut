@@ -1,12 +1,19 @@
 this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 	m = {
-		Info = 0
+		Info = 0,
+		Brothers = []
 	},
 	function create()
 	{
-		this.m.Info = this.Math.rand(0, this.World.getPlayerRoster().getAll().len() - 1);
-		local brothers = this.World.getPlayerRoster().getAll();
-		local curbro = brothers[this.m.Info];
+		foreach (bro in this.World.getPlayerRoster().getAll())
+		{
+			if (bro.getPlaceInFormation() <= 17)
+			{
+				this.m.Brothers.push(bro);
+			}
+		}
+		this.m.Info = this.Math.rand(0, this.m.Brothers.len() - 1);
+		local curbro = this.m.Brothers[this.m.Info];
 		this.m.Type = this.Const.EntityType.BountyHunter;
 		this.m.BloodType = this.Const.BloodType.Red;
 		this.m.XP = this.Const.Tactical.Actor.BountyHunter.XP;
@@ -24,19 +31,14 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 		{
 			this.m.AIAgent = this.new("scripts/ai/tactical/agents/bounty_hunter_melee_agent");
 		}
-
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Retreat);
 		this.m.AIAgent.setActor(this);
-
 		this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived] = [
 			"sounds/enemies/vampire_hurt_01.wav", "sounds/enemies/vampire_hurt_02.wav", "sounds/enemies/vampire_hurt_03.wav"
 		];
 		this.m.Sound[this.Const.Sound.ActorEvent.Death] = [
 			"sounds/enemies/vampire_death_01.wav", "sounds/enemies/vampire_death_02.wav", "sounds/enemies/vampire_death_03.wav"
-		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
-			"sounds/enemies/vampire_idle_01.wav", "sounds/enemies/vampire_idle_02.wav", "sounds/enemies/vampire_idle_03.wav"
 		];
 		this.m.Sound[this.Const.Sound.ActorEvent.NoDamageReceived] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
 		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
@@ -121,17 +123,16 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 		ska.m.ID = "effects.ai_norun2"
 		this.m.Skills.add(ska);
 
-		local brothers = this.World.getPlayerRoster().getAll();
-		local curbro = brothers[this.m.Info];
+		local curbro = this.m.Brothers[this.m.Info];
 		local b = this.m.BaseProperties;
 		b.setValues(curbro.m.BaseProperties);
 		local rr = this.Math.max(b.MeleeSkill, b.RangedSkill);
-		b.MeleeSkill = this.Math.max(70, rr + this.Math.rand(1, 3));
-		b.Initiative = this.Math.max(70, b.Initiative - 30);
-		b.MeleeDefense = this.Math.max(10, b.MeleeDefense + this.Math.rand(1, 3));
-		b.Hitpoints += 50 + b.Bravery;
-		b.Stamina += 20;
-		b.Bravery += 20;
+		b.MeleeSkill = this.Math.max(70, rr + 2);
+		b.MeleeDefense = this.Math.max(10, b.MeleeDefense + 2);
+		b.Initiative = this.Math.min(160, b.Initiative - 30);
+		b.Hitpoints += 20 + b.Bravery;
+		b.Stamina += 10;
+		b.Bravery += 10;
 		local BodyT = curbro.m.Items.getItemAtSlot(this.Const.ItemSlot.Body);
 		if (BodyT != null)
 		{
@@ -354,8 +355,7 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 		{
 			this.m.Items.addToBag(this.new("scripts/items/weapons/named/named_sword"));
 		}
-		local brothers = this.World.getPlayerRoster().getAll();
-		local curbro = brothers[this.m.Info];
+		local curbro = this.m.Brothers[this.m.Info];
 		local itemz = curbro.m.Items;
 		for( local i = 0; i < this.Const.ItemSlot.COUNT; i = ++i )
 		{
@@ -367,14 +367,19 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 				!curitem.isItemType(this.Const.Items.ItemType.Misc) && 
 				!curitem.isItemType(this.Const.Items.ItemType.Armor) && 
 				!curitem.isItemType(this.Const.Items.ItemType.Helmet) &&
-				curitem.getID() != "accessory.cursed_crystal_skull" &&
-				curitem.getID() != "accessory.falcon")
+				curitem.getID() != "shield.xxmantlet_shield" &&
+				curitem.getID() != "shield.xxbigbird_shield" &&
+				curitem.getID() != "shield.xxwarboar_shield" &&
+				curitem.getID() != "shield.xxhorse_shield" &&
+				curitem.getID() != "shield.xxheavyhorse_shield" &&
+				curitem.getID() != "accessory.cursed_crystal_skull")
 				{
 					local newitem = this.new(this.IO.scriptFilenameByHash(curitem.ClassNameHash));
 					if (curitem.isItemType(this.Const.Items.ItemType.Weapon))
 					{
 						if ((curitem.isItemType(this.Const.Items.ItemType.MeleeWeapon) && curitem.m.Value < 890) || 
-						curitem.isItemType(this.Const.Items.ItemType.RangedWeapon) ||						
+						curitem.isItemType(this.Const.Items.ItemType.RangedWeapon) || 
+						curitem.getID() == "weapon.xxheavylance" || 
 						curitem.getID() == "weapon.xxringblade" || 
 						curitem.getID() == "weapon.xxmstaff" || 
 						curitem.getID() == "weapon.lute")
@@ -425,11 +430,27 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 				}
 			}
 		}
-		if (this.m.Items.getItemAtSlot(this.Const.ItemSlot.Accessory) != null)
+		local accessory = this.m.Items.getItemAtSlot(this.Const.ItemSlot.Accessory);
+		if (accessory != null)
 		{
-			if (this.m.Skills.hasSkill("actives.unleash_wardog") || this.m.Skills.hasSkill("actives.unleash_wolf"))
+			local allowed = [
+				"accessory.alp_trophy",
+				"accessory.ghoul_trophy",
+				"accessory.hexen_trophy",
+				"accessory.sergeant_badge",
+				"accessory.oathtaker_skull_01",
+				"accessory.oathtaker_skull_02",
+				"accessory.xxbloodring",
+				"accessory.xxdefring",
+				"accessory.xxgoldtrophy",
+				"accessory.xxsilvertrophy",
+				"accessory.undead_trophy",
+				"accessory.goblin_trophy",
+				"accessory.orc_trophy"
+			];
+			if (allowed.find(accessory.getID()) == null)
 			{
-				this.m.Items.unequip(this.m.Items.getItemAtSlot(this.Const.ItemSlot.Accessory));
+				this.m.Items.unequip(accessory);
 			}
 		}
 		this.getSkills().update();
@@ -445,6 +466,17 @@ this.xxmob_clone <- this.inherit("scripts/entity/tactical/human", {
 			this.spawnTerrainDropdownEffect(_tile);
 		}
 		this.m.BloodType = this.Const.BloodType.Ash;
+		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
+		{
+			local loot;
+			if (this.Math.rand(1, 100) <= 30)
+			{
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
+				loot.drop(_tile);
+			}
+		}
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
 	}
 });

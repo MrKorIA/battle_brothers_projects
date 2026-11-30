@@ -1,5 +1,6 @@
 this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 	m = {
+		Sklevel = 1,
 		Cooldown = 1,
 		Skillcool = 1
 	},
@@ -57,6 +58,20 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 		return ret;
 	}
 
+	function onUpdate( _properties )
+	{
+		if (this.getContainer().getActor().getSkills().hasSkill("perk.backstabber"))
+		{
+			this.m.Sklevel = 2;
+			this.m.MaxRange = 2;
+		}
+		else
+		{
+			this.m.Sklevel = 1;
+			this.m.MaxRange = 1;
+		}
+	}
+
 	function onVerifyTarget( _originTile, _targetTile )
 	{
 		if (!this.skill.onVerifyTarget(_originTile, _targetTile))
@@ -103,12 +118,12 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 						SpawnOffsetMax = this.createVec(35, 20)
 					},
 					{
-						LifeTimeMin = 0.75,
+						LifeTimeMin = 0.7,
 						LifeTimeMax = 1.0,
 						ColorMin = this.createColor("eeeeeeee"),
 						ColorMax = this.createColor("ffffffff"),
 						ScaleMin = 0.5,
-						ScaleMax = 0.75,
+						ScaleMax = 0.7,
 						VelocityMin = 60,
 						VelocityMax = 100,
 						ForceMin = this.createVec(0, 0),
@@ -119,7 +134,7 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 						LifeTimeMax = 0.2,
 						ColorMin = this.createColor("eeeeee00"),
 						ColorMax = this.createColor("ffffff00"),
-						ScaleMin = 0.75,
+						ScaleMin = 0.7,
 						ScaleMax = 1.0,
 						VelocityMin = 0,
 						VelocityMax = 0,
@@ -163,7 +178,7 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 						ColorMin = this.createColor("eeeeeeee"),
 						ColorMax = this.createColor("ffffffff"),
 						ScaleMin = 0.5,
-						ScaleMax = 0.75,
+						ScaleMax = 0.7,
 						VelocityMin = 60,
 						VelocityMax = 100,
 						ForceMin = this.createVec(0, 0),
@@ -174,7 +189,7 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 						LifeTimeMax = 0.2,
 						ColorMin = this.createColor("eeeeee00"),
 						ColorMax = this.createColor("ffffff00"),
-						ScaleMin = 0.75,
+						ScaleMin = 0.7,
 						ScaleMax = 1.0,
 						VelocityMin = 0,
 						VelocityMax = 0,
@@ -185,8 +200,8 @@ this.sb_sand_skill <- this.inherit("scripts/skills/skill", {
 			};
 			this.Tactical.spawnParticleEffect(false, effect.Brushes, _targetTile, effect.Delay, effect.Quantity, effect.LifeTimeQuantity, effect.SpawnRate, effect.Stages, this.createVec(-30, 70));
 		}
-		local rr = this.getContainer().getActor().getSkills().hasSkill("perk.backstabber") ? 100 : 71;
-		if (this.Math.rand(1, 99) <= rr)
+		local rr = this.m.Sklevel == 2 ? 100 : 75;
+		if (this.Math.rand(1, 100) <= rr)
 		{
 			_targetTile.getEntity().getSkills().add(this.new("scripts/skills/effects/distracted_effect"));
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)

@@ -14,15 +14,15 @@ this.xxcestusb <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.AddGenericSkill = true;
 		this.m.ShowQuiver = false;
 		this.m.ShowArmamentIcon = true;
-		this.m.IconLarge = "xx_weapon_21_70x70.png";
-		this.m.Icon = "xx_weapon_21.png";
-		this.m.ArmamentIcon = "icon_xx_weapon_21";
+		this.m.IconLarge = "xx_weapon_20_70x70.png";
+		this.m.Icon = "xx_weapon_20.png";
+		this.m.ArmamentIcon = "icon_xx_weapon_20";
 		this.m.Value = 150;
-		this.m.Condition = 50.0;
-		this.m.ConditionMax = 50.0;
+		this.m.Condition = 64.0;
+		this.m.ConditionMax = 64.0;
 		this.m.StaminaModifier = 0;
-		this.m.RegularDamage = 40;
-		this.m.RegularDamageMax = 80;
+		this.m.RegularDamage = 30;
+		this.m.RegularDamageMax = 90;
 		this.m.ArmorDamageMult = 0.5;
 		this.m.DirectDamageMult = 0.1;
 		this.m.ChanceToHitHead = 10;
@@ -59,7 +59,7 @@ this.xxcestusb <- this.inherit("scripts/items/weapons/weapon", {
 		if (!this.getContainer().getActor().getSkills().hasSkill("perk.quick_hands"))
 		{
 			_properties.Initiative += 20;
-			_properties.MeleeDefense += 10;
+			_properties.MeleeDefense += 5;
 		}
 	}
 

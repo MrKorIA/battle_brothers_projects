@@ -14,6 +14,7 @@ this.sb_lute_skill <- this.inherit("scripts/skills/skill", {
 			"sounds/fantasyskills/fantasyskill_lute_03.wav",
 			"sounds/fantasyskills/fantasyskill_lute_04.wav"
 		];
+		this.m.SoundVolume = 2.5;
 		this.m.Type = this.Const.SkillType.Active;
 		this.m.Order = this.Const.SkillOrder.OffensiveTargeted + 228;
 		this.m.IsSerialized = true;
@@ -23,7 +24,7 @@ this.sb_lute_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = false;
 		this.m.IsVisibleTileNeeded = false;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 30;
+		this.m.FatigueCost = 25;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}
@@ -35,14 +36,28 @@ this.sb_lute_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Nearby allies within 3 tiles: -10 fatigue. (50% increased effectiveness if the caster is a \'Minstrel\')"
+			text = "Restores 5 Fatigue.\n# With a Lute: +7\n# As a Minstrel: +3"
 		});
 		return ret;
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.Sound.play("sounds/tavern_round_01.wav", this.Const.Sound.Volume.Skill * 3, this.getContainer().getActor().getPos());
+		local rr = 5;
+		local mainh = _user.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
+		if (mainh != null)
+		{
+			if (mainh.getID() == "weapon.lute" || mainh.getID() == "weapon.legend_named_lute")
+			{
+				rr += 7;
+			}
+		}
+		if (_user.getBackground().getID() == "background.minstrel" )
+		{
+			rr += 3;
+		}
+		this.Sound.play("sounds/ambience/settlement/settlement_children_00.wav", 2.5, _user.getPos(), 0.99);
+		this.Sound.play("sounds/ambience/settlement/settlement_children_01.wav", 2.5, _user.getPos(), 1.01);
 		local myTile = _user.getTile();
 		local actors = this.Tactical.Entities.getInstancesOfFaction(_user.getFaction());
 		local effect = {
@@ -114,7 +129,6 @@ this.sb_lute_skill <- this.inherit("scripts/skills/skill", {
 					}
 				]
 		};
-
 		foreach( a in actors )
 		{
 			if (a.getID() == _user.getID())
@@ -129,52 +143,10 @@ this.sb_lute_skill <- this.inherit("scripts/skills/skill", {
 			{
 				this.spawnIcon("status_effect_73", a.getTile());
 				this.Tactical.spawnParticleEffect(false, effect.Brushes, a.getTile(), effect.Delay, effect.Quantity * 0.5, effect.LifeTimeQuantity * 0.5, effect.SpawnRate, effect.Stages, this.createVec(0, 40));
-				if (_user.getBackground().getID() == "background.minstrel" )
-				{
-					a.setFatigue(this.Math.max(0, a.getFatigue() - 15));
-				}
-				else
-				{
-					a.setFatigue(this.Math.max(0, a.getFatigue() - 10));
-				}
+				a.setFatigue(this.Math.max(0, a.getFatigue() - rr));
 			}
 		}
 		return true;
-	}
-
-	function isHidden()
-	{
-		if (this.m.Container.getActor().isPlacedOnMap())
-		{
-			local actor = this.getContainer().getActor();
-			local mainh = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-			if (mainh != null && mainh.getID() == "weapon.lute")
-			{
-				return false;
-			}
-			return true;
-		}
-		return false;
-	}
-
-	function isUsable()
-	{
-		if (!this.skill.isUsable())
-		{
-			return false;
-		}
-
-		local mainh = this.getContainer().getActor().getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-		if (mainh == null)
-		{
-			return false;
-		}
-		else if (mainh.getID() == "weapon.lute")
-		{
-			return true;
-		}
-
-		return false;
 	}
 
 });

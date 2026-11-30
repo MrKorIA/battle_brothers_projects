@@ -7,6 +7,7 @@ this.xxtransmog_armor_out_ijirok <- this.inherit("scripts/items/armor/named/name
 		this.m.Name = "Armor of the Ijirok";
 		this.m.Description = "Once a barbarian armor broken in battle, this piece has been bathed in the blood of the legendary Ijirok. Powers beyond your understanding mended it whole again, and will likewise mend any wounds of the wearer as well.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 12;
 		this.m.Sprite = "bust_body_12";

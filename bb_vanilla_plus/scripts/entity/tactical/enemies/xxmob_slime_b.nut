@@ -141,7 +141,6 @@ this.xxmob_slime_b <- this.inherit("scripts/entity/tactical/actor", {
 			this.m.IsCorpseFlipped = flip;
 			local decal = _tile.spawnDetail("bust_lindwurm_head_01_bloodpool", this.Const.Tactical.DetailFlag.Corpse, flip, false);
 			this.spawnTerrainDropdownEffect(_tile);
-
 			local freeTiles = [];
 			for( local i = 0; i < 6; i = ++i )
 			{
@@ -151,7 +150,6 @@ this.xxmob_slime_b <- this.inherit("scripts/entity/tactical/actor", {
 				else
 				{
 					local nextTile = _tile.getNextTile(i);
-
 					if (nextTile.Level > _tile.Level + 1)
 					{
 					}
@@ -163,16 +161,13 @@ this.xxmob_slime_b <- this.inherit("scripts/entity/tactical/actor", {
 			}
 			if (freeTiles.len() != 0)
 			{
-				local spawnmax = 1;
-				local n = 2;
-				n = --n;
-				while (n >= 0 && freeTiles.len() >= 1 && spawnmax > 0)
+				local n = 1;
+				while (n > 0 && freeTiles.len() >= 1)
 				{
-					spawnmax = spawnmax - 1;
 					local r = this.Math.rand(0, freeTiles.len() - 1);
 					local tile = freeTiles[r];
 					freeTiles.remove(r);
-					local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_a", tile.Coords.X, tile.Coords.Y);
+					local rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_a", tile.Coords);
 					rock.setFaction(this.getFaction());
 					if (tile.IsVisibleForPlayer)
 					{
@@ -181,27 +176,18 @@ this.xxmob_slime_b <- this.inherit("scripts/entity/tactical/actor", {
 							this.Tactical.spawnParticleEffect(false, this.Const.Tactical.SandGolemParticles[i].Brushes, tile, this.Const.Tactical.SandGolemParticles[i].Delay, this.Const.Tactical.SandGolemParticles[i].Quantity, this.Const.Tactical.SandGolemParticles[i].LifeTimeQuantity, this.Const.Tactical.SandGolemParticles[i].SpawnRate, this.Const.Tactical.SandGolemParticles[i].Stages);
 						}
 					}
-				}
-				if (n > 0)
-				{
-					this.m.IsSpawningOnTile = true;
+					n = --n;
 				}
 			}
-			else
-			{
-				this.m.IsSpawningOnTile = true;
-			}
-		}
-		else
-		{
-			this.m.IsSpawningOnTile = true;
 		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
-			if (this.Math.rand(1, 100) <= 30)
+			if (this.Math.rand(1, 100) <= 20)
 			{
-				loot = this.new("scripts/items/loot/webbed_valuables_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(50, 200));
 				loot.drop(_tile);
 			}
 		}
@@ -210,33 +196,32 @@ this.xxmob_slime_b <- this.inherit("scripts/entity/tactical/actor", {
 
 	function onAfterDeath( _tile )
 	{
-		if (!this.m.IsSpawningOnTile)
+		if (_tile != null && _tile.IsEmpty)
 		{
-			return;
-		}
-		local rock;
-		if (this.Math.rand(1, 100) <= 20)
-		{
-			if (this.Math.rand(1, 100) <= 50)
+			local rock;
+			if (this.Math.rand(1, 100) <= 20)
 			{
-				rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/orc_young_low", _tile.Coords.X, _tile.Coords.Y);
-				rock.assignRandomEquipment();
-				rock.getSprite("body_blood").setBrush("bust_slime");
-				rock.getSprite("body_blood").Visible = true;
-				rock.getSprite("body_blood").setHorizontalFlipping(true);
+				if (this.Math.rand(1, 100) <= 50)
+				{
+					rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/orc_young_low", _tile.Coords);
+					rock.assignRandomEquipment();
+					rock.getSprite("body_blood").setBrush("bust_slime");
+					rock.getSprite("body_blood").Visible = true;
+					rock.getSprite("body_blood").setHorizontalFlipping(true);
+				}
+				else
+				{
+					rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxsum_skeleton", _tile.Coords);
+					rock.setFaction(this.m.BackupFaction);
+					rock.getSprite("hair").setBrush("bust_slime");
+				}
 			}
 			else
 			{
-				rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxsum_skeleton", _tile.Coords.X, _tile.Coords.Y);
-				rock.setFaction(this.m.BackupFaction);
-				rock.getSprite("hair").setBrush("bust_slime");
+				rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_a", _tile.Coords);
 			}
+			rock.setFaction(this.m.BackupFaction);
 		}
-		else
-		{
-			rock = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_slime_a", _tile.Coords.X, _tile.Coords.Y);
-		}
-		rock.setFaction(this.m.BackupFaction);
 	}
 
 	function onInit()

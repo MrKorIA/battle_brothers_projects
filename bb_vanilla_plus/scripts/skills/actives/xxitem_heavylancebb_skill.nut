@@ -29,10 +29,9 @@ this.xxitem_heavylancebb_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsWeaponSkill = true;
 		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
 		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
-		this.m.HitChanceBonus = 0;
-		this.m.DirectDamageMult = 0.4;
+		this.m.DirectDamageMult = 0.5;
 		this.m.ActionPointCost = 6;
-		this.m.FatigueCost = 20;
+		this.m.FatigueCost = 25;
 		this.m.MinRange = 2;
 		this.m.MaxRange = 4;
 		this.m.ChanceDecapitate = 0;
@@ -47,13 +46,13 @@ this.xxitem_heavylancebb_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "While Single Grip: +70 Damage"
+			text = "+100 Damage"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Polearm/Spear mastery effect: -3 Fatigue cost."
+			text = "Polearm/Spear mastery effect: -4 Fatigue cost."
 		});
 		if (this.Tactical.isActive() && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
 		{
@@ -75,12 +74,12 @@ this.xxitem_heavylancebb_skill <- this.inherit("scripts/skills/skill", {
 		local ssk = this.getContainer().getActor().getSkills();
 		if (ssk.hasSkill("effects.sb_wolfride_effect") || ssk.hasSkill("effects.xxitem_horse_skill"))
 		{
-			this.m.FatigueCost = 20 - (a * 3);
+			this.m.FatigueCost = 25 - (a * 4);
 			this.m.MaxRange = 4;
 		}
 		else
 		{
-			this.m.FatigueCost = 35 - (a * 3);
+			this.m.FatigueCost = 35 - (a * 4);
 			this.m.MaxRange = 2;
 		}
 	}
@@ -286,14 +285,8 @@ this.xxitem_heavylancebb_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			local ii = this.getContainer().getActor().getItems();
-			local main = ii.getItemAtSlot(this.Const.ItemSlot.Mainhand);
-			local off = ii.getItemAtSlot(this.Const.ItemSlot.Offhand);
-			if (main != null && off == null && main.isDoubleGrippable()) {} else
-			{
-				_properties.DamageRegularMin += 70;
-				_properties.DamageRegularMax += 70;
-			}
+			_properties.DamageRegularMin += 100;
+			_properties.DamageRegularMax += 100;
 		}
 	}
 

@@ -59,9 +59,13 @@ this.sbq1_propaganda_skill <- this.inherit("scripts/skills/skill", {
 		return this.Const.UI.Cursor.Give;
 	}
 
+	function onUpdate( _properties )
+	{
+		_properties.XPGainMult *= 1.5;
+	}
+
 	function onUse( _user, _targetTile )
 	{
-		local everyone = this.Tactical.Entities.getAllInstances();
 		if (this.m.Container.getActor().isAlliedWith(_targetTile.getEntity()))
 		{
 			this.World.Assets.addMoralReputation(this.Math.rand(1, 2));
@@ -74,16 +78,7 @@ this.sbq1_propaganda_skill <- this.inherit("scripts/skills/skill", {
 			this.World.Assets.addBusinessReputation(5);
 			this.spawnIcon("morale_down", _targetTile);
 		}
-		foreach( ever in everyone )
-		{
-			foreach( e in ever )
-			{
-				if (e.getSkills().hasSkill("actives.sbq1_propaganda_skill") && !e.getFlags().has("propagander"))
-				{
-					e.getFlags().add("propagander");
-				}
-			}
-		}
+		_user.getFlags().add("propagander");
 		return true;
 	}
 
@@ -111,27 +106,23 @@ this.sbq1_propaganda_skill <- this.inherit("scripts/skills/skill", {
 
 	function onCombatFinished()
 	{
-		if (!this.getContainer().getActor().isPlacedOnMap() || !this.getContainer().getActor().isAlive())
+		local actor = this.getContainer().getActor();
+		if (!actor.isPlacedOnMap() || !actor.isAlive())
 		{
 			return false;
 		}
-		local actor = this.getContainer().getActor();
 		local gg = 0;
-		local actors = this.Tactical.Entities.getAllInstances();
-		foreach( i in actors )
+		foreach(e in this.Tactical.Entities.getAllInstancesAsArray())
 		{
-			foreach( a in i )
+			if (!actor.isAlliedWith(e))
 			{
-				if (!a.isAlliedWith(actor))
-				{
-					gg = 1;
-					break;
-				}
+				gg = 1;
+				break;
 			}
 		}
 		if (gg == 0)
 		{
-			this.getContainer().getActor().getFlags().remove("propagander")
+			actor.getFlags().remove("propagander")
 		}
 	}
 

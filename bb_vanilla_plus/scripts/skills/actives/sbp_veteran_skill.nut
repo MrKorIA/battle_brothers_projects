@@ -5,7 +5,7 @@ this.sbp_veteran_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbp_veteran_skill";
 		this.m.Name = "107. Ветеран (пассивный)";
 		this.m.Icon = "ui/xxp17.png";
-		this.m.Description = "Навыки ближнего и дальнего боя увеличиваются на +1 за каждые 12 рабочих дней. (Максимальный бонус 50)";
+		this.m.Description = "Навыки ближнего и дальнего боя увеличиваются на +1 за каждые 12 рабочих дней. (Максимальный бонус 20)";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;
@@ -30,8 +30,8 @@ this.sbp_veteran_skill <- this.inherit("scripts/skills/skill", {
 		];
 		local actor = this.getContainer().getActor();
 		local hire = actor.getDaysWithCompany();
-		local rr = this.Math.floor(hire / 12);
-		rr = this.Math.min(rr, 50);
+		local rr = this.Math.floor(hire / 6);
+		rr = this.Math.min(rr, 20);
 		ret.push({
 			id = 5,
 			type = "text",
@@ -45,8 +45,8 @@ this.sbp_veteran_skill <- this.inherit("scripts/skills/skill", {
 	{
 		local actor = this.getContainer().getActor();
 		local hire = actor.getDaysWithCompany();
-		local rr = this.Math.floor(hire / 12);
-		rr = this.Math.min(rr, 50);
+		local rr = this.Math.floor(hire / 7);
+		rr = this.Math.min(rr, 20);
 		if (rr >= 1)
 		{
 			_properties.MeleeSkill += rr;

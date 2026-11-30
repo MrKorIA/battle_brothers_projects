@@ -7,6 +7,7 @@ this.xxtransmog_helmet_out_emperor <- this.inherit("scripts/items/helmets/helmet
 		this.m.Name = "The Emperor\'s Countenance";
 		this.m.Description = "A golden helmet and facemask, showing the visage of an emperor from an age long past, imbued with mystical energies. When you hold it into the light, it almost looks as if the face were moving and making expressions of disgust.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
 		this.m.HideCharacterHead = true;

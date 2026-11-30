@@ -23,26 +23,8 @@ this.xxmob_beast <- this.inherit("scripts/entity/tactical/actor", {
 			"sounds/enemies/lindwurm_death_03.wav",
 			"sounds/enemies/lindwurm_death_04.wav"
 		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Idle] = [
-			"sounds/enemies/lindwurm_idle_01.wav",
-			"sounds/enemies/lindwurm_idle_02.wav",
-			"sounds/enemies/lindwurm_idle_03.wav",
-			"sounds/enemies/lindwurm_idle_04.wav",
-			"sounds/enemies/lindwurm_idle_05.wav",
-			"sounds/enemies/lindwurm_idle_06.wav",
-			"sounds/enemies/lindwurm_idle_07.wav",
-			"sounds/enemies/lindwurm_idle_08.wav",
-			"sounds/enemies/lindwurm_idle_09.wav",
-			"sounds/enemies/lindwurm_idle_10.wav",
-			"sounds/enemies/lindwurm_idle_11.wav"
-		];
-		this.m.Sound[this.Const.Sound.ActorEvent.Flee] = this.m.Sound[this.Const.Sound.ActorEvent.DamageReceived];
-		this.m.Sound[this.Const.Sound.ActorEvent.Move] = this.m.Sound[this.Const.Sound.ActorEvent.Idle];
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.DamageReceived] = 1.1;
 		this.m.SoundVolume[this.Const.Sound.ActorEvent.Death] = 1.1;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Flee] = 1.1;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Idle] = 1.1;
-		this.m.SoundVolume[this.Const.Sound.ActorEvent.Move] = 1.1;
 		this.m.SoundPitch = this.Math.rand(95, 105) * 0.01;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/orc_warlord_agent");
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
@@ -181,50 +163,24 @@ this.xxmob_beast <- this.inherit("scripts/entity/tactical/actor", {
 				}
 			}
 		}
-
-		if (_tile != null)
-		{
-			for( local i = 0; i < this.Const.Tactical.KrakenDevourVictimParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.KrakenDevourVictimParticles[i].Brushes, _tile, this.Const.Tactical.KrakenDevourVictimParticles[i].Delay, this.Const.Tactical.KrakenDevourVictimParticles[i].Quantity, this.Const.Tactical.KrakenDevourVictimParticles[i].LifeTimeQuantity, this.Const.Tactical.KrakenDevourVictimParticles[i].SpawnRate, this.Const.Tactical.KrakenDevourVictimParticles[i].Stages);
-			}
-			for( local i = 0; i < this.Const.Tactical.GruesomeFeastParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
-			}
-			local flip = this.Math.rand(0, 100) < 50;
-			this.m.IsCorpseFlipped = flip;
-			this.spawnBloodPool(_tile, 1);
-			local decal = _tile.spawnDetail("bust_xxcorpse_0" + this.Math.rand(1, 2), this.Const.Tactical.DetailFlag.Corpse, flip, false);
-			decal.Scale = this.Math.rand(1, 10) * 0.01 + 1.1;
-			decal.varySaturation(0.2);
-			decal.varyColor(0.2, 0.2, 0.2);
-			this.spawnTerrainDropdownEffect(_tile);
-			local corpse = clone this.Const.Corpse;
-			corpse.Faction = this.getFaction();
-			corpse.CorpseName = this.getName();
-			corpse.Tile = _tile;
-			corpse.IsHeadAttached = true;
-			corpse.IsConsumable = true;
-			corpse.IsResurrectable = false;
-			_tile.Properties.set("Corpse", corpse);
-			this.Tactical.Entities.addCorpse(_tile);
-		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
 			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/soul_splinter_item");
+				loot = this.new("scripts/items/supplies/strange_meat_item");
+				loot.randomizeAmount();
 				loot.drop(_tile);
 			}
-			if (this.Math.rand(1, 100) <= 5)
+			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/ancient_gold_coins_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.onDeathB(_killer, _skill, _tile, _fatalityType);
 	}
 
 });

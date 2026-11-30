@@ -29,7 +29,7 @@ this.sb_drainblood_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.DirectDamageMult = 1;
-		this.m.ActionPointCost = 4;
+		this.m.ActionPointCost = 3;
 		this.m.FatigueCost = 1;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;

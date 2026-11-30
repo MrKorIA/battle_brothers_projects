@@ -9,7 +9,7 @@ this.sbq9_domi_skill <- this.inherit("scripts/skills/skill", {
 		this.m.Description = "Накладывает отрицательный эффект на врагов с определенными состояниями на поле боя, уменьшая наносимый урон на 30% и увеличивая получаемый урон на 30%.";
 		this.m.Icon = "ui/xx83.png";
 		this.m.IconDisabled = "ui/xx83_sw.png";
-		this.m.Overlay = "active_117";
+		this.m.Overlay = "status_effect_106";
 		this.m.SoundOnUse = [
 			"sounds/combat/perfect_focus_01.wav"
 		];
@@ -17,81 +17,86 @@ this.sbq9_domi_skill <- this.inherit("scripts/skills/skill", {
 		this.m.Order = this.Const.SkillOrder.OffensiveTargeted + 228;
 		this.m.IsSerialized = true;
 		this.m.IsActive = true;
-		this.m.IsAttack = true;
-		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.IsAttack = false;
+		this.m.ActionPointCost = 0;
+		this.m.FatigueCost = 20;
 	}
 
 	function getTooltip()
 	{
-		local ret = this.getDefaultUtilityTooltip();
-		ret.push({
-			id = 4,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Нацеливается на врагов в следующих состояниях: ошеломленные, отвлеченные, с открытой слабостью, с израсходованной усталостью более 50%."
-		});
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Может использоваться [color=#8f1e1e]" + this.m.Skillcharge + "[/color] больше раз в этой битве"
-		});
-		return ret;
+		return this.getDefaultUtilityTooltip();
+	}
+
+	function onUpdate( _properties )
+	{
+		if (this.m.Skillcharge == 1)
+		{
+			this.m.Name = "116. Battle Domination Aura";
+			this.m.Description = "While active, consumes 3 Fatigue at the start of a new round to grant a buff to all allies within 2 tiles for this round, increasing all their stats by +3.";
+			this.m.Icon = "ui/xx83.png";
+			this.m.IconDisabled = "ui/xx83_sw.png";
+			this.m.FatigueCost = 20;
+		}
+		else
+		{
+			this.m.Name = "116. Battle Domination Aura (Deactivate)";
+			this.m.Description = "Deactivate this skill.";
+			this.m.Icon = "ui/xxcancel.png";
+			this.m.IconDisabled = "ui/xxcancel_sw.png";
+			this.m.FatigueCost = 0;
+		}
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1;
-		local actor = this.getContainer().getActor();
-		local atile = actor.getTile();
-		local everyone = this.Tactical.Entities.getAllInstances();
-		foreach( ever in everyone )
+		if (_user.hasSprite("sbq8_domi"))
 		{
-			foreach( e in ever )
+			_user.getSprite("sbq8_domi").Visible = false;
+			_user.removeSprite("sbq8_domi");
+		}
+		if (this.m.Skillcharge == 1)
+		{
+			this.m.Skillcharge = 0;
+			_user.addSprite("sbq8_domi");
+			_user.getSprite("sbq8_domi").setBrush("xxdomiaura");
+			_user.getSprite("sbq8_domi").Visible = true;
+			_user.getSprite("sbq8_domi").Scale = 1.2;
+			_user.setSpriteOffset("sbq8_domi", this.createVec(0, -10));
+		}
+		else
+		{
+			this.m.Skillcharge = 1;
+		}
+		return true;
+	}
+
+	function onNewRound()
+	{
+		if (this.m.Skillcharge == 0)
+		{
+			local actor = this.getContainer().getActor();
+			this.applyFatigueDamage(actor, 3);
+			local allies = this.Tactical.Entities.getInstancesOfFaction(actor.getFaction());
+			foreach( a in allies )
 			{
-				if (actor.isAlive() && e.isAlive() && !actor.isAlliedWith(e))
+				if (a.getID() == actor.getID() || actor.getTile().getDistanceTo(a.getTile()) > 2)
 				{
-					local ek = e.getSkills();
-					if (ek.hasSkill("effects.staggered") || ek.hasSkill("effects.distracted") || ek.hasSkill("effects.ai_weak_effect") || e.getFatiguePct() >= 0.5)
-					{
-						ek.add(this.new("scripts/skills/effects/sbq8_domi_effect"));
-						local fakeb = this.new("scripts/skills/actives/ai_fakebuff");
-						fakeb.m.Overlay = "";
-						ek.add(fakeb);
-					}
+					continue;
 				}
+				a.getSkills().add(this.new("scripts/skills/effects/sbq8_domi_effect"));
 			}
 		}
-		return true;
-	}
-
-	function isUsable()
-	{
-		if (!this.skill.isUsable())
-		{
-			return false;
-		}
-		else if (this.m.Skillcharge <= 0)
-		{
-			return false;
-		}
-		return true;
-	}
-
-	function isHidden()
-	{
-		if (this.m.Skillcharge > 0)
-		{
-			return false;
-		}
-
-		return true;
 	}
 
 	function onCombatFinished()
 	{
 		this.m.Skillcharge = 1;
+		local actor = this.getContainer().getActor();
+		if (actor.hasSprite("sbq8_domi"))
+		{
+			actor.getSprite("sbq8_domi").Visible = false;
+			actor.removeSprite("sbq8_domi");
+		}
 	}
 
 });

@@ -90,12 +90,9 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 		return this.m.hasShield;
 	}
 
-	function onUse( _user, _targetTile )
+	function onUpdate( _properties )
 	{
-		local target = _targetTile.getEntity();
-		local offhandItem = _user.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);
-		local hasShield = this.checkShield(_user);
-
+		local hasShield = this.checkShield(this.getContainer().getActor());
 		if (hasShield)
 		{
 			this.m.Name = "Shield Bash";
@@ -110,7 +107,7 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 				"sounds/combat/bash_hit_03.wav"
 			];
 			this.m.DirectDamageMult = 0.4;
-			this.Tactical.spawnSpriteEffect("active_10", this.createColor("#ffffff"), _user.getTile(), this.Const.Tactical.Settings.SkillOverlayOffsetX, this.Const.Tactical.Settings.SkillOverlayOffsetY, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayStayDuration + this.m.Delay, 0, this.Const.Tactical.Settings.SkillOverlayFadeDuration);
+			_properties.DamageReceivedTotalMult *= 0.5;
 		}
 		else
 		{
@@ -126,6 +123,20 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 				"sounds/combat/thrust_hit_03.wav"
 			];
 			this.m.DirectDamageMult = 0.2;
+		}
+	}
+
+	function onUse( _user, _targetTile )
+	{
+		local target = _targetTile.getEntity();
+		local hasShield = this.checkShield(_user);
+
+		if (hasShield)
+		{
+			this.Tactical.spawnSpriteEffect("active_10", this.createColor("#ffffff"), _user.getTile(), this.Const.Tactical.Settings.SkillOverlayOffsetX, this.Const.Tactical.Settings.SkillOverlayOffsetY, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayStayDuration + this.m.Delay, 0, this.Const.Tactical.Settings.SkillOverlayFadeDuration);
+		}
+		else
+		{
 			this.Tactical.spawnSpriteEffect("active_04", this.createColor("#ffffff"), _user.getTile(), this.Const.Tactical.Settings.SkillOverlayOffsetX, this.Const.Tactical.Settings.SkillOverlayOffsetY, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayScale, this.Const.Tactical.Settings.SkillOverlayStayDuration + this.m.Delay, 0, this.Const.Tactical.Settings.SkillOverlayFadeDuration);
 			this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectThrust);
 			return this.attackEntity(_user, target);
@@ -144,6 +155,7 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 			local currentOriginTile = _user.getTile();
 			local currentTargetTile = target.getTile();
 			local finalDestTile = null;
+
 			for (local i = 0; i < pushDistance; i = ++i)
 			{
 				local nextTile = this.findTileToKnockBackTo(currentOriginTile, currentTargetTile);
@@ -158,6 +170,7 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 					break;
 				}
 			}
+
 			if (finalDestTile != null)
 			{
 				target.setCurrentMovementType(this.Const.Tactical.MovementType.Involuntary);
@@ -187,13 +200,5 @@ this.ai_punch_amazon <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-	function onUpdate( _properties )
-	{
-		local hasShield = this.checkShield(this.getContainer().getActor());
-		if (hasShield)
-		{
-			_properties.DamageReceivedTotalMult *= 0.5;
-		}
-	}
-
 });
+

@@ -30,7 +30,7 @@ this.sb_earthquake_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsAOE = true;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 35;
+		this.m.FatigueCost = 30;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 4;
 	}
@@ -79,7 +79,7 @@ this.sb_earthquake_skill <- this.inherit("scripts/skills/skill", {
 
 	function getAffectedTiles( _targetTile )
 	{
-		local ret = [];
+		local ret = [_targetTile];
 		this.Tactical.queryTilesInRange(_targetTile, 0, 2, false, [], this.onQueryTile, ret);
 		return ret;
 	}
@@ -93,7 +93,6 @@ this.sb_earthquake_skill <- this.inherit("scripts/skills/skill", {
 	{
 		local tiles = this.getAffectedTiles(_targetTile);
 		this.Tactical.getHighlighter().addOverlayIcon(this.Const.Tactical.Settings.AreaOfEffectIcon, _targetTile, _targetTile.Pos.X, _targetTile.Pos.Y);
-
 		if (tiles.len() != 0)
 		{
 			foreach( t in tiles )
@@ -168,11 +167,6 @@ this.sb_earthquake_skill <- this.inherit("scripts/skills/skill", {
 		}
 		else
 		if (this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
-		{
-			return false;
-		}
-		else
-		if (this.Time.getRound() < 2)
 		{
 			return false;
 		}

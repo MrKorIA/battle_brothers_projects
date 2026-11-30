@@ -148,7 +148,7 @@ this.xxmob_skeleton_lich <- this.inherit("scripts/entity/tactical/skeleton", {
 		{
 			local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/skeleton_lich_mirror_image", _tag.OldTile.Coords);
 			spawn.setFaction(_tag.User.getFaction());
-			spawn.m.XP = spawn.m.XP * 0;
+			spawn.m.XP = 0;
 			local allies = this.Tactical.Entities.getInstancesOfFaction(_tag.User.getFaction());
 			spawn.m.Skills.removeByID("actives.wither");
 			spawn.m.Skills.removeByID("actives.raise_undead");
@@ -165,53 +165,15 @@ this.xxmob_skeleton_lich <- this.inherit("scripts/entity/tactical/skeleton", {
 
 	function onInit()
 	{
-		this.actor.onInit();
-		this.addSprite("socket").setBrush("bust_base_undead");
-		local body = this.addSprite("body");
-		body.setBrush("bust_skeleton_body_02");
-		body.setHorizontalFlipping(true);
-		body.Saturation = 0.8;
-
-		if (this.Math.rand(0, 100) < 75)
-		{
-			body.varySaturation(0.2);
-		}
-
-		if (this.Math.rand(0, 100) < 90)
-		{
-			body.varyColor(0.025, 0.025, 0.025);
-		}
-
-		this.m.BloodColor = body.Color;
-		this.m.BloodSaturation = body.Saturation;
-		this.addSprite("body_injury").setBrush("bust_skeleton_body_injured");
-		this.addSprite("armor");
-		local head = this.addSprite("head");
-		head.setBrush("bust_skeleton_head");
-		head.Color = body.Color;
-		head.Saturation = body.Saturation;
-		local injury = this.addSprite("injury");
-		injury.setBrush("bust_skeleton_head_injured");
-		local beard = this.addSprite("beard");
-		local face = this.addSprite("face");
-		face.setBrush("bust_skeleton_face_03");
-		local hair = this.addSprite("hair");
-		this.addSprite("helmet");
-		this.addSprite("helmet_damage");
-		local beard_top = this.addSprite("beard_top");
-		local body_blood = this.addSprite("body_blood");
-		body_blood.setBrush("bust_body_bloodied_02");
-		body_blood.setHorizontalFlipping(true);
-		body_blood.Visible = false;
-		local body_dirt = this.addSprite("dirt");
-		body_dirt.setBrush("bust_body_dirt_02");
-		body_dirt.setHorizontalFlipping(true);
-		body_dirt.Visible = this.Math.rand(1, 100) <= 33;
+		this.skeleton.onInit();
 		local book = this.addSprite("book");
 		book.setBrush("icon_necronomicon");
 		book.setHorizontalFlipping(true);
-		this.addDefaultStatusSprites();
-		this.getSprite("status_rooted").Scale = 0.55;
+		this.getSprite("body").setBrush("bust_skeleton_body_01");
+		this.getSprite("face").setBrush("bust_skeleton_head");
+		this.getSprite("beard").setBrush("");
+		this.getSprite("beard_top").setBrush("");
+		this.getSprite("hair").setBrush("");
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.SkeletonPriest);
 		b.TargetAttractionMult = 3.0;
@@ -222,7 +184,7 @@ this.xxmob_skeleton_lich <- this.inherit("scripts/entity/tactical/skeleton", {
 		b.IsImmuneToStun = true;
 		b.IsImmuneToDisarm = true;
 		b.Hitpoints += 185;
-		b.MeleeSkill += 75;
+		b.MeleeSkill += 50;
 		b.MeleeDefense += 10;
 		b.RangedDefense += 10;
 		b.Initiative += -500;
@@ -288,7 +250,7 @@ this.xxmob_skeleton_lich <- this.inherit("scripts/entity/tactical/skeleton", {
 				{
 					local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_skullweak", targetTile.Coords);
 					spawn.setFaction(this.getFaction());
-					spawn.m.XP = spawn.m.XP * 0;
+					spawn.m.XP = 0;
 					local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
 					spawn.m.Sound[this.Const.Sound.ActorEvent.Other2] = spawn.m.Sound[this.Const.Sound.ActorEvent.Death];
 					spawn.m.Sound[this.Const.Sound.ActorEvent.Move] = spawn.m.Sound[this.Const.Sound.ActorEvent.Idle];
@@ -304,7 +266,7 @@ this.xxmob_skeleton_lich <- this.inherit("scripts/entity/tactical/skeleton", {
 				{
 					local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/skeleton_lich_mirror_image", targetTile.Coords);
 					spawn.setFaction(this.getFaction());
-					spawn.m.XP = spawn.m.XP * 0;
+					spawn.m.XP = 0;
 					local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
 					spawn.m.Skills.removeByID("actives.wither");
 					spawn.m.Skills.removeByID("actives.raise_undead");

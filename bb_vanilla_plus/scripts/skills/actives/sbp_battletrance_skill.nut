@@ -32,13 +32,13 @@ this.sbp_battletrance_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Когда текущая усталость составляет 80% или более от общей усталости: +8 к защите в ближнем бою, +8 к защите в дальнем бою."
+			text = "Когда текущая усталость составляет 80% или более от общей усталости: +10 к защите в ближнем бою, +10 к защите в дальнем бою."
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Когда остаточная усталость составляет 25 или менее: +8 к навыку ближнего боя, +8 к навыку дальнего боя"
+			text = "Когда остаточная усталость составляет 20 или менее: +10 к навыку ближнего боя, +10 к навыку дальнего боя"
 		});
 		ret.push({
 			id = 5,
@@ -54,13 +54,13 @@ this.sbp_battletrance_skill <- this.inherit("scripts/skills/skill", {
 		local actor = this.getContainer().getActor();
 		if (actor.getFatiguePct() >= 0.8)
 		{
-			_properties.MeleeDefense += 8;
-			_properties.RangedDefense += 8;
+			_properties.MeleeDefense += 10;
+			_properties.RangedDefense += 10;
 		}
-		if (actor.getCurrentProperties().Stamina - actor.getFatigue() <= 25)
+		if (actor.getCurrentProperties().Stamina - actor.getFatigue() <= 20)
 		{
-			_properties.MeleeSkill += 8;
-			_properties.RangedSkill += 8;
+			_properties.MeleeSkill += 10;
+			_properties.RangedSkill += 10;
 		}
 		local q = actor.getSkills();
 //		if (q.hasSkill("actives.sbp_bondage_skill") && q.hasSkill("actives.sbq1_propaganda_skill"))

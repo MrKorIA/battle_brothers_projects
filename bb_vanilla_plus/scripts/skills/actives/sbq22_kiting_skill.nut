@@ -88,7 +88,7 @@ this.sbq22_kiting_skill <- this.inherit("scripts/skills/skill", {
 		}
 	}
 
-	function onTargetMiss( _skill, _targetEntity )
+	function onTargetMissed( _skill, _targetEntity )
 	{
 		if (_skill.isAttack() && !this.m.CanUsed)
 		{

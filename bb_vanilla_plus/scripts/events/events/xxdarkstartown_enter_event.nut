@@ -40,14 +40,6 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						pp.Entities.push({
 							ID = this.Const.EntityType.AlpShadow,
@@ -56,27 +48,13 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 							Script = "scripts/entity/tactical/enemies/xxmob_cosmicsummoner",
 							Faction = this.Const.Faction.Enemy
 						});
-						for( local i = 0; i < 3; i = ++i )
+						for( local i = 0; i < 8; i = ++i )
 						{
 							pp.Entities.push({
 								ID = this.Const.EntityType.AlpShadow,
 								Variant = 0,
-								Row = 2,
-								Script = "scripts/entity/tactical/enemies/bandit_thug",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 3,
-								Script = "scripts/entity/tactical/enemies/bandit_raider_low",
-								Faction = this.Const.Faction.Enemy
-							});
-							pp.Entities.push({
-								ID = this.Const.EntityType.AlpShadow,
-								Variant = 0,
-								Row = 4,
-								Script = "scripts/entity/tactical/enemies/bandit_raider",
+								Row = this.Math.rand(2, 4),
+								Script = "scripts/entity/tactical/enemies/xxmob_bandit",
 								Faction = this.Const.Faction.Enemy
 							});
 						}
@@ -103,7 +81,7 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryA",
-			Text = "[img]gfx/ui/events/event_36.png[/img]{Вы победили аватара, рожденного из сущности Темной Звезды. Мир теперь в безопасности. Вы вздыхаете с облегчением и оглядываетесь вокруг. Фанатики, следовавшие за Темной Звездой, похитили множество жертв для своих ритуалов. Теперь вам предстоит решить, искать ли оставшихся в живых или собирать останки павших.}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Вы победили аватара, рожденного из сущности Темной Звезды. Мир теперь в безопасности. Вы вздыхаете с облегчением и оглядываетесь вокруг. Фанатики, следовавшие за Темной Звездой, похитили множество жертв для своих ритуалов. Теперь вам предстоит решить, искать ли оставшихся в живых или собирать останки павших.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -112,8 +90,13 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Поиск выживших.",
 					function getResult( _event )
 					{
-						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
+						if (!this.World.Flags.has("xxepicM"))
 						{
+							this.World.Flags.set("xxepicM", 0);
+						}
+						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax() && this.World.Flags.get("xxepicM") < 1)
+						{
+							this.World.Flags.set("xxepicM", 1);
 							return "VictoryB";
 						}
 						else
@@ -138,11 +121,10 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "VictoryB",
-			Text = "[img]gfx/ui/events/event_35.png[/img]{Вы обнаруживаете связанного выжившего, существо с птичьим лицом и длинной бородой, не обычного человека. Он настороженно относится к вашему приближению, но вскоре понимает, что вы не принадлежите к фанатичной орде, и, кажется, облегченно вздыхает. Он принадлежит к забытой расе эльфов, известной своей долговечностью и воинственным, но врожденно мудрым характером, которых часто называют «боевыми мудрецами». Когда вы в шутку замечаете, что настоящий мудрец не должен быть пленен и связан в таком опасном месте, он от души смеется, говоря, что это была драматическая постановка для нашего впечатляющего первого знакомства. Вы вспоминаете, что боевые мудрецы занесены в историю как свободные воины, которые на протяжении веков сражались за великие дела и, как правило, заслужили хорошую репутацию. Вы освобождаете его от пут и приглашаете присоединиться к вашей банде наемников. Он говорит, что давно не ел, и просит сытную еду в качестве аванса за контракт.}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Вы обнаруживаете связанного выжившего, существо с птичьим лицом и длинной бородой, не обычного человека. Он настороженно относится к вашему приближению, но вскоре понимает, что вы не принадлежите к фанатичной орде, и, кажется, облегченно вздыхает. Он принадлежит к забытой расе эльфов, известной своей долговечностью и воинственным, но врожденно мудрым характером, которых часто называют «боевыми мудрецами». Когда вы в шутку замечаете, что настоящий мудрец не должен быть пленен и связан в таком опасном месте, он от души смеется, говоря, что это была драматическая постановка для нашего впечатляющего первого знакомства. Вы вспоминаете, что боевые мудрецы занесены в историю как свободные воины, которые на протяжении веков сражались за великие дела и, как правило, заслужили хорошую репутацию. Вы освобождаете его от пут и приглашаете присоединиться к вашей банде наемников. Он говорит, что давно не ел, и просит сытную еду в качестве аванса за контракт.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -153,7 +135,6 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -161,6 +142,9 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 				local roster = this.World.getPlayerRoster();
 				local xxlonexx = roster.create("scripts/entity/tactical/player");
 				xxlonexx.setStartValuesEx([
+					"xxherocrimson_background",
+					"xxherodslayer_background",
+					"xxherohighelf_background",
 					"xxheroroc_background"
 				]);
 				xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
@@ -180,7 +164,11 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 				talents[this.Const.Attributes.RangedDefense] = 3;
 				talents[this.Const.Attributes.Initiative] = 3;
 				xxlonexx.fillAttributeLevelUpValues(this.Const.XP.MaxLevelWithPerkpoints - 1);
-				return 0;
+				this.List.push({
+					id = 10,
+					icon = "ui/perks/perk_28_active.png",
+					text = "A new brother joins the party"
+				});
 			}
 		});
 		this.m.Screens.push({
@@ -194,7 +182,6 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это того стоило.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}
@@ -222,12 +209,7 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					icon = "ui/items/supplies/money.png",
 					text = "Вы получаете 10000 крон"
 				});
-				if (this.World.State.getLastLocation() != null)
-				{
-					this.World.State.getLastLocation().die();
-				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
@@ -240,7 +222,6 @@ this.xxdarkstartown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

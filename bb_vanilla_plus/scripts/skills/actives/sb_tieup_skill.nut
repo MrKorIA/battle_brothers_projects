@@ -31,7 +31,7 @@ this.sb_tieup_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsDoingForwardMove = true;
 		this.m.IsUsingHitchance = false;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 	}

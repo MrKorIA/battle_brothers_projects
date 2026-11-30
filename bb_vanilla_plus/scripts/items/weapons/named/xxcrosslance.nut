@@ -6,6 +6,9 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.m.ID = "weapon.xxcrosslance";
 		this.m.Description = "Оружие легендарного героя, который в одиночку сражался с тысячей врагов ради народа. Пропитанное душой героя, это оружие обладает мистической силой.";
 		this.m.Categories = "Spear/Polearm, Two-Handed";
+		this.m.IconLarge = "xx_weapon_10.png";
+		this.m.Icon = "xx_weapon_10_70x70.png";
+		this.m.ArmamentIcon = "icon_xx_weapon_10";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
@@ -18,17 +21,13 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.m.ConditionMax = 90;
 		this.m.StaminaModifier = -15;
 		this.m.RangeMin = 1;
-		this.m.RangeMax = 2;
-		this.m.RangeIdeal = 2;
-		this.m.RegularDamage = 70;
-		this.m.RegularDamageMax = 80;
+		this.m.RangeMax = 1;
+		this.m.RangeIdeal = 1;
+		this.m.RegularDamage = 60;
+		this.m.RegularDamageMax = 70;
 		this.m.ArmorDamageMult = 1.0;
-		this.m.DirectDamageMult = 0.3;
+		this.m.DirectDamageMult = 0.25;
 		this.m.ChanceToHitHead = 10;
-		this.m.IconLarge = "xx_weapon_10.png";
-		this.m.Icon = "xx_weapon_10_70x70.png";
-		this.m.ArmamentIcon = "icon_xx_weapon_10";
-		this.m.Name = "Cross Spear";
 		this.randomizeValues();
 	}
 
@@ -39,7 +38,7 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Копье, мастерство владения копьем: +20 к максимальному урону"
+			text = "Копье, мастерство владения копьем: +10 к максимальному урону"
 		});
 		ret.push({
 			id = 8,
@@ -53,18 +52,14 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	function onEquip()
 	{
 		this.named_weapon.onEquip();
-		local prong = this.new("scripts/skills/actives/prong_skill");
-		this.addSkill(prong);
-		local spearwall = this.new("scripts/skills/actives/spearwall");
-		spearwall.m.Icon = "skills/active_124.png";
-		spearwall.m.IconDisabled = "skills/active_124_sw.png";
-		spearwall.m.Overlay = "active_124";
-		spearwall.m.BaseAttackName = prong.getName();
-		spearwall.setFatigueCost(spearwall.getFatigueCostRaw() + 5);
-		spearwall.m.ActionPointCost = 6;
-		this.addSkill(spearwall);
-		this.addSkill(this.new("scripts/skills/actives/repel"));
-		this.addSkill(this.new("scripts/skills/actives/hook"));
+		this.addSkill(this.new("scripts/skills/actives/thrust"));
+		this.addSkill(this.new("scripts/skills/actives/spearwall"));
+		local ss = this.new("scripts/skills/actives/impale");
+		ss.m.ID = "actives.nouse";
+		ss.m.IsIgnoredAsAOO = true;
+		ss.m.DirectDamageMult = 0.5;
+		ss.m.FatigueCost = 20;
+		this.addSkill(ss);
 		this.addSkill(this.new("scripts/skills/actives/ai_spearwall_fake"));
 	}
 
@@ -73,11 +68,11 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 		this.weapon.onUpdateProperties(_properties);
 		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInSpears)
 		{
-			_properties.DamageRegularMax += 20;
+			_properties.DamageRegularMax += 10;
 		}
 		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInPolearms)
 		{
-			_properties.DamageRegularMax += 20;
+			_properties.DamageRegularMax += 10;
 		}
 		_properties.MeleeDefense += 10;
 		_properties.Bravery += 10;

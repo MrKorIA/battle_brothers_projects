@@ -61,14 +61,58 @@ this.xxswordtown_enter_event <- this.inherit("scripts/events/event", {
 						unit = clone this.Const.World.Spawn.Troops.Swordmaster;
 						unit.Faction <- this.Const.Faction.Enemy;
 						pp.Entities.push(unit);
-						for( local i = 0; i < 3; i = ++i )
+						pp.Entities.push({
+							ID = this.Const.EntityType.AlpShadow,
+							Variant = 0,
+							Row = 0,
+							Script = "scripts/entity/tactical/humans/swordmaster",
+							Faction = this.Const.Faction.Enemy,
+							function Callback( _entity, _tag )
+							{
+								_entity.getItems().clear();
+								local cc = this.Math.rand(1, 10);
+								_entity.getSprite("surcoat").setBrush("surcoat_" + (cc < 10 ? "0" + cc : cc));
+								_entity.getSprite("surcoat").Visible = true;
+								local item = this.new("scripts/items/helmets/greatsword_faction_helm");
+								item.setVariant(cc);
+								_entity.getItems().equip(item);
+								_entity.getItems().equip(this.new("scripts/items/weapons/noble_sword"));
+								item = this.new("scripts/items/armor/noble_mail_armor");
+								item.setVariant(28);
+								_entity.getItems().equip(item);
+							}
+						});
+						pp.Entities.push({
+							ID = this.Const.EntityType.AlpShadow,
+							Variant = 0,
+							Row = 0,
+							Script = "scripts/entity/tactical/humans/swordmaster",
+							Faction = this.Const.Faction.Enemy
+						});
+						local setDisciple = function( _entity, _tag )
+						{
+							_entity.assignRandomEquipment = function() {};
+							_entity.setName("Sword Disciple");
+							_entity.getItems().clear();
+						        _entity.getSprite("surcoat").setBrush("surcoat_03");
+						        _entity.getSprite("surcoat").Visible = true;
+							_entity.getItems().equip(this.new("scripts/items/weapons/arming_sword"));
+							local item = this.new("scripts/items/armor/linen_tunic");
+							item.setVariant(7);
+							_entity.getItems().equip(item);
+							_entity.getSkills().add(this.new("scripts/skills/effects/dodge_effect"));
+							_entity.getSkills().add(this.new("scripts/skills/perks/perk_duelist"));
+							_entity.getSkills().add(this.new("scripts/skills/perks/perk_nimble"));
+						}
+						for( local i = 0; i < 6; i = ++i )
 						{
 							pp.Entities.push({
 								ID = this.Const.EntityType.AlpShadow,
 								Variant = 0,
 								Row = 0,
-								Script = "scripts/entity/tactical/humans/swordmaster",
-								Faction = this.Const.Faction.Enemy
+								Script = "scripts/entity/tactical/humans/mercenary_low",
+								Faction = this.Const.Faction.Enemy,
+								Callback = setDisciple.bindenv(this)
 							});
 						}
 						_event.registerToShowAfterCombat("Victory", "Defeat");

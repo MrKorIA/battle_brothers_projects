@@ -27,7 +27,6 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 						pp.LocationTemplate.ShiftX += 3;
 						pp.TerrainTemplate = "tactical.quarry";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.LineBack;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -76,14 +75,6 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						for( local i = 0; i < 5; i = ++i )
 						{
@@ -128,9 +119,6 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 								Script = "scripts/entity/tactical/humans/noble_billman",
 								Faction = this.Const.Faction.Enemy
 							});
-						}
-						for( local i = 0; i < 6; i = ++i )
-						{
 							pp.Entities.push({
 								ID = this.Const.EntityType.AlpShadow,
 								Variant = 0,
@@ -171,7 +159,6 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -193,15 +180,17 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это того стоило.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
 			{
 				_event.m.Title = "После битвы...";
+				if (this.World.State.getLastLocation() != null)
+				{
+					this.World.State.getLastLocation().die();
+				}
 				this.World.Assets.getStash().makeEmptySlots(2);
 				local item = this.new("scripts/items/special/trade_jug_01_item");
 				this.World.Assets.getStash().add(item);
@@ -210,25 +199,18 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 					icon = "ui/items/" + item.getIcon(),
 					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
-				if ("LegendMod" in this.Const)
-				{
-					item = this.new("scripts/items/misc/xx11_lvlpotion");
-				}
-				else
-				{
-					item = this.new("scripts/items/helmets/named/xxinvisiblehat");
-				}
+				item = this.new("scripts/items/special/fountain_of_youth_item");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + item.getIcon(),
 					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
-				this.World.Assets.addMoney(5000);
+				this.World.Assets.addMoney(10000);
 				this.List.push({
 					id = 10,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете 5000 крон"
+					text = "Вы получаете 10000 крон"
 				});
 				local brothers = this.World.getPlayerRoster().getAll();
 				foreach( bro in brothers )
@@ -245,12 +227,7 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 					}
 				}
 				this.World.uncoverFogOfWar(this.World.State.getPlayer().getPos(), 1900.0);
-				if (this.World.State.getLastLocation() != null)
-				{
-					this.World.State.getLastLocation().die();
-				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
@@ -263,7 +240,6 @@ this.xxmagetown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

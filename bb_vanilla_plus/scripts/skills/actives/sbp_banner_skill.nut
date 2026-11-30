@@ -39,11 +39,17 @@ this.sbp_banner_skill <- this.inherit("scripts/skills/skill", {
 		{
 			if (item.getID() == "weapon.player_banner")
 			{
+				local r = 5;
+				_properties.MeleeSkill += r;
+				_properties.RangedSkill += r;
+				_properties.MeleeDefense += r;
+				_properties.RangedDefense += r;
+				_properties.Stamina += r;
+				_properties.Hitpoints += r;
+				_properties.Initiative += r;
+				_properties.Bravery += r;
 				_properties.DamageRegularMin += 20;
 				_properties.DamageRegularMax += 20;
-				_properties.MeleeSkill += 7;
-				_properties.MeleeDefense += 7;
-				_properties.RangedDefense += 7;
 			}
 		}
 	}

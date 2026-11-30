@@ -48,7 +48,7 @@ this.sb_gale_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/hitchance.png",
-			text = "+11% к шансу попадания. Игнорирует препятствия и атакует только выбранную цель."
+			text = "+15% к шансу попадания. Игнорирует препятствия и атакует только выбранную цель."
 		});
 		ret.push({
 			id = 6,

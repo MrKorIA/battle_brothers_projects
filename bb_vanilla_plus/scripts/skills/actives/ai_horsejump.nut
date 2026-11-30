@@ -1,14 +1,16 @@
 this.ai_horsejump <- this.inherit("scripts/skills/skill", {
-	m = {	},
+	m = {
+		IsSpent = true
+	},
 	function create()
 	{
-		this.m.ID = "actives.horrific_scream";
-		this.m.Name = "Charge";
-		this.m.Overlay = "active_07";
+		this.m.ID = "actives.wolf_bite";
+		this.m.Name = "Forceful Rush";
+		this.m.Description = "";
+		this.m.Overlay = "active_55";
 		this.m.SoundOnUse = [
-			"sounds/enemies/vampire_takeoff_01.wav",
-			"sounds/enemies/vampire_takeoff_02.wav",
-			"sounds/enemies/vampire_takeoff_03.wav"
+			"sounds/combat/strike_down_01.wav",
+			"sounds/combat/strike_down_02.wav"
 		];
 		this.m.SoundOnHit = [
 			"sounds/combat/split_hit_01.wav",
@@ -16,7 +18,7 @@ this.ai_horsejump <- this.inherit("scripts/skills/skill", {
 			"sounds/combat/split_hit_03.wav"
 		];
 		this.m.Type = this.Const.SkillType.Active;
-		this.m.Order = this.Const.SkillOrder.OffensiveTargeted;
+		this.m.Order = this.Const.SkillOrder.UtilityTargeted;
 		this.m.IsSerialized = false;
 		this.m.IsActive = true;
 		this.m.IsTargeted = true;
@@ -24,214 +26,116 @@ this.ai_horsejump <- this.inherit("scripts/skills/skill", {
 		this.m.IsAttack = true;
 		this.m.IsIgnoredAsAOO = true;
 		this.m.IsWeaponSkill = true;
-		this.m.InjuriesOnBody = this.Const.Injury.PiercingBody;
-		this.m.InjuriesOnHead = this.Const.Injury.PiercingHead;
-		this.m.HitChanceBonus = 0;
 		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 6;
-		this.m.FatigueCost = 15;
-		this.m.MinRange = 2;
-		this.m.MaxRange = 5;
-		this.m.ChanceDecapitate = 0;
-		this.m.ChanceDisembowel = 55;
-		this.m.ChanceSmash = 0;
-	}
-
-	function isUsable()
-	{
-		local actor = this.getContainer().getActor();
-		return actor.isAlive() && actor.getSkills().hasSkill("effects.xxitem_horse_skill") && this.skill.isUsable() && !actor.getTile().hasZoneOfControlOtherThan(actor.getAlliedFactions()) && !this.getContainer().getActor().getCurrentProperties().IsRooted;
-	}
-
-	function getMoveTile( _targetTile )
-	{
-		local myTile = this.getContainer().getActor().getTile();
-		local tiles = [];
-		for( local i = 0; i < 6; i = ++i )
-		{
-			if (!_targetTile.hasNextTile(i))
-			{
-				continue;
-			}
-			local tile = _targetTile.getNextTile(i);
-			if (tile.IsEmpty && this.Math.abs(myTile.Level - tile.Level) <= 1 && this.Math.abs(_targetTile.Level - tile.Level) <= 1)
-			{
-				tiles.push(tile);
-			}
-		}
-		if (tiles.len() > 0)
-		{
-			tiles.sort(function( _t1, _t2 )
-			{
-				local d1 = _t1.getDistanceTo(myTile);
-				local d2 = _t2.getDistanceTo(myTile);
-				if (d1 < d2) return -1;
-				if (d1 > d2) return 1;
-				return 0;
-			}.bindenv(this));
-			for( local i = tiles.len() - 1; i > 0; --i )
-			{
-				local d1 = tiles[i].getDistanceTo(myTile);
-				local d_prev = tiles[i - 1].getDistanceTo(myTile);				
-				if (d1 == d_prev && this.Math.rand(0, 1) == 1)
-				{
-					local temp = tiles[i];
-					tiles[i] = tiles[i - 1];
-					tiles[i - 1] = temp;
-				}
-			}
-		}
-		return tiles;
-	}
-
-	function onVerifyTarget( _originTile, _targetTile )
-	{
-		if (!this.skill.onVerifyTarget(_originTile, _targetTile))
-		{
-			return false;
-		}
-		local tiles = this.getMoveTile(_targetTile);
-		return tiles.len() > 0;
+		this.m.FatigueCost = 20;
+		this.m.MinRange = 1;
+		this.m.MaxRange = 1;
+		this.m.Delay = 25;
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		local tiles = this.getMoveTile(_targetTile);
-		if (tiles.len() == 0)
+		this.m.IsSpent = true;
+		this.Sound.play("sounds/enemies/vampire_takeoff_0" + this.Math.rand(1, 2) + ".wav", this.Const.Sound.Volume.Skill * 1.0, _targetTile.Pos);
+		for( local i = 0; i < this.Const.Tactical.DustParticles.len(); i = ++i )
 		{
-			return false;
+			this.Tactical.spawnParticleEffect(false, this.Const.Tactical.DustParticles[i].Brushes, _user.getTile(), this.Const.Tactical.DustParticles[i].Delay, this.Const.Tactical.DustParticles[i].Quantity * 0.5, this.Const.Tactical.DustParticles[i].LifeTimeQuantity * 0.5, this.Const.Tactical.DustParticles[i].SpawnRate, this.Const.Tactical.DustParticles[i].Stages);
 		}
-		local destTile = tiles[0];
-		if (destTile == null)
+		local target = _targetTile.getEntity();
+		local knockToTile = this.findTileToKnockBackTo(_user.getTile(), _targetTile);
+		if (knockToTile == null || target.getCurrentProperties().IsImmuneToKnockBackAndGrab || target.getCurrentProperties().IsRooted)
 		{
-			return false;
+			this.spawnAttackEffect(_targetTile, this.Const.Tactical.AttackEffectSplit);
+			return this.attackEntity(_user,  _targetTile.getEntity());
 		}
+
+		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
+		{
+			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " moved " + this.Const.UI.getColorizedEntityName(target));
+		}
+
+		if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
+		{
+			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " has staggered " + this.Const.UI.getColorizedEntityName(target) + " for one turn");
+		}
+		target.getSkills().add(this.new("scripts/skills/effects/staggered_effect"));
+
 		this.getContainer().setBusy(true);
-		local myTile = _user.getTile();
-		local tag = {
-			Skill = this,
-			User = _user,
-			OldTile = myTile,
-			TargetTile = _targetTile,
-			OnRepelled = this.onRepelled
-		};
-		if (tag.OldTile.IsVisibleForPlayer || _targetTile.IsVisibleForPlayer)
+		local skills = target.getSkills();
+		skills.removeByID("effects.shieldwall");
+		skills.removeByID("effects.spearwall");
+		skills.removeByID("effects.riposte");
+		local overwhelm = this.getContainer().getSkillByID("perk.overwhelm");
+		if (overwhelm != null)
 		{
-			local myPos = _user.getPos();
-			local targetPos = _targetTile.Pos;
-			local distance = tag.OldTile.getDistanceTo(_targetTile);
-			local Dx = (targetPos.X - myPos.X) / distance;
-			local Dy = (targetPos.Y - myPos.Y) / distance;
-			for( local i = 0; i < distance; i = ++i )
-			{
-				local x = myPos.X + Dx * i;
-				local y = myPos.Y + Dy * i;
-				local tile = this.Tactical.worldToTile(this.createVec(x, y));
-				if (this.Tactical.isValidTile(tile.X, tile.Y) && this.Const.Tactical.RaiseFromGroundParticles.len() != 0)
-				{
-					for( local i = 0; i < this.Const.Tactical.RaiseFromGroundParticles.len(); i = ++i )
-					{
-						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseFromGroundParticles[i].Brushes, this.Tactical.getTile(tile), this.Const.Tactical.RaiseFromGroundParticles[i].Delay, this.Const.Tactical.RaiseFromGroundParticles[i].Quantity, this.Const.Tactical.RaiseFromGroundParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseFromGroundParticles[i].SpawnRate, this.Const.Tactical.RaiseFromGroundParticles[i].Stages);
-					}
-				}
-			}
+			overwhelm.onTargetHit(this, target, this.Const.BodyPart.Body, 0, 0);
 		}
-		_user.spawnTerrainDropdownEffect(myTile);
-		this.Sound.play("sounds/combat/rage_0" + this.Math.rand(1, 2) + ".wav", this.Const.Sound.Volume.Skill * 1.0, myTile);
-		this.Tactical.getNavigator().teleport(_user, destTile, this.onTeleportDone.bindenv(this), tag, false, 3.0);
+		local damage = this.Math.rand(30, 50);
+		local p = _user.getCurrentProperties();
+		local tag = {
+			Attacker = _user,
+			TargetTile = _targetTile,
+			Skill = this
+		};
+		target.setCurrentMovementType(this.Const.Tactical.MovementType.Involuntary);
+		this.Tactical.getNavigator().teleport(target, knockToTile, this.onKnockedDown, tag, true, 1.2);
 		return true;
 	}
 
-	function onTeleportDone( _entity, _tag )
+	function onKnockedDown( _entity, _tag )
 	{
-		local myTile = _entity.getTile();
-		if (_tag.OldTile.IsVisibleForPlayer || myTile.IsVisibleForPlayer)
+		if (_tag.Attacker.isAlive() && !_tag.Attacker.isDying() && _entity.isAlive() && !_entity.isDying() && _entity.isAttackable())
 		{
-			local myPos = _tag.OldTile.Pos;
-			local targetPos = myTile.Pos;
-			local distance = _tag.OldTile.getDistanceTo(myTile);
-			if (distance > 0)
-			{
-				local Dx = (targetPos.X - myPos.X) / distance;
-				local Dy = (targetPos.Y - myPos.Y) / distance;
-				for( local i = 0; i < distance; i = ++i )
-				{
-					local x = myPos.X + Dx * i;
-					local y = myPos.Y + Dy * i;
-					local tile = this.Tactical.worldToTile(this.createVec(x, y));
-					if (this.Tactical.isValidTile(tile.X, tile.Y) && this.Const.Tactical.DustParticles.len() != 0)
-					{
-						for( local j = 0; j < this.Const.Tactical.DustParticles.len(); j = ++j )
-						{
-							this.Tactical.spawnParticleEffect(false, this.Const.Tactical.DustParticles[j].Brushes, this.Tactical.getTile(tile), this.Const.Tactical.DustParticles[j].Delay, this.Const.Tactical.DustParticles[j].Quantity * 0.3, this.Const.Tactical.DustParticles[j].LifeTimeQuantity * 0.3, this.Const.Tactical.DustParticles[j].SpawnRate, this.Const.Tactical.DustParticles[j].Stages);
-						}
-					}
-				}
-			}
+			_tag.Skill.spawnAttackEffect(_entity.getTile(), this.Const.Tactical.AttackEffectSplit);
+			_tag.Skill.attackEntity(_tag.Attacker, _entity);
 		}
-		local ZOC = [];
-		this.getContainer().setBusy(false);
-		for( local i = 0; i != 6; i = ++i )
+		if (_tag.Attacker.isAlive() && _tag.TargetTile.IsEmpty)
 		{
-			if (!myTile.hasNextTile(i))
-			{
-			}
-			else
-			{
-				local tile = myTile.getNextTile(i);
-				if (!tile.IsOccupiedByActor)
-				{
-				}
-				else
-				{
-					local actor = tile.getEntity();
-					if (actor.isAlliedWith(_entity) || actor.getCurrentProperties().IsStunned)
-					{
-					}
-					else
-					{
-						ZOC.push(actor);
-					}
-				}
-			}
+			_tag.Attacker.setCurrentMovementType(this.Const.Tactical.MovementType.Default);
+			this.Tactical.getNavigator().teleport(_tag.Attacker, _tag.TargetTile, null, null, false, 3);
 		}
-		foreach( actor in ZOC )
-		{
-			if (!actor.onMovementInZoneOfControl(_entity, true))
-			{
-				continue;
-			}
-			if (actor.onAttackOfOpportunity(_entity, true))
-			{
-				if (_tag.OldTile.IsVisibleForPlayer || myTile.IsVisibleForPlayer)
-				{
-					this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_entity) + " charges and is repelled");
-				}
-				if (!_entity.isAlive() || _entity.isDying())
-				{
-					return;
-				}
-				local dir = myTile.getDirectionTo(_tag.OldTile);
-				if (myTile.hasNextTile(dir))
-				{
-					local tile = myTile.getNextTile(dir);
-					if (tile.IsEmpty && this.Math.abs(tile.Level - myTile.Level) <= 1 && tile.getDistanceTo(actor.getTile()) > 1)
-					{
-						_tag.TargetTile = tile;
-						this.Time.scheduleEvent(this.TimeUnit.Virtual, 50, _tag.OnRepelled, _tag);
-						return;
-					}
-				}
-			}
-		}
-		this.Sound.play("sounds/combat/impale_0" + this.Math.rand(1, 3) + ".wav", this.Const.Sound.Volume.Skill * 1.0, myTile);
-		this.spawnAttackEffect(_tag.TargetTile, this.Const.Tactical.AttackEffectSplit);
-		this.attackEntity(_entity, _tag.TargetTile.getEntity());
 	}
 
-	function onRepelled( _tag )
+	function findTileToKnockBackTo( _userTile, _targetTile )
 	{
-		this.Tactical.getNavigator().teleport(_tag.User, _tag.TargetTile, null, null, false);
+		local dir = _userTile.getDirectionTo(_targetTile);
+
+		if (_targetTile.hasNextTile(dir))
+		{
+			local knockToTile = _targetTile.getNextTile(dir);
+
+			if (knockToTile.IsEmpty && this.Math.abs(knockToTile.Level - _userTile.Level) <= 1)
+			{
+				return knockToTile;
+			}
+		}
+
+		local altdir = dir - 1 >= 0 ? dir - 1 : 5;
+
+		if (_targetTile.hasNextTile(altdir))
+		{
+			local knockToTile = _targetTile.getNextTile(altdir);
+
+			if (knockToTile.IsEmpty && this.Math.abs(knockToTile.Level - _userTile.Level) <= 1)
+			{
+				return knockToTile;
+			}
+		}
+
+		altdir = dir + 1 <= 5 ? dir + 1 : 0;
+
+		if (_targetTile.hasNextTile(altdir))
+		{
+			local knockToTile = _targetTile.getNextTile(altdir);
+
+			if (knockToTile.IsEmpty && this.Math.abs(knockToTile.Level - _userTile.Level) <= 1)
+			{
+				return knockToTile;
+			}
+		}
+
+		return null;
 	}
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
@@ -240,15 +144,41 @@ this.ai_horsejump <- this.inherit("scripts/skills/skill", {
 		{
 			local actor = this.getContainer().getActor();
 			local item = actor.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
-			local dmg = this.Math.rand(70, 90);
+			local dmg = this.Math.rand(90, 110);
 			if (item != null && item.getID() == "weapon.xxheavylance")
 			{
-				dmg = this.Math.rand(90, 100);
+				dmg = this.Math.rand(100, 140);
 			}
 			_properties.DamageRegularMin = dmg;
 			_properties.DamageRegularMax = dmg;
-			_properties.MeleeDefense += 10;
+			_properties.MeleeSkill += 20;
+		}
+	}
+
+	function isUsable()
+	{
+		if (!this.skill.isUsable())
+		{
+			return false;
+		}
+		else if (this.getContainer().getActor().getCurrentProperties().IsRooted)
+		{
+			return false;
+		}
+		else if (this.m.IsSpent)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	function onTurnStart()
+	{
+		if (this.Math.rand(1, 100) <= this.m.Delay)
+		{
+			this.m.IsSpent = false;
 		}
 	}
 
 });
+

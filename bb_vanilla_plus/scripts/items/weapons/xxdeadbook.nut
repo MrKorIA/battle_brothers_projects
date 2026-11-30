@@ -102,8 +102,8 @@ this.xxdeadbook <- this.inherit("scripts/items/weapons/weapon", {
 		local as = this.getContainer().getActor().getSkills();
 		if (as.hasSkill("actives.stab") || as.hasSkill("actives.puncture") || as.hasSkill("actives.deathblow"))
 		{
-			_properties.MeleeDamageMult *= 1.4;
-			_properties.MeleeSkill += 40;
+			_properties.MeleeDamageMult *= 1.2;
+			_properties.MeleeSkill += 50;
 		}
 		local mainh = a.getItems().getItemAtSlot(this.Const.ItemSlot.Mainhand);
 		local offh = a.getItems().getItemAtSlot(this.Const.ItemSlot.Offhand);

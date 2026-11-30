@@ -82,7 +82,7 @@ this.xxmob_orchunter <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Flee);
 		this.m.AIAgent.removeBehavior(this.Const.AI.Behavior.ID.Retreat);
 		this.m.AIAgent.setActor(this);
-		this.getFlags().add("orchunter");
+		this.getFlags().add("orchunter_wolf");
 	}
 
 	function playSound( _type, _volume, _pitch = 1.0 )
@@ -191,9 +191,11 @@ this.xxmob_orchunter <- this.inherit("scripts/entity/tactical/actor", {
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
 			local loot;
-			if (this.Math.rand(1, 100) <= 20)
+			if (this.Math.rand(1, 100) <= 30)
 			{
-				loot = this.new("scripts/items/loot/growth_pearls_item");
+				loot = this.new("scripts/items/supplies/money_item");
+				loot.m.IsDroppedAsLoot = true;
+				loot.setAmount(this.Math.rand(100, 500));
 				loot.drop(_tile);
 			}
 		}
@@ -282,32 +284,19 @@ this.xxmob_orchunter <- this.inherit("scripts/entity/tactical/actor", {
 	function onTurnEnd()
 	{
 		this.actor.onTurnEnd();
-		if (this.Tactical.Entities.isEnemyRetreating() || this.Tactical.State.isAutoRetreat() || !this.m.IsAlive || this.m.IsDying)
+		if (this.Time.getRound() > 1 || this.Tactical.Entities.isEnemyRetreating() || this.Tactical.State.isAutoRetreat() || !this.m.IsAlive || !this.actor.getFlags().has("orchunter_wolf"))
 		{
 			return;
 		}
-		if (this.Time.getRound() > 1)
-		{
-			return;
-		}
-		this.actor.getFlags().add("orc_wolfsum_used");
-		local rr = 0;
 		local rrr = 0;
 		local chks = this.Tactical.Entities.getInstancesOfFaction(this.actor.getFaction());
 		foreach( a in chks )
 		{
-			if (a.getFaction() == this.actor.getFaction() && a.getFlags().has("orc_wolfsum_used"))
+			if (a.getFaction() == this.actor.getFaction() && a.getFlags().has("orchunter_wolf"))
 			{
-				rr = rr + 1;
-			}
-			if (a.getFaction() == this.actor.getFaction() && a.getFlags().has("orchunter"))
-			{
+				a.getFlags().remove("orchunter_wolf");
 				rrr = rrr + 1;
 			}
-		}
-		if (rr > this.Math.max(1, rrr / 40))		///40 orcs = 1 wolf
-		{
-			return;
 		}
 
 		local xxtile = this.actor.getTile();
@@ -349,17 +338,19 @@ this.xxmob_orchunter <- this.inherit("scripts/entity/tactical/actor", {
 			local spawn = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/direwolf", tile.Coords);
 			spawn.setFaction(this.getFaction());
 			spawn.m.XP = spawn.m.XP * 0;
-			spawn.setMoraleState(this.Const.MoraleState.Confident);
+			spawn.setMoraleState(this.Const.MoraleState.Ignore);
 			spawn.getBaseProperties().DamageTotalMult += this.Math.min(rrr * 0.05, 2);
-			spawn.getBaseProperties().MeleeSkill += (rrr * 2) + 10;
+			spawn.getBaseProperties().MeleeSkill += (rrr * 1) + 10;
 			spawn.getBaseProperties().Hitpoints += (rrr * 100) + 100;
 			spawn.getBaseProperties().Bravery += 200;
 			spawn.m.Name = spawn.m.Name + " (Tamed)";
-			spawn.getSprite("head_frenzy").setBrush("bust_orc_02_body_paint_03");
-			spawn.getSprite("head_frenzy").Scale = 0.75;
-			spawn.getSprite("head_frenzy").varyColor(0.5, 0.5, 0.5);
+			spawn.getSprite("head_frenzy").setBrush(spawn.getSprite("head").getBrush().Name + "_frenzy");
 			spawn.addSprite("head_frenzy2");
-			spawn.getSprite("head_frenzy2").setBrush("bust_wolf_02_armor_01");
+			spawn.getSprite("head_frenzy2").setBrush("bust_orc_02_body_paint_03");
+			spawn.getSprite("head_frenzy2").Scale = 0.7;
+			spawn.getSprite("head_frenzy2").varyColor(0.5, 0.5, 0.5);
+			spawn.addSprite("head_frenzy3");
+			spawn.getSprite("head_frenzy3").setBrush("bust_wolf_02_armor_01");
 			local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
 			for( local i = 0; i < this.Const.Tactical.DustParticles.len(); i = ++i )
 			{

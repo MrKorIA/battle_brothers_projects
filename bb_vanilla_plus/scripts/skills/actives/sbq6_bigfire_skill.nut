@@ -46,6 +46,15 @@ this.sbq6_bigfire_skill <- this.inherit("scripts/skills/skill", {
 			icon = "ui/icons/special.png",
 			text = "Может быть использованно [color=#8f1e1e]" + this.m.Skillcharge + "[/color] раз в этой битве"
 		});
+		if (this.Tactical.isActive())
+		{
+			ret.push({
+				id = 9,
+				type = "text",
+				icon = "ui/icons/asset_money.png",
+				text = "Own [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] crowns"
+			});
+		}
 		if (this.Tactical.isActive() && !this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
 		{
 			ret.push({
@@ -74,7 +83,7 @@ this.sbq6_bigfire_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local actor = this.getContainer().getActor();
-		local hitchance = 66;
+		local hitchance = 65;
 		local atile = actor.getTile();
 		local tiles = this.fakeAffectedTiles();
 		local rantile;

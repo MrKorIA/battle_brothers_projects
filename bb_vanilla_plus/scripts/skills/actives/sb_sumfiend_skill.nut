@@ -1,7 +1,7 @@
 this.sb_sumfiend_skill <- this.inherit("scripts/skills/skill", {
 	m = {
-		Cooldown = 9,
-		Skillcool = 9
+		Cooldown = 8,
+		Skillcool = 8
 	},
 	function create()
 	{
@@ -53,7 +53,7 @@ this.sb_sumfiend_skill <- this.inherit("scripts/skills/skill", {
 				id = 4,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Перезарядка: 9 ходов (Призванное существо существует в течение 8 ходов) \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход(а)"
+				text = "Перезарядка: 8 ходов (Призванное существо существует в течение 8 ходов) \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход(а)"
 			},
 			{
 				id = 5,
@@ -86,12 +86,11 @@ this.sb_sumfiend_skill <- this.inherit("scripts/skills/skill", {
 			entity.getBaseProperties().DamageRegularMax += 10;
 			entity.getBaseProperties().MeleeSkill += 10;
 			entity.getBaseProperties().Hitpoints += 200;
-			entity.getSprite("body").setBrush("bust_eyemon_02");
 			entity.setName("Исчадие из бездны");
 		}
-		for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
-		{
-			this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, _user.getTile(), this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
+		for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
+		{		
+			this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, _targetTile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 		}
 		for( local i = 0; i < this.Const.Tactical.KrakenDevourParticles.len(); i = ++i )
 		{

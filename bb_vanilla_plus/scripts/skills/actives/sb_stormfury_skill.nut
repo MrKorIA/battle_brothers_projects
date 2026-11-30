@@ -32,7 +32,7 @@ this.sb_stormfury_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.CuttingHead;
 		this.m.DirectDamageMult = 0.3;
 		this.m.ActionPointCost = 8;
-		this.m.FatigueCost = 40;
+		this.m.FatigueCost = 30;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 1;
 		this.m.ChanceDecapitate = 44;

@@ -12,7 +12,7 @@ this.xxchaospotion <- this.inherit("scripts/items/item", {
 		this.m.IsDroppedAsLoot = true;
 		this.m.IsAllowedInBag = false;
 		this.m.IsUsable = true;
-		this.m.Value = 2500;
+		this.m.Value = 1000;
 	}
 
 	function getTooltip()

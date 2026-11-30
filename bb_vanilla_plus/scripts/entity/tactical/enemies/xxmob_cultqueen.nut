@@ -14,11 +14,9 @@ this.xxmob_cultqueen <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hairs = null;
 		this.m.HairColors = null;
 		this.m.Beards = null;
-		this.m.ConfidentMoraleBrush = "icon_confident_undead";
 		this.m.SoundPitch = 0.9;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/skeleton_melee_agent");
 		this.m.AIAgent.setActor(this);
-		this.m.ConfidentMoraleBrush = "icon_confident_orcs";
 		this.m.Sound[this.Const.Sound.ActorEvent.Death] = [
 			"sounds/enemies/ghost_death_01.wav",
 			"sounds/enemies/ghost_death_02.wav"
@@ -53,7 +51,7 @@ this.xxmob_cultqueen <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		this.getSprite("head").Color = this.createColor("#ffffff");
 		this.getSprite("head").Saturation = 0.5;
 		this.getSprite("body").Saturation = 0.5;
@@ -74,24 +72,6 @@ this.xxmob_cultqueen <- this.inherit("scripts/entity/tactical/human", {
 		this.setAlwaysApplySpriteOffset(true);
 	}
 
-	function onDeath( _killer, _skill, _tile, _fatalityType )
-	{
-		if (_tile != null)
-		{
-			for( local i = 0; i < this.Const.Tactical.KrakenDevourVictimParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.KrakenDevourVictimParticles[i].Brushes, _tile, this.Const.Tactical.KrakenDevourVictimParticles[i].Delay, this.Const.Tactical.KrakenDevourVictimParticles[i].Quantity, this.Const.Tactical.KrakenDevourVictimParticles[i].LifeTimeQuantity, this.Const.Tactical.KrakenDevourVictimParticles[i].SpawnRate, this.Const.Tactical.KrakenDevourVictimParticles[i].Stages);
-			}
-			for( local i = 0; i < this.Const.Tactical.GruesomeFeastParticles.len(); i = ++i )
-			{
-				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
-			}
-			this.spawnTerrainDropdownEffect(_tile);
-			this.spawnBloodPool(_tile, 1);
-		}
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
-	}
-
 	function assignRandomEquipment()
 	{
 		this.m.Items.equip(this.new("scripts/items/weapons/named/xx_mob_scythe"));
@@ -109,8 +89,8 @@ this.xxmob_cultqueen <- this.inherit("scripts/entity/tactical/human", {
 			}
 			if (a.isAlive() && !a.isPlayerControlled() && a.getFlags().has("human"))
 			{
-				a.getBaseProperties().MeleeSkill += 20;
-				a.getBaseProperties().RangedSkill += 20;
+				a.getBaseProperties().MeleeSkill += 15;
+				a.getBaseProperties().RangedSkill += 15;
 				a.getBaseProperties().MeleeDefense += 10;
 				a.getBaseProperties().Hitpoints += 200;
 				a.getBaseProperties().IsAffectedByLosingHitpoints = false;
@@ -181,7 +161,6 @@ this.xxmob_cultqueen <- this.inherit("scripts/entity/tactical/human", {
 			local ee 
 			ee = this.Tactical.spawnEntity("scripts/entity/tactical/enemies/xxmob_finger", tile.Coords);
 			ee.setFaction(xxinfo.Faction);
-			ee.riseFromGround(0.7);
 			nn = ++nn;
 			if (nn >= 7)
 			{

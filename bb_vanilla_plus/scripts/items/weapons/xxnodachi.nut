@@ -4,7 +4,7 @@ this.xxnodachi <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxnodachi";
-		this.m.Name = "Нодачи";
+		this.m.Name = "Нодати";
 		this.m.Description = "Это экзотический двуручный меч с очень длинным клинком. Только опытные воины могут правильно им пользоваться.";
 		this.m.Categories = "Меч, двуручный";
 		this.m.IconLarge = "xx_weapon_07.png";
@@ -50,26 +50,27 @@ this.xxnodachi <- this.inherit("scripts/items/weapons/weapon", {
 	function onEquip()
 	{
 		this.weapon.onEquip();
-		local gash = this.new("scripts/skills/actives/gash_skill");
-		gash.m.ID = "actives.slash";
-		gash.m.IsIgnoredAsAOO = false;
-		gash.m.FatigueCost = 15;
-		this.addSkill(gash);
-		local riposte = this.new("scripts/skills/actives/riposte");
-		riposte.m.FatigueCost = 25;
-		this.addSkill(riposte);
-		this.addSkill(this.new("scripts/skills/actives/swing"));
+		this.addSkill(this.new("scripts/skills/actives/slash"));
+		local ss = this.new("scripts/skills/actives/gash_skill");
+		ss.m.DirectDamageMult = 0.35;
+		ss.m.ActionPointCost = 5;
+		ss.m.FatigueCost = 20;
+		this.addSkill(ss);
+		ss = this.new("scripts/skills/actives/swing");
+		ss.m.DirectDamageMult = 0.2;
+		ss.m.ActionPointCost = 5;
+		this.addSkill(ss);
 	}
 
 	function onUpdateProperties( _properties )
 	{
 		this.weapon.onUpdateProperties(_properties);
 		local actor = this.getContainer().getActor();
-		local rr = this.Math.min(actor.getLevel() * 2.5, 70);
+		local rr = this.Math.min(actor.getLevel() * 2.5, 50);
 		_properties.DamageRegularMin += rr;
 		_properties.DamageRegularMax += rr;
-		_properties.MeleeDefenseMult *= 0.5;
-		_properties.RangedDefenseMult *= 0.5;
+		_properties.MeleeDefenseMult *= 0.7;
+		_properties.RangedDefenseMult *= 0.7;
 	}
 
 });

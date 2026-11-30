@@ -1,8 +1,5 @@
 this.sb_hide_skill <- this.inherit("scripts/skills/skill", {
-	m = {
-		Cooldown = 7,
-		Skillcool = 7
-	},
+	m = {	},
 	function create()
 	{
 		this.m.ID = "actives.sb_hide_skill";
@@ -21,7 +18,7 @@ this.sb_hide_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsStacking = false;
 		this.m.IsAttack = false;
 		this.m.IsWeaponSkill = false;
-		this.m.ActionPointCost = 5;
+		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 15;
 		this.m.MinRange = 0;
 		this.m.MaxRange = 0;
@@ -30,42 +27,68 @@ this.sb_hide_skill <- this.inherit("scripts/skills/skill", {
 
 	function getTooltip()
 	{
-		local ret = [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			},
-			{
-				id = 3,
+		local ret = this.getDefaultUtilityTooltip();
+		if (this.Tactical.isActive() && this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
+		{
+			ret.push({
+				id = 9,
 				type = "text",
-				text = this.getCostString()
-			},
-			{
-				id = 4,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "Привлекает меньше внимания врагов. +12 к защите в ближнем и дальнем бою. Расходует на движение на 1 ОД меньше. Игнорируйте ZOC"
-			},
-			{
-				id = 5,
-				type = "text",
-				icon = "ui/icons/special.png",
-				text = "Перезарядка: 7 ходов \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход"
-			}
-		];
+				icon = "ui/tooltips/warning.png",
+				text = "[color=" + this.Const.UI.Color.NegativeValue + "]Can not be used because this character is engaged in melee[/color]"
+			});
+		}
 		return ret;
+	}
+
+	function onUpdate( _properties )
+	{
+		if (this.Tactical.isActive())
+		{
+			local actor = this.getContainer().getActor();
+			if (this.getContainer().hasSkill("terrain.hidden"))
+			{
+				actor.setAlpha(111);
+				_properties.TargetAttractionMult *= 0;
+				_properties.DamageTotalMult += 0.15;
+				_properties.DamageReceivedTotalMult *= 0.85;
+			}
+			else
+			{
+				actor.setAlpha(255);
+			}
+		}
 	}
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcool = 0;
-		this.m.Container.add(this.new("scripts/skills/effects/sb_hide_effect"));
+		local ut = _user.getTile();
+		ut.clear();
+		ut.IsHidingEntity = true;
+		ut.spawnDetail("hiding_ferns_01_back");
+		ut.spawnDetail("hiding_shrubbery_01_back");
+		ut.spawnDetail("detail_fern_0" + this.Math.rand(1, 2));
+		ut.spawnDetail("hiding_ferns_01_front");
+		ut.Type = 0;
+		this.MapGen.get("tactical.tile.earth1").onFirstPass({
+			X = ut.SquareCoords.X,
+			Y = ut.SquareCoords.Y,
+			W = 1,
+			H = 1,
+			IsEmpty = true,
+			SpawnObjects = false,
+			ChanceToSpawnObject = 0
+		});
+		this.m.Container.add(this.new("scripts/skills/terrain/hidden_effect"));
+		foreach( i in _user.getItems().getAllItems() )
+		{
+			i.updateAppearance();
+		}
+		_user.getSkills().update();
+		_user.setDirty(true);
+		if (this.Tactical.TurnSequenceBar.getActiveEntity() != null)
+		{
+			this.Tactical.TurnSequenceBar.getActiveEntity().updateVisibilityForFaction();
+		}
 		return true;
 	}
 
@@ -75,33 +98,15 @@ this.sb_hide_skill <- this.inherit("scripts/skills/skill", {
 		{
 			return false;
 		}
-
-		if (this.m.Skillcool < this.m.Cooldown)
+		else if (this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
 		{
 			return false;
 		}
-
-		if (this.getContainer().hasSkill("effect.sb_hide_effect"))
+		else if (this.getContainer().hasSkill("terrain.hidden"))
 		{
 			return false;
 		}
-
 		return true;
-	}
-
-	function onRemoved()
-	{
-		this.m.Container.removeByID("effect.sb_hide_effect");
-	}
-
-	function onTurnStart()
-	{
-		this.m.Skillcool = this.m.Skillcool + 1;
-	}
-
-	function onCombatFinished()
-	{
-		this.m.Skillcool = this.m.Cooldown;
 	}
 
 });

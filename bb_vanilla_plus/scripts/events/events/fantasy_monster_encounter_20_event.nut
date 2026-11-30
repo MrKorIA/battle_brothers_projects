@@ -26,7 +26,7 @@ this.fantasy_monster_encounter_20_event <- this.inherit("scripts/events/event", 
 			],
 			function start( _event )
 			{
-				if (this.Math.rand(1, 100) <= 50)
+				if (this.Math.rand(1, 100) <= 35)
 				{
 					local injury = _event.m.HedgeKnight1.addInjury(this.Const.Injury.Brawl);
 					this.List = [

@@ -7,6 +7,7 @@ this.xxtransmog_armor_out_emperors <- this.inherit("scripts/items/armor/named/na
 		this.m.Name = "The Emperor\'s Armor";
 		this.m.Description = "A shining armor once worn by the emperor of an age long past, made from the most wondrous of materials, imbued with mystical energies. Light reflects easily off the polished armor, turning the wearer into a shimmering figure of light during the day.";
 		this.m.ShowOnCharacter = true;
+		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 12;
 		this.m.Sprite = "bust_body_12";

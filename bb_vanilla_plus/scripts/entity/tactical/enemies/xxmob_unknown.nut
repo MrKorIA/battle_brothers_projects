@@ -21,7 +21,7 @@ this.xxmob_unknown <- this.inherit("scripts/entity/tactical/human", {
 	{
 		this.human.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(this.Const.Tactical.Actor.Knight);
+		b.setValues(this.Const.Tactical.Actor.HedgeKnight);
 		b.IsSpecializedInSwords = true;
 		b.IsSpecializedInAxes = true;
 		b.IsSpecializedInMaces = true;
@@ -34,6 +34,7 @@ this.xxmob_unknown <- this.inherit("scripts/entity/tactical/human", {
 		b.Hitpoints += 500;
 		b.Bravery += 500;
 		b.Stamina += 200;
+		b.MeleeSkill += 5;
 		b.Armor[this.Const.BodyPart.Head] += 350;
 		b.ArmorMax[this.Const.BodyPart.Head] += 350;
 		b.Armor[this.Const.BodyPart.Body] += 350;
@@ -42,7 +43,7 @@ this.xxmob_unknown <- this.inherit("scripts/entity/tactical/human", {
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 		this.setAppearance();
-		this.addSprite("socket").setBrush("bust_base_beasts");
+		this.getSprite("socket").setBrush("bust_base_beasts");
 		local head = this.getSprite("head");
 		local body = this.getSprite("body");
 		head.Saturation = 0.1;

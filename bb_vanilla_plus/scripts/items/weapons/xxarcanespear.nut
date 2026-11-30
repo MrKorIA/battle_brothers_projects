@@ -26,8 +26,8 @@ this.xxarcanespear <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.RangeIdeal = 4;
 		this.m.RegularDamage = 10;
 		this.m.RegularDamageMax = 50;
-		this.m.ArmorDamageMult = 2.4;
-		this.m.DirectDamageMult = 0.3;
+		this.m.ArmorDamageMult = 2.5;
+		this.m.DirectDamageMult = 0.4;
 	}
 
 	function onEquip()

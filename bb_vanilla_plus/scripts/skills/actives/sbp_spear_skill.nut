@@ -36,6 +36,7 @@ this.sbp_spear_skill <- this.inherit("scripts/skills/skill", {
 		local k = this.getContainer().getActor().getSkills();
 		if (k.hasSkill("effects.spearwall") || k.hasSkill("effects.riposte"))
 		{
+			_properties.MeleeDamageMult += 0.2;
 			_properties.MeleeSkill += 15;
 			_properties.MeleeDefense += 15;
 		}

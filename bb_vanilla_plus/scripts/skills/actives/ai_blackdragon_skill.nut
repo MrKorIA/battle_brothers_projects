@@ -24,7 +24,8 @@ this.ai_blackdragon_skill <- this.inherit("scripts/skills/skill", {
 		this.m.IsTargeted = true;
 		this.m.IsStacking = false;
 		this.m.IsAttack = true;
-		this.m.DirectDamageMult = 0.3;
+		this.m.IsIgnoredAsAOO = true;
+		this.m.DirectDamageMult = 0.4;
 		this.m.ActionPointCost = 6;
 		this.m.FatigueCost = 10;
 		this.m.MinRange = 1;
@@ -35,12 +36,9 @@ this.ai_blackdragon_skill <- this.inherit("scripts/skills/skill", {
 	{
 		if (_skill == this)
 		{
-			local actor = this.getContainer().getActor();
-			actor.getBaseProperties().MeleeSkill += 1;
-			_properties.DamageRegularMin += 70;
-			_properties.DamageRegularMax += 110;
-			_properties.DamageArmorMult *= 1.3;
-
+			_properties.DamageRegularMin += 100;
+			_properties.DamageRegularMax += 140;
+			_properties.DamageArmorMult *= 1.4;
 			if (_targetEntity.getFlags().has("human"))
 			{
 				if (this.Math.rand(1, 100) <= 15)
@@ -50,7 +48,6 @@ this.ai_blackdragon_skill <- this.inherit("scripts/skills/skill", {
 			}
 			else
 			{
-				actor.getBaseProperties().MeleeSkill += 5;
 				_properties.MeleeSkill += 500;
 				_properties.DamageRegularMin += 700;
 				_properties.DamageRegularMax += 700;
@@ -61,7 +58,7 @@ this.ai_blackdragon_skill <- this.inherit("scripts/skills/skill", {
 	function onUse( _user, _targetTile )
 	{
 		this.m.Skillcharge = this.m.Skillcharge + 1;
-		if (this.m.Skillcharge >= 3)
+		if (this.m.Skillcharge >= 4)
 		{
 			this.m.Skillcharge = 0;
 			this.spawnIcon("perk_25_active", _user.getTile());

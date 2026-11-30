@@ -191,11 +191,10 @@ this.xxmob_diviner <- this.inherit("scripts/entity/tactical/human", {
 					spawn.m.XP = spawn.m.XP * 0;
 					spawn.assignRandomEquipment();
 					spawn.setFaction(this.getFaction());
-					spawn.riseFromGround();
 					local allies = this.Tactical.Entities.getInstancesOfFaction(this.getFaction());
-					for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles.len(); i = ++i )
+					for( local i = 0; i < this.Const.Tactical.RaiseUndeadParticles2.len(); i = ++i )
 					{		
-						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles[i].Delay, this.Const.Tactical.RaiseUndeadParticles[i].Quantity, this.Const.Tactical.RaiseUndeadParticles[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles[i].Stages);
+						this.Tactical.spawnParticleEffect(false, this.Const.Tactical.RaiseUndeadParticles2[i].Brushes, tile, this.Const.Tactical.RaiseUndeadParticles2[i].Delay, this.Const.Tactical.RaiseUndeadParticles2[i].Quantity, this.Const.Tactical.RaiseUndeadParticles2[i].LifeTimeQuantity, this.Const.Tactical.RaiseUndeadParticles2[i].SpawnRate, this.Const.Tactical.RaiseUndeadParticles2[i].Stages);
 					}
 					break;
 				}

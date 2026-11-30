@@ -1,7 +1,5 @@
 this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
-	m = {
-		HedgeKnight1 = null
-	},
+	m = {	},
 	function create()
 	{
 		this.m.ID = "event.fantasy_monster_encounter_8_event";
@@ -20,7 +18,14 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					{
 						local pp = this.World.State.getLocalCombatProperties(this.World.State.getPlayer().getPos());
 						pp.Music = this.Const.Music.BanditTracks;
-						this.Const.World.Common.addUnitsToCombat(pp.Entities, this.Const.World.Spawn.BanditBoss, 200, this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getID());
+						if (this.Math.rand(1, 100) <= 50)
+						{
+							this.Const.World.Common.addUnitsToCombat(pp.Entities, this.Const.World.Spawn.BanditBoss, 200, this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getID());
+						}
+						else
+						{
+							this.Const.World.Common.addUnitsToCombat(pp.Entities, this.Const.World.Spawn.Mercenaries, 200, this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getID());
+						}
 						_event.registerToShowAfterCombat("Victory", "Defeat");
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;
@@ -30,22 +35,12 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					Text = "Это не наше дело.",
 					function getResult( _event )
 					{
-						this.World.getTemporaryRoster().clear();
-						_event.m.HedgeKnight1 = null;
 						return 0;
 					}
 				}
 			],
 			function start( _event )
 			{
-				local roster = this.World.getTemporaryRoster();
-				_event.m.HedgeKnight1 = roster.create("scripts/entity/tactical/player");
-				_event.m.HedgeKnight1.setStartValuesEx([
-					"xxi_female_background"
-				]);
-				_event.m.HedgeKnight1.getBackground().m.RawDescription = "Когда вы впервые встретили %name%, она была похищена. Похитители подожгли ее дом и жестоко убили всю ее семью. С вашей помощью она отомстила за свою семью, но ей некуда было обратиться. Она присоединилась к %companyname%, сказав, что ей больше некуда идти.";
-				_event.m.HedgeKnight1.getBackground().buildDescription(true);
-				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 			}
 		});
 		this.m.Screens.push({
@@ -61,18 +56,20 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					{
 						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
 						{
-							this.World.getPlayerRoster().add(_event.m.HedgeKnight1);
-							this.World.getTemporaryRoster().clear();
-							_event.m.HedgeKnight1.onHired();
-							_event.m.HedgeKnight1.m.MoodChanges = [];
-							_event.m.HedgeKnight1.improveMood(1.0, "Стала наемницей");
-							_event.m.HedgeKnight1 = null;
+							local roster = this.World.getPlayerRoster();
+							local xxlonexx = roster.create("scripts/entity/tactical/player");
+							xxlonexx.setStartValuesEx([
+								"xxi_female_background"
+							]);
+							xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
+							xxlonexx.getBaseProperties().Initiative += this.Math.rand(0, 10);
+							xxlonexx.getBaseProperties().Bravery += this.Math.rand(0, 10);
+							xxlonexx.getBaseProperties().DailyWage -= xxlonexx.getDailyCost() - 1;
+							xxlonexx.getSkills().update();
 							return 0;
 						}
 						else
 						{
-							this.World.getTemporaryRoster().clear();
-							_event.m.HedgeKnight1 = null;
 							return 0;
 						}
 					}
@@ -81,15 +78,13 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					Text = "Нет, я не хочу, чтобы в нашей группе были незнакомцы.",
 					function getResult( _event )
 					{
-						this.World.getTemporaryRoster().clear();
-						_event.m.HedgeKnight1 = null;
 						return 0;
 					}
 				}
 			],
 			function start( _event )
 			{
-				local xxmoney = this.Math.rand(500, 700);
+				local xxmoney = this.Math.rand(1000, 2000);
 				this.World.Assets.addMoney(xxmoney);
 				this.List.push({
 					id = 11,
@@ -111,8 +106,6 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					Text = "Проклятье!",
 					function getResult( _event )
 					{
-						this.World.getTemporaryRoster().clear();
-						_event.m.HedgeKnight1 = null;
 						return 0;
 					}
 				}
@@ -155,15 +148,10 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 
 	function onPrepareVariables( _vars )
 	{
-		_vars.push([
-			"hedgeknight1",
-			this.m.HedgeKnight1.getName()
-		]);
 	}
 
 	function onClear()
 	{
-		this.m.HedgeKnight1 = null;
 	}
 
 });

@@ -4,7 +4,7 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 	{
 		this.m.ID = "event.fantasy_monster_encounter_2_event";
 		this.m.Title = "По пути...";
-		this.m.Cooldown = 100 * this.World.getTime().SecondsPerDay;
+		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
 			Text = "[img]gfx/ui/events/event_60.png[/img]{Вдали вы видите людей, на которых нападают орды монстров. К сожалению, большинство из них уже погибли, и только несколько выживших умирают в агонии с криками боли. Спасти их уже слишком поздно, но, победив монстров, вы сможете спасти их багаж и ценные вещи. Или лучше убежать, пока монстры не обратили внимания на ваших наемников.}",
@@ -40,28 +40,49 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 							pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Circle;
 						}
 						pp.Entities = [];
-						local moba;
-						moba = [
-							"scripts/entity/tactical/enemies/xxmob_longbug",
-							"scripts/entity/tactical/enemies/xxmob_bat",
-							"scripts/entity/tactical/enemies/xxmob_boar",
-							"scripts/entity/tactical/enemies/xxmob_wrider_wolf",
-							"scripts/entity/tactical/enemies/xxmob_whitewolf",
-							"scripts/entity/tactical/enemies/xxmob_slime_b",
-							"scripts/entity/tactical/enemies/xxmob_spiderdemon",
-							"scripts/entity/tactical/enemies/xxmob_toad",
-							"scripts/entity/tactical/enemies/xxmob_lion",
-							"scripts/entity/tactical/enemies/xxmob_bloodsucker",
-							"scripts/entity/tactical/enemies/xxmob_liger"
-						];
-						moba = moba[this.Math.rand(0, moba.len() - 1)];
-						for( local i = 0; i < this.Math.rand(7, 9); i = ++i )
+						local vv = this.Math.rand(1, 3);
+						local mtype1;
+						local mtype2;
+						local mnum1;
+						local mnum2;
+						if (vv == 1)
+						{
+							mnum1 = 4;
+							mtype1 = "scripts/entity/tactical/enemies/xxmob_hwarang";
+							mnum2 = 3;
+							mtype2 = "scripts/entity/tactical/enemies/xxmob_hwarang";
+						}
+						else if (vv == 2)
+						{
+							mnum1 = 1;
+							mtype1 = "scripts/entity/tactical/enemies/xxmob_wokousamurai";
+							mnum2 = 4;
+							mtype2 = "scripts/entity/tactical/enemies/xxmob_wokou";
+						}
+						else
+						{
+							mnum1 = 1;
+							mtype1 = "scripts/entity/tactical/enemies/xxmob_hunscaptain";
+							mnum2 = 4;
+							mtype2 = "scripts/entity/tactical/enemies/xxmob_huns";
+						}
+						for( local i = 0; i < mnum1; i = ++i )
 						{
 							pp.Entities.push({
 								ID = this.Const.EntityType.AlpShadow,
 								Variant = 0,
 								Row = 0,
-								Script = moba,
+								Script = mtype1,
+								Faction = this.Const.Faction.Enemy
+							});
+						}
+						for( local i = 0; i < mnum2; i = ++i )
+						{
+							pp.Entities.push({
+								ID = this.Const.EntityType.AlpShadow,
+								Variant = 0,
+								Row = 1,
+								Script = mtype2,
 								Faction = this.Const.Faction.Enemy
 							});
 						}
@@ -69,7 +90,6 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;
 					}
-
 				},
 				{
 					Text = "Отступаем!",
@@ -77,13 +97,11 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
 			{
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Victory",
@@ -98,7 +116,6 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -111,8 +128,13 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 					icon = "ui/items/supplies/money.png",
 					text = "Вы получаете " + xxmoney + " золота"
 				});
+				this.List.push({
+					id = 12,
+					icon = "ui/icons/difficulty_easy.png",
+					text = "A hideout of exotic villains will now appear"
+				});
+				_event.spawnTowns();
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
@@ -136,6 +158,34 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 		});
 	}
 
+	function spawnTowns()
+	{
+		local dss = [
+			::Const.World.TerrainType.Impassable,
+			::Const.World.TerrainType.Ocean,
+			::Const.World.TerrainType.Swamp,
+			::Const.World.TerrainType.Mountains
+		];
+		local bss = ::World.FactionManager.getFactionOfType(::Const.FactionType.Beasts);
+		if (bss == null) return;
+		local t = null; local c = null; local tr = 0;
+		while (t == null && tr < 227)
+		{
+			tr = ++tr;
+			t = bss.m.Deck[0].getTileToSpawnLocation(::Const.Factions.BuildCampTries * 1, dss, 1, 1000);
+		}
+		if (t != null)
+		{
+			c = ::World.spawnLocation("scripts/entity/world/locations/xxbanditcamp_location", t.Coords);
+		}
+		if (c != null)
+		{
+			c.setBanner("banner_bandits_08");
+			c.onSpawned();
+			bss.addSettlement(c, false);
+		}
+	}
+
 	function onUpdateScore()
 	{
 		if (this.World.getTime().Days < 50)
@@ -150,7 +200,7 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 	{
 	}
 
-	function epareVariables( _vars )
+	function onPrepareVariables( _vars )
 	{
 	}
 

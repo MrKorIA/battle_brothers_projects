@@ -8,7 +8,7 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_12.png[/img]{На земле видны глубокие шрамы и ожоги. Это место, где нет никаких форм жизни и царит только тишина, должно быть, является драконьим гнездом из рассказов стариков. Люди говорят, что драконы вымерли давным-давно, но жара свидетельствует о том, что хозяин гнезда оставался там до недавнего времени. Вскоре раздался звук, похожий на гром, и огромная тень поглотила землю. Если старые сказки стариков правдивы, хозяин этого гнезда безжалостно атакует вторгшихся.}",
+			Text = "[img]gfx/ui/events/event_36.png[/img]{На земле видны глубокие шрамы и ожоги. Это место, где нет никаких форм жизни и царит только тишина, должно быть, является драконьим гнездом из рассказов стариков. Люди говорят, что драконы вымерли давным-давно, но жара свидетельствует о том, что хозяин гнезда оставался там до недавнего времени. Вскоре раздался звук, похожий на гром, и огромная тень поглотила землю. Если старые сказки стариков правдивы, хозяин этого гнезда безжалостно атакует вторгшихся.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -21,7 +21,6 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 						pp.CombatID = "Event";
 						pp.Music = this.Const.Music.BeastsTracks;
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -77,7 +76,7 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryA",
-			Text = "[img]gfx/ui/events/event_36.png[/img]{Раненный дракон в мгновение ока взлетел высоко в небо и исчез. Вы сожалеете, что не довели до конца сражение с этим легендарным существом, но, возможно, вам повезло. Вы не знали, чем закончилась бы битва, если бы вы сражались до конца. \nВы и ваша группа передохнули и осмотрели окрестности драконьего гнезда в поисках чего-нибудь полезного. \nВо время осмотра вы нашли раненого рыцаря. Гигантский медведь лежит мертвый у ног рыцаря в красных доспехах.%SPEECH_ON%Это ты убил этого зверя?%SPEECH_OFF%На твой вопрос мужчина кивнул, на его лице было видно усталость. Тело медведя было ужасно разорвано. Личность мужчины неизвестна, но его боевые навыки не вызывают сомнений. Сможешь ли ты убедить его присоединиться к твоей группе?}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Раненный дракон в мгновение ока взлетел высоко в небо и исчез. Вы сожалеете, что не довели до конца сражение с этим легендарным существом, но, возможно, вам повезло. Вы не знали, чем закончилась бы битва, если бы вы сражались до конца. \nВы и ваша группа передохнули и осмотрели окрестности драконьего гнезда в поисках чего-нибудь полезного. \nВо время осмотра вы нашли раненого рыцаря. Гигантский медведь лежит мертвый у ног рыцаря в красных доспехах.%SPEECH_ON%Это ты убил этого зверя?%SPEECH_OFF%На твой вопрос мужчина кивнул, на его лице было видно усталость. Тело медведя было ужасно разорвано. Личность мужчины неизвестна, но его боевые навыки не вызывают сомнений. Сможешь ли ты убедить его присоединиться к твоей группе?}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -86,8 +85,13 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Давайте наймем его. (Нужно свободное место в отряде наемников)",
 					function getResult( _event )
 					{
-						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
+						if (!this.World.Flags.has("xxepicM"))
 						{
+							this.World.Flags.set("xxepicM", 0);
+						}
+						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax() && this.World.Flags.get("xxepicM") < 1)
+						{
+							this.World.Flags.set("xxepicM", 1);
 							return "VictoryB";
 						}
 						else
@@ -97,7 +101,7 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Нет, я не хочу, чтобы в нашей группе были посторонние люди.",
+					Text = "Item",
 					function getResult( _event )
 					{
 						return "VictoryC";
@@ -112,11 +116,10 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "VictoryB",
-			Text = "[img]gfx/ui/events/event_35.png[/img]{Мужчина горько улыбается в ответ на ваше предложение. %SPEECH_START%Забавно. Никогда не думал, что так получится. Наверное, я слишком мало знал о людях. Надо воспользоваться случаем и снова изучить человеческую природу.%SPEECH_OFF%Мужчина принял ваше предложение. Он будет очень полезен для нашего дела в будущем.}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Мужчина горько улыбается в ответ на ваше предложение. %SPEECH_START%Забавно. Никогда не думал, что так получится. Наверное, я слишком мало знал о людях. Надо воспользоваться случаем и снова изучить человеческую природу.%SPEECH_OFF%Мужчина принял ваше предложение. Он будет очень полезен для нашего дела в будущем.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -127,7 +130,6 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -135,7 +137,10 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 				local roster = this.World.getPlayerRoster();
 				local xxlonexx = roster.create("scripts/entity/tactical/player");
 				xxlonexx.setStartValuesEx([
-					"xxherocrimson_background"
+					"xxherocrimson_background",
+					"xxherodslayer_background",
+					"xxherohighelf_background",
+					"xxheroroc_background"
 				]);
 				xxlonexx.m.HireTime = this.Time.getVirtualTimeF();
 				xxlonexx.m.PerkPoints = 1;
@@ -154,10 +159,13 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 				talents[this.Const.Attributes.RangedDefense] = 3;
 				talents[this.Const.Attributes.Initiative] = 3;
 				xxlonexx.fillAttributeLevelUpValues(this.Const.XP.MaxLevelWithPerkpoints - 1);
-				return 0;
+				this.List.push({
+					id = 10,
+					icon = "ui/perks/perk_28_active.png",
+					text = "A new brother joins the party"
+				});
 			}
 		});
-
 		this.m.Screens.push({
 			ID = "VictoryC",
 			Text = "[img]gfx/ui/events/event_04.png[/img]{После того, как мужчина ушел, ваша группа осмотрелась и нашла несколько полезных вещей.}",
@@ -171,31 +179,31 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
 			{
-				this.World.Assets.addMoney(50000);
+				this.World.Assets.getStash().makeEmptySlots(2);
+				local item = this.new("scripts/items/misc/xxsbook_se");
+				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 11,
-					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете 50000 крон"
+					icon = "ui/items/" + item.getIcon(),
+					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
-				local brothers = this.World.getPlayerRoster().getAll();
-				foreach( bro in brothers )
-				{
-					bro.improveMood(10, "Воодушевление.");
-
-					if (bro.getMoodState() >= this.Const.MoodState.Neutral)
-					{
-						this.List.push({
-							id = 10,
-							icon = this.Const.MoodStateIcon[bro.getMoodState()],
-							text = bro.getName() + this.Const.MoodStateEvent[bro.getMoodState()]
-						});
-					}
-				}
+				item = this.new("scripts/items/special/fountain_of_youth_item");
+				this.World.Assets.getStash().add(item);
+				this.List.push({
+					id = 12,
+					icon = "ui/items/" + item.getIcon(),
+					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+				});
+				this.World.Assets.addMoney(10000);
+				this.List.push({
+					id = 14,
+					icon = "ui/items/supplies/money.png",
+					text = "Вы получаете 10000 крон"
+				});
 			}
 		});
 		this.m.Screens.push({

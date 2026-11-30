@@ -33,7 +33,7 @@ this.sb_electric_skill <- this.inherit("scripts/skills/skill", {
 		this.m.InjuriesOnHead = this.Const.Injury.BurningHead;
 		this.m.DirectDamageMult = 1.0;
 		this.m.ActionPointCost = 5;
-		this.m.FatigueCost = 25;
+		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 3;
 		this.m.MaxLevelDifference = 4;
@@ -69,7 +69,7 @@ this.sb_electric_skill <- this.inherit("scripts/skills/skill", {
 
 	function onUse( _user, _targetTile )
 	{
-		this.m.Skillcharge = this.m.Skillcharge - 1
+		this.m.Skillcharge = this.m.Skillcharge - 1;
 		local actor = this.getContainer().getActor();
 		local target = _targetTile.getEntity();
 		local effect = {

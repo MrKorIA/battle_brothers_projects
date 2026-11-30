@@ -166,12 +166,7 @@ this.sb_waterbomb_skill <- this.inherit("scripts/skills/skill", {
 				{
 					local target = t.getEntity();
 					local tk = target.getSkills();
-					if (t.IsVisibleForPlayer)
-					{
-						this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " промок и потерял ОЗ.");
-					}
-					target.getSkills().add(this.new("scripts/skills/effects/ai_soaked_effect"));
-					if (!tk.hasSkill("actives.gruesome_feast") && !tk.hasSkill("actives.throw_golem"))
+					if (target.getFlags().has("zombie_minion") || target.getFlags().has("skeleton") ||  target.getFlags().has("vampire") || target.getFlags().has("goblin") || 	tk.hasSkill("actives.hand_to_hand") && target.getBaseProperties().Bravery <= 190)
 					{
 						target.sinkIntoGround(0.3);
 					}
@@ -189,18 +184,19 @@ this.sb_waterbomb_skill <- this.inherit("scripts/skills/skill", {
 					{
 					   if (target.isAlive())
 					   {
-						if (!tk.hasSkill("actives.gruesome_feast") && !tk.hasSkill("actives.throw_golem"))
+						if (target.getFlags().has("zombie_minion") || target.getFlags().has("skeleton") ||  target.getFlags().has("vampire") || target.getFlags().has("goblin") || 	tk.hasSkill("actives.hand_to_hand") && target.getBaseProperties().Bravery <= 190)
 						{
-							target.riseFromGround(0.7);
+							target.riseFromGround(0.5);
 						}
 						if (target.getCurrentProperties().DamageReceivedTotalMult > 0)
-						{	
+						{
 							local dmg = this.Math.rand(10, 70);
 							if (target.getHitpoints() <= dmg)
 							{
 								target.getSkills().add(this.new("scripts/skills/effects/ai_stun_effect"));
 								target.getSkills().add(this.new("scripts/skills/effects/ai_mortalwound_effect"));
 							}
+							target.getSkills().add(this.new("scripts/skills/effects/ai_soaked_effect"));
 							if (!target.isHiddenToPlayer())
 							{
 								this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " получил урон по ОЗ.");

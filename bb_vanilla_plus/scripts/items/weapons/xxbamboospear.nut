@@ -33,12 +33,6 @@ this.xxbamboospear <- this.inherit("scripts/items/weapons/weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] к Навыку ближнего боя"
-		});
-		ret.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
 			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] к получение опыта"
 		});
 		return ret;
@@ -61,7 +55,6 @@ this.xxbamboospear <- this.inherit("scripts/items/weapons/weapon", {
 	function onUpdateProperties( _properties )
 	{
 		this.weapon.onUpdateProperties(_properties);
-		_properties.MeleeSkill += 10;
 		_properties.XPGainMult *= 1.2;
 	}
 

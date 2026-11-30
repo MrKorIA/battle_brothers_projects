@@ -255,7 +255,6 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 					text = "Вы тратите " + (_event.m.Xprice * -1) + " крон"
 				});
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Fight1",
@@ -346,9 +345,6 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						pp.IsFleeingProhibited = true;
-						pp.IsLootingProhibited = true;
-						pp.IsWithoutAmbience = true;
 						_event.registerToShowAfterCombat("Victory", "Defeat");
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;
@@ -439,9 +435,6 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						pp.IsFleeingProhibited = true;
-						pp.IsLootingProhibited = true;
-						pp.IsWithoutAmbience = true;
 						_event.registerToShowAfterCombat("Victory", "Defeat");
 						this.World.State.startScriptedCombat(pp, false, false, true);
 						return 0;

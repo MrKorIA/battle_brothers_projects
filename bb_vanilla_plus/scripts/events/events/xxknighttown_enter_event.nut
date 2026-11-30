@@ -26,7 +26,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					{
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -58,7 +57,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 						}
 						pp.TerrainTemplate = "tactical.steppe";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -74,14 +72,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						for( local i = 0; i < 10; i = ++i )
 						{
@@ -179,7 +169,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 						}
 						pp.TerrainTemplate = "tactical.steppe";
 						pp.IsAutoAssigningBases = false;
-						pp.IsLootingProhibited = true;
 						pp.IsWithoutAmbience = true;
 						pp.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 						pp.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Line;
@@ -195,14 +184,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 								}
 							}
 						};
-						if (this.Const.DLC.Desert)
-						{
-							pp.IsArenaMode = true;
-							this.Const.Sound.Volume.Arena = 0;
-							this.Const.Sound.ArenaStart = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaEnd = [ "sounds/cloth_01.wav" ];
-							this.Const.Sound.ArenaOutro = [ "sounds/cloth_01.wav" ];
-						}
 						pp.Entities = [];
 						for( local i = 0; i < 8; i = ++i )
 						{
@@ -242,10 +223,8 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Это стоило того.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -291,7 +270,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "VictoryB",
@@ -304,10 +282,8 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Получил больше наград, чем было обещано.",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
-
 				}
 			],
 			function start( _event )
@@ -360,7 +336,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					this.World.State.getLastLocation().die();
 				}
 			}
-
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
@@ -373,7 +348,6 @@ this.xxknighttown_enter_event <- this.inherit("scripts/events/event", {
 					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
-						this.Const.Sound.Volume.Arena = 0.6;
 						return 0;
 					}
 				}

@@ -12,7 +12,6 @@ this.xxportaltown <- this.inherit("scripts/entity/world/settlement", {
 		this.m.UIBackgroundRight = "ui/settlements/foreground_01";
 		this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
 		this.m.UISprite = "ui/settlements/mood_dark_mountains";
-		this.m.Sprite = "world_portalgate";
 		this.m.Rumors = this.Const.Strings.RumorsFarmingSettlement;
 		this.m.Culture = this.Const.World.Culture.Neutral;
 		this.m.Size = 3;
@@ -34,7 +33,13 @@ this.xxportaltown <- this.inherit("scripts/entity/world/settlement", {
 	{
         	this.settlement.onInit();
 		::World.EntityManager.removeSettlement(this);
+		this.addSprite("bodydummy").setBrush("world_portalgate");
         }
+
+	function onAfterInit()
+	{
+        	this.settlement.onAfterInit();
+	}
 	
 	function onEnter()
 	{
