@@ -84,6 +84,17 @@ this.mgl_mumin <- this.inherit("scripts/entity/tactical/human", {
 		{
 			this.m.Items.equip(this.new("scripts/items/helmets/mgl04_helmet_01"));
 		}
+		else
+		{
+            if (::mods_getRegisteredMod("mod_fantasybro") != null)
+            {
+                if (this.Math.rand(1, 100) <= 50)
+                {
+                    this.m.Items.equip(this.new("scripts/items/helmets/xxhat_hunshat"));
+                }
+            }
+
+		}
 	}
 
 });
