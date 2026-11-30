@@ -32,13 +32,13 @@ local addEntityToMap = ::Tactical.addEntityToMap;
 	}
 }}.addEntityToMap;
 
-::VanillaPlus.HooksMod.hook("scripts/skills/skill", function(q) {
+::ReforgedLite.HooksMod.hook("scripts/skills/skill", function(q) {
 	q.onActorSpawned <- { function onActorSpawned( _entity )
 	{
 	}}.onActorSpawned;
 });
 
-::VanillaPlus.HooksMod.hook("scripts/skills/skill_container", function(q) {
+::ReforgedLite.HooksMod.hook("scripts/skills/skill_container", function(q) {
 	q.onActorSpawned <- { function onActorSpawned( _entity )
 	{
 		this.callSkillsFunction("onActorSpawned", [
@@ -47,7 +47,7 @@ local addEntityToMap = ::Tactical.addEntityToMap;
 	}}.onActorSpawned;
 });
 
-::VanillaPlus.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function(q) {
+::ReforgedLite.HooksMod.hook("scripts/entity/tactical/tactical_entity_manager", function(q) {
 	// Internal function to handle calling of of actor.onSpawned.
 	// Similar to how `onResurrect` in this class in vanilla calls` actor.onResurrected`.
 	q.RF_onSpawn <- { function RF_onSpawn( _actor )
@@ -69,7 +69,7 @@ local addEntityToMap = ::Tactical.addEntityToMap;
 	}}.RF_onSpawn;
 });
 
-::VanillaPlus.HooksMod.hook("scripts/entity/tactical/actor", function(q) {
+::ReforgedLite.HooksMod.hook("scripts/entity/tactical/actor", function(q) {
 	// This function should be used to do something with this entity after it has fully spawned
 	// e.g. add perks based on its equipment, or something else.
 	q.onSpawned <- { function onSpawned()
@@ -77,8 +77,8 @@ local addEntityToMap = ::Tactical.addEntityToMap;
 	}}.onSpawned;
 });
 
-::VanillaPlus.QueueBucket.VeryLate.push(function() {
-	::VanillaPlus.HooksMod.hook("scripts/entity/tactical/player", function(q) {
+::ReforgedLite.QueueBucket.VeryLate.push(function() {
+	::ReforgedLite.HooksMod.hook("scripts/entity/tactical/player", function(q) {
 		q.onCombatFinished = @(__original) { function onCombatFinished()
 		{
 			// Remove the flag before calling __original so any exception during __original
