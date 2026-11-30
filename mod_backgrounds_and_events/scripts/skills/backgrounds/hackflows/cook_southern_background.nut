@@ -12,27 +12,11 @@ this.cook_southern_background <- this.inherit("scripts/skills/backgrounds/hackfl
 		this.m.BeardChance = 90;
 		this.m.Ethnicity = 1;
 		this.m.Excluded = [
-			"trait.ailing",
-			"trait.athletic",
 			"trait.bleeder",
-			"trait.bloodthirsty",
-			"trait.brave",
-			"trait.brute",
-			"trait.clubfooted",
 			"trait.clumsy",
 			"trait.cocky",
-			"trait.deathwish",
-			"trait.disloyal",
-			"trait.eagle_eyes",
-			"trait.greedy",
-			"trait.hate_beasts",
 			"trait.impatient",
-			"trait.quick",
 			"trait.spartan",
-			"trait.strong",
-			"trait.survivor",
-			"trait.swift",
-			"trait.tiny"
 		];
 		this.m.Names = this.Const.Strings.SouthernNames;
 		this.m.LastNames = this.Const.Strings.SouthernNamesLast;

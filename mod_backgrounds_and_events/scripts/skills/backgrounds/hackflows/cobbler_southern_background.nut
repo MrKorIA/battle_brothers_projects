@@ -15,9 +15,7 @@ this.cobbler_southern_background <- this.inherit("scripts/skills/backgrounds/hac
 			"trait.brute",
 			"trait.cocky",
 			"trait.clumsy",
-			"trait.hate_beasts",
-			"trait.huge",
-			"trait.impatient"
+			"trait.impatient",
 		];
 		this.m.Names = this.Const.Strings.SouthernNames;
 		this.m.LastNames = this.Const.Strings.SouthernNamesLast;

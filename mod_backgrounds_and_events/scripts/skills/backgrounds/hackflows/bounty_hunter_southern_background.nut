@@ -13,33 +13,19 @@ this.bounty_hunter_southern_background <- this.inherit("scripts/skills/backgroun
 		this.m.Excluded = [
 			"trait.ailing",
 			"trait.asthmatic",
-			"trait.brute",
 			"trait.clubfooted",
 			"trait.clumsy",
 			"trait.craven",
 			"trait.dastard",
-			"trait.deathwish",
-			"trait.drunkard",
-			"trait.dumb",
-			"trait.fat",
 			"trait.fear_beasts",
 			"trait.fear_greenskins",
 			"trait.fear_undead",
 			"trait.fragile",
 			"trait.hesitant",
-			"trait.huge",
 			"trait.insecure",
-			"trait.iron_jaw",
-			"trait.iron_lungs",
 			"trait.irrational",
 			"trait.loyal",
-			"trait.night_blind",
-			"trait.night_owl",
-			"trait.optimist",
-			"trait.paranoid",
-			"trait.superstitious",
 			"trait.teamplayer",
-			"trait.tough"
 		];
 		this.m.Names = this.Const.Strings.SouthernNames;
 		this.m.LastNames = this.Const.Strings.SouthernNamesLast;

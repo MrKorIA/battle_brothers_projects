@@ -11,12 +11,10 @@ this.herbalist_southern_background <- this.inherit("scripts/skills/backgrounds/h
 		this.m.BeardChance = 90;
 		this.m.Ethnicity = 1;
 		this.m.Excluded = [
-			"trait.fear_undead",
 			"trait.hate_undead",
 			"trait.dumb",
 			"trait.clumsy",
 			"trait.asthmatic",
-			"trait.athletic",
 			"trait.brute",
 			"trait.bloodthirsty",
 			"trait.ailing"
