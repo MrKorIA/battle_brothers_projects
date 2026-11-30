@@ -13,8 +13,8 @@ ModItemComparison.Attributes = [
     { Section: 'defense', Keys: ['MeleeDefense'], Label: 'Защита в ближнем бою', Kinds: ['shield'], Visible: function(a, b) { return a.MeleeDefense !== 0 || b.MeleeDefense !== 0; } },
     { Section: 'defense', Keys: ['RangedDefense'], Label: 'Защита в дальнем бою', Kinds: ['shield'], Visible: function(a, b) { return a.RangedDefense !== 0 || b.RangedDefense !== 0; } },
     { Section: 'defense', Keys: ['Vision'], Label: 'Обзор', Kinds: ['helmet'], Visible: function(a, b) { return a.Vision !== 0 || b.Vision !== 0; } },
-    { Section: 'general', Keys: ['ConditionMax'], Label: 'Максимальная прочность', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.ConditionMax > 1 || b.ConditionMax > 1; } },
-    { Section: 'general', Keys: ['Stamina'], Label: 'Вес (выносливость)', Visible: function(a, b) { return a.Stamina !== 0 || b.Stamina !== 0; } },
+    { Section: 'general', Keys: ['ConditionMax'], Label: 'Прочность', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.ConditionMax > 1 || b.ConditionMax > 1; } },
+    { Section: 'general', Keys: ['Stamina'], Label: 'Вес', Visible: function(a, b) { return a.Stamina !== 0 || b.Stamina !== 0; } },
     { Section: 'general', Keys: ['SkillFatigue'], Label: 'Доп. расход выносливости', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.SkillFatigue !== 0 || b.SkillFatigue !== 0; } },
     { Section: 'general', Keys: ['Value'], Label: 'Стоимость', Suffix: ' крон', Visible: function() { return true; } }
 ];

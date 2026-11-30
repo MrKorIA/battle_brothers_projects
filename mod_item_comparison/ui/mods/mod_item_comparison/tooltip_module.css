@@ -1,8 +1,12 @@
+/* Battle Brothers - narrower parchment-native item comparison tooltip.
+   Width reduced by ~20%; vertical dimensions and typography intentionally preserved.
+   Visual-only stylesheet. Keeps the existing JS, data model and tooltip lifecycle. */
+
 .tooltip-module.mod-item-comparison
 {
-    width: 68.4rem;
-    max-width: 68.4rem;
-    padding: 1.0rem 1.2rem 1.2rem;
+    width: 49.24rem;
+    max-width: 49.24rem;
+    padding: 0.85rem 1.2rem 1.0rem;
     border: 0;
     background-image: none;
     box-shadow: none;
@@ -23,7 +27,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    padding: 0.6rem 0.8rem 0.7rem;
+    padding: 0.45rem 0.8rem 0.55rem;
     float: left;
     box-sizing: border-box;
     font-family: inherit;
@@ -46,53 +50,47 @@
 .mod-item-comparison .comparison-item-header,
 .mod-item-comparison .comparison-skill-column
 {
-    width: 29.0rem;
+    width: 22.85rem;
     min-width: 0;
 }
 
+/* Item captions: readable antique-gold text, without glow or drop shadow. */
 .mod-item-comparison .comparison-caption
 {
     position: relative;
-    margin-bottom: 0.35rem;
-    padding: 0.25rem 0.6rem;
+    /*margin-bottom: 0.35rem;*/
+    margin: 0 auto 0.18rem;
+    padding: 0.16rem 0.45rem 0.19rem;
     color: #d7b174;
     border-top: 1px solid rgba(196, 151, 86, 0.78);
     border-bottom: 1px solid rgba(196, 151, 86, 0.78);
     background-color: rgba(43, 26, 15, 0.94);
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.06rem;
+    letter-spacing: 0.045rem;
     font-weight: bold;
+    line-height: 1.15;
+
+    /*margin: 0 auto 0.18rem;*/
+    /*padding: 0.16rem 0.45rem 0.19rem;*/
+    /*color: #c49a56;*/
+    /*border: 0;*/
+    /*background: transparent;*/
 }
 
 .mod-item-comparison .comparison-caption:before,
 .mod-item-comparison .comparison-caption:after
 {
-    content: "◆";
-    position: absolute;
-    top: 50%;
-    color: #c49a5f;
-    font-size: 1.0rem;
-    transform: translateY(-50%);
-}
-
-.mod-item-comparison .comparison-caption:before
-{
-    left: -0.8rem;
-}
-
-.mod-item-comparison .comparison-caption:after
-{
-    right: -0.8rem;
+    content: none;
 }
 
 .mod-item-comparison .comparison-item-name
 {
-    min-height: 3.8rem;
-    margin-top: 0.35rem;
-    color: #20164b;
-    font-size: 1.9rem;
-    line-height: 1.15;
+    min-height: 3.2rem;
+    margin-top: 0.18rem;
+    color: #17133d;
+    font-size: 1.85rem;
+    line-height: 1.08;
     text-align: center;
     overflow-wrap: break-word;
     word-wrap: break-word;
@@ -101,27 +99,28 @@
 .mod-item-comparison .comparison-vs
 {
     position: relative;
-    width: 6.4rem;
-    height: 4.6rem;
-    margin-top: 1.2rem;
+    width: 5.02rem;
+    height: 4.15rem;
+    margin-top: 0.72rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #d7b174;
-    text-shadow: 0 1px 0 #000;
+    color: #e0b968;
+    font-size: 1.55rem;
+    font-weight: bold;
 }
 
 .mod-item-comparison .comparison-vs:before
 {
     content: "";
     position: absolute;
-    width: 3.4rem;
-    height: 3.4rem;
+    width: 3.0rem;
+    height: 3.0rem;
     left: 50%;
     top: 50%;
-    border: 1px solid #b38a54;
-    background-color: #2d1b10;
-    box-shadow: 0 0 0 1px #160d07, 0 0 1.0rem rgba(0, 0, 0, 0.45);
+    border: 1px solid #a77c3e;
+    outline: 1px solid rgba(54, 35, 19, 0.9);
+    background: #392617;
     transform: translate(-50%, -50%) rotate(45deg);
     transform-origin: center;
 }
@@ -137,14 +136,14 @@
 
 .mod-item-comparison .comparison-icons
 {
-    min-height: 10.8rem;
-    margin: 0.2rem 0 0.5rem;
+    min-height: 9.9rem;
+    margin: 0.05rem 0 0.28rem;
 }
 
 .mod-item-comparison .comparison-item-icon-container
 {
-    width: 29.0rem;
-    height: 10.8rem;
+    width: 22.85rem;
+    height: 9.9rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -153,53 +152,55 @@
 .mod-item-comparison .comparison-item-icon-frame
 {
     position: relative;
-    width: 10.2rem;
-    height: 10.2rem;
-    padding: 0.4rem;
-    border: 2px solid #b38a54;
-    background-color: rgba(48, 29, 16, 0.96);
-    box-shadow: 0 0 0 1px #24150b, inset 0 0 0.8rem rgba(0, 0, 0, 0.65), 0 0 0.7rem rgba(35, 18, 8, 0.45);
+    width: 9.6rem;
+    height: 9.6rem;
+    padding: 0.35rem;
+    border: 2px solid #876238;
+    outline: 1px solid #382719;
+    background: #392719;
 }
 
 .mod-item-comparison .comparison-item-icon
 {
     display: block;
-    width: 9.0rem;
-    height: 9.0rem;
+    width: 8.6rem;
+    height: 8.6rem;
     margin: 0.1rem;
 }
 
 .mod-item-comparison .comparison-item-icon-overlay
 {
     position: absolute;
-    left: 0.5rem;
-    top: 0.5rem;
-    width: 9.0rem;
-    height: 9.0rem;
+    left: 0.45rem;
+    top: 0.45rem;
+    width: 8.6rem;
+    height: 8.6rem;
     pointer-events: none;
 }
 
 .mod-item-comparison .comparison-icon-spacer,
 .mod-item-comparison .comparison-skill-divider
 {
-    width: 6.4rem;
-    min-width: 6.4rem;
+    width: 5.02rem;
+    min-width: 5.02rem;
 }
 
+/* Section titles follow the vanilla tooltip's simple rule-and-label language.
+   The dark plaque stays flat; gold is brighter and has no shadow. */
 .mod-item-comparison .comparison-section
 {
     width: 100%;
-    margin-top: 0.45rem;
+    margin-top: 0.32rem;
     float: left;
 }
 
 .mod-item-comparison .comparison-section-title
 {
     width: 100%;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.18rem;
     display: flex;
     align-items: center;
-    color: #d7b174;
+    color: #e4bd70;
     text-align: center;
 }
 
@@ -209,28 +210,35 @@
     content: "";
     height: 1px;
     flex: 1;
-    background-color: rgba(116, 78, 40, 0.58);
+    background: rgba(83, 57, 34, 0.52);
 }
 
 .mod-item-comparison .comparison-section-title span
 {
-    min-width: 23.0rem;
-    padding: 0.28rem 0.9rem;
+    position: relative;
+    min-width: 18.0rem;
+    padding: 0.24rem 1.0rem 0.26rem;
+    color: #e4bd70;
     text-align: center;
-    border-top: 1px solid rgba(196, 151, 86, 0.78);
-    border-bottom: 1px solid rgba(196, 151, 86, 0.78);
-    background-color: rgba(43, 26, 15, 0.94);
-    box-shadow: 0 0 0.5rem rgba(25, 12, 6, 0.35);
+    border: 1px solid #8e693d;
+    background: #3b2819;
     white-space: nowrap;
+    line-height: 1.15;
+}
+
+.mod-item-comparison .comparison-section-title span:before,
+.mod-item-comparison .comparison-section-title span:after
+{
+    content: none;
 }
 
 .mod-item-comparison .comparison-attribute-row
 {
     width: 100%;
-    min-height: 2.9rem;
+    min-height: 2.72rem;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(69, 45, 25, 0.13);
+    border-bottom: 1px solid rgba(73, 50, 30, 0.20);
 }
 
 .mod-item-comparison .comparison-attribute-row:last-child
@@ -240,20 +248,21 @@
 
 .mod-item-comparison .comparison-attribute-value
 {
-    width: 19.3rem;
-    min-width: 19.3rem;
-    font-size: 1.5rem;
+    width: 14.4rem;
+    min-width: 14.4rem;
+    padding: 0 0.25rem;
+    font-size: 1.48rem;
     font-weight: bold;
-    line-height: 1.1;
+    line-height: 1.12;
     text-align: center;
+    white-space: nowrap;
 }
 
 .mod-item-comparison .comparison-attribute-center
 {
-    width: 25.8rem;
-    min-width: 25.8rem;
-    font-size: 1.5rem;
-    padding: 0 0.4rem;
+    width: 19.3rem;
+    min-width: 19.3rem;
+    padding: 0 0.35rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -261,49 +270,54 @@
 
 .mod-item-comparison .comparison-attribute-label
 {
-    color: #2b2118;
+    min-width: 0;
+    color: #292016;
     font-size: 1.4rem;
     font-weight: bold;
-    line-height: 1.1;
-    text-align: center;
+    line-height: 1.12;
+    margin-right: 0.35rem;
+    text-align: right;
 }
 
 .mod-item-comparison .comparison-difference
 {
+    flex: 0 0 auto;
     min-width: 0;
     margin: 0;
-    padding-left: 0.7rem;
-    color: #1d2f68;
-    font-size: 1.5rem;
+    padding-left: 0.08rem;
+    color: #1d326c;
+    font-size: 1.42rem;
     font-weight: bold;
-    line-height: 1.1;
+    line-height: 1.12;
     text-align: left;
+    white-space: nowrap;
 }
 
 .mod-item-comparison .comparison-value.is-better
 {
-    color: #356b2a;
+    color: #287332;
 }
 
 .mod-item-comparison .comparison-value.is-worse
 {
-    color: #a03028;
+    color: #a52f29;
 }
 
 .mod-item-comparison .comparison-value.is-equal,
 .mod-item-comparison .value-separator
 {
-    color: #2b2118;
+    color: #292016;
 }
 
 .mod-item-comparison .comparison-skill-columns
 {
     align-items: flex-start;
+    padding-top: 0.06rem;
 }
 
 .mod-item-comparison .comparison-skill-column
 {
-    padding: 0.25rem 0.6rem;
+    padding: 0.18rem 0.65rem 0.1rem;
 }
 
 .mod-item-comparison .comparison-skill-divider
@@ -316,33 +330,34 @@
 {
     content: "";
     position: absolute;
-    top: 0.4rem;
-    bottom: 0.4rem;
+    top: 0.35rem;
+    bottom: 0.35rem;
     left: 50%;
     width: 1px;
-    background-color: rgba(74, 48, 28, 0.45);
+    background: rgba(74, 48, 28, 0.38);
 }
 
 .mod-item-comparison .comparison-skill-row
 {
     width: 100%;
-    min-height: 3.2rem;
+    min-height: 2.95rem;
     display: flex;
     align-items: center;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.08rem;
 }
 
 .mod-item-comparison .comparison-skill-icon
 {
-    width: 2.8rem;
-    height: 2.8rem;
-    margin-right: 0.8rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: 0.75rem;
     flex-shrink: 0;
+    border: 1px solid #49301d;
 }
 
 .mod-item-comparison .comparison-skill-name
 {
-    color: #2c1e14;
+    color: #17133d;
     font-size: 1.4rem;
     line-height: 1.15;
     overflow-wrap: break-word;
@@ -351,8 +366,123 @@
 
 .mod-item-comparison .comparison-no-skills
 {
-    padding-top: 0.5rem;
-    color: #2b2118;
+    padding-top: 0.4rem;
+    color: #292016;
     text-align: left;
     font-style: italic;
+}
+
+/* Final alignment corrections based on the latest in-game screenshot.
+   Keep this block at the very end so it overrides both this file and
+   inherited Battle Brothers tooltip styles. */
+
+/* Center the caption text inside the full brown strip, not just its text box. */
+.mod-item-comparison .comparison-caption
+{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    text-indent: 0 !important;
+    direction: ltr;
+    float: none !important;
+    box-sizing: border-box !important;
+}
+
+/* Anchor VS to the bottom of the item-name row. Its position therefore
+   follows a wrapped/long item name instead of floating independently. */
+.mod-item-comparison .comparison-header
+{
+    position: relative;
+}
+
+.mod-item-comparison .comparison-vs
+{
+    position: absolute;
+    left: 50%;
+    top: auto;
+    bottom: -7.075rem;
+    margin: 0;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+/* Last visual polish from the 2026-11-30 in-game screenshot.
+   Keep both captions aligned, move them slightly below the parchment's top trim,
+   and use the small unused area at the right end of the selected caption. */
+.mod-item-comparison .comparison-caption
+{
+    top: 0.18rem;
+}
+
+/* The selected caption is the last header column. Extend only its background
+   into the marked empty area; the text keeps its original centered position. */
+.mod-item-comparison .comparison-header > .comparison-item-header:last-child .comparison-caption:after
+{
+    content: "" !important;
+    position: absolute;
+    left: 100%;
+    top: -1px;
+    width: 1.8rem;
+    height: calc(100% + 2px);
+    box-sizing: border-box;
+    background: rgba(43, 26, 15, 0.94);
+    border-top: 1px solid rgba(196, 151, 86, 0.78);
+    border-bottom: 1px solid rgba(196, 151, 86, 0.78);
+}
+
+
+/* Item-name alignment:
+   Match the header columns to the exact three-column geometry used by
+   .comparison-icons (item / center gap / item). This makes each name's
+   center coincide with the center of its own icon frame. */
+.mod-item-comparison .comparison-header
+{
+    display: grid !important;
+    grid-template-columns: 22.85rem 5.02rem 22.85rem;
+    grid-template-rows: auto;
+    align-items: start;
+    justify-content: start;
+    column-gap: 0;
+}
+
+.mod-item-comparison .comparison-header > .comparison-item-header:first-child
+{
+    grid-column: 1;
+    grid-row: 1;
+    width: 22.85rem;
+    min-width: 0;
+    max-width: 22.85rem;
+}
+
+.mod-item-comparison .comparison-header > .comparison-item-header:last-child
+{
+    grid-column: 3;
+    grid-row: 1;
+    width: 22.85rem;
+    min-width: 0;
+    max-width: 22.85rem;
+}
+
+/* Long item names must wrap inside their own half, not overflow toward VS
+   or the tooltip edge. Centering is now measured from the icon column. */
+.mod-item-comparison .comparison-item-name
+{
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-left: auto;
+    margin-right: auto;
+    white-space: normal !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    box-sizing: border-box;
 }
