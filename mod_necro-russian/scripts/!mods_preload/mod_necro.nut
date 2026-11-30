@@ -1,7 +1,7 @@
 local def = ::Necro <- {
     ID = "mod_necro"
-    Name = "Настоящий некромант"
-    Version = "0.5.2"
+    Name = "Proper Necro"
+    Version = "0.5.3"
     Updates = {
         nexus = "https://www.nexusmods.com/battlebrothers/mods/775"
         github = "https://github.com/Suor/battle-brothers-mods/tree/master/necro"
@@ -23,7 +23,7 @@ local def = ::Necro <- {
 }
 
 local mod = def.mh <- ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("mod_msu >= 1.6.0", "stdlib >= 2.1");
+mod.require("mod_msu >= 1.6.0", "stdlib >= 2.7");
 mod.queue(">mod_reforged", ">mod_msu", function () {
    // ::include("necro/rosetta_ru");
 
@@ -93,7 +93,7 @@ mod.queue(">mod_reforged", ">mod_msu", function () {
     })
     mod.hook("scripts/entity/tactical/actor", function (q) {
         q.m.necro_RaisedByPlayer <- false;
-        q.m.necro_UsedToBePlayer <- false;  // raised from a fallen brother - his gear stays ours
+        q.m.necro_UsedToBePlayer <- false;  // raised from a fallen brother — his gear stays ours
         q.necro_master <- function () {
             if ("necro_master" in m && !m.necro_master.isNull()) return m.necro_master;
             return null;
@@ -191,10 +191,10 @@ mod.queue(">mod_reforged", ">mod_msu", function () {
     mod.hook("scripts/items/helmets/helmet", raisedLootChanceHook);
 
     // If DynamicPerks is installed then we'll add our perks via a special perk group.
-        // Need to check its type too to distinguish it from a placholder from say druid mod.
-        if (!("DynamicPerks" in getroottable()) || typeof ::DynamicPerks != "table") {
-            if (!("DynamicPerks" in getroottable()))
-                ::DynamicPerks <- "necro_placeholder"; // needed to fool mod_plan_perks
+    // Need to check its type too to distinguish it from a placholder from say druid mod.
+    if (!("DynamicPerks" in getroottable()) || typeof ::DynamicPerks != "table") {
+        if (!("DynamicPerks" in getroottable()))
+            ::DynamicPerks <- "necro_placeholder"; // needed to fool mod_plan_perks
 
         // Add perk tree to bros data
         mod.hook("scripts/ui/global/data_helper", function (q) {
