@@ -4,22 +4,22 @@ this.boar_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 	{
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.boar_hide";
-		this.m.Name = "Шипованные наплечники";
-		this.m.Description = "Прочные наплечники изготовленные из панциря анхега и шипов шиповепря. Любой кто атакует получает урон от шипов, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение.";
+		this.m.Name = "Шипованная накидка";
+		this.m.Description = "Прочная накидка изготовленная из шкуры и шипов шиповепря. Любой кто атакует получает урон от шипов, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение.";
 		this.m.ArmorDescription = "К этой броне прикреплены шипы Шиповепря, из-за которых любой, кто атакует владельца, получает урон, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение.";
 		this.m.Icon = "armor_upgrades/boar_upgrade.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "armor_upgrades/icon_boar_upgrade.png";
 		this.m.OverlayIconLarge = "armor_upgrades/inventory_boar_upgrade.png";
-		this.m.SpriteFront = null;
+		this.m.SpriteFront = "boar_upgrade_front";
 		this.m.SpriteBack = "boar_upgrade_back";
-		this.m.SpriteDamagedFront = null;
+		this.m.SpriteDamagedFront = "boar_upgrade_front_damaged";
 		this.m.SpriteDamagedBack = "boar_upgrade_back_damaged";
-		this.m.SpriteCorpseFront = null;
+		this.m.SpriteCorpseFront = "boar_upgrade_front_dead";
 		this.m.SpriteCorpseBack = "boar_upgrade_back_dead";
-		this.m.ConditionModifier = 40;
+		this.m.ConditionModifier = 20;
 		this.m.Value = 550;
-		this.m.StaminaModifier = 3;
+		this.m.StaminaModifier = 2;
 	}
 
 	function getTooltip()
@@ -29,13 +29,13 @@ this.boar_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 			id = 13,
 			type = "text",
 			icon = "ui/icons/armor_body.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+40[/color] к прочности"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20[/color] к прочности"
 		});
 		result.push({
 			id = 14,
 			type = "text",
 			icon = "ui/icons/fatigue.png",
-			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-3[/color] к выносливости"
+			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-2[/color] к выносливости"
 		});
 		result.push({
 			id = 15,

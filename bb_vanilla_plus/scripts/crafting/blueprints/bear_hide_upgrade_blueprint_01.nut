@@ -1,9 +1,9 @@
-this.bear_hide_upgrade_blueprint <- this.inherit("scripts/crafting/blueprint", {
+this.bear_hide_upgrade_blueprint_01 <- this.inherit("scripts/crafting/blueprint", {
 	m = {},
 	function create()
 	{
 		this.blueprint.create();
-		this.m.ID = "blueprint.bear_hide_upgrade";
+		this.m.ID = "blueprint.bear_hide_upgrade_01";
 		this.m.PreviewCraftable = this.new("scripts/items/armor_upgrades/bear_hide_upgrade");
 		this.m.Cost = 500;
 		local ingredients = [

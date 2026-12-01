@@ -126,7 +126,8 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 		body.Scale = 0.8;
 		if (this.Math.rand(1, 100) <= 80)
 		{
-			body.setBrush("bust_longbug_01");
+			if (this.Math.rand(1, 10) <= 5) body.setBrush("bust_longbug_01");
+			else body.setBrush("bust_longbug_03");
 		}
 		else
 		{
