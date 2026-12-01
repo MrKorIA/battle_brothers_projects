@@ -27,13 +27,7 @@ this.master_southern_archer_background <- this.inherit("scripts/skills/backgroun
         local items = this.getContainer().getActor().getItems();
         local r;
         items.equip(this.new("scripts/items/weapons/oriental/composite_bow"));
-
-        r = this.Math.rand(0, 0);
-
-        if (r == 0)
-        {
-            items.equip(this.new("scripts/items/shields/oriental/southern_light_shield"));
-        }
+		items.equip(this.new("scripts/items/ammo/quiver_of_arrows"));
 
         r = this.Math.rand(0, 3);
 
