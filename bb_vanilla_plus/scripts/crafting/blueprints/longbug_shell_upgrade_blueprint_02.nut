@@ -12,7 +12,7 @@ this.longbug_shell_upgrade_blueprint_02 <- this.inherit("scripts/crafting/bluepr
 				Num = 1
 			},
 			{
-				Script = "scripts/items/misc/inventory_ghoul_teeth_01",
+				Script = "scripts/items/misc/ghoul_teeth_item",
 				Num = 1
 			},
 			{

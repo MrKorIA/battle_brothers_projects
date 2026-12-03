@@ -186,7 +186,44 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 			{
 				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
 			}
+			local flip = this.Math.rand(0, 100) < 50;
+			this.m.IsCorpseFlipped = flip;
 			this.spawnBloodPool(_tile, 1);
+            local body = this.getSprite("body");
+			local spriteName = body.getBrush().Name;
+			local corpse = clone this.Const.Corpse;
+			corpse.Faction = this.getFaction();
+			corpse.CorpseName = this.getName();
+			corpse.Tile = _tile;
+			corpse.IsHeadAttached = true;
+			corpse.IsConsumable = true;
+			corpse.IsResurrectable = false;
+			local decal = _tile.spawnDetail(spriteName + "_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
+            decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
+			decal.Color = body.Color;
+			decal.Saturation = body.Saturation;
+			decal.setBrightness(0.9);
+            this.spawnTerrainDropdownEffect(_tile);
+
+			if (_fatalityType == this.Const.FatalityType.Decapitated)
+			{
+				local layers = [
+					spriteName + "_head_dead"
+				];
+
+				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(0, 0), 0.0, "bust_snake_body_head_dead_bloodpool");
+				decap[0].Scale = this.Math.rand(1, 10) * 0.01 + 1.3;
+			}
+			else
+			{
+				decal = _tile.spawnDetail(spriteName + "_head_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Color = body.Color;
+				decal.Saturation = body.Saturation;
+				decal.Scale = 0.9;
+			}
+
+			_tile.Properties.set("Corpse", corpse);
+			this.Tactical.Entities.addCorpse(_tile);
 		}
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{

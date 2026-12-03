@@ -115,7 +115,8 @@ this.xxmob_bear <- this.inherit("scripts/entity/tactical/enemies/unhold", {
 			local flip = this.Math.rand(0, 100) < 50;
 			this.m.IsCorpseFlipped = flip;
 			this.spawnBloodPool(_tile, 1);
-			local spriteName = this.getSprite("body").getBrush().Name;
+            local body = this.getSprite("body");
+			local spriteName = body.getBrush().Name;
 			local corpse = clone this.Const.Corpse;
 			corpse.Faction = this.getFaction();
 			corpse.CorpseName = this.getName();
@@ -123,17 +124,15 @@ this.xxmob_bear <- this.inherit("scripts/entity/tactical/enemies/unhold", {
 			corpse.IsHeadAttached = true;
 			corpse.IsConsumable = true;
 			corpse.IsResurrectable = false;
-			local decal;
+			local decal = _tile.spawnDetail(spriteName + "_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
+            decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
+			decal.Color = body.Color;
+			decal.Saturation = body.Saturation;
+			decal.setBrightness(0.9);
+            this.spawnTerrainDropdownEffect(_tile);
 
 			if (_fatalityType == this.Const.FatalityType.Decapitated)
 			{
-                decal = _tile.spawnDetail(spriteName + "_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
-                decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
-                if (spriteName == "bust_bear_01") decal.Scale += 0.10;
-                decal.varySaturation(0.2);
-                decal.varyColor(0.2, 0.2, 0.2);
-                this.spawnTerrainDropdownEffect(_tile);
-
 				local layers = [
 					spriteName + "_head_dead"
 				];
@@ -143,22 +142,20 @@ this.xxmob_bear <- this.inherit("scripts/entity/tactical/enemies/unhold", {
 			}
 			else
 			{
-                decal = _tile.spawnDetail(spriteName + "_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
-                decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
-                if (spriteName == "bust_bear_01") decal.Scale += 0.10;
-                decal.varySaturation(0.2);
-                decal.varyColor(0.2, 0.2, 0.2);
-                this.spawnTerrainDropdownEffect(_tile);
+				decal = _tile.spawnDetail(spriteName + "_head_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Color = body.Color;
+				decal.Saturation = body.Saturation;
+				decal.Scale = 0.9;
 			}
 
 			if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Arrow)
 			{
-				decal = _tile.spawnDetail("bust_orc_02_body_dead_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal = _tile.spawnDetail("bust_ghoul_body_01_dead_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.95;
 			}
 			else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Javelin)
 			{
-				decal = _tile.spawnDetail("bust_orc_02_body_dead_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal = _tile.spawnDetail("bust_ghoul_body_01_dead_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
 				decal.Scale = 0.95;
 			}
 			_tile.Properties.set("Corpse", corpse);

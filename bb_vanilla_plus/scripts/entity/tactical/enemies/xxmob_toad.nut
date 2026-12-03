@@ -99,11 +99,8 @@ this.xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 			local flip = this.Math.rand(0, 100) < 50;
 			this.m.IsCorpseFlipped = flip;
 			this.spawnBloodPool(_tile, 1);
-			local decal = _tile.spawnDetail("bust_xxcorpse_03", this.Const.Tactical.DetailFlag.Corpse, flip, false);
-			decal.Scale = this.Math.rand(1, 10) * 0.01 + 1.1;
-			decal.varySaturation(0.2);
-			decal.varyColor(0.2, 0.2, 0.2);
-			this.spawnTerrainDropdownEffect(_tile);
+            local body = this.getSprite("body");
+			local spriteName = body.getBrush().Name;
 			local corpse = clone this.Const.Corpse;
 			corpse.Faction = this.getFaction();
 			corpse.CorpseName = this.getName();
@@ -111,6 +108,40 @@ this.xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 			corpse.IsHeadAttached = true;
 			corpse.IsConsumable = true;
 			corpse.IsResurrectable = false;
+			local decal = _tile.spawnDetail(spriteName + "_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
+            decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
+			decal.Color = body.Color;
+			decal.Saturation = body.Saturation;
+			decal.setBrightness(0.9);
+            this.spawnTerrainDropdownEffect(_tile);
+
+			if (_fatalityType == this.Const.FatalityType.Decapitated)
+			{
+				local layers = [
+					spriteName + "_head_dead"
+				];
+
+				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(0, 0), 0.0, "bust_direwolf_head_bloodpool");
+				decap[0].Scale = this.Math.rand(1, 10) * 0.01 + 1.3;
+			}
+			else
+			{
+				decal = _tile.spawnDetail(spriteName + "_head_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Color = body.Color;
+				decal.Saturation = body.Saturation;
+				decal.Scale = 0.9;
+			}
+
+			if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Arrow)
+			{
+				decal = _tile.spawnDetail("bust_direwolf_01_body_dead_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Scale = 0.95;
+			}
+			else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Javelin)
+			{
+				decal = _tile.spawnDetail("bust_direwolf_01_body_dead_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Scale = 0.95;
+			}
 			_tile.Properties.set("Corpse", corpse);
 			this.Tactical.Entities.addCorpse(_tile);
 		}
