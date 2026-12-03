@@ -101,6 +101,9 @@
 			if (settlement == null || settlement.isNull())
 				return list;
 
+			if (this.m.ID != "building.marketplace")
+				return list;
+
 			// Замки, большие поселения и южные города; в деревнях карт нет.
 			if (!(settlement.isMilitary() || settlement.getSize() >= 3 || settlement.isSouthern()))
 				return list;
