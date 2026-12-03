@@ -7,7 +7,6 @@
         local numNindja = 0;
         local numShaman = 0;
         local numDemon = 0;
-//        local numVestal = 0;
 
         //add vp_piro_background
         if (q.ClassName.find("city_state") != null) numPiro = 2;
@@ -60,14 +59,6 @@
             {
                 this.m.DraftList.push("vp_electro_background");
             }
-//            for (local i = 0; i < numRonin; i++)
-//            {
-//              this.m.DraftList.push("vp_ronin_background");
-//            }
-//            for (local i = 0; i < numNindja; i++)
-//            {
-//              this.m.DraftList.push("vp_nindja_background");
-//            }
             for (local i = 0; i < numShaman; i++)
             {
                 this.m.DraftList.push("vp_shaman_background");
@@ -78,17 +69,6 @@
             }
 
         };
-
-        q.addBuilding = @(__original) function( _building, _slot = null )
-        {
-            __original(_building, _slot);
-            if (!this.isSouthern() && _building.getID() == "building.temple")
-            {
-                this.m.DraftList.push("vp_vestal_background");
-                this.m.DraftList.push("vp_vestal_background");
-                this.logInfo("!!!spawn vp_vestal_background!!!");
-            }
-        }
 
         q.onUpdateShopList = @(__original) function( _id, _list )
         {
