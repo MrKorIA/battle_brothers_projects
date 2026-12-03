@@ -3,6 +3,10 @@ this.rat_engineer_armor <- this.inherit("scripts/items/armor/armor", {
 	function create()
 	{
 		this.armor.create();
+		local variants = [
+			1,
+			2
+		];
 		this.updateVariant();
 		this.m.ID = "armor.body.rat_engineer_armor";
 		this.m.Name = "Броня варп-инженера крыс";
@@ -19,9 +23,9 @@ this.rat_engineer_armor <- this.inherit("scripts/items/armor/armor", {
 
 	function updateVariant()
 	{
-		this.m.Sprite = "bust_rat_enginer_armor_01";
-		this.m.SpriteDamaged = "bust_rat_enginer_armor_01_damaged";
-		this.m.SpriteCorpse = "bust_rat_enginer_armor_01_dead";
+		this.m.Sprite = "bust_rat_enginer_armor_0" + this.m.Variant;
+		this.m.SpriteDamaged = "bust_rat_enginer_armor_0" + this.m.Variant + "_damaged";
+		this.m.SpriteCorpse = "bust_rat_enginer_armor_0" + this.m.Variant + "_dead";
 	}
 
 });
