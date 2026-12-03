@@ -26,7 +26,7 @@ var ModItemComparison = {
 
     isCharacterItem: function(_screen, _data)
     {
-        if (_screen === null || _data === null || _data.contentType !== 'ui-item' || !('itemId' in _data))
+        if (_screen === null || _data === null || _data === undefined || _data.contentType !== 'ui-item' || !('itemId' in _data))
             return false;
 
         return _data.itemOwner === TooltipIdentifier.ItemOwner.Entity ||
