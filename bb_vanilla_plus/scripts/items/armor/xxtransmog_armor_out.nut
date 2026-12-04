@@ -4,8 +4,8 @@ this.xxtransmog_armor_out <- this.inherit("scripts/items/armor/armor", {
 	{
 		this.armor.create();
 		this.m.ID = "armor.body.xxtransmog_armor_out";
-		this.m.Name = "Trasmog Armor";
-		this.m.Description = "Shape change has been applied.";
+		this.m.Name = "Изменённый доспех";
+		this.m.Description = "Облик предмета изменён.";
 		this.m.ShowOnCharacter = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 12;

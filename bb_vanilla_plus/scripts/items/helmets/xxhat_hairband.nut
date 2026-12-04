@@ -5,7 +5,7 @@ this.xxhat_hairband <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.xxhat_hairband";
 		this.m.Name = "Повязка на голову";
-		this.m.Description = "Толстый кусок ткани, обернутый вокруг головы.";
+		this.m.Description = "Полоса толстой ткани, обёрнутая вокруг головы.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.HideHair = false;

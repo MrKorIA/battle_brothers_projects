@@ -4,8 +4,8 @@ this.xx_mob_goblinpike <- this.inherit("scripts/items/weapons/named/named_weapon
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_goblinpike";
-		this.m.Name = "Копье гоблина для ближнего боя";
-		this.m.Description = "Копье гоблина для ближнего боя";
+		this.m.Name = "Копьё гоблина для ближнего боя";
+		this.m.Description = "Копьё гоблина для ближнего боя";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;

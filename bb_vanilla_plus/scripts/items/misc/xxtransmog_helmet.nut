@@ -1,7 +1,7 @@
 this.xxtransmog_helmet <- this.inherit("scripts/items/item", {
 	m = {
 		IsUsed = false,
-		StoredName = "Nude Hood",
+		StoredName = "Невидимый капюшон",
 		StoredShowOnCharacter = true,
 		StoredHideCharacterHead = false,
 		StoredHideHair = false,
@@ -18,8 +18,8 @@ this.xxtransmog_helmet <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxtransmog_helmet";
-		this.m.Name = "Transmog Kit (Helmet)";
-		this.m.Description = "Used to save the appearance of the equipped helmet. Saves a transparent appearance if the helmet slot is empty.";
+		this.m.Name = "Набор изменения облика (шлем)";
+		this.m.Description = "Сохраняет облик надетого шлема. Если слот шлема пуст, сохраняет прозрачный облик.";
 		this.m.Icon = "transmog_head_a_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -29,7 +29,7 @@ this.xxtransmog_helmet <- this.inherit("scripts/items/item", {
 
 	function getName()
 	{
-		return this.m.Name + (this.m.IsUsed ? " (Saved)" : "");
+		return this.m.Name + (this.m.IsUsed ? " (облик сохранён)" : "");
 	}
 
 	function updateIcon()
@@ -41,9 +41,9 @@ this.xxtransmog_helmet <- this.inherit("scripts/items/item", {
 	{
 		if (this.m.IsUsed)
 		{
-			local desc = "Saved Appearance: [color=#116a2c]" + this.m.StoredName + "[/color]\n";
-			desc += "Using this on any helmet will consume it to forge a new piece with the saved look.\n\n";
-			desc += "[color=#1e8a1e]Special abilities maintained for:[/color] Fangshire, Davakul, Emperor, Ijirok, and Lindwurm Helmet";
+			local desc = "Сохранённый облик: [color=#116a2c]" + this.m.StoredName + "[/color]\n";
+			desc += "Использование на любом шлеме создаст новый предмет с сохранённым обликом, а исходный шлем будет израсходован.\n\n";
+			desc += "[color=#1e8a1e]Сохраняются особые свойства шлемов:[/color] Клыкастого шлема, Давкула, императора, Иджирока и линдвурма";
 			return desc;
 		}
 		return this.m.Description;
@@ -59,7 +59,7 @@ this.xxtransmog_helmet <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

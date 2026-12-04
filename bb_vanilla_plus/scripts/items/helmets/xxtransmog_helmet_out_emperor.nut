@@ -4,8 +4,8 @@ this.xxtransmog_helmet_out_emperor <- this.inherit("scripts/items/helmets/helmet
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.emperors_countenance";
-		this.m.Name = "The Emperor\'s Countenance";
-		this.m.Description = "A golden helmet and facemask, showing the visage of an emperor from an age long past, imbued with mystical energies. When you hold it into the light, it almost looks as if the face were moving and making expressions of disgust.";
+		this.m.Name = "Шлем императора";
+		this.m.Description = "Золотой шлем с личиной, выполненной в виде лица древнего императора. Наполнен мистической энергией. Когда вы держите его на свету, кажется, будто лицо кривится в презрении.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
@@ -35,7 +35,7 @@ this.xxtransmog_helmet_out_emperor <- this.inherit("scripts/items/helmets/helmet
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reflects [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] of damage taken in melee back to the attacker"
+			text = "Отражает [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] полученного в ближнем бою урона обратно атакующему"
 		});
 		return result;
 	}

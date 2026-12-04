@@ -5,7 +5,7 @@ this.xxpotion_of_oblivion_item <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxpotion_of_oblivion";
 		this.m.Name = "Малое зелье забвения";
-		this.m.Description = "Говорят, что любой, кто выпьет это, сможет пережить свою жизнь заново, изменив решения, которые он принимал по ходу жизни. (Перк «Одаренный» не возвращает очки перка.)";
+		this.m.Description = "Говорят, выпивший это зелье сможет прожить жизнь заново и изменить принятые решения. (Перк «Одарённый» не возвращает очки перков.)";
 		this.m.Icon = "consumables/potion_08.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -56,7 +56,7 @@ this.xxpotion_of_oblivion_item <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Щелкните правой кнопкой мыши или перетащите на выбранного персонажа, чтобы выпить. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

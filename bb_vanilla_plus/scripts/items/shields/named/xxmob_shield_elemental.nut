@@ -44,7 +44,7 @@ this.xxmob_shield_elemental <- this.inherit("scripts/items/shields/named/named_s
 			_attacker.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
 			if (_attacker.getTile().IsVisibleForPlayer)
 			{
-				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " is dazed by the Dullahan Shield");
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " оглушён щитом Дуллахана");
 			}
 		}
 	}

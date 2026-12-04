@@ -4,8 +4,8 @@ this.xx_mob_hunspike <- this.inherit("scripts/items/weapons/named/named_weapon",
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_hunspike";
-		this.m.Name = "Восточный Пика";
-		this.m.Description = "Длинное и угрожающее оружие";
+		this.m.Name = "Восточная пика";
+		this.m.Description = "Длинное и угрожающее оружие.";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon;
 		this.m.IsDoubleGrippable = true;

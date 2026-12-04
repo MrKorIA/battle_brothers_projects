@@ -4,9 +4,9 @@ this.uq_xxringblade <- this.inherit("scripts/items/weapons/named/named_weapon", 
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxringblade";
-		this.m.Name = "Ring Blade (Named)";
-		this.m.Description = "An ancient weapon with a ring-shaped blade. It has the mysterious ability to return to the person who threw it, making it a more lethal weapon when used by a warrior trained in both close combat and long-distance combat.";
-		this.m.Categories = "Cleaver/Throwing Weapon, One-Handed";
+		this.m.Name = "Кольцевой клинок (именной)";
+		this.m.Description = "Древнее оружие с кольцевым лезвием, способное возвращаться к метателю. Особенно смертоносно в руках воина, обученного и ближнему, и дальнему бою.";
+		this.m.Categories = "Тесак/метательное оружие, одноручное";
 		this.m.IconLarge = "uq_xx_weapon_05.png";
 		this.m.Icon = "uq_xx_weapon_05_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

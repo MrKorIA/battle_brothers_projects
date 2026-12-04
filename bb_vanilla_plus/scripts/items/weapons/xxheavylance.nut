@@ -4,8 +4,8 @@ this.xxheavylance <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxheavylance";
-		this.m.Name = "Тяжелая копьё";
-		this.m.Description = "Огромное копье в форме конуса. Хорошее оружие для кавалерии в тяжелых доспехах.";
+		this.m.Name = "Тяжёлая пика";
+		this.m.Description = "Огромное конусообразное копьё. Грозное оружие для тяжёлой конницы.";
 		this.m.Categories = "Копьё/Древковое, одноручное";
 		this.m.IconLarge = "xx_weapon_13.png";
 		this.m.Icon = "xx_weapon_13_70x70.png";
@@ -38,7 +38,7 @@ this.xxheavylance <- this.inherit("scripts/items/weapons/weapon", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Когда общая прочность брони и шлема составляет 500 или более: +50% к урону от брони"
+			text = "Если общая прочность доспеха и шлема не менее 500: +50% к урону по броне"
 		});
 		return ret;
 	}

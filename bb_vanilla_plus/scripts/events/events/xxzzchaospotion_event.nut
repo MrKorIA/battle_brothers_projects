@@ -11,7 +11,7 @@ this.xxzzchaospotion_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "apage1",
-			Text = "[img]gfx/ui/events/event_82.png[/img]{Select the stats %hedgeknight1% will gain.}",
+			Text = "[img]gfx/ui/events/event_82.png[/img]{Выберите характеристику, которую получит %hedgeknight1%.}",
 			Image = "",
 			Banner = "",
 			List = [],
@@ -41,7 +41,7 @@ this.xxzzchaospotion_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "GG",
-			Text = "[img]gfx/ui/events/event_74.png[/img]{The potion effect appears on %hedgeknight1%}",
+			Text = "[img]gfx/ui/events/event_74.png[/img]{%hedgeknight1% ощущает действие зелья.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -58,27 +58,27 @@ this.xxzzchaospotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				local sk_type = [
-		"+1 Hitpoints",
-		"+1 Stamina (Fatigue)",
-		"+1 Bravery",
-		"+1 Initiative",
-		"+1 Melee Skill",
-		"+1 Ranged Skill",
-		"+1 Melee Defense",
-		"+1 Ranged Defense",
-		"+1% Melee Damage",
-		"+1% Ranged Damage",
-		"+1% Damage (51% chance to gain)",
-		"+1% Armor Damage"
-		"+1% Armor Ignoring Damage (51% chance to gain)"
-		"+2% Damage on a hit to the head"
-		"+1% Chance to hit the head  (51% chance to gain)",
-		"+2% Experience Gain"
+		"+1 к здоровью",
+		"+1 к выносливости",
+		"+1 к решимости",
+		"+1 к инициативе",
+		"+1 к навыку ближнего боя",
+		"+1 к навыку дальнего боя",
+		"+1 к защите в ближнем бою",
+		"+1 к защите в дальнем бою",
+		"+1% к урону в ближнем бою",
+		"+1% к урону в дальнем бою",
+		"+1% к урону (51% шанс получить)",
+		"+1% к урону по броне"
+		"+1% к урону, игнорирующему броню (51% шанс получить)"
+		"+2% к урону при попадании в голову"
+		"+1% к шансу попасть в голову (51% шанс получить)",
+		"+2% к получаемому опыту"
 				];
 				local rr = sk_type[_event.m.Bought]
 				local actor = _event.m.HedgeKnight1;
-				local gtxt = "Failed!";
-				local gtxz = "Failed!";
+				local gtxt = "Неудача!";
+				local gtxz = "Неудача!";
 				if (_event.m.Bought == 0)
 				{
 					actor.getFlags().increment("qzhp", 1);
@@ -261,22 +261,22 @@ this.xxzzchaospotion_event <- this.inherit("scripts/events/event", {
 			this.m.HedgeKnight1.getName()
 		]);
 		local sk_type = [
-		"+1 Hitpoints",
-		"+1 Stamina (Fatigue)",
-		"+1 Bravery",
-		"+1 Initiative",
-		"+1 Melee Skill",
-		"+1 Ranged Skill",
-		"+1 Melee Defense",
-		"+1 Ranged Defense",
-		"+1% Melee Damage",
-		"+1% Ranged Damage",
-		"+1% Damage (51% chance to gain)",
-		"+1% Armor Damage"
-		"+1% Armor Ignoring Damage (51% chance to gain)"
-		"+2% Damage on a hit to the head"
-		"+1% Chance to hit the head  (51% chance to gain)",
-		"+2% Experience Gain"
+		"+1 к здоровью",
+		"+1 к выносливости",
+		"+1 к решимости",
+		"+1 к инициативе",
+		"+1 к навыку ближнего боя",
+		"+1 к навыку дальнего боя",
+		"+1 к защите в ближнем бою",
+		"+1 к защите в дальнем бою",
+		"+1% к урону в ближнем бою",
+		"+1% к урону в дальнем бою",
+		"+1% к урону (51% шанс получить)",
+		"+1% к урону по броне"
+		"+1% к урону, игнорирующему броню (51% шанс получить)"
+		"+2% к урону при попадании в голову"
+		"+1% к шансу попасть в голову (51% шанс получить)",
+		"+2% к получаемому опыту"
 		];
 		local rr = sk_type[this.m.LSK1]		
 		_vars.push([

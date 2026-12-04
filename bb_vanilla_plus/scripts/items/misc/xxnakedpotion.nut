@@ -4,8 +4,8 @@ this.xxnakedpotion <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxnakedpotion";
-		this.m.Name = "Naked Potion";
-		this.m.Description = "Increases the user\'s max Hitpoints by 150. The user can no longer wear helmets or armor.\n\n[color=" + this.Const.UI.Color.NegativeValue + "]Warning : Any helmet and armor currently equipped will be lost.[/color]";
+		this.m.Name = "Зелье наготы";
+		this.m.Description = "Увеличивает максимальное здоровье владельца на 150. Владелец больше не сможет носить шлемы и доспехи.\n\n[color=" + this.Const.UI.Color.NegativeValue + "]Внимание: надетые шлем и доспех будут потеряны.[/color]";
 		this.m.Icon = "consumables/potion_04.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxnakedpotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

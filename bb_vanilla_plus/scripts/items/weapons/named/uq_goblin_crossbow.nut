@@ -16,9 +16,9 @@ this.uq_goblin_crossbow <- this.inherit("scripts/items/weapons/named/named_weapo
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.goblin_crossbow";
-		this.m.Name = "Spiked Impaler (Named)";
-		this.m.Description = "A large and heavy crossbow with menacing spikes in front. More like a minitature ballista, it shoots stakes with enough force to knock back a target hit.";
-		this.m.Categories = "Crossbow, Two-Handed";
+		this.m.Name = "Шипованный пронзатель (именной)";
+		this.m.Description = "Громоздкий тяжёлый арбалет с угрожающими шипами спереди. Скорее миниатюрная баллиста: её колья отбрасывают цель при попадании.";
+		this.m.Categories = "Арбалет, двуручное";
 		this.m.IconLarge = "uq_crossbow_goblin_01.png";
 		this.m.Icon = "uq_crossbow_goblin_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -58,7 +58,7 @@ this.uq_goblin_crossbow <- this.inherit("scripts/items/weapons/named/named_weapo
 				id = 10,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "[color=" + this.Const.UI.Color.NegativeValue + "]Must be reloaded before firing again[/color]"
+				text = "[color=" + this.Const.UI.Color.NegativeValue + "]Перед следующим выстрелом нужно перезарядить[/color]"
 			});
 		}
 

@@ -4,8 +4,8 @@ this.xxchangepotion <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxchangepotion";
-		this.m.Name = "Appearance Change Potion";
-		this.m.Description = "Change your appearance and take the form of another race. It matters little whether this change is real or merely an illusion.";
+		this.m.Name = "Зелье смены облика";
+		this.m.Description = "Изменяет внешность и позволяет принять облик другой расы. Реальна эта перемена или лишь кажется таковой — не столь важно.";
 		this.m.Icon = "xx_item_09_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -56,7 +56,7 @@ this.xxchangepotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

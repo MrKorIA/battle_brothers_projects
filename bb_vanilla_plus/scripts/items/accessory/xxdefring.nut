@@ -5,7 +5,7 @@ this.xxdefring <- this.inherit("scripts/items/accessory/accessory", {
 		this.accessory.create();
 		this.m.ID = "accessory.xxdefring";
 		this.m.Name = "Кольцо защиты";
-		this.m.Description = "Кольцо с магической защитой. Обнаруживает враждебное поведение и предупреждает владельца, чтобы тот мог его избежать.";
+		this.m.Description = "Кольцо с магической защитой. Предупреждает владельца об опасности и помогает ему уклониться от неё.";
 		this.m.SlotType = this.Const.ItemSlot.Accessory;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = false;

@@ -5,7 +5,7 @@ this.vp_vestal_armor <- this.inherit("scripts/items/armor/named/named_armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.vp_vestal_armor";
 		this.m.Name = "Броня защитницы света";
-		this.m.Description = "Тяжёлая броня идеально подогнанная на женское тело. Мужчине облачиться в неё невозможно.";
+		this.m.Description = "Тяжёлая броня, идеально подогнанная по женской фигуре. Мужчине в неё не влезть.";
 		this.m.Variant = this.Math.rand(1, 3);
 		this.updateVariant();
 		this.m.ImpactSound = this.Const.Sound.ArmorHalfplateImpact;

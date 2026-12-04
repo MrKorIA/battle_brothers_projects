@@ -63,9 +63,9 @@ this.xxzzskillbookz_event <- this.inherit("scripts/events/event", {
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 				if (same_skill)
 				{
-					this.Text = "[color=#f55951]" + ownerName + "[/color] already has [color=#3fcc69]" + skName + "[/color] skill.\n\nWould you like to replace it with [color=#3fcc69]" + sk_path.getName() + "[/color]? If you decline, no skill will be learned, and the scroll will be wasted.";
+					this.Text = "[color=#f55951]" + ownerName + "[/color] уже владеет навыком [color=#3fcc69]" + skName + "[/color].\n\nЗаменить его навыком [color=#3fcc69]" + sk_path.getName() + "[/color]? Если отказаться, новый навык не будет изучен, а свиток пропадёт.";
 					this.Options.push({
-						Text = "Learn",
+						Text = "Изучить",
 						function getResult(_event)
 						{
 							if (ax > axd)
@@ -79,7 +79,7 @@ this.xxzzskillbookz_event <- this.inherit("scripts/events/event", {
 						}
 					});
 					this.Options.push({
-						Text = "Cancel",
+						Text = "Отмена",
 						function getResult(_event)
 						{
 							_event.m.HedgeKnight1.getFlags().increment("xxSkillBookTraining", -1);
@@ -90,9 +90,9 @@ this.xxzzskillbookz_event <- this.inherit("scripts/events/event", {
 				}
 				else
 				{
-					this.Text = "%hedgeknight1% learned a new skill.\n\n[color=#3fcc69]" + sk_path.getName() + "[/color]";
+					this.Text = "%hedgeknight1% освоил новый навык.\n\n[color=#3fcc69]" + sk_path.getName() + "[/color]";
 					this.Options.push({
-						Text = "Good",
+						Text = "Хорошо",
 						function getResult(_event)
 						{
 							if (ax > axd)

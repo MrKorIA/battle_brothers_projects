@@ -5,7 +5,7 @@ this.xxarcanespear <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxarcanespear";
 		this.m.Name = "Жезл магии";
-		this.m.Description = "Дальнобойное оружие массового уничтожения, которое легко разрушает броню. Оно имеет очень низкую прочность и быстро изнашивается.";
+		this.m.Description = "Мощный дальнобойный жезл, легко разрушающий броню. Очень непрочен и быстро изнашивается.";
 		this.m.Categories = "Оружие, двуручное";
 		this.m.IconLarge = "xx_weapon_15.png";
 		this.m.Icon = "xx_weapon_15_70x70.png";

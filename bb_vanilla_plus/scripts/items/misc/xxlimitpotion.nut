@@ -5,7 +5,7 @@ this.xxlimitpotion <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxlimitpotion";
 		this.m.Name = "Зелье преодоления пределов";
-		this.m.Description = "Максимальное количество навыков, которые можно изучить с помощью книг навыков, становится 3.";
+		this.m.Description = "Увеличивает до 3 предельное число навыков, изучаемых с помощью книг.";
 		this.m.Icon = "xx_item_03_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxlimitpotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот головы выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

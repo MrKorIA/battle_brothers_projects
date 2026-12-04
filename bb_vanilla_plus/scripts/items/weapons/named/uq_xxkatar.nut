@@ -4,9 +4,9 @@ this.uq_xxkatar <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxkatar";
-		this.m.Name = "Katar (Named)";
-		this.m.Description = "Unusual swords that grips like a fist in each hand.";
-		this.m.Categories = "Dagger, Two-Handed";
+		this.m.Name = "Катар (именной)";
+		this.m.Description = "Пара необычных клинков с поперечными рукоятями, которые зажимают в кулаках.";
+		this.m.Categories = "Кинжал, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_01.png";
 		this.m.Icon = "uq_xx_weapon_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

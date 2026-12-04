@@ -9,7 +9,7 @@ this.fantasy_monster_encounter_15_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 50.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_92.png[/img]{Во время отдыха в соседней деревне %hedgeknight1% и несколько его единомышленников выступили перед жителями деревни. К счастью, выступление этих друзей, любящих искусство, было хорошо принято жителями деревни. Жители деревни вознаградили великолепное выступление.}",
+			Text = "[img]gfx/ui/events/event_92.png[/img]{Во время остановки в деревне %hedgeknight1% и несколько братьев устраивают представление для местных жителей. Зрители свистят, хлопают и бросают мелочь. К концу вечера у наёмников полные карманы, а у деревенских — новая история для таверны.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -46,7 +46,7 @@ this.fantasy_monster_encounter_15_event <- this.inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_65.png[/img]{Когда представление приближалось к кульминации, %hedgeknight1% возбудился и громко крикнул толпе. %SPEECH_ON%Дамы и господа, это еще не конец. Главная изюминка сегодняшнего представления! Самый опасный трюк в мире! Быть или не быть, вот в чем вопрос!%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_65.png[/img]{Под занавес %hedgeknight1% разгорячился не на шутку и выкрикивает толпе:%SPEECH_ON%Дамы и господа, это ещё не всё! Сейчас будет самый опасный трюк на свете! Выживу или умру — вот в чём вопрос!%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -81,7 +81,7 @@ this.fantasy_monster_encounter_15_event <- this.inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "C",
-			Text = "[img]gfx/ui/events/event_85.png[/img]{%hedgeknight1%Опасное для жизни представление началось с оваций зрителей. Когда представление, которое очень нервировало зрителей, закончилось успешно, раздались громкие овации и аплодисменты.}",
+			Text = "[img]gfx/ui/events/event_85.png[/img]{%hedgeknight1% выходит под овации. Зрители замирают, а когда смертельно опасный трюк удаётся, сдержанные аплодисменты превращаются в неистовый рёв.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -110,13 +110,13 @@ this.fantasy_monster_encounter_15_event <- this.inherit("scripts/events/event", 
 				this.List.push({
 					id = 11,
 					icon = "ui/icons/special.png",
-					text = _event.m.HedgeKnight1.getName() + "Все характеристики увеличены на +3."
+					text = _event.m.HedgeKnight1.getName() + "Все характеристики увеличены на 3."
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "D",
-			Text = "[img]gfx/ui/events/event_12.png[/img]{%hedgeknight1% Опасное для жизни выступление началось с оваций зрителей. Выступление %hedgeknight1% закончилось катастрофой, когда он потерял равновесие и упал. Люди в ужасе закричали, увидев трагическое завершение выступления.}",
+			Text = "[img]gfx/ui/events/event_12.png[/img]{%hedgeknight1% выходит под овации. На самом опасном трюке %hedgeknight1% теряет равновесие, и ликование толпы обрывается испуганными криками.}",
 			Image = "",
 			List = [],
 			Characters = [],

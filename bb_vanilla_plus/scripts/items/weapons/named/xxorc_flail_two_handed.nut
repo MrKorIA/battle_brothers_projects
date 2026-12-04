@@ -4,8 +4,8 @@ this.xxorc_flail_two_handed <- this.inherit("scripts/items/weapons/named/named_w
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxorc_flail_two_handed";
-		this.m.Description = "Оружие, которое жестоко раздробило тысячи человеческих голов. Это оружие содержит в себе злобу умерших.";
-		this.m.Categories = "Flail, Two-Handed";
+		this.m.Description = "Оружие, раздробившее тысячи человеческих голов. В нём живёт злоба умерших.";
+		this.m.Categories = "Кистень, двуручное";
 		this.m.IconLarge = "xx_weapon_23.png";
 		this.m.Icon = "xx_weapon_23_70x70.png";
 		this.m.ArmamentIcon = "icon_xx_weapon_23";

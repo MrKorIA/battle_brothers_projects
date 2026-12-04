@@ -5,7 +5,7 @@ this.xxcape_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgrade"
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.leather_neckguard";
 		this.m.Name = "Воинская накидка";
-		this.m.Description = "Изящная декоративная накидка, надеваемая поверх доспехов. Придает ощущение гордости, шика и обеспечивает дополнительную защиту.";
+		this.m.Description = "Изящная накидка поверх доспехов. Придаёт владельцу воинственный вид и обеспечивает дополнительную защиту.";
 		this.m.ArmorDescription = "К этой броне прикреплен плащ для дополнительной защиты.";
 		this.m.Variant = this.Math.rand(1, 5);
 		this.updateVariant();

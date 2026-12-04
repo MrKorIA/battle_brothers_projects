@@ -4,8 +4,8 @@ this.xx_mob_katar <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_katar";
-		this.m.Name = "Бандитская катар";
-		this.m.Description = "Бандитская катар";
+		this.m.Name = "Бандитский катар";
+		this.m.Description = "Бандитский катар";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;

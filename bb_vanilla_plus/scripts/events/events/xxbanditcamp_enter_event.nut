@@ -3,18 +3,18 @@ this.xxbanditcamp_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxbanditcamp_enter_event";
-		this.m.Title = "At the bandit hideout...";
+		this.m.Title = "В разбойничьем логове...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_54.png[/img]A sinister presence can be felt at the bandit hideout. It seems they have joined forces with exotic villains.",
+			Text = "[img]gfx/ui/events/event_54.png[/img]Над разбойничьим логовом веет чем-то зловещим. Похоже, местные головорезы объединились с заморскими злодеями.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Attack!",
+					Text = "К оружию!",
 					function getResult( _event )
 					{
 						local pp = this.World.State.getLocalCombatProperties(this.World.State.getPlayer().getPos());
@@ -79,7 +79,7 @@ this.xxbanditcamp_enter_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Retreat!",
+					Text = "Отступаем!",
 					function getResult( _event )
 					{
 						return 0;
@@ -96,13 +96,13 @@ this.xxbanditcamp_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_112.png[/img]The fierce battle has ended. It\'s time to gather the loot.",
+			Text = "[img]gfx/ui/events/event_112.png[/img]Ожесточённая битва окончена. Пора собирать добычу.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "It was worth it.",
+					Text = "Оно того стоило.",
 					function getResult( _event )
 					{
 						return 0;
@@ -119,7 +119,7 @@ this.xxbanditcamp_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "You gain 5000 crowns"
+					text = "Вы получаете 5000 крон"
 				});
 				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = [
@@ -183,20 +183,20 @@ this.xxbanditcamp_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 12,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain " + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете " + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				_event.spawnTowns();
 			}
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]Defeated in battle. Barely escaped with only life.",
+			Text = "[img]gfx/ui/events/event_88.png[/img]Вы потерпели поражение и едва спаслись бегством.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Shouldn\'t have come here...",
+					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
 						return 0;

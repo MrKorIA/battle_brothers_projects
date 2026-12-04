@@ -4,8 +4,8 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxcrosslance";
-		this.m.Description = "Оружие легендарного героя, который в одиночку сражался с тысячей врагов ради народа. Пропитанное душой героя, это оружие обладает мистической силой.";
-		this.m.Categories = "Spear/Polearm, Two-Handed";
+		this.m.Description = "Оружие легендарного героя, который в одиночку сражался с тысячей врагов ради народа. В нём живёт душа героя и его мистическая сила.";
+		this.m.Categories = "Копьё/древковое, двуручное";
 		this.m.IconLarge = "xx_weapon_10.png";
 		this.m.Icon = "xx_weapon_10_70x70.png";
 		this.m.ArmamentIcon = "icon_xx_weapon_10";
@@ -38,7 +38,7 @@ this.xxcrosslance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Копье, мастерство владения копьем: +10 к максимальному урону"
+			text = "Мастерство владения копьём даёт +10 к максимальному урону"
 		});
 		ret.push({
 			id = 8,

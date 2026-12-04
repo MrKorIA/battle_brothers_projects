@@ -3,12 +3,12 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxtreetown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_44.png[/img]{Перед вами стоит огромное и величественное старое дерево, которое выглядит как из сказки. Когда вы приближаетесь к дереву, ветер доносит до вас предупреждающий шепот.%SPEECH_ON%Стой, человек! Не подходи ближе!%SPEECH_OFF%Группа воинов нацеливает на вас свои луки. Они обладают красивыми чертами лица, длинными ушами и грацией, которой нет у орков или гоблинов. Это эльфы.%SPEECH_ON%Люди нежелательны в этом лесу. Уходи и никогда больше не появляйся здесь.%SPEECH_OFF%Ты должен выбрать. Будешь сражаться с ними или отступишь?}",
+			Text = "[img]gfx/ui/events/event_44.png[/img]{Перед вами возвышается огромное старое дерево, точно сошедшее со страниц сказки. Едва вы подходите ближе, ветер доносит предостерегающий шёпот.%SPEECH_ON%Стой, человек! Не подходи!%SPEECH_OFF%Из-за стволов выходят воины с тонкими чертами лица и длинными ушами. Эльфы наводят на вас луки.%SPEECH_ON%Людям в этом лесу не место. Уходи и никогда не возвращайся.%SPEECH_OFF%Можно принять бой или отступить.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -138,7 +138,7 @@ this.xxtreetown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

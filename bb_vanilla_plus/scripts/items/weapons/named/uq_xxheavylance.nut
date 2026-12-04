@@ -4,9 +4,9 @@ this.uq_xxheavylance <- this.inherit("scripts/items/weapons/named/named_weapon",
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxheavylance";
-		this.m.Name = "Heavy Lance (Named)";
-		this.m.Description = "A huge cone-shaped spear. A good weapon for cavalry in heavy armor.";
-		this.m.Categories = "Spear/Polearm, One-Handed";
+		this.m.Name = "Тяжёлая пика (именная)";
+		this.m.Description = "Огромное конусообразное копьё. Грозное оружие для тяжёлой конницы.";
+		this.m.Categories = "Копьё/древковое, одноручное";
 		this.m.IconLarge = "uq_xx_weapon_13.png";
 		this.m.Icon = "uq_xx_weapon_13_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -34,7 +34,7 @@ this.uq_xxheavylance <- this.inherit("scripts/items/weapons/named/named_weapon",
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "When the total durability of armor and helmet is 500 or more : +50% Increase armor damage"
+			text = "Если общая прочность доспеха и шлема не менее 500: +50% к урону по броне"
 		});
 		return ret;
 	}

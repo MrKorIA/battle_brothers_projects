@@ -4,7 +4,7 @@ this.bear_hide_item <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.bear_hide";
-		this.m.Name = "Медвежья Шкура";
+		this.m.Name = "Медвежья шкура";
 		this.m.Description = "Нетронутая шкура и мех огромного медведя.";
 		this.m.Icon = "misc/inventory_bear_hide.png";
 		this.m.SlotType = this.Const.ItemSlot.None;

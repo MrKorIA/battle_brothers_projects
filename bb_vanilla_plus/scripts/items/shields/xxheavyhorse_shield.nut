@@ -5,7 +5,7 @@ this.xxheavyhorse_shield <- this.inherit("scripts/items/shields/shield", {
 		this.item.create();
 		this.m.ID = "shield.xxheavyhorse_shield";
 		this.m.Name = "Бронированная боевая лошадь";
-		this.m.Description = "Боевой конь в тяжелых доспехах. Обеспечивает высокую мобильность и боевую мощь, а также отличается прочностью. \n\n+10 к навыку ближнего боя, движение стоит на 1 AP меньше, не вызывает усталости от движения, -10 к защите от дальних атак, этот предмет классифицируется как щит.";
+		this.m.Description = "Боевой конь в тяжёлых доспехах. Быстрый, сильный и выносливый. \n\n+10 к навыку ближнего боя, движение стоит на 1 ОД меньше, движение не тратит усталость, -10 к защите в дальнем бою. Считается щитом.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.SlotType = this.Const.ItemSlot.Offhand;
@@ -82,7 +82,7 @@ this.xxheavyhorse_shield <- this.inherit("scripts/items/shields/shield", {
 		local actor = this.getContainer().getActor();
 		if (this.m.Condition <= 1 && !this.m.IsIndestructible)
 		{
-		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and has been struck down!");
+		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + ": " + this.getName() + " получает [b]" + this.Math.floor(damage) + "[/b] единиц урона и падает!");
 			this.Sound.play(this.m.SoundOnDestroyed[this.Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], this.Const.Sound.Volume.Skill, actor.getPos());
 			if (actor.getFaction() == this.Const.Faction.Player && this.Math.rand(1, 100) <= 65)
 			{
@@ -97,7 +97,7 @@ this.xxheavyhorse_shield <- this.inherit("scripts/items/shields/shield", {
 		}
 		else
 		{
-			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage");
+			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + ": " + this.getName() + " получает [b]" + this.Math.floor(damage) + "[/b] единиц урона");
 			this.Sound.play(this.m.SoundOnHit[this.Math.rand(0, this.m.SoundOnHit.len() - 1)], this.Const.Sound.Volume.Skill * 0.5, actor.getPos());
 		}
 		this.updateAppearance();

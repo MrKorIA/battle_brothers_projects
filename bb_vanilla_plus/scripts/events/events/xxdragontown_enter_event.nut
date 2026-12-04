@@ -3,12 +3,12 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxdragontown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_36.png[/img]{На земле видны глубокие шрамы и ожоги. Это место, где нет никаких форм жизни и царит только тишина, должно быть, является драконьим гнездом из рассказов стариков. Люди говорят, что драконы вымерли давным-давно, но жара свидетельствует о том, что хозяин гнезда оставался там до недавнего времени. Вскоре раздался звук, похожий на гром, и огромная тень поглотила землю. Если старые сказки стариков правдивы, хозяин этого гнезда безжалостно атакует вторгшихся.}",
+			Text = "[img]gfx/ui/events/event_36.png[/img]{Земля исполосована глубокими бороздами и выжжена. Ни травы, ни зверья — только мёртвая тишина. Похоже, это драконье гнездо из стариковских сказок. Драконы будто бы вымерли давным-давно, но жар говорит, что хозяин ушёл отсюда недавно. Громовой рёв заставляет вас поднять голову, и огромная тень закрывает землю. Если сказки не врут, незваных гостей хозяин не пощадит.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -76,13 +76,13 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryA",
-			Text = "[img]gfx/ui/events/event_28.png[/img]{Раненный дракон в мгновение ока взлетел высоко в небо и исчез. Вы сожалеете, что не довели до конца сражение с этим легендарным существом, но, возможно, вам повезло. Вы не знали, чем закончилась бы битва, если бы вы сражались до конца. \nВы и ваша группа передохнули и осмотрели окрестности драконьего гнезда в поисках чего-нибудь полезного. \nВо время осмотра вы нашли раненого рыцаря. Гигантский медведь лежит мертвый у ног рыцаря в красных доспехах.%SPEECH_ON%Это ты убил этого зверя?%SPEECH_OFF%На твой вопрос мужчина кивнул, на его лице было видно усталость. Тело медведя было ужасно разорвано. Личность мужчины неизвестна, но его боевые навыки не вызывают сомнений. Сможешь ли ты убедить его присоединиться к твоей группе?}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Раненный дракон взмывает в небо и исчезает. Жаль упускать такую добычу, но, возможно, вам крупно повезло: кто знает, чем кончился бы бой до последнего.\n\nОтряд переводит дух и обыскивает гнездо. Среди скал вы находите раненого рыцаря в красных доспехах. У его ног лежит мёртвый гигантский медведь.%SPEECH_ON%Это ты убил зверя?%SPEECH_OFF%Мужчина устало кивает. Шкура медведя изорвана в клочья, а значит, владеть мечом рыцарь умеет. Стоит предложить ему место в отряде.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Давайте наймем его. (Нужно свободное место в отряде наемников)",
+					Text = "Давайте наймём его. (Нужно свободное место в отряде)",
 					function getResult( _event )
 					{
 						if (!this.World.Flags.has("xxepicM"))
@@ -101,7 +101,7 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Item",
+					Text = "Добыча",
 					function getResult( _event )
 					{
 						return "VictoryC";
@@ -119,7 +119,7 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryB",
-			Text = "[img]gfx/ui/events/event_28.png[/img]{Мужчина горько улыбается в ответ на ваше предложение. %SPEECH_START%Забавно. Никогда не думал, что так получится. Наверное, я слишком мало знал о людях. Надо воспользоваться случаем и снова изучить человеческую природу.%SPEECH_OFF%Мужчина принял ваше предложение. Он будет очень полезен для нашего дела в будущем.}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Мужчина горько улыбается в ответ на ваше предложение. %SPEECH_ON%Забавно. Никогда не думал, что так получится. Наверное, я слишком мало знал о людях. Надо воспользоваться случаем и снова изучить человеческую природу.%SPEECH_OFF%Мужчина принял ваше предложение. Он будет очень полезен для нашего дела в будущем.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -162,13 +162,13 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 10,
 					icon = "ui/perks/perk_28_active.png",
-					text = "A new brother joins the party"
+					text = "В отряд вступает новый брат"
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "VictoryC",
-			Text = "[img]gfx/ui/events/event_04.png[/img]{После того, как мужчина ушел, ваша группа осмотрелась и нашла несколько полезных вещей.}",
+			Text = "[img]gfx/ui/events/event_04.png[/img]{После ухода мужчины отряд осматривает гнездо и находит немало полезных вещей.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -189,14 +189,14 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				item = this.new("scripts/items/special/fountain_of_youth_item");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 12,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				this.World.Assets.addMoney(10000);
 				this.List.push({
@@ -208,13 +208,13 @@ this.xxdragontown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда..}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Не следовало сюда приходить...",
+					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
 						return 0;

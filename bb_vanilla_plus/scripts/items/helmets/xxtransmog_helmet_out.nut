@@ -4,8 +4,8 @@ this.xxtransmog_helmet_out <- this.inherit("scripts/items/helmets/helmet", {
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.xxtransmog_helmet_out";
-		this.m.Name = "Trasmog Helmet";
-		this.m.Description = "Shape change has been applied.";
+		this.m.Name = "Изменённый шлем";
+		this.m.Description = "Облик предмета изменён.";
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideHair = false;

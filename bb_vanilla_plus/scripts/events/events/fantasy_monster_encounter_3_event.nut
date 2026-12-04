@@ -7,7 +7,7 @@ this.fantasy_monster_encounter_3_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 200 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_22.png[/img]{Группа воинов сражается с ордами монстров, чтобы защитить людей. Число монстров было огромным, но они сражались между собой, поэтому воины едва могли удержаться. Один из людей заметил ваших наемников и просит о помощи.}",
+			Text = "[img]gfx/ui/events/event_22.png[/img]{Горстка воинов прикрывает мирных жителей от полчищ чудовищ. Твари наступают со всех сторон, и защитники едва держат строй. Один из них замечает ваш отряд и зовёт на помощь.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -60,7 +60,7 @@ this.fantasy_monster_encounter_3_event <- this.inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "Нет причин рисковать. Отступаем.!",
+					Text = "Не стоит рисковать. Отступаем!",
 					function getResult( _event )
 					{
 						return 0;
@@ -75,7 +75,7 @@ this.fantasy_monster_encounter_3_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_04.png[/img]{После победы в битве выжившие предложили значительное количество золота в знак благодарности.}",
+			Text = "[img]gfx/ui/events/event_04.png[/img]{После битвы уцелевшие защитники щедро отблагодарили вас кронами.}",
 			Image = "",
 			List = [],
 			Characters = [],

@@ -4,8 +4,8 @@ this.xxtransmog_armor_out_emperors <- this.inherit("scripts/items/armor/named/na
 	{
 		this.named_armor.create();
 		this.m.ID = "armor.body.emperors_armor";
-		this.m.Name = "The Emperor\'s Armor";
-		this.m.Description = "A shining armor once worn by the emperor of an age long past, made from the most wondrous of materials, imbued with mystical energies. Light reflects easily off the polished armor, turning the wearer into a shimmering figure of light during the day.";
+		this.m.Name = "Доспехи императора";
+		this.m.Description = "Сияющие доспехи, принадлежавшие императору из далёкого прошлого. Созданы из необыкновенных материалов, пропитанных мистической энергией. Полированная броня прекрасно отражает свет, обращая надевшего в мерцающую фигуру под лучами солнца.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
@@ -31,7 +31,7 @@ this.xxtransmog_armor_out_emperors <- this.inherit("scripts/items/armor/named/na
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Reflects [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] of damage taken in melee back to the attacker"
+			text = "Отражает [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color] полученного в ближнем бою урона обратно атакующему"
 		});
 		return result;
 	}

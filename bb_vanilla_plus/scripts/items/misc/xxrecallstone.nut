@@ -5,7 +5,7 @@ this.xxrecallstone <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxrecallstone";
 		this.m.Name = "Камень воспоминаний";
-		this.m.Description = "При использовании мгновенно телепортирует вас к порталу. Не может быть использовано во время выполнения контрактов на сопровождение или доставку, а также на экране города.";
+		this.m.Description = "Мгновенно переносит вас к порталу. Нельзя использовать во время контрактов на сопровождение или доставку, а также на экране города.";
 		this.m.Icon = "xx_item_08_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxrecallstone <- this.inherit("scripts/items/item", {
 		}
 
 		local z = this.World.Contracts.getActiveContract();
-		local t65 = "Щелкните правой кнопкой мыши или перетащите на выбранного персонажа, чтобы выпить. Этот предмет будет израсходован в процессе.";
+		local t65 = "Щёлкните правой кнопкой мыши, чтобы использовать. Этот предмет будет израсходован.";
 		if (z != null)
 		{
 			local a = z.getType();

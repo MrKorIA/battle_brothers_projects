@@ -4,9 +4,9 @@ this.uq_xxrifle <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxrifle";
-		this.m.Name = "Hextech Rifle (Named)";
-		this.m.Description = "Advanced long range weapon that uses gunpowder. This weapon is the pinnacle of advanced technology, and few currently know how to make it.";
-		this.m.Categories = "Throwing/Crossbow/Bow, Two-Handed";
+		this.m.Name = "Рунная винтовка (именная)";
+		this.m.Description = "Редкое дальнобойное оружие на пороховом заряде. Секрет его изготовления известен лишь немногим мастерам.";
+		this.m.Categories = "Метательное/арбалет/лук, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_18.png";
 		this.m.Icon = "uq_xx_weapon_18_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -43,7 +43,7 @@ this.uq_xxrifle <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Throwing/Crossbow/Bow mastery effect: +1 Range, +1 Vision, +10 Max damage"
+			text = "Мастерство метания/арбалета/лука: +1 к дальности, +1 к обзору, +10 к максимальному урону"
 		});
 		return ret;
 	}

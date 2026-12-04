@@ -4,8 +4,8 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 	{
 		this.item.create();
 		this.m.ID = "shield.xxbigbird_shield";
-		this.m.Name = "Divine Beast Lumina";
-		this.m.Description = "A legendary beast of the mythical age. It provides high mobility and combat power and is even sturdy.\n\n+15 Melee skill\nMovement costs 1 less AP\nCauses no fatigue from movement\n100% chance to be saved on death";
+		this.m.Name = "Божественный зверь Люмина";
+		this.m.Description = "Легендарный зверь мифических времён. Быстрый, сильный и выносливый.\n\n+15 к навыку ближнего боя\nДвижение стоит на 1 ОД меньше\nДвижение не тратит усталость\n100% шанс спастись при смерти";
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;
 		this.m.SlotType = this.Const.ItemSlot.Offhand;
@@ -81,7 +81,7 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 		local actor = this.getContainer().getActor();
 		if (this.m.Condition <= 1 && !this.m.IsIndestructible)
 		{
-		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage and has been struck down!");
+		        this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + ": " + this.getName() + " получает [b]" + this.Math.floor(damage) + "[/b] единиц урона и падает!");
 			this.Sound.play(this.m.SoundOnDestroyed[this.Math.rand(0, this.m.SoundOnDestroyed.len() - 1)], this.Const.Sound.Volume.Skill, actor.getPos());
 			if (actor.getFaction() == this.Const.Faction.Player && this.Math.rand(1, 100) <= 100)
 			{
@@ -96,7 +96,7 @@ this.xxbigbird_shield <- this.inherit("scripts/items/shields/shield", {
 		}
 		else
 		{
-			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " is hit for [b]" + this.Math.floor(damage) + "[/b] damage");
+			this.Tactical.EventLog.logEx(this.Const.UI.getColorizedEntityName(actor) + ": " + this.getName() + " получает [b]" + this.Math.floor(damage) + "[/b] единиц урона");
 			this.Sound.play(this.m.SoundOnHit[this.Math.rand(0, this.m.SoundOnHit.len() - 1)], this.Const.Sound.Volume.Skill * 0.5, actor.getPos());
 		}
 		this.updateAppearance();

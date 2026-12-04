@@ -4,8 +4,8 @@ this.xxtransmog_helmet_out_davkul <- this.inherit("scripts/items/helmets/helmet"
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.mask_of_davkul";
-		this.m.Name = "Glimpse of Davkul";
-		this.m.Description = "The Glimpse of Davkul is a gift bestowed upon man by ancient and dark powers, a helmet merged with human skin and bones through the most unspeakable of rituals. A glimpse of a future where man shall become one with creations from a realm beyond. It shall never break, but instead keep regrowing its scarred skin on the spot.";
+		this.m.Name = "Взгляд Давкула";
+		this.m.Description = "Взгляд Давкула — дар древних тёмных сил, шлем, слившийся с кожей и костями посредством неописуемого ритуала. Проблеск будущего, где человек должен стать единым с творениями иного мира. Он неподвластен разрушению: нанесённые повреждения затягиваются словно раны, оставляя лишь шрамы.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
@@ -34,7 +34,7 @@ this.xxtransmog_helmet_out_davkul <- this.inherit("scripts/items/helmets/helmet"
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Regenerates itself by [color=" + this.Const.UI.Color.PositiveValue + "]90[/color] points of durability each turn."
+			text = "Восстанавливает [color=" + this.Const.UI.Color.PositiveValue + "]90[/color] единиц прочности за ход."
 		});
 		return result;
 	}

@@ -30,7 +30,7 @@ this.xxsc_helmet_out <- this.inherit("scripts/items/helmets/named/named_helmet",
 			"Preserver",
 			"Saver"
 		];
-		this.m.Description = "The outward appearance of this item is but a magically woven illusion. its true value is decided only by the whims of fate.";
+		this.m.Description = "Внешний облик этой вещи — лишь магическая иллюзия. Её истинная ценность зависит от прихоти судьбы.";
 		this.m.ShowOnCharacter = false;
 		this.m.ReplaceSprite = false;
 		this.m.HideCharacterHead = false;

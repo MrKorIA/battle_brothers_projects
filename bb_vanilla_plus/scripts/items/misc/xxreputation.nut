@@ -5,7 +5,7 @@ this.xxreputation <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxreputation";
 		this.m.Name = "Зелье репутации";
-		this.m.Description = "Когда ваша репутация \'Ужасающая\': Все характеристики +15 в ночных сражениях \n\nКогда ваша репутация \'Святая\': Все характеристики +7 в дневных сражениях";
+		this.m.Description = "При репутации \'Ужасающая\': +15 ко всем характеристикам в ночных сражениях.\n\nПри репутации \'Святая\': +7 ко всем характеристикам в дневных сражениях.";
 		this.m.Icon = "xx_item_03_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxreputation <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот головы выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

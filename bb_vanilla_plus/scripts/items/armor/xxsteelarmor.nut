@@ -4,12 +4,12 @@ this.xxsteelarmor <- this.inherit("scripts/items/armor/named/named_armor", {
 	{
 		this.named_armor.create();
 		this.m.ID = "armor.body.xxsteelarmor";
-		this.m.Description = "It is a masterpiece forged from the finest steel by the most outstanding craftsmen.";
+		this.m.Description = "Шедевр, выкованный лучшими мастерами из первоклассной стали.";
 		local r = this.Math.rand(1, 2);
 		this.m.NameList = [
-			"Grand Amor",
-			"Grand Plate Amor",
-			"Grand Steel Amor"
+			"Великий доспех",
+			"Великий латный доспех",
+			"Великий стальной доспех"
 		];
 		local vv = [
 			200,

@@ -3,12 +3,12 @@ this.xxruinedtown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxruinedtown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_71.png[/img]{Город разрушен, превращен в пепел. Ни одного жителя не видно. Вы чувствуете, что что-то не так. Бесконечная злоба медленно приближается. Это ни что иное, как...}",
+			Text = "[img]gfx/ui/events/event_71.png[/img]{Город лежит в пепелище, живых душ не видно. Тишина кажется нарочитой. Из развалин доносятся голоса и лязг оружия — вас уже заметили.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -153,29 +153,29 @@ this.xxruinedtown_enter_event <- this.inherit("scripts/events/event", {
 				local vv = ::World.Flags.get("ruintownL");
 				if (vv == 1)
 				{
-					this.Options[0].Text = "Bandits!";
+					this.Options[0].Text = "Бандиты!";
 				}
 				else if (vv == 2)
 				{
-					this.Options[0].Text = "Undead!";
+					this.Options[0].Text = "Нежить!";
 				}
 				else if (vv == 3)
 				{
-					this.Options[0].Text = "Orcs!";
+					this.Options[0].Text = "Орки!";
 				}
 				else if (vv == 4)
 				{
-					this.Options[0].Text = "Infected!";
+					this.Options[0].Text = "Заражённые!";
 				}
 				else
 				{
-					this.Options[0].Text = "Demons!";
+					this.Options[0].Text = "Демоны!";
 				}
 			}
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_68.png[/img]{Кровавая битва закончилась. Лучше всего собрать полезные предметы и покинуть это место.}",
+			Text = "[img]gfx/ui/events/event_68.png[/img]{Кровавая битва окончена. Пора собрать добычу и уйти.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -252,7 +252,7 @@ this.xxruinedtown_enter_event <- this.inherit("scripts/events/event", {
 					this.List.push({
 						id = 12,
 						icon = "ui/icons/contract_scroll.png",
-						text = "The Guild has placed a bounty on another location."
+						text = "Гильдия назначила награду за новую цель."
 					});
 					::World.Flags.set("ruintownL", vv + 1);
 					_event.spawnTowns();
@@ -261,7 +261,7 @@ this.xxruinedtown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -310,7 +310,7 @@ this.xxruinedtown_enter_event <- this.inherit("scripts/events/event", {
 			this.World.getCamera().moveTo(c);
 			c.onSpawned();
 			bss.addSettlement(c, false);
-			this.logInfo("Ruined6 Town Next");
+			this.logInfo("Следующие руины отмечены на карте");
 		}
 	}
 

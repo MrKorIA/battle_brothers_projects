@@ -4,8 +4,8 @@ this.xx_mob_orcbow <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_orcbow";
-		this.m.Name = "X Orc Longbow";
-		this.m.Description = "Only Monster";
+		this.m.Name = "Длинный лук орка";
+		this.m.Description = "Только для чудовищ";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.RangedWeapon | this.Const.Items.ItemType.Defensive;

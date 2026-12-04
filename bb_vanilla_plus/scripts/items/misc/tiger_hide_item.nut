@@ -4,8 +4,8 @@ this.tiger_hide_item <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.tiger_hide";
-		this.m.Name = "Тигриная Шкура";
-		this.m.Description = "Тигриная Шкура, прочная и теплая. Из нее получится хорошая накидка.";
+		this.m.Name = "Тигриная шкура";
+		this.m.Description = "Прочная и тёплая тигриная шкура. Из неё получится хорошая накидка.";
 		this.m.Icon = "misc/inventory_tiger_hide.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Misc | this.Const.Items.ItemType.Crafting;

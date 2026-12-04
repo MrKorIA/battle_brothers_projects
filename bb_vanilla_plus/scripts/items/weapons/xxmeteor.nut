@@ -4,8 +4,8 @@ this.xxmeteor <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxmeteor";
-		this.m.Name = "Метеоритный молот";
-		this.m.Description = "Оружие с железными шарами на концах обеих веревок. Имеет большой радиус действия.";
+		this.m.Name = "Метеорный молот";
+		this.m.Description = "Два железных шара на длинных верёвках. Позволяет атаковать с большого расстояния.";
 		this.m.Categories = "Цеп/булава/молот, двуручное";
 		this.m.IconLarge = "xx_weapon_02.png";
 		this.m.Icon = "xx_weapon_02_70x70.png";

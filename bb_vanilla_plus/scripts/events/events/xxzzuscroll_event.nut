@@ -9,14 +9,14 @@ this.xxzzuscroll_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_137.png[/img]Select equipment to enhance",
+			Text = "[img]gfx/ui/events/event_137.png[/img]Выберите снаряжение для усиления",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Weapon",
+					Text = "Оружие",
 					function getResult( _event )
 					{
 						_event.m.Bought = 1;
@@ -25,7 +25,7 @@ this.xxzzuscroll_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Armor",
+					Text = "Доспех",
 					function getResult( _event )
 					{
 						_event.m.Bought = 2;
@@ -34,7 +34,7 @@ this.xxzzuscroll_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Helmet",
+					Text = "Шлем",
 					function getResult( _event )
 					{
 						_event.m.Bought = 3;
@@ -43,7 +43,7 @@ this.xxzzuscroll_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Cancel",
+					Text = "Отмена",
 					function getResult( _event )
 					{
 						_event.m.Bought = 0;

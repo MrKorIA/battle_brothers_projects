@@ -4,8 +4,8 @@ this.xx_mob_fakeweapon15 <- this.inherit("scripts/items/weapons/named/named_weap
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_fakeweapon15";
-		this.m.Name = "X Fake Weapon";
-		this.m.Description = "Only Monster";
+		this.m.Name = "Фиктивное оружие";
+		this.m.Description = "Только для чудовищ";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon;
 		this.m.AddGenericSkill = true;

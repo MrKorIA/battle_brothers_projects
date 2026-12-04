@@ -5,7 +5,7 @@ this.xxhat_kasa <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.xxhat_kasa";
 		this.m.Name = "Каса";
-		this.m.Description = "Это доспех, защищающий голову от дождя и стрел.";
+		this.m.Description = "Широкополая шляпа, защищающая голову от дождя и стрел.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;

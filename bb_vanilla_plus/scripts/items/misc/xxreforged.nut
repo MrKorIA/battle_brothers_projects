@@ -4,8 +4,8 @@ this.xxreforged <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxreforged";
-		this.m.Name = "Reforged Stone";
-		this.m.Description = "If a standard weapon you currently have equipped is on the following list, this stone upgrades it to a Named Item and enhances its stats.\n\n[color=" + this.Const.UI.Color.PositiveValue + "]Upgradable Weapon List : [/color]Goedendag, Fire Lance, Throwing Spear, Staff Sling, Nomad Sling, Spiked Bolas, Spiked Impaler, Notched Blade, Obsidian Dagger, Reproach of the Old Gods, Censer of the Diviner, Main Weapons of Fantasy Town";
+		this.m.Name = "Камень перековки";
+		this.m.Description = "Превращает подходящее обычное оружие в именное и улучшает его характеристики.\n\n[color=" + this.Const.UI.Color.PositiveValue + "]Для перековки: [/color]годендаг, огненное/метательное копьё, праща на древке/кочевников, связка бол, шипованный пронзатель, зазубренный клинок, обсидиановый кинжал, кара древних богов, кадило пророка и основное оружие Фэнтези-города";
 		this.m.Icon = "xx_item_10_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -55,7 +55,7 @@ this.xxreforged <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by Right-clicking or Dragging on the weapon slot of the currently selected character. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на слот оружия выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

@@ -4,7 +4,7 @@ this.xxmstaff <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxmstaff";
-		this.m.Name = "Энергетический посох";
+		this.m.Name = "Рунный посох";
 		this.m.Description = "Высокоточное дальнобойное оружие. Оно обнажает слабые места цели.";
 		this.m.Categories = "Посох, двуручный";
 		this.m.IconLarge = "xx_weapon_04.png";

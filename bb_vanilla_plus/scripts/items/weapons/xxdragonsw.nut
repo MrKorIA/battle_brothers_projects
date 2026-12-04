@@ -5,7 +5,7 @@ this.xxdragonsw <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxdragonsw";
 		this.m.Name = "Убийца драконов";
-		this.m.Description = "Он был слишком велик, чтобы его можно было назвать мечом. Массивный, толстый, тяжелый и слишком грубый. По сути, это был кусок необработанного железа. Это оружие игнорирует бонус к ближней защите, предоставляемый щитами.";
+		this.m.Description = "Слишком огромный, чтобы называться мечом. Массивный, толстый, тяжёлый и грубый — попросту глыба необработанного железа. Игнорирует бонус к защите в ближнем бою от щитов.";
 		this.m.Categories = "Меч, двуручное";
 		this.m.IconLarge = "xx_weapon_08.png";
 		this.m.Icon = "xx_weapon_08_70x70.png";
@@ -37,7 +37,7 @@ this.xxdragonsw <- this.inherit("scripts/items/weapons/weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "+45 Damage at night"
+			text = "+45 к урону ночью"
 		});
 		return ret;
 	}

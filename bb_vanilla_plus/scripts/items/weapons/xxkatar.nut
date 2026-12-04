@@ -5,7 +5,7 @@ this.xxkatar <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxkatar";
 		this.m.Name = "Катар";
-		this.m.Description = "Необычные мечи, которые держатся как кулаки в каждой руке.";
+		this.m.Description = "Пара необычных клинков с поперечными рукоятями, которые зажимают в кулаках.";
 		this.m.Categories = "Кинжал, двуручное";
 		this.m.IconLarge = "xx_weapon_01.png";
 		this.m.Icon = "xx_weapon_01_70x70.png";

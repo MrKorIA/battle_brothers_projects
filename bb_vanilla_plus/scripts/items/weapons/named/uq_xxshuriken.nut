@@ -14,9 +14,9 @@ this.uq_xxshuriken <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxshuriken";
-		this.m.Name = "Shuriken (Named)";
-		this.m.Description = "Shuriken is a throwing weapon used by the warriors of the East. The damage to armor is weak, but it is very light and can be thrown multiple times.";
-		this.m.Categories = "Dagger/Throwing, One-Handed";
+		this.m.Name = "Сюрикен (именной)";
+		this.m.Description = "Метательное оружие восточных воинов. Слабо повреждает броню, зато очень лёгкое и позволяет сделать несколько бросков подряд.";
+		this.m.Categories = "Кинжал/метательное оружие, одноручное";
 		this.m.IconLarge = "uq_xx_weapon_12.png";
 		this.m.Icon = "uq_xx_weapon_12_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -48,7 +48,7 @@ this.uq_xxshuriken <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "When the left hand is empty: When hitting, inflicts an \'Overwhelming\' debuff on the target."
+			text = "Если левая рука пуста: при попадании накладывает на цель эффект 'Подавление'."
 		});
 		return ret;
 	}

@@ -4,9 +4,9 @@ this.uq_xxmagicstaff <- this.inherit("scripts/items/weapons/named/named_weapon",
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxmagicstaff";
-		this.m.Name = "Magic Staff (Named)";
-		this.m.Description = "A wooden staff imbued with mysterious power. It is even more powerful if used by those with magical powers.";
-		this.m.Categories = "Mace, Two-Handed";
+		this.m.Name = "Магический посох (именной)";
+		this.m.Description = "Деревянный посох, наделённый таинственной силой. В руках чародея он становится ещё мощнее.";
+		this.m.Categories = "Булава, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_14.png";
 		this.m.Icon = "uq_xx_weapon_14_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -59,13 +59,13 @@ this.uq_xxmagicstaff <- this.inherit("scripts/items/weapons/named/named_weapon",
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Current resolve is 80 or more: Max damage increases by 50% of current resolve (max : +60)"
+			text = "При решимости 80 или выше: максимальный урон увеличивается на 50% от текущей решимости (максимум +60)"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] Melee Skill"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] к навыку ближнего боя"
 		});
 		return ret;
 	}

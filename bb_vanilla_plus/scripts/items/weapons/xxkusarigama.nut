@@ -5,8 +5,8 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxkusarigama";
 		this.m.Name = "Кусаригама";
-		this.m.Description = "Это оружие для самообороны, модифицированное из сельскохозяйственного инструмента. Оно сложно в обращении, но очень мощно в руках профессионалов.";
-		this.m.Categories = "Тесак/цеп, двуручное";
+		this.m.Description = "Сельскохозяйственный серп на цепи, переделанный в оружие. Требует немалого умения, но смертельно опасен в опытных руках.";
+		this.m.Categories = "Тесак/кистень, двуручное";
 		this.m.IconLarge = "xx_weapon_17.png";
 		this.m.Icon = "xx_weapon_17_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -36,7 +36,7 @@ this.xxkusarigama <- this.inherit("scripts/items/weapons/weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "При попадании: 15% шанс нанести сильное кровотечение (250 урона на 2 хода, игнорирует иммунитет к кровотечению)"
+			text = "При попадании: 15% шанс нанести 150 урона болью (не убивает, считается кровотечением)"
 		});
 		ret.push({
 			id = 6,

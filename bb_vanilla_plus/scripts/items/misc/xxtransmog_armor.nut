@@ -2,7 +2,7 @@ this.xxtransmog_armor <- this.inherit("scripts/items/item", {
 	m = {
 		IsUsed = false,
 		IsNude = true,
-		StoredName = "Nude Robe",
+		StoredName = "Невидимое одеяние",
 		StoredShowOnCharacter = false,
 		StoredSprite = "",
 		StoredSpriteDamaged = "",
@@ -15,8 +15,8 @@ this.xxtransmog_armor <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxtransmog_armor";
-		this.m.Name = "Transmog Kit (Armor)";
-		this.m.Description = "Used to save the appearance of the equipped armor. Saves a transparent appearance if the armor slot is empty.";
+		this.m.Name = "Набор изменения облика (доспех)";
+		this.m.Description = "Сохраняет облик надетого доспеха. Если слот доспеха пуст, сохраняет прозрачный облик.";
 		this.m.Icon = "transmog_body_a_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -26,7 +26,7 @@ this.xxtransmog_armor <- this.inherit("scripts/items/item", {
 
 	function getName()
 	{
-		return this.m.Name + (this.m.IsUsed ? " (Saved)" : "");
+		return this.m.Name + (this.m.IsUsed ? " (облик сохранён)" : "");
 	}
 
 	function updateIcon()
@@ -38,9 +38,9 @@ this.xxtransmog_armor <- this.inherit("scripts/items/item", {
 	{
 		if (this.m.IsUsed)
 		{
-			local desc = "Saved Appearance: [color=#116a2c]" + this.m.StoredName + "[/color]\n";
-			desc += "Using this on any armor will consume it to forge a new piece with the saved look.\n\n";
-			desc += "[color=#1e8a1e]Special abilities maintained for:[/color] Davkul, Emperor, Ijirok, and Lindwurm Armor";
+			local desc = "Сохранённый облик: [color=#116a2c]" + this.m.StoredName + "[/color]\n";
+			desc += "Использование на любом доспехе создаст новый предмет с сохранённым обликом, а исходный доспех будет израсходован.\n\n";
+			desc += "[color=#1e8a1e]Сохраняются особые свойства доспехов:[/color] Давкула, императора, Иджирока и линдвурма";
 			return desc;
 		}
 		return this.m.Description;
@@ -68,7 +68,7 @@ this.xxtransmog_armor <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

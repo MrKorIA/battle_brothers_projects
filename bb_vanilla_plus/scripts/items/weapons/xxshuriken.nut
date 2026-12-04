@@ -15,8 +15,8 @@ this.xxshuriken <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxshuriken";
 		this.m.Name = "Сюрикен";
-		this.m.Description = "Сюрикен — метательное оружие, используемое воинами Востока. Урон по броне слабый, но оно очень легкое и может быть брошено несколько раз.";
-		this.m.Categories = "метательное/кинжал, одноручное";
+		this.m.Description = "Метательное оружие восточных воинов. Слабо повреждает броню, зато очень лёгкое и позволяет сделать несколько бросков подряд.";
+		this.m.Categories = "Кинжал/метательное оружие, одноручное";
 		this.m.IconLarge = "xx_weapon_12.png";
 		this.m.Icon = "xx_weapon_12_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -47,7 +47,7 @@ this.xxshuriken <- this.inherit("scripts/items/weapons/weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Когда левая рука пуста: При ударе наносит, \'Подавляющий\' дебафф на цели."
+			text = "Если левая рука пуста: при попадании накладывает на цель эффект 'Подавление'."
 		});
 		return ret;
 	}

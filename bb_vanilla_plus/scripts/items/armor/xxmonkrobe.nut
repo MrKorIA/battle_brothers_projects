@@ -5,7 +5,7 @@ this.xxmonkrobe <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.xxmonkrobe";
 		this.m.Name = "Касая";
-		this.m.Description = "Одежда, которую носят медитаторы Востока";
+		this.m.Description = "Одеяние восточных монахов.";
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = this.Math.rand(100, 102);

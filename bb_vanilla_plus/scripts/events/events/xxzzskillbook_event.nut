@@ -27,7 +27,7 @@ this.xxzzskillbook_event <- this.inherit("scripts/events/event", {
 				Options = [],
 				function start(_event)
 				{
-					_event.m.Title = "Page " + currentPage;
+					_event.m.Title = "Страница " + currentPage;
 					this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 				}
 			};

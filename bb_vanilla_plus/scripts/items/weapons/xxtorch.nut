@@ -5,7 +5,7 @@ this.xxtorch <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxtorch";
 		this.m.Name = "Факел";
-		this.m.Description = "Эффективен в ночное время. Может быть брошен, чтобы поджечь целевую область.";
+		this.m.Description = "Особенно полезен ночью. Можно бросить, чтобы поджечь выбранный участок.";
 		this.m.IconLarge = "xx_weapon_25.png";
 		this.m.Icon = "xx_weapon_25_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Offhand;
@@ -66,13 +66,13 @@ this.xxtorch <- this.inherit("scripts/items/weapons/weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Активный: Бросает факел, чтобы поджечь целевую область. (Шанс успеха: 71%, дальность: 2 клетки, расходуется при использовании.)"
+			text = "Активное: бросок факела поджигает выбранный участок. (Шанс успеха: 71%, дальность: 2 клетки, расходуется при использовании.)"
 		});
 		result.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Пассивный (только ночью): Навыки ближнего и дальнего боя +10. Защита в ближнем и дальнем бою -15. Штрафы за ночное время сняты."
+			text = "Пассивное (только ночью): +10 к навыкам ближнего и дальнего боя, -15 к защите в ближнем и дальнем бою. Снимает штрафы ночного времени."
 		});
 		return result;
 	}

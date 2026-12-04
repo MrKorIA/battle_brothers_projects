@@ -6,8 +6,8 @@ this.xxsbook_z <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxsbook_z";
-		this.m.Name = "Skill Scroll";
-		this.m.Description = "Learn";
+		this.m.Name = "Свиток навыка";
+		this.m.Description = "Изучить";
 		this.m.Icon = "xx_item_11_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -48,7 +48,7 @@ this.xxsbook_z <- this.inherit("scripts/items/item", {
 			result.push({
 				id = 65,
 				type = "text",
-				text = "Contains a special skill. Right-click to learn it. You can learn a maximum of 2 special skills. Exceeding this limit will reset your learned skills. Using this item increases daily wage by 10 or costs an additional 1,000 Crowns. (Unavailable for special mercenaries.)"
+				text = "Содержит особый навык. Щёлкните правой кнопкой мыши, чтобы изучить его. Можно выучить не более 2 особых навыков; при превышении предела изученные навыки сбрасываются. Использование увеличивает ежедневное жалованье на 10 крон либо требует дополнительно 1000. (Недоступно особым наёмникам.)"
 			});
 		}
 		else
@@ -56,7 +56,7 @@ this.xxsbook_z <- this.inherit("scripts/items/item", {
 			result.push({
 				id = 65,
 				type = "text",
-				text = "Contains a special skill. Right-click to learn it. You can learn a maximum of 2 special skills. Exceeding this limit will reset your learned skills. (Unavailable for special mercenaries.)"
+				text = "Содержит особый навык. Щёлкните правой кнопкой мыши, чтобы изучить его. Можно выучить не более 2 особых навыков; при превышении предела изученные навыки сбрасываются. (Недоступно особым наёмникам.)"
 			});
 		}
 		return result;

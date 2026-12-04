@@ -5,7 +5,7 @@ this.xxsamuraiarmor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.xxsamuraiarmor";
 		this.m.Name = "Броня самурая";
-		this.m.Description = "Тяжелая броня, защищающая тело";
+		this.m.Description = "Тяжёлая броня, защищающая тело.";
 		this.m.SlotType = this.Const.ItemSlot.Body;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;

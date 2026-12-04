@@ -4,9 +4,9 @@ this.uq_xxdragonsw <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxdragonsw";
-		this.m.Name = "Dragon Slayer (Named)";
-		this.m.Description = "It was too big to be called a sword. Massive, thick, heavy, and far too rough. Indeed, it was a heap of raw iron.";
-		this.m.Categories = "Sword, Two-Handed";
+		this.m.Name = "Убийца драконов (именной)";
+		this.m.Description = "Слишком огромный, чтобы называться мечом. Массивный, толстый, тяжёлый и грубый — попросту глыба необработанного железа.";
+		this.m.Categories = "Меч, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_08.png";
 		this.m.Icon = "uq_xx_weapon_08_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -38,7 +38,7 @@ this.uq_xxdragonsw <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "+45 Damage at night"
+			text = "+45 к урону ночью"
 		});
 		return ret;
 	}

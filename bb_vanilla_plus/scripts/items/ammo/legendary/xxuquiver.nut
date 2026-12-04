@@ -5,7 +5,7 @@ this.xxuquiver <- this.inherit("scripts/items/ammo/ammo", {
 		this.ammo.create();
 		this.m.ID = "ammo.arrows";
 		this.m.Name = "Колчан из ночных теней";
-		this.m.Description = "Этот загадочный колчан для снарядов пропитан эльфийской магией. Он действует как стрелы, болты и порох в зависимости от вида дальнобойного оружия.";
+		this.m.Description = "Загадочный колчан, пропитанный эльфийской магией. Заменяет стрелы, болты и порох в зависимости от дальнобойного оружия.";
 		this.m.Icon = "xx_weapon_22.png";
 		this.m.IconEmpty = "xx_weapon_22_empty.png";
 		this.m.SlotType = this.Const.ItemSlot.Ammo;
@@ -82,13 +82,13 @@ this.xxuquiver <- this.inherit("scripts/items/ammo/ammo", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+7[/color] Навык дальнего боя"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+7[/color] к навыку дальнего боя"
 		});
 		result.push({
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Наносит 10 единиц урона от боли, когда эти снаряды используются против нежити. (Наносит урон, который игнорирует броню, но не убивает)"
+			text = "Снаряды наносят нежити 10 единиц урона, игнорирующего броню. Этот урон не может убить."
 		});
 		return result;
 	}

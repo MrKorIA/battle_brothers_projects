@@ -4,9 +4,9 @@ this.uq_lightbringer_sword <- this.inherit("scripts/items/weapons/named/named_we
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.lightbringer_sword";
-		this.m.Name = "Reproach of the Old Gods (Named)";
-		this.m.Description = "The crepuscular sword bends purples and oranges until it seemingly carries twilight itself in its fuller. Held to the touch, one cannot tell if they are being burned or chilled. Magic or well-crafted, whatever the weapon is it vibrates as though it were fighting off power immense and you need only swing it to find the steel\'s true charge.";
-		this.m.Categories = "Sword, One-Handed";
+		this.m.Name = "Кара древних богов (именная)";
+		this.m.Description = "По тусклому лезвию пробегают пурпурные и оранжевые огоньки, словно в нём заключён сам закат. На ощупь меч одновременно обжигает и студит. Создан ли он волшебством или искусством кузнеца — в нём таится великая сила, готовая вырваться при первом взмахе.";
+		this.m.Categories = "Меч, одноручное";
 		this.m.IconLarge = "uq_sword_legendary_01.png";
 		this.m.Icon = "uq_sword_legendary_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -34,7 +34,7 @@ this.uq_lightbringer_sword <- this.inherit("scripts/items/weapons/named/named_we
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts an additional [color=" + this.Const.UI.Color.DamageValue + "]10[/color] - [color=" + this.Const.UI.Color.DamageValue + "]20[/color] damage that ignores armor to up to three targets"
+			text = "Наносит дополнительно [color=" + this.Const.UI.Color.DamageValue + "]10[/color]–[color=" + this.Const.UI.Color.DamageValue + "]20[/color] урона, игнорирующего броню, максимум трём целям"
 		});
 		return result;
 	}

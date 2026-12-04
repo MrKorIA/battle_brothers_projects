@@ -5,7 +5,7 @@ this.vp_vestal_hood <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.vp_vestal_hood";
 		this.m.Name = "Капюшон защитницы света";
-		this.m.Description = "Качественный капюшон в который облачаются защитницы света.";
+		this.m.Description = "Качественный капюшон, который носят защитницы света.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.IsIndestructible = false;
 		this.m.ShowOnCharacter = true;

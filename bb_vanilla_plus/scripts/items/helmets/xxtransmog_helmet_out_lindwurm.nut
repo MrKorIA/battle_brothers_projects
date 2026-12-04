@@ -4,8 +4,8 @@ this.xxtransmog_helmet_out_lindwurm <- this.inherit("scripts/items/helmets/helme
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.lindwurm_helmet";
-		this.m.Name = "Lindwurm Mask";
-		this.m.Description = "This helmet must have once belonged to a daring and skilled hunter for it is covered in the scales of a dreaded Lindwurm. Not only do the scales deflect blows and hits, but they also remain unscathed by the acidic Lindwurm blood.";
+		this.m.Name = "Шлем линдвурма";
+		this.m.Description = "Этот шлем, должно быть, когда-то принадлежал отважному и умелому охотнику, ведь он покрыт чешуёй ужасного линдвурма. Чешуя служит прекрасной защитой, а едкая кровь линдвурма ей не вредит.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.HideCharacterHead = false;
@@ -35,7 +35,7 @@ this.xxtransmog_helmet_out_lindwurm <- this.inherit("scripts/items/helmets/helme
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Unaffected by acidic Lindwurm blood"
+			text = "Невосприимчивость к едкой крови линдвурма"
 		});
 		return result;
 	}

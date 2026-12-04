@@ -12,22 +12,22 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		_screen.List.push({
 			id = 10,
 			icon = "ui/icons/asset_money.png",
-			text = "You have [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] crowns"
+			text = "У вас [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] крон"
 		});
 		_screen.List.push({
 			id = 11,
 			icon = "ui/icons/asset_money.png",
-			text = "You have [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] chaos crystals"
+			text = "У вас [color=#bea8ff]" + _event.m.ChaosPoint + "[/color] кристаллов хаоса"
 		});
 		_screen.List.push({
 			id = 12,
 			icon = "ui/icons/asset_money.png",
-			text = "You have [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] divine crystals"
+			text = "У вас [color=#a6e7ff]" + _event.m.DivinePoint + "[/color] божественных кристаллов"
 		});
 		_screen.List.push({
 			id = 12,
 			icon = "ui/icons/asset_money.png",
-			text = "You have [color=#abf2a7]" + _event.m.TimePoint + "[/color] daily action point"
+			text = "У вас [color=#abf2a7]" + _event.m.TimePoint + "[/color] ежедневных очков действия"
 		});
 	}
 
@@ -38,7 +38,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "Start1",
-			Text = "[color=#56e64c]Adventure Portal[/color]: Участвуйте в сражениях высокой сложности, чтобы получить специальные награды.\n([color=#d11313]Требования[/color]: 500 крон)\n\n[color=#56e64c]Портал хаоса[/color]: Участвуйте в сражениях крайней сложности, чтобы заработать Кристаллы Хаоса.\n([color=#d11313]Требования[/color]: Зелье хаоса + редкая книга навыков или много крон)\n\n[color=#56e64c]Магазин Хаоса[/color]: Используйте Кристаллы Хаоса, чтобы получить специальные предметы. \n\n[color=#56e64c]Безопасное задание[/color]: Стремитесь заработать небольшое количество крон.\n([color=#d11313]Требования[/color]: 60 очков действия в день)\n\n[color=#999999]Все услуги в Гильдии авантюристов требуют кроны или специальный предмет.[/color]",
+			Text = "[color=#56e64c]Портал приключений[/color]: Сразитесь с опасными врагами и получите особые награды.\n([color=#d11313]Требования[/color]: 500 крон)\n\n[color=#56e64c]Портал хаоса[/color]: Сразитесь с сильнейшими противниками и заработайте его кристаллы.\n([color=#d11313]Требования[/color]: зелье и редкая книга навыков или кроны)\n\n[color=#56e64c]Лавка хаоса[/color]: Обменяйте добытые кристаллы на особые предметы.\n\n[color=#56e64c]Безопасное задание[/color]: Заработайте немного крон простой работой.\n([color=#d11313]Требования[/color]: 60 ежедневных очков действия)\n\n[color=#999999]Для оплаты услуг гильдии нужны кроны, особые предметы или ежедневные очки.[/color]",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -65,14 +65,14 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Магазин Хаоса",
+					Text = "Лавка хаоса",
 					function getResult( _event )
 					{
 						return "Start1C1";
 					}
 				},
 				{
-					Text = "Безопасный квест",
+					Text = "Безопасное задание",
 					function getResult( _event )
 					{
 						if (_event.m.TimePoint >= 60)
@@ -118,12 +118,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start2",
-			Text = "[color=#56e64c]Подарок от %companyname%[/color]: Улучшает настроение братьев и дает случайные эффекты.\n([color=#d11313]Требования[/color]: 500 Крон)\n\n[color=#56e64c]Ставки на бойца[/color]: Вы ставите кроны на одного из двух бойцов. Чем выше выплата, тем ниже шанс на победу.\n([color=#d11313]Требования[/color]: 500 крон + 40 ежедневных очков действия)\n\n[color=#56e64c]Божественный магазин[/color]: Используйте Божественные кристаллы для покупки специальных предметов или зарабатывайте Божественные кристаллы через пожертвования.\n\n[color=#999999]Все услуги в Гильдии авантюристов требуют кроны или специальный предмет.[/color]",
+			Text = "[color=#56e64c]Подарок для отряда «%companyname%»[/color]: Улучшает настроение братьев и даёт случайные эффекты.\n([color=#d11313]Требования[/color]: 100 крон)\n\n[color=#56e64c]Ставки на бойца[/color]: Поставьте кроны на одного из двух бойцов. Чем выше возможный выигрыш, тем ниже шанс победы.\n([color=#d11313]Требования[/color]: 100 крон и 40 ежедневных очков действия)\n\n[color=#56e64c]Божественный магазин[/color]: Обменяйте божественные кристаллы на особые предметы или получите их за пожертвования.\n\n[color=#999999]Для оплаты услуг гильдии нужны кроны, особые предметы или ежедневные очки.[/color]",
 			Image = "",
 			List = [],
 			Options = [
 				{
-					Text = "Побалуйте себя %companyname%",
+					Text = "Угостить отряд «%companyname%»",
 					function getResult( _event )
 					{
 						if (this.World.Assets.getMoney() >= 100 && _event.m.TimePoint >= 40)
@@ -145,7 +145,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Next Page",
+					Text = "Следующая страница",
 					function getResult( _event )
 					{
 						return "Start1";
@@ -244,7 +244,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start1C1",
-			Text = "Вы можете использовать Кристаллы Хаоса для покупки специальных предметов.",
+			Text = "Вы можете обменять кристаллы хаоса на особые предметы.",
 			Image = "",
 			List = [],
 			Options = [
@@ -298,7 +298,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Именованный предмет (1000)",
+					Text = "Именной предмет (1000)",
 					function getResult( _event )
 					{
 						if (_event.m.ChaosPoint >= 100)
@@ -335,12 +335,12 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start1C2",
-			Text = "Вы можете использовать Кристаллы Хаоса для покупки специальных предметов.",
+			Text = "Вы можете обменять кристаллы хаоса на особые предметы.",
 			Image = "",
 			List = [],
 			Options = [
 				{
-					Text = "Многообещающий наемник (3500)",
+					Text = "Многообещающий наёмник (350)",
 					function getResult( _event )
 					{
 						if (_event.m.ChaosPoint >= 350)
@@ -355,7 +355,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "An audience with the Grand Finale (999)",
+					Text = "Встреча с великим финалом (999)",
 					function getResult( _event )
 					{
 						if (_event.m.ChaosPoint >= 999)
@@ -391,7 +391,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 //DivineShop + MakingItem////
 		this.m.Screens.push({
 			ID = "Start2C1",
-			Text = "Purchasing Divine Crystals costs 5000 Crowns. The drop rates are as follows:\n\n50% chance to get 1–100\n50% chance to get 1\n\nAlso you can use Divine Crystals to purchase special items.",
+			Text = "Пожертвование божественных кристаллов стоит 5000 крон. Шансы награды: 50% — от 1 до 100 кристаллов и 50% — 1 кристалл.\n\nБожественные кристаллы также можно обменять на особые предметы.",
 			Image = "",
 			List = [],
 			Options = [
@@ -420,7 +420,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Buy",
+					Text = "Купить",
 					function getResult( _event )
 					{
 						return "Start2C2";
@@ -446,7 +446,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			List = [],
 			Options = [
 				{
-					Text = "Mystery Box (20)",
+					Text = "Загадочная коробка (20)",
 					function getResult( _event )
 					{
 						if (_event.m.DivinePoint >= 20)
@@ -462,7 +462,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Epic Skill BooK (600)",
+					Text = "Легендарная книга навыков (600)",
 					function getResult( _event )
 					{
 						if (_event.m.DivinePoint >= 600)
@@ -478,7 +478,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Panacea Waterskin (350)",
+					Text = "Фляга с универсальным снадобьем (350)",
 					function getResult( _event )
 					{
 						if (_event.m.DivinePoint >= 350)
@@ -494,7 +494,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Limit Break Potion (1000)",
+					Text = "Зелье преодоления предела (1000)",
 					function getResult( _event )
 					{
 						if (_event.m.DivinePoint >= 1000)
@@ -510,7 +510,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Mysterious Jug (1500)",
+					Text = "Таинственный кувшин (1500)",
 					function getResult( _event )
 					{
 						if (_event.m.DivinePoint >= 1500)
@@ -526,7 +526,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Exit",
+					Text = "Выход",
 					function getResult( _event )
 					{
 						return _event.BackHome( _event );
@@ -540,7 +540,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "ChaosGo",
-			Text = "[img]gfx/ui/events/event_112.png[/img]{Вы выбираете запечатанную коробку, содержащую предмет, и оплачиваете ее стоимость.%SPEECH_ON%Ну, вот и все.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_112.png[/img]{Вы выбираете запечатанную коробку с неизвестным содержимым и платите за неё.%SPEECH_ON%Ну, вот и всё.%SPEECH_OFF%}",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -747,7 +747,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 //NormalBattle + Deffeat////
 		this.m.Screens.push({
 			ID = "Battle1",
-			Text = "[img]gfx/ui/events/event_74.png[/img]{Гильдия авантюристов кишит теми, кто ищет новые вызовы. Заплатив комиссионные, они могут открыть путь в опасные зоны конфликта с помощью магии порталов. Там авантюристы столкнутся с могущественными врагами. Победите в битве и получите специальные награды.}",
+			Text = "[img]gfx/ui/events/event_74.png[/img]{Гильдия авантюристов полна искателей наживы. За плату её чародеи открывают порталы в опасные земли. Победите там — и получите особые награды.}",
 			Image = "",
 			List = [],
 			Options = [
@@ -1646,7 +1646,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Еще не готов.",
+					Text = "Ещё не готов.",
 					function getResult( _event )
 					{
 						return _event.BackHome( _event );
@@ -1660,7 +1660,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "FightThiefRdy",
-			Text = "[img]gfx/ui/events/event_07.png[/img]{Группа вооруженных людей преграждает вам путь. Они говорят, что вы разрушили их бизнес, и требуют отдать трофей. | Группа вооруженных людей выходит на дорогу. Один из них указывает на трофей.%SPEECH_ON%Как ты смеешь трогать нашу добычу? На этот раз я тебя отпущу, так что бросай трофей и убирайся!%SPEECH_OFF% | Резкий свист привлекает внимание вас и ваших людей. Вы поворачиваетесь к обочине дороги и видите группу людей, выходящих из кустов. Все достают оружие, но незнакомцы не двигаются с места. Их лидер выходит вперед.%SPEECH_ON%Здравствуйте, ребята. Мы здесь охотники за головами, если вы не заметили, и я полагаю, что у вас есть один из наших объектов. Если вы могли бы его нам передать, это очень порадовало бы меня и моих друзей.%SPEECH_OFF%Постучав по рукояти своего меча, мужчина улыбнулся.%SPEECH_ON%Это просто деловой вопрос. Уверен, вы понимаете.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_07.png[/img]{Вооружённые люди преграждают путь. Они говорят, что вы разорили их промысел, и требуют отдать трофей. | Вооружённые люди выходят на дорогу. Один указывает на трофей.%SPEECH_ON%Как ты смеешь трогать нашу добычу? Бросай её и убирайся — на этот раз я тебя отпущу!%SPEECH_OFF% | Резкий свист заставляет отряд обернуться. Из придорожных кустов выходят вооружённые люди. Их предводитель делает шаг вперёд.%SPEECH_ON%Здравствуйте, ребята. Мы охотники за головами, и у вас наша добыча. Отдайте по-хорошему — и мы разойдёмся миром.%SPEECH_OFF%Он стучит по рукояти меча и улыбается.%SPEECH_ON%Это просто работа. Уверен, вы понимаете.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Options = [
@@ -1727,7 +1727,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "FightThiefRun",
-			Text = "[img]gfx/ui/events/event_07.png[/img]{Не желая ссоры, вы передаете трофей. Они смеются над вами, когда вы уходите.%SPEECH_ON%Мудрое решение, неудачник!%SPEECH_OFF% | Трофей не так ценен, как жизни ваших людей. Вы передаете трофей с суровым выражением лица.}",
+			Text = "[img]gfx/ui/events/event_07.png[/img]{Не желая ссоры, вы передаёте трофей. Они смеются вам вслед.%SPEECH_ON%Мудрое решение, неудачник!%SPEECH_OFF% | Трофей не стоит жизней ваших людей. Вы молча передаёте его и уходите.}",
 			Image = "",
 			List = [],
 			Options = [
@@ -1773,7 +1773,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{После окончания сражения %companyname% собрал награды и вернулся в деревню.}",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{После сражения отряд «%companyname%» собирает добычу и возвращается в деревню.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -1834,7 +1834,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{%companyname% был разгромлен в сражении, а выжившие члены отряда едва успели спастись бегством.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Отряд «%companyname%» разгромлен, а уцелевшие едва спаслись бегством.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -1854,7 +1854,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 //HardBattle + NewBrro////
 		this.m.Screens.push({
 			ID = "Battle2",
-			Text = "[img]gfx/ui/events/event_89.png[/img]{Портал Хаоса ведет в зоны конфликтов, населенные еще более опасными и враждебными существами. В этом месте происходят явления, которые противоречат законам и логике нашего мира, делая каждый момент опасным. Однако победа в сражении здесь вознаградит вас редкими и очень ценными сокровищами.}",
+			Text = "[img]gfx/ui/events/event_89.png[/img]{Портал хаоса ведёт в земли ещё более опасных и враждебных тварей. Там нарушаются привычные законы мироздания, и каждый шаг может стать последним. Зато победителей ждут редкие и по-настоящему ценные сокровища.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -2293,18 +2293,18 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
-				_event.m.Title = "Chaos Portal : Level " + (aaaxx + 0) + "";
+				_event.m.Title = "Портал хаоса: уровень " + (aaaxx + 0) + "";
 			}
 		});
 		this.m.Screens.push({
 			ID = "Defeat2",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{%companyname% was defeated in the battle, and the surviving members barely fled.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Отряд «%companyname%» разгромлен, а уцелевшие едва спаслись бегством.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Decrease difficulty",
+					Text = "Снизить сложность",
 					function getResult( _event )
 					{
 						local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
@@ -2316,7 +2316,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Maintain difficulty",
+					Text = "Сохранить сложность",
 					function getResult( _event )
 					{
 						return 0;
@@ -2329,13 +2329,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory2",
-			Text = "[img]gfx/ui/events/event_132.png[/img]{Среди груды трупов ты на мгновение вздыхаешь. Что это за место? Ты твердо решил покинуть его, пока злодеи не были снова вызваны. \n\n[color=#56e64c]Выбери уровень сложности для следующей битвы в Портале Хаоса[/color]}",
+			Text = "[img]gfx/ui/events/event_132.png[/img]{Вы переводите дух среди груд трупов. Пора уходить, пока портал не призвал новых тварей.\n\n[color=#56e64c]Выберите сложность следующей битвы в портале хаоса[/color]}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Увеличить сложность + Получить синюю ампулу",
+					Text = "Повысить сложность и получить синюю ампулу",
 					function getResult( _event )
 					{
 						this.World.Assets.getStash().makeEmptySlots(1);
@@ -2363,7 +2363,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Decrease difficulty",
+					Text = "Снизить сложность",
 					function getResult( _event )
 					{
 						local aaaxx = this.World.Statistics.getFlags().getAsInt("aaaxx");
@@ -2392,7 +2392,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Maintain difficulty",
+					Text = "Сохранить сложность",
 					function getResult( _event )
 					{
 						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
@@ -2423,19 +2423,19 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "You gain " + rr + " Chaos Crystals (currently " + _event.m.ChaosPoint + ")."
+					text = "Вы получаете " + rr + " кристаллов хаоса (теперь " + _event.m.ChaosPoint + ")."
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "NewbroA",
-			Text = "[img]gfx/ui/events/event_133.png[/img]{Наемник с особым талантом надеется присоединиться к вашей группе наемников.}",
+			Text = "[img]gfx/ui/events/event_133.png[/img]{Наёмник с особым талантом просится в ваш отряд.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Принять (требуется пустой список)",
+					Text = "Принять (нужно свободное место в отряде)",
 					function getResult( _event )
 					{
 						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
@@ -2596,7 +2596,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 //FfinalBbattle////
 		this.m.Screens.push({
 			ID = "FinaleBattle",
-			Text = "[img]gfx/ui/events/event_50.png[/img]{Каждая история должна когда-нибудь закончиться. И теперь пришло время поставить точку. Все сражения, принесенные жертвы и моменты выбора, с которыми вы столкнулись, привели к этому единственному моменту. Только те, кто действительно готов, имеют право встретить этот грандиозный финал. Теперь самый величественный, легендарный и великий финал вот-вот начнется. Вы готовы? Теперь все движется к своему концу.\n\n[color=#999999]Из этой битвы нельзя отступить, как только она началась.[/color]}",
+			Text = "[img]gfx/ui/events/event_50.png[/img]{Каждая история рано или поздно заканчивается. Все битвы, жертвы и решения привели вас к последнему испытанию. Дальше нет ни новых поручений, ни более богатой награды — только финальный бой. Вы готовы?\n\n[color=#999999]После начала боя отступить будет нельзя.[/color]}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -2767,7 +2767,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Еще не готов.",
+					Text = "Ещё не готов.",
 					function getResult( _event )
 					{
 						return 0;
@@ -2776,25 +2776,25 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "An audience with the Grand Finale";
+				_event.m.Title = "Встреча с великим финалом";
 			}
 		});
 		this.m.Screens.push({
 			ID = "FinaleBattleV",
-			Text = "[img]gfx/ui/events/event_28.png[/img]{Ты сделал это. Ты преодолел самые тяжелые испытания и наконец-то достиг этого момента. Пройдя через бурю судьбы и преодолев пламя трудностей, ты теперь достиг вершины. Теперь пришло время столкнуться с тем, что ждет тебя дальше.}",
+			Text = "[img]gfx/ui/events/event_28.png[/img]{Последнее испытание пройдено. Вы пережили всё, что гильдия могла бросить против вас, и теперь вправе сами решить, что делать дальше.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Компания %companyname% нуждается в своем командире!",
+					Text = "Отряд «%companyname%» ещё нуждается в командире!",
 					function getResult( _event )
 					{
 						return 0;
 					}
 				},
 				{
-					Text = "Пришло время уйти из наемнической жизни. (Завершение кампании)",
+					Text = "Пора завязать с наёмным ремеслом. (Завершение кампании)",
 					function getResult( _event )
 					{
 						this.World.State.getMenuStack().pop(true);
@@ -2816,7 +2816,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 //ETC Option////
 		this.m.Screens.push({
 			ID = "SideJobEnd",
-			Text = "[img]gfx/ui/events/event_72.png[/img]{Члены %companyname% помогали на соседней {свиноферме | конюшне | коровнике}. Им было тяжело из-за неприятного запаха грязи и тяжелого труда. | Члены %companyname% весь день подметают и полируют, выполняя поручения и дела для гильдии. | Члены %companyname% провели изнурительное и раздражающее время, выполняя поручения и охраняя бордель. | Члены %companyname% выполняли тяжелую физическую работу на ближайшей ферме. | Город был большим и процветающим, но всегда не хватало рук для грязной и тяжелой работы. Члены %companyname% зарабатывали небольшие деньги, выполняя тяжелые случайные работы. %randombrother% раздраженно ворчал%SPEECH_ON%{Я не стал наемником, чтобы заниматься этой чертовой работой... | Я хочу перестать заниматься этой чертовой работой и заняться наемничеством! | Черт, дайте мне настоящую работу вместо этого!}%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_72.png[/img]{Наёмники из отряда «%companyname%» весь день помогают на соседней {свиноферме | конюшне | ферме}. Грязь, вонь и тяжёлая работа — не совсем то, чего они ждали от славной жизни. | Наёмники из отряда «%companyname%» весь день подметают залы гильдии и бегают с мелкими поручениями. | Наёмники из отряда «%companyname%» изнывают от скуки, охраняя бордель и выполняя мелкие поручения. | Наёмники из отряда «%companyname%» вкалывают на ближайшей ферме до седьмого пота. | В большом городе всегда не хватает рук для грязной работы. Наёмники из отряда «%companyname%» зарабатывают немного крон случайными поручениями. %randombrother% раздражённо ворчит:%SPEECH_ON%{Я не стал наёмником, чтобы заниматься этой чёртовой работой... | Хватит уже этой чёртовой работы! Когда будет настоящее дело? | Чёрт, дайте мне работу по ремеслу!}%SPEECH_OFF%}",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -2835,7 +2835,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				this.World.Assets.addMoney(gmoney);
 				this.List.push({
 					id = 10,
-					text = "Earned [color=#56e64c]" + gmoney + "[/color]crowns"
+					text = "Получено [color=#56e64c]" + gmoney + "[/color] крон"
 				});
 				local bro = this.World.getPlayerRoster().getAll();
 				local rr = this.Math.rand(0, bro.len() - 1);
@@ -2843,7 +2843,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 				rr = this.Math.rand(1, 8);
 				if (rr == 1)
 				{
-					bro.worsenMood(this.Math.rand(1, 3), "was disappointed")
+					bro.worsenMood(this.Math.rand(1, 3), "Разочарован")
 					this.List.push({
 						id = 10,
 						icon = this.Const.MoodStateIcon[bro.getMoodState()],
@@ -2857,7 +2857,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = effect.getIcon(),
-						text = bro.getName() + " is exhausted"
+						text = bro.getName() + " измождён"
 					});
 				}
 				else if (rr == 3)
@@ -2875,7 +2875,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 					this.List.push({
 						id = 10,
 						icon = injury.getIcon(),
-						text = bro.getName() + " suffers " + injury.getNameOnly()
+						text = bro.getName() + " страдает от " + injury.getNameOnly()
 					});
 				}
 				_event.addStatusList(this, _event);
@@ -2883,7 +2883,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start2B1",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{Who would you like to bet on?}",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{На кого хотите поставить?}",
 			Image = "",
 			Characters = [],
 			List = [],
@@ -2939,13 +2939,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start2B2",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{Victory! You won 100 Crowns.}",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{Победа! Вы выиграли 100 крон.}",
 			Image = "",
 			Characters = [],
 			List = [],
 			Options = [
 				{
-					Text = "Yes!",
+					Text = "Да!",
 					function getResult( _event )
 					{
 						return "Start2";
@@ -2960,13 +2960,13 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Start2B3",
-			Text = "[img]gfx/ui/events/event_62.png[/img]{Defeat... You lost 100 Crowns.}",
+			Text = "[img]gfx/ui/events/event_62.png[/img]{Поражение... Вы потеряли 100 крон.}",
 			Image = "",
 			Characters = [],
 			List = [],
 			Options = [
 				{
-					Text = "No...",
+					Text = "Нет...",
 					function getResult( _event )
 					{
 						return "Start2";
@@ -2981,7 +2981,7 @@ this.xxzzarena_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Getout",
-			Text = "[img]gfx/ui/events/event_70.png[/img]{Запрос отклонен. Пожалуйста, ознакомьтесь с требованиями.}",
+			Text = "[img]gfx/ui/events/event_70.png[/img]{Не хватает крон, нужных предметов или ежедневных очков действия.}",
 			Image = "",
 			Characters = [],
 			List = [],

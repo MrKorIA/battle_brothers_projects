@@ -3,12 +3,12 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxwolftown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_118.png[/img]{Эта огромная пещера является домом для диких зверей. Только бесстрашные глупцы бродят здесь и становятся свежей пищей для зверей. Входить в это место — значит проявить либо большую храбрость, либо глупость.}",
+			Text = "[img]gfx/ui/events/event_118.png[/img]{Огромная пещера кишит дикими зверями. Те, кто по храбрости или глупости забредает сюда, обычно остаются здесь в виде обглоданных костей.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -121,7 +121,7 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "After the battle...";
+				_event.m.Title = "После битвы...";
 				this.World.Assets.getStash().makeEmptySlots(2);
 				local item = this.new("scripts/items/misc/potion_of_oblivion_item");
 				this.World.Assets.getStash().add(item);
@@ -145,7 +145,7 @@ this.xxwolftown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

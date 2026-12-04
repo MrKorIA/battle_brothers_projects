@@ -7,7 +7,7 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_60.png[/img]{Вдали вы видите людей, на которых нападают орды монстров. К сожалению, большинство из них уже погибли, и только несколько выживших умирают в агонии с криками боли. Спасти их уже слишком поздно, но, победив монстров, вы сможете спасти их багаж и ценные вещи. Или лучше убежать, пока монстры не обратили внимания на ваших наемников.}",
+			Text = "[img]gfx/ui/events/event_60.png[/img]{Вдали чудовища рвут на части группу путников. Большинство уже мертвы, а немногие уцелевшие корчатся на земле и кричат от боли. Им не помочь, но после победы их багаж и имущество достанутся вам. Либо можно уйти, пока твари не заметили ваш отряд.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -105,13 +105,13 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_112.png[/img]{После ожесточенного сражения ваш отряд одержал победу. Все люди погибли, но их багаж и ценности остались невредимыми.}",
+			Text = "[img]gfx/ui/events/event_112.png[/img]{После ожесточённого сражения ваш отряд побеждает. Путников спасти не удалось, зато их багаж и имущество уцелели.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Давайте возьмем деньги и уйдем отсюда.",
+					Text = "Забираем кроны и уходим.",
 					function getResult( _event )
 					{
 						return 0;
@@ -126,12 +126,12 @@ this.fantasy_monster_encounter_2_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете " + xxmoney + " золота"
+					text = "Вы получаете " + xxmoney + " крон"
 				});
 				this.List.push({
 					id = 12,
 					icon = "ui/icons/difficulty_easy.png",
-					text = "A hideout of exotic villains will now appear"
+					text = "Поблизости появилось логово заморских злодеев"
 				});
 				_event.spawnTowns();
 			}

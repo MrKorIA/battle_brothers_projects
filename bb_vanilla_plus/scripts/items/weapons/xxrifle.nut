@@ -4,9 +4,9 @@ this.xxrifle <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxrifle";
-		this.m.Name = "Винтовка Hextech";
-		this.m.Description = "Современное оружие дальнего действия, использующее порох. Это оружие является вершиной передовых технологий, и в настоящее время лишь немногие знают, как его изготовить.";
-		this.m.Categories = "метательное/арбалет/лук, двуручное";
+		this.m.Name = "Рунная винтовка";
+		this.m.Description = "Редкое дальнобойное оружие на пороховом заряде. Секрет его изготовления известен лишь немногим мастерам.";
+		this.m.Categories = "Метательное/арбалет/лук, двуручное";
 		this.m.IconLarge = "xx_weapon_18.png";
 		this.m.Icon = "xx_weapon_18_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -42,7 +42,7 @@ this.xxrifle <- this.inherit("scripts/items/weapons/weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Эффект мастерства в метании/арбалете/луке: +1 к дальности, +1 к дальности зрения, +10 к максимальному урону"
+			text = "Мастерство метания/арбалета/лука: +1 к дальности, +1 к обзору, +10 к максимальному урону"
 		});
 		return ret;
 	}

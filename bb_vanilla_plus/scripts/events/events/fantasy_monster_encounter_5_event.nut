@@ -10,13 +10,13 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 100 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_174.png[/img]{По прибытии в соседний город вы встретили странствующего мага, который продавал загадочные предметы. Маги — редкое явление в этом мире, поэтому из любопытства вы подошли к нему, чтобы посмотреть на товары, которые он продавал.%SPEECH_ON%Здравствуйте. Я привез с собой коллекцию редких и экзотических предметов. Позвольте мне показать их вам.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_174.png[/img]{В городе вы встречаете странствующего мага, торгующего диковинными вещами. Чародеи не часто попадаются на пути, и вы подходите поглядеть на товар.%SPEECH_ON%Здравствуйте. У меня собраны редкие вещи из дальних земель. Позвольте показать.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Покажите мне, что вы продаете?",
+					Text = "Показывайте свой товар.",
 					function getResult( _event )
 					{
 						if (this.World.Flags.get("AngryMage") == 1)
@@ -43,7 +43,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B1",
-			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг достает свои предметы.%SPEECH_ON%Эти предметы не так легко найти в других местах%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг раскладывает товар.%SPEECH_ON%Такие вещи не всякий день встретишь.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -85,7 +85,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Посмотреть что есть еще",
+					Text = "Посмотреть другие товары",
 					function getResult( _event )
 					{
 						return "B2";
@@ -105,7 +105,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B2",
-			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг достает свои предметы.%SPEECH_ON%Эти предметы нелегко найти в других местах.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг раскладывает товар.%SPEECH_ON%Такие вещи не всякий день встретишь.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -147,7 +147,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Посмотреть что есть еще",
+					Text = "Посмотреть другие товары",
 					function getResult( _event )
 					{
 						return "B3";
@@ -167,7 +167,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B3",
-			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг достает свои предметы.%SPEECH_ON%Эти предметы нелегко найти в других местах.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_174.png[/img]{Маг раскладывает товар.%SPEECH_ON%Такие вещи не всякий день встретишь.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -207,7 +207,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Посмотреть что есть еще",
+					Text = "Посмотреть другие товары",
 					function getResult( _event )
 					{
 						return "B1";
@@ -227,13 +227,13 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "C",
-			Text = "[img]gfx/ui/events/event_174.png[/img]{Вы и маг пришли к соглашению по поводу предметов. Обменявшись монетами и товарами, вы покидаете это место для следующих гостей.}",
+			Text = "[img]gfx/ui/events/event_174.png[/img]{Вы торгуетесь с магом и наконец сходитесь в цене. Обменявшись кронами и товаром, вы уступаете место следующим покупателям.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Это была хорошая сделка",
+					Text = "Сделка вышла выгодной.",
 					function getResult( _event )
 					{
 						return 0;
@@ -258,7 +258,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Fight1",
-			Text = "[img]gfx/ui/events/event_50.png[/img]{Выражение лица мага сморщилось от вашего запугивания.%SPEECH_ON%Как ты смеешь угрожать магу? Вы выбрали не того противника!%SPEECH_OFF%Когда маг произносит заклинание, вызывается группа монстров, а люди разбегаются с криками от ужаса.\n\n[color=#999999]От этой битвы нельзя отступать, как только она началась.[/color]}",
+			Text = "[img]gfx/ui/events/event_50.png[/img]{Лицо мага искажает гнев.%SPEECH_ON%Как ты смеешь угрожать мне? Ты выбрал не того противника!%SPEECH_OFF%Он произносит заклинание, и вокруг возникают чудовища. Горожане с воплями разбегаются.\n\n[color=#999999]После начала боя отступить будет нельзя.[/color]}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -357,7 +357,7 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Fight2",
-			Text = "[img]gfx/ui/events/event_50.png[/img]{Маг внимательно посмотрел на твое лицо, и его выражение лица ухудшилось.%SPEECH_ON%О, я знаю тебя! Это тот человек, которого искала гильдия магов с наградой! %SPEECH_OFF%Как только маг произнес свое заклинание, его союзники были мгновенно вызваны.%SPEECH_ON%За их головы назначена награда. Захватить или убить!%SPEECH_OFF%[color=#999999]От этой битвы нельзя отступать, если она началась.[/color]}",
+			Text = "[img]gfx/ui/events/event_50.png[/img]{Маг внимательно вглядывается в вас, и лицо его мрачнеет.%SPEECH_ON%Я знаю тебя! Гильдия магов назначила награду за твою голову!%SPEECH_OFF%Он произносит заклинание, и рядом появляются его союзники.%SPEECH_ON%За них назначена награда. Взять живыми или мёртвыми!%SPEECH_OFF%[color=#999999]После начала боя отступить будет нельзя.[/color]}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -447,13 +447,13 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_60.png[/img]{Ожесточенная битва закончилась. Вы и ваши спутники обыскали местность в поисках ценностей. Собрав все ценности, группа решила уйти.}",
+			Text = "[img]gfx/ui/events/event_60.png[/img]{Ожесточённая битва окончена. Вы с братьями обыскиваете место сражения, собираете всё ценное и уходите.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Давайте возьмем то, что может быть деньгами, и уйдем отсюда.",
+					Text = "Забираем всё ценное и уходим.",
 					function getResult( _event )
 					{
 						return 0;
@@ -468,13 +468,13 @@ this.fantasy_monster_encounter_5_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете " + xxmoney + " золота"
+					text = "Вы получаете " + xxmoney + " крон"
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Ваша партия потерпела поражение и смогла сбежать.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Ваш отряд потерпел поражение и едва спасся бегством.}",
 			Image = "",
 			List = [],
 			Characters = [],

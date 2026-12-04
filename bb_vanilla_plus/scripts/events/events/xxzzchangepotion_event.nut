@@ -9,14 +9,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "apage1",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Beastkin",
+					Text = "Зверолюд",
 					function getResult( _event )
 					{
 						_event.m.Bought = 1;
@@ -24,7 +24,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Elf",
+					Text = "Эльф",
 					function getResult( _event )
 					{
 						_event.m.Bought = 2;
@@ -32,7 +32,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Goblin",
+					Text = "Гоблин",
 					function getResult( _event )
 					{
 						_event.m.Bought = 3;
@@ -40,7 +40,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Lizardman",
+					Text = "Ящер",
 					function getResult( _event )
 					{
 						_event.m.Bought = 4;
@@ -48,14 +48,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage6";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage2";
@@ -65,19 +65,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 1";
+				_event.m.Title = "Страница 1";
 			}
 		});
 		this.m.Screens.push({
 			ID = "apage2",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Orc",
+					Text = "Орк",
 					function getResult( _event )
 					{
 						_event.m.Bought = 5;
@@ -85,7 +85,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Skeleton",
+					Text = "Скелет",
 					function getResult( _event )
 					{
 						_event.m.Bought = 6;
@@ -93,7 +93,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Ghoul",
+					Text = "Вурдалак",
 					function getResult( _event )
 					{
 						_event.m.Bought = 7;
@@ -101,7 +101,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Vampire",
+					Text = "Вампир",
 					function getResult( _event )
 					{
 						_event.m.Bought = 8;
@@ -109,14 +109,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage1";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage3";
@@ -126,19 +126,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 2";
+				_event.m.Title = "Страница 2";
 			}
 		});
 		this.m.Screens.push({
 			ID = "apage3",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Druid",
+					Text = "Друид",
 					function getResult( _event )
 					{
 						_event.m.Bought = 100;
@@ -146,7 +146,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Dark Elf",
+					Text = "Тёмный эльф",
 					function getResult( _event )
 					{
 						_event.m.Bought = 101;
@@ -154,7 +154,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Jotun",
+					Text = "Ётун",
 					function getResult( _event )
 					{
 						_event.m.Bought = 102;
@@ -162,7 +162,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Gray Clan",
+					Text = "Серый клан",
 					function getResult( _event )
 					{
 						_event.m.Bought = 103;
@@ -170,14 +170,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage2";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage4";
@@ -187,19 +187,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 3";
+				_event.m.Title = "Страница 3";
 			}
 		});
 		this.m.Screens.push({
 			ID = "apage4",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Umbra",
+					Text = "Умбра",
 					function getResult( _event )
 					{
 						_event.m.Bought = 104;
@@ -207,7 +207,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Iron Mask",
+					Text = "Железная маска",
 					function getResult( _event )
 					{
 						_event.m.Bought = 105;
@@ -215,7 +215,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Wulin",
+					Text = "Улинь",
 					function getResult( _event )
 					{
 						_event.m.Bought = 106;
@@ -223,7 +223,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Dwarf",
+					Text = "Дворф",
 					function getResult( _event )
 					{
 						_event.m.Bought = 107;
@@ -231,14 +231,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage3";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage5";
@@ -248,19 +248,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 4";
+				_event.m.Title = "Страница 4";
 			}
 		});
 		this.m.Screens.push({
 			ID = "apage5",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Human Male",
+					Text = "Человек, мужчина",
 					function getResult( _event )
 					{
 						_event.m.Bought = 108;
@@ -268,7 +268,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Human Female",
+					Text = "Человек, женщина",
 					function getResult( _event )
 					{
 						_event.m.Bought = 12;
@@ -276,7 +276,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Crimson Elf Female",
+					Text = "Багровая эльфийка",
 					function getResult( _event )
 					{
 						_event.m.Bought = 9;
@@ -284,7 +284,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Umbra Female",
+					Text = "Женщина умбры",
 					function getResult( _event )
 					{
 						_event.m.Bought = 10;
@@ -292,14 +292,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage4";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage6";
@@ -309,19 +309,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 5";
+				_event.m.Title = "Страница 5";
 			}
 		});
 		this.m.Screens.push({
 			ID = "apage6",
-			Text = "[img]gfx/ui/events/event_63.png[/img]{Choose your new look}",
+			Text = "[img]gfx/ui/events/event_63.png[/img]{Выберите новую внешность}",
 			Image = "",
 			Banner = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Elf Female",
+					Text = "Эльфийка",
 					function getResult( _event )
 					{
 						_event.m.Bought = 11;
@@ -329,7 +329,7 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Random",
+					Text = "Случайный облик",
 					function getResult( _event )
 					{
 						_event.m.Bought = 0;
@@ -337,14 +337,14 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "[color=#04c949]Previous Page[/color]",
+					Text = "[color=#04c949]Предыдущая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage5";
 					}
 				},
 				{
-					Text = "[color=#04c949]Next Page[/color]",
+					Text = "[color=#04c949]Следующая страница[/color]",
 					function getResult( _event )
 					{
 						return "apage1";
@@ -354,19 +354,19 @@ this.xxzzchangepotion_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
-				_event.m.Title = "Page 6";
+				_event.m.Title = "Страница 6";
 			}
 		});
 
 		this.m.Screens.push({
 			ID = "GG",
-			Text = "[img]gfx/ui/events/event_74.png[/img]{Your look has changed.}",
+			Text = "[img]gfx/ui/events/event_74.png[/img]{Ваша внешность изменилась.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Good",
+					Text = "Хорошо",
 					function getResult( _event )
 					{
 						this.endS();

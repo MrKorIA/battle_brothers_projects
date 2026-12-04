@@ -4,9 +4,9 @@ this.uq_xxnodachi <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxnodachi";
-		this.m.Name = "Nodachi (Named)";
-		this.m.Description = "This is an exotic two handed sword with a very long blade. Only skilled warriors can use it properly.";
-		this.m.Categories = "Sword, Two-Handed";
+		this.m.Name = "Нодати (именной)";
+		this.m.Description = "Заморский двуручный меч с очень длинным клинком. Только опытный воин сможет использовать его как следует.";
+		this.m.Categories = "Меч, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_07.png";
 		this.m.Icon = "uq_xx_weapon_07_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -37,13 +37,13 @@ this.uq_xxnodachi <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+2.5[/color] Damage per level (max : +50)"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+2.5[/color] к урону за уровень (максимум +50)"
 		});
 		ret.push({
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-30%[/color] Melee, Ranged Defense"
+			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-30%[/color] к защите в ближнем и дальнем бою"
 		});
 		return ret;
 	}

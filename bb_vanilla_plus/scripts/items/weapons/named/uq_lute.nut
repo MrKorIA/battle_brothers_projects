@@ -6,9 +6,9 @@ this.uq_lute <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.lute";
-		this.m.Name = "Lute (Named)";
-		this.m.Description = "A musical instrument that, if in the right hands, is capable of producing pleasant sounds with its vibrating strings.";
-		this.m.Categories = "Musical Instrument, Mace, Two-Handed";
+		this.m.Name = "Лютня (именная)";
+		this.m.Description = "Музыкальный инструмент, способный в умелых руках издавать приятные звуки.";
+		this.m.Categories = "Музыкальный инструмент/булава, двуручное";
 		this.m.IconLarge = "uq_lute_01.png";
 		this.m.Icon = "uq_lute_01_70x70.png";
 		this.m.BreakingSound = "sounds/combat/lute_break_01.wav";

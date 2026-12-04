@@ -4,9 +4,9 @@ this.uq_xxcestus <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxcestus";
-		this.m.Name = "Cestus (Named)";
-		this.m.Description = "Combat gloves designed to protect boxer\'s hands.";
-		this.m.Categories = "Weapon, Two-Handed";
+		this.m.Name = "Цестус (именной)";
+		this.m.Description = "Боевые перчатки, защищающие руки владельца.";
+		this.m.Categories = "Оружие, двуручное";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;
@@ -36,13 +36,13 @@ this.uq_xxcestus <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "+1% Chance to hit head per level"
+			text = "+1% к шансу попасть в голову за уровень"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "If you do not have the Quick Hands perk: +20 Initiative, +5 Melee Defense"
+			text = "Если не изучен перк «Быстрые руки»: +20 к инициативе, +5 к защите в ближнем бою"
 		});
 		return ret;
 	}

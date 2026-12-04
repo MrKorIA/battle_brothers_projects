@@ -3,12 +3,12 @@ this.xxghoultown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxghoultown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_69.png[/img]{Это место, населенное ядовитыми зверями и дикими монстрами, пропитано отвратительным зловонием и угнетающей мрачностью. Привлеченная запахом свежей человеческой плоти, из темноты вырывается орда монстров.}",
+			Text = "[img]gfx/ui/events/event_69.png[/img]{Зловоние здесь стоит такое, что першит в горле. В развалинах гнездятся ядовитые твари и дикие чудовища. Учуяв свежую человеческую плоть, они вырываются из темноты целой стаей.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -85,7 +85,7 @@ this.xxghoultown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_131.png[/img]{Жестокая битва закончилась. Вы и ваши товарищи обыскали местность в поисках ценностей. Собрав все ценности, группа решила уйти.}",
+			Text = "[img]gfx/ui/events/event_131.png[/img]{Битва окончена. Вы с братьями собираете добычу и покидаете это место.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -137,7 +137,7 @@ this.xxghoultown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете отступить отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

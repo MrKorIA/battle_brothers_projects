@@ -5,7 +5,7 @@ this.xxchaospotion <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxchaospotion";
 		this.m.Name = "Зелье хаоса";
-		this.m.Description = "Любой, кто выпьет эту жидкость, навсегда получает одно из двух улучшений характеристик.";
+		this.m.Description = "Позволяет навсегда выбрать одно из двух улучшений характеристик.";
 		this.m.Icon = "xx_item_06_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxchaospotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот головы выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

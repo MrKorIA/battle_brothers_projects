@@ -15,8 +15,8 @@ this.cp_bird <- this.inherit("scripts/items/accessory/accessory", {
 	{
 		this.accessory.create();
 		// this.m.ID = "accessory.falcon";
-		this.m.Name = "TODO";
-		this.m.Description = "TODO.";
+		this.m.Name = "Обученная птица";
+		this.m.Description = "Обученная птица, готовая помочь в бою.";
 		this.m.SlotType = ::Const.ItemSlot.Accessory;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = false;
@@ -34,7 +34,7 @@ this.cp_bird <- this.inherit("scripts/items/accessory/accessory", {
 				id = 9,
 				type = "text",
 				icon = "ui/icons/warning.png",
-				text = "Будет автоматически отменён без каких-либо последствий, если персонаж получит урон."
+				text = "При получении персонажем урона птица покинет поле боя и вернётся только после завершения сражения."
 			});
 		}
 

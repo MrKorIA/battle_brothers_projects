@@ -4,9 +4,9 @@ this.uq_xxbamboospear <- this.inherit("scripts/items/weapons/named/named_weapon"
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxbamboospear";
-		this.m.Name = "Bamboo Spear (Named)";
-		this.m.Description = "A simple weapon made of bamboo. Crude but useful.";
-		this.m.Categories = "Spear, Two-Handed";
+		this.m.Name = "Бамбуковое копьё (именное)";
+		this.m.Description = "Простое оружие из бамбука. Грубое, но полезное.";
+		this.m.Categories = "Копьё, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_16.png";
 		this.m.Icon = "uq_xx_weapon_16_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -34,7 +34,7 @@ this.uq_xxbamboospear <- this.inherit("scripts/items/weapons/named/named_weapon"
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] Experience Gain"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] к получаемому опыту"
 		});
 		return ret;
 	}

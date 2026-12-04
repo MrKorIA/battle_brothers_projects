@@ -3,12 +3,12 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxthieftown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_31.png[/img]{Когда-то город был символом и надеждой для людей, восставших против угнетения со стороны знати. Однако его невинность исчезла, и теперь он стал крепостью для злодеев.}",
+			Text = "[img]gfx/ui/events/event_31.png[/img]{Когда-то этот город служил знаменем и надеждой для восставших против знати. От прежних идеалов не осталось и следа: теперь это крепость разбойников.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -187,7 +187,7 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_68.png[/img]{Кровавая битва закончилась. Вы и ваши товарищи обыскали город в поисках ценностей. Собрав все ценности, ваша группа решила покинуть это место.}",
+			Text = "[img]gfx/ui/events/event_68.png[/img]{Кровавая битва окончена. Вы с братьями обыскиваете город, собираете добычу и уходите.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -286,7 +286,7 @@ this.xxthieftown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

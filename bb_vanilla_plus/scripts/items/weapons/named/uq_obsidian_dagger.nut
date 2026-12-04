@@ -4,9 +4,9 @@ this.uq_obsidian_dagger <- this.inherit("scripts/items/weapons/named/named_weapo
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.obsidian_dagger";
-		this.m.Name = "Obsidian Dagger (Named)";
-		this.m.Description = "A hermit witch gave you this stone dagger after tempering it with your blood. Reflections in its glass seem to move on their own, but this is clearly a trick of the eye. Very curiously, however, blood never seems to dry if it rests upon the obsidian.";
-		this.m.Categories = "Dagger, One-Handed";
+		this.m.Name = "Обсидиановый кинжал (именной)";
+		this.m.Description = "Ведьма-отшельница подарила вам этот каменный кинжал, закалив его в вашей крови. Отражения на его гранях движутся сами по себе, хотя это, должно быть, лишь обман зрения. Зато кровь на обсидиановом лезвии действительно никогда не высыхает.";
+		this.m.Categories = "Кинжал, одноручное";
 		this.m.IconLarge = "uq_obsidian_dagger_01.png";
 		this.m.Icon = "uq_obsidian_dagger_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -33,7 +33,7 @@ this.uq_obsidian_dagger <- this.inherit("scripts/items/weapons/named/named_weapo
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Resurrects any human killed with it as a Wiederganger fighting for you"
+			text = "Воскрешает любого убитого им человека в виде воскресшего мертвеца, сражающегося на вашей стороне"
 		});
 		return result;
 	}

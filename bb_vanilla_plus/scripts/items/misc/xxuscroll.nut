@@ -4,8 +4,8 @@ this.xxuscroll <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxuscroll";
-		this.m.Name = "Enhancement Scroll";
-		this.m.Description = "Enhances the currently equipped named item. For weapons, it increases damage by 5–10% of its current value. For armor and helmets, it increases durability by 1–10% of its current value. The enhancement has a 70% chance of success. If it fails, there is a 7% chance that the item will be destroyed. Only [color=#a13600]Named Weapons, Armor and Helmets[/color] can be enhanced.";
+		this.m.Name = "Свиток усиления";
+		this.m.Description = "Улучшает надетый именной предмет. Урон оружия повышается на 5–10%, прочность доспехов и шлемов — на 1–10% от текущего значения. Шанс успеха — 70%. При неудаче есть 7% шанс, что предмет будет уничтожен. Улучшать можно только [color=#a13600]именное оружие, доспехи и шлемы[/color].";
 		this.m.Icon = "xx_item_07_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -55,7 +55,7 @@ this.xxuscroll <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Use by right-clicking or dragging on the currently selected character slot. This item will be consumed in the process."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

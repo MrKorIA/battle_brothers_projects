@@ -4,8 +4,8 @@ this.xxwokoulightarmor <- this.inherit("scripts/items/armor/armor", {
 	{
 		this.armor.create();
 		this.m.ID = "armor.body.xxwokoulightarmor";
-		this.m.Name = "Легкая броня Воку";
-		this.m.Description = "Легкая броня, защищающая тело";
+		this.m.Name = "Лёгкая броня вокоу";
+		this.m.Description = "Лёгкая броня, защищающая тело.";
 		this.m.SlotType = this.Const.ItemSlot.Body;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;

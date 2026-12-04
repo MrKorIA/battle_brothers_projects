@@ -3,12 +3,12 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxblackdragontown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_50.png[/img]{Черный дракон — гигантское и жестокое существо, одно из самых злобных в мире. Он обладает высоким интеллектом и безграничной враждебностью по отношению к людям, а также собрал собственную армию. Союзные силы объединились, чтобы помешать его планам по уничтожению мира. Ваша группа наемников может вступить в битву за будущее человечества и обещанную награду, которая стоит гораздо больше.}",
+			Text = "[img]gfx/ui/events/event_50.png[/img]{Чёрный дракон — гигантская жестокая тварь, хитрая и ненавидящая людей. Под его знамёна собралась целая армия. Войска нескольких владений готовы дать ей бой, и ваш отряд может присоединиться к ним. Награда обещана щедрая, но что бы её получить нужно остаться в живых.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -290,13 +290,13 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_04.png[/img]{Злобное чудовище, которое пыталось уничтожить человечество, было убито. Немногие выжившие враги бежали, а герои закатили пир отпраздновать славную победу. Когда пир был в самом разгаре, невесть откуда взявшаяся высокий эльф, которая была впечатлена вашими наемниками, выражает желание присоединиться к вашей группе.}",
+			Text = "[img]gfx/ui/events/event_04.png[/img]{Чудовище мертво, а остатки его армии бегут прочь. Победители устраивают пир. В разгар пира к вам подходит высокая эльфийка. Поражённая подвигом вашего отряда, она просится в наёмники.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "It was worth it.",
+					Text = "Оно того стоило.",
 					function getResult( _event )
 					{
 						return 0;
@@ -337,25 +337,25 @@ this.xxblackdragontown_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				this.World.Assets.addMoney(30000);
 				this.List.push({
 					id = 12,
 					icon = "ui/items/supplies/money.png",
-					text = "You gain 30000 gold"
+					text = "Вы получаете 30000 крон"
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Не следовало сюда приходить...",
+					Text = "Не стоило сюда приходить...",
 					function getResult( _event )
 					{
 						return 0;

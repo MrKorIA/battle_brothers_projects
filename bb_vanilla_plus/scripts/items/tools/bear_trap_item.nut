@@ -5,7 +5,7 @@ this.bear_trap_item <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "tool.bear_trap_item";
 		this.m.Name = "Медвежий капкан";
-		this.m.Description = "Медвежий капкан может быть размещен на пустую клетку. Цель, наступившая на него, получает 50–90 единиц урона, игнорирующего броню, и оглушается. Этот урон не убивает врагов, а делает их необратимо хромыми.";
+		this.m.Description = "Медвежий капкан устанавливается на пустую клетку. Наступившая цель получает 50–90 урона, игнорирующего броню, и оглушается. Этот урон не убивает, но оставляет врага хромым навсегда.";
 		this.m.IconLarge = "tools/bear_trap_item.png";
 		this.m.Icon = "tools/bear_trap_item_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Offhand;

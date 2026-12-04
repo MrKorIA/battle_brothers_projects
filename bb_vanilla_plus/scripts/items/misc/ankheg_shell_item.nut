@@ -5,7 +5,7 @@ this.ankheg_shell_item <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.ankheg_shell_item";
 		this.m.Name = "Чешуя Анхега";
-		this.m.Description = "Чешуя Анхега легкая и прочная. Кажется что создана для того что бы укреплять нательную броню.";
+		this.m.Description = "Чешуя анкхега лёгкая и прочная. Словно создана для укрепления нательной брони.";
 		this.m.Icon = "misc/inventory_ankheg_shell.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Misc | this.Const.Items.ItemType.Crafting;

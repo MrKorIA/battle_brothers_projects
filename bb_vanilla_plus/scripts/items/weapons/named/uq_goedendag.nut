@@ -4,9 +4,9 @@ this.uq_goedendag <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.goedendag";
-		this.m.Name = "Goedendag (Named)";
-		this.m.Description = "A metal-reinforced club with a spike at the top. Can be used to thrust at the enemy, or pummel them into submission.";
-		this.m.Categories = "Spear/Mace, Two-Handed";
+		this.m.Name = "Годендаг (именной)";
+		this.m.Description = "Укреплённый железом посох с шипом на конце. Может как колоть врага, так и забить его до полного повиновения.";
+		this.m.Categories = "Копьё/булава, двуручное";
 		this.m.IconLarge = "uq_goedendag_01.png";
 		this.m.Icon = "uq_goedendag_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

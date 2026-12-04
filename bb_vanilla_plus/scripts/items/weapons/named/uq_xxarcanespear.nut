@@ -4,9 +4,9 @@ this.uq_xxarcanespear <- this.inherit("scripts/items/weapons/named/named_weapon"
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxarcanespear";
-		this.m.Name = "Arcane Staff (Named)";
-		this.m.Description = "A ranged weapon of mass destruction that easily destroys armor. It has very low durability and wears down quickly.";
-		this.m.Categories = "Weapon, Two-Handed";
+		this.m.Name = "Чародейский жезл (именной)";
+		this.m.Description = "Мощный дальнобойный жезл, легко разрушающий броню. Очень непрочен и быстро изнашивается.";
+		this.m.Categories = "Оружие, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_15.png";
 		this.m.Icon = "uq_xx_weapon_15_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

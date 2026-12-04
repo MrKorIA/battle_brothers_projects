@@ -30,7 +30,7 @@ this.xxsc_armor_out <- this.inherit("scripts/items/armor/named/named_armor", {
 			"Preserver",
 			"Saver"
 		];
-		this.m.Description = "The outward appearance of this item is but a magically woven illusion. its true value is decided only by the whims of fate.";
+		this.m.Description = "Внешний облик этой вещи — лишь магическая иллюзия. Её истинная ценность зависит от прихоти судьбы.";
 		this.m.ShowOnCharacter = true;
 		this.m.VariantString = "body";
 		this.m.Variant = 32;

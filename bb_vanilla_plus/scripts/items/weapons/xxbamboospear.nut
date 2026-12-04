@@ -33,7 +33,7 @@ this.xxbamboospear <- this.inherit("scripts/items/weapons/weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] к получение опыта"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] к получаемому опыту"
 		});
 		return ret;
 	}

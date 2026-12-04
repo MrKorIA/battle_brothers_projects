@@ -4,8 +4,8 @@ this.boar_hide_item <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.boar_hide";
-		this.m.Name = "Шкура Шиповепря";
-		this.m.Description = "Шкура Шиповепря толстая, прочная, довольно тяжелая. Покрыта плотным слоем длинных и острых шипов.";
+		this.m.Name = "Шкура шиповепря";
+		this.m.Description = "Толстая, прочная и довольно тяжёлая шкура шиповепря, покрытая длинными острыми шипами.";
 		this.m.Icon = "misc/inventory_boar_hide.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Misc | this.Const.Items.ItemType.Crafting;

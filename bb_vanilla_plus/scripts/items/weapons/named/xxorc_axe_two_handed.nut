@@ -5,8 +5,8 @@ this.xxorc_axe_two_handed <- this.inherit("scripts/items/weapons/named/named_wea
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxorc_axe_two_handed";
 		this.m.Name = "Убийца огров";
-		this.m.Description = "Жестоко массивное, грубое и злобное кованое оружие из железа. Слишком тяжелое, чтобы его мог эффективно использовать обычный человек.";
-		this.m.Categories = "Axe, Two-Handed";
+		this.m.Description = "Массивный топор, грубо выкованный из железа. Слишком тяжёлый для обычного человека.";
+		this.m.Categories = "Топор, двуручное";
 		this.m.IconLarge = "xx_weapon_24.png";
 		this.m.Icon = "xx_weapon_24_70x70.png";
 		this.m.ArmamentIcon = "icon_xx_weapon_24";

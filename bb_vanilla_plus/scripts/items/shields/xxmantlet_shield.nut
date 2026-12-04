@@ -4,8 +4,8 @@ this.xxmantlet_shield <- this.inherit("scripts/items/shields/shield", {
 	{
 		this.shield.create();
 		this.m.ID = "shield.xxmantlet_shield";
-		this.m.Name = "Mantlet";
-		this.m.Description = "A large mobile shield that protects multiple allies from ranged attacks.\n\n-50% Attack Damage\nMovement costs 1 more AP\nAllies within 1 tile gain +25 Ranged Defense (excluding summoned units)\n\n[color=" + this.Const.UI.Color.NegativeValue + "]This item cannot be placed in the bag. During combat, it cannot be swapped until destroyed.[/color]";
+		this.m.Name = "Передвижной частокол";
+		this.m.Description = "Большой передвижной щит, защищающий нескольких союзников от дальних атак.\n\n-50% к урону атак\nДвижение стоит на 1 ОД больше\nСоюзники в радиусе 1 клетки получают +25 к защите в дальнем бою (кроме призванных)\n\n[color=" + this.Const.UI.Color.NegativeValue + "]Нельзя поместить в сумку. В бою нельзя снять или заменить, пока не будет разрушен.[/color]";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.IsDroppedAsLoot = true;

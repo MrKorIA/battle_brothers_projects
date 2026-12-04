@@ -4,8 +4,8 @@ this.xxtransmog_helmet_out_ijirok <- this.inherit("scripts/items/helmets/helmet"
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.ijirok_helmet";
-		this.m.Name = "Helmet of the Ijirok";
-		this.m.Description = "Once a barbarian helmet broken in battle, this piece has been bathed in the blood of the legendary Ijirok. Powers beyond your understanding mended it whole again, and will likewise mend any wounds of the wearer as well.";
+		this.m.Name = "Шлем Иджирока";
+		this.m.Description = "Варварский шлем, изрубленный в битве и омытый кровью мифического Иджирока, зверя Зимы. Силы, недоступные вашему пониманию, вновь сделали его целым и теперь излечивают раны владельца.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.HideHair = true;
@@ -34,7 +34,7 @@ this.xxtransmog_helmet_out_ijirok <- this.inherit("scripts/items/helmets/helmet"
 			id = 6,
 			type = "text",
 			icon = "ui/icons/health.png",
-			text = "Heals [color=" + this.Const.UI.Color.PositiveValue + "]10[/color] hitpoints of the wearer each turn"
+			text = "Восстанавливает [color=" + this.Const.UI.Color.PositiveValue + "]10[/color] ОЗ владельца каждый ход"
 		});
 		return result;
 	}
@@ -68,7 +68,7 @@ this.xxtransmog_helmet_out_ijirok <- this.inherit("scripts/items/helmets/helmet"
 		{
 			this.Tactical.spawnIconEffect("status_effect_79", actor.getTile(), this.Const.Tactical.Settings.SkillIconOffsetX, this.Const.Tactical.Settings.SkillIconOffsetY, this.Const.Tactical.Settings.SkillIconScale, this.Const.Tactical.Settings.SkillIconFadeInDuration, this.Const.Tactical.Settings.SkillIconStayDuration, this.Const.Tactical.Settings.SkillIconFadeOutDuration, this.Const.Tactical.Settings.SkillIconMovement);
 			this.Sound.play("sounds/enemies/unhold_regenerate_02.wav", this.Const.Sound.Volume.RacialEffect * 1.25, actor.getPos());
-			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " heals for " + healthAdded + " points");
+			this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " восстанавливает " + healthAdded + " ОЗ");
 		}
 	}
 

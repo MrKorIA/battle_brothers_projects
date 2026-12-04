@@ -1,6 +1,6 @@
 this.fantasy_monster_encounter_12_event <- this.inherit("scripts/events/event", {
 	m = {
-		Title1 = "Warrior",
+		Title1 = "Воин",
 		HedgeKnight1 = null
 	},
 	function create()
@@ -10,7 +10,7 @@ this.fantasy_monster_encounter_12_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 50.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_26.png[/img]{Люди с опасными и необычными профессиями, такие как наемники и авантюристы, часто имеют свое прошлое. Во время перерыва, разговаривая с членами группы, вы услышали историю об одном из них. История была настолько интересной, что вы слушали ее до тех пор, пока не принесли еду, и благодаря ей вы узнали, что с ним произошло в прошлом. | Пока вы беседовали с одним из членов группы, вам случайно удалось услышать историю из его прошлого. Он спокойным тоном продолжил рассказ о том, чем занимался до того, как стал авантюристом и наемником, и это была довольно интересная история. Когда длинный рассказ закончился, он посмотрел прямо на вас и заговорил.%SPEECH_ON%It\'s Давно я не вел с кем-то столь глубокую беседу. Спасибо, что выслушали, босс.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_26.png[/img]{У наёмников и искателей приключений за плечами часто водится такое, о чём в приличном обществе не рассказывают. За привалом один из братьев делится историей своей жизни. Вы слушаете, позабыв про еду, и лишь стук котелка возвращает вас к действительности. | За беседой с одним из наёмников вы незаметно для себя разговорились о его прошлом. Он спокойно рассказывает, чем занимался до того, как взялся за меч. Закончив, он смотрит прямо на вас.%SPEECH_ON%Давно я ни с кем так не разговаривал. Спасибо, что выслушал, босс.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -29,57 +29,57 @@ this.fantasy_monster_encounter_12_event <- this.inherit("scripts/events/event", 
 				_event.m.HedgeKnight1.improveMood(1, "Чувствует себя лучше");
 				_event.m.HedgeKnight1.getFlags().add("PastDone");
 				local back_type = [
-					"Villager",
-					"Underwear Thief",
-					"Addicted Wanker", 
-					"Widow Hunter", 
-					"Goat Shagger",
-					"Piss Taster", 
-					"Pox Collector",
-					"Virgin Wizard",
-					"Gambling Addict",
-					"Son of Whore",
-					"Runaway",
-					"Inquisitor",
-					"Orphan",
-					"Criminal",
-					"Avenger",
-					"Fixer",
-					"Craftsman",
-					"Pirate",
-					"Scumbag",
-					"Cheater",
-					"Proxy Duelist",
-					"Outlaw Hero",
-					"Lover",
-					"Romanticist",
-					"Adulterer",
-					"Bodyguard",
-					"Executioner",
-					"Vigilante",
-					"Daydreamer",
-					"Dancer",
-					"Singer",
-					"Bastard",
-					"Brawler",
-					"Militia",
-					"Squire",
-					"Apprentice",
-					"Retired Soldier",
-					"Vagabond",
-					"Refugee",
-					"Miner",
-					"Farmhand",
-					"Fisherman",
-					"Lumberjack",
-					"Hunter",
-					"Sellsword"
+					"Крестьянин",
+					"Вор исподнего",
+					"Запойный рукоблуд",
+					"Покоритель вдов",
+					"Козлиный любовник",
+					"Знаток мочи",
+					"Собиратель заразы",
+					"Девственный чародей",
+					"Запойный игрок",
+					"Сукин сын",
+					"Беглец",
+					"Инквизитор",
+					"Сирота",
+					"Преступник",
+					"Мститель",
+					"Посредник",
+					"Ремесленник",
+					"Пират",
+					"Подлец",
+					"Плут",
+					"Наёмный дуэлянт",
+					"Герой изгоев",
+					"Любовник",
+					"Романтик",
+					"Прелюбодей",
+					"Телохранитель",
+					"Палач",
+					"Линчеватель",
+					"Мечтатель",
+					"Плясун",
+					"Певец",
+					"Ублюдок",
+					"Драчун",
+					"Ополченец",
+					"Оруженосец",
+					"Ученик",
+					"Отставной солдат",
+					"Бродяга",
+					"Беженец",
+					"Рудокоп",
+					"Батрак",
+					"Рыбак",
+					"Дровосек",
+					"Охотник",
+					"Наёмник"
 				];
 				_event.m.Title1 = back_type[this.Math.rand(0, back_type.len() - 1)];
 				this.List.push({
 					id = 10,
 					icon = this.Const.MoodStateIcon[_event.m.HedgeKnight1.getMoodState()],
-					text = _event.m.HedgeKnight1.getName() + " was a " + _event.m.Title1
+					text = _event.m.HedgeKnight1.getName() + " в прошлом: " + _event.m.Title1
 				});
 				_event.m.HedgeKnight1.setTitle(_event.m.Title1);
 				local r = this.Math.rand(1, 3);
@@ -151,7 +151,7 @@ this.fantasy_monster_encounter_12_event <- this.inherit("scripts/events/event", 
 
 	function onClear()
 	{
-		this.m.Title1 = "Warrior";
+		this.m.Title1 = "Воин";
 		this.m.HedgeKnight1 = null;
 	}
 

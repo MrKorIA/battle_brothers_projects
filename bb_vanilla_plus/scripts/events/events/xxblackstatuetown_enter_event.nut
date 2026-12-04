@@ -3,12 +3,12 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxblackstatuetown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_116.png[/img]{Чёрная каменная статуя изображает легендарную фигуру древнего королевства. Древнее королевство обладало великими технологиями и цивилизацией, но было уничтожено по неизвестной причине, и лишь эта гигантская статуя является последним напоминанием о его славном прошлом. Легенда гласит, что здесь спрятаны таинственные сокровища, но их охраняют опасные существа. Теперь вам предстоит выбрать. Рискнёте ли вы отправиться на поиски сокровищ или просто пройдёте мимо статуи?}",
+			Text = "[img]gfx/ui/events/event_116.png[/img]{Чёрная каменная статуя изображает правителя давно исчезнувшего королевства. Оно славилось искусными мастерами, но погибло по неведомой причине, и лишь этот исполин напоминает о былом величии. Молва сулит сокровища под статуей, а вместе с ними — смертельно опасных стражей. Можно попытать счастья или пройти мимо.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -88,7 +88,7 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_116.png[/img]{Враги, стоявших на вашем пути, больше нет. Обыскав все окрестности в поисках полезных предметов, вы уходите.}",
+			Text = "[img]gfx/ui/events/event_116.png[/img]{Стражи повержены. Вы обыскиваете окрестности, забираете всё полезное и уходите.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -143,7 +143,7 @@ this.xxblackstatuetown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

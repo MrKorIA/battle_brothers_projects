@@ -5,7 +5,7 @@ this.xxatkring <- this.inherit("scripts/items/accessory/accessory", {
 		this.accessory.create();
 		this.m.ID = "accessory.xxatkring";
 		this.m.Name = "Кольцо Берсерка";
-		this.m.Description = "Носитель этого кольца теряет свою человечность, его чувства милосердия и сострадания исчезают, и он становится жестоким, как берсерк.";
+		this.m.Description = "Кольцо отнимает у носителя милосердие и сострадание, превращая его в безжалостного берсерка.";
 		this.m.SlotType = this.Const.ItemSlot.Accessory;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = false;
@@ -57,7 +57,7 @@ this.xxatkring <- this.inherit("scripts/items/accessory/accessory", {
 			id = 9,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Владелец участвует в ближнем бою (в зоне действия): +25% к урону"
+			text = "Владелец получает +25% к урону сражаясь в ближнем бою"
 		});
 		result.push({
 			id = 10,

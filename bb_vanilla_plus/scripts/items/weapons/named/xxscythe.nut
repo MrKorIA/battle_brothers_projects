@@ -4,8 +4,8 @@ this.xxscythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxscythe";
-		this.m.Description = "Это волшебное оружие древних, известное тем, что оно пожирает жизнь.";
-		this.m.Categories = "Polearm, Two-Handed";
+		this.m.Description = "Волшебная коса древних, пожирающая жизнь своих жертв.";
+		this.m.Categories = "Древковое, двуручное";
 		this.m.IconLarge = "xx_weapon_11.png";
 		this.m.Icon = "xx_weapon_11_70x70.png";
 		this.m.ArmamentIcon = "icon_xx_weapon_11";
@@ -54,7 +54,7 @@ this.xxscythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "When killing enemy: -10 fatigue, +20 healing HP, +20 repair armor"
+			text = "При убийстве врага: восстанавливает 20 ОЗ и 20 прочности доспеха, снимает 10 усталости"
 		});
 		return ret;
 	}

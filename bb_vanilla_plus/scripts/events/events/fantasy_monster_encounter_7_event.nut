@@ -10,7 +10,7 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_05.png[/img]{Вы становитесь свидетелем интимного разговора между %swornbroa% и %swornbrob%, которые долгое время были товарищами по оружию. Вопреки своему ветеранскому образу наемника, они обмениваются нежными словами, сопровождаемыми застенчивыми улыбками и неуловимой атмосферой. Любопытство к их тайному разговору охватывает вас, но вы все же размышляете над тем, будет ли правильным вмешательство в их личную жизнь.}",
+			Text = "[img]gfx/ui/events/event_05.png[/img]{Вы замечаете, что %swornbroa% и %swornbrob% тихо разговаривают в стороне от остальных. Оба давно сражаются бок о бок, но сейчас эти грубые ветераны улыбаются с непривычной застенчивостью. Можно подойти ближе и послушать, а можно оставить их в покое.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -23,7 +23,7 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "С уважением относитесь к их личной жизни.",
+					Text = "Не мешать им.",
 					function getResult( _event )
 					{
 						return 0;
@@ -38,13 +38,13 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_172.png[/img]{%SPEECH_ON%Мы сражались бок о бок очень долго, друг. Если бы не ты, я бы сейчас вырывал маргаритки в холодной земле. Ты мне как семья, без сомнения. Когда ты будешь в опасности, я поставлю на карту все, чтобы спасти тебя.%SPEECH_OFF%Двое разделили теплую дружбу и стали побратимами.}",
+			Text = "[img]gfx/ui/events/event_172.png[/img]{%SPEECH_ON%Мы давно сражаемся бок о бок, друг. Если бы не ты, мои кости давно лежали бы в холодной земле. Ты мне как родной брат. Попадёшь в беду — я рискну всем, но вытащу тебя.%SPEECH_OFF%Они обмениваются рукопожатием и отныне становятся побратимами.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Здесь действительно жарко, да??",
+					Text = "Да, братство превыше всего.",
 					function getResult( _event )
 					{
 						return 0;
@@ -60,12 +60,12 @@ this.fantasy_monster_encounter_7_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 10,
 					icon = this.Const.MoodStateIcon[_event.m.SwornBroA.getMoodState()],
-					text = _event.m.SwornBroA.getName() + " нашел побратима (+5 ко всем статам)"
+					text = _event.m.SwornBroA.getName() + " обрёл побратима (+5 ко всем характеристикам)"
 				});
 				this.List.push({
 					id = 11,
 					icon = this.Const.MoodStateIcon[_event.m.SwornBroB.getMoodState()],
-					text = _event.m.SwornBroB.getName() + " нашел побратима (+5 ко всем статам)"
+					text = _event.m.SwornBroB.getName() + " обрёл побратима (+5 ко всем характеристикам)"
 				});
 				local r = 5;
 				_event.m.SwornBroA.getBaseProperties().MeleeSkill += r;

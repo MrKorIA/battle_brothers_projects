@@ -4,8 +4,8 @@ this.xx_mob_scythe <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xx_mob_scythe";
-		this.m.Name = "X Scythe";
-		this.m.Description = "Only Monster";
+		this.m.Name = "Коса";
+		this.m.Description = "Только для чудовищ";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Named | this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;

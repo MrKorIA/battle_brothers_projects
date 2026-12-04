@@ -5,11 +5,11 @@ this.fantasy_monster_encounter_4_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.fantasy_monster_encounter_4_event";
-		this.m.Title = "Неожиданные событие...";
+		this.m.Title = "Неожиданное событие...";
 		this.m.Cooldown = 100 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A1",
-			Text = "[img]gfx/ui/events/event_65.png[/img]{Город переполнен возбужденной толпой. Причина, по которой толпа собралась, заключалась в том, что под присмотром городских властей и стражи проходил законный фестиваль убийств. Фестиваль называется \'Смертельная битва\' в которой сражаются до смерти один на один. Иногда на фестивале лучше участвовать, чем просто смотреть. Причина, конечно же, в призовых деньгах.\n\n[color=#999999]Из этой битвы нельзя отступить, как только она началась.[/color]}",
+			Text = "[img]gfx/ui/events/event_65.png[/img]{Город гудит от возбуждённой толпы. Под присмотром городского совета и стражи проходит \'Смертельная битва\' — состязание, где двое сходятся насмерть. Можно остаться зрителем, но призовые кроны достаются только тем, кто выходит на арену.\n\n[color=#999999]После начала боя отступить будет нельзя.[/color]}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -42,7 +42,7 @@ this.fantasy_monster_encounter_4_event <- this.inherit("scripts/events/event", {
 				{
 					local bro = roster[i];
 					this.Options.push({
-						Text = bro.getName() + " присоединится к смертельной битве",
+						Text = bro.getName() + " выходит на смертельную битву",
 						function getResult( _event )
 						{
 							_event.m.Champion = bro;
@@ -62,7 +62,7 @@ this.fantasy_monster_encounter_4_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B1",
-			Text = "[img]gfx/ui/events/event_64.png[/img]{%chosen% заканчивает подготовку к бою и выходит на арену. Толпа смеется, болтает и аплодирует. На другой стороне вы видите вооруженного крепкого парня. Вероятно, один из них завтра не увидит восхода солнца.}",
+			Text = "[img]gfx/ui/events/event_64.png[/img]{%chosen% заканчивает приготовления и выходит на арену. Толпа смеётся, болтает и аплодирует. Напротив стоит крепкий вооружённый парень. Один из них не увидит завтрашнего рассвета.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -166,14 +166,14 @@ this.fantasy_monster_encounter_4_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				this.Options[0].Text = "Ты можешь взять его., %chosen%!";
+				this.Options[0].Text = "Ты его одолеешь, %chosen%!";
 				this.Characters.push(_event.m.Champion.getImagePath());
 			}
 
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_58.png[/img]{После смертельного удара %chosen%а мужчина спотыкается и падает. Он не дышит и не двигается. %chosen% в полном порядке, он самодовольно кивает, убирая оружие в ножны.%SPEECH_ON%Ничего страшного. Я даже не вспотел, убивая этого ублюдка.%SPEECH_OFF%Вы не знаете, правда это или нет, но одно можно сказать наверняка. Он победил и получил приз.}",
+			Text = "[img]gfx/ui/events/event_58.png[/img]{%chosen% наносит смертельный удар. Противник спотыкается и падает без движения. %chosen% самодовольно кивает и убирает оружие.%SPEECH_ON%Пустяк. Я даже не вспотел, прикончив этого ублюдка.%SPEECH_OFF%Так ли это на самом деле — неважно. Победа и призовые кроны ваши.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -202,7 +202,7 @@ this.fantasy_monster_encounter_4_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_12.png[/img]{Вы беспомощно наблюдали, как мужчина резал %chosen%.}",
+			Text = "[img]gfx/ui/events/event_12.png[/img]{Вы можете лишь смотреть, как %chosen% получает удар за ударом, пока не падает на землю.}",
 			Image = "",
 			List = [],
 			Characters = [],

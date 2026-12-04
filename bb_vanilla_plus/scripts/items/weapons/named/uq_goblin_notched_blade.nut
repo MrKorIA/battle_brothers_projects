@@ -4,9 +4,9 @@ this.uq_goblin_notched_blade <- this.inherit("scripts/items/weapons/named/named_
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.goblin_notched_blade";
-		this.m.Name = "Notched Blade (Named)";
-		this.m.Description = "A long curved knife with a one sided blade used for slashing, hacking and stabbing at weak spots.";
-		this.m.Categories = "Sword/Dagger, One-Handed";
+		this.m.Name = "Зазубренный клинок (именной)";
+		this.m.Description = "Длинный серповидный нож с односторонним лезвием для режущих, рубящих и колющих ударов в уязвимые места.";
+		this.m.Categories = "Меч/кинжал, одноручное";
 		this.m.IconLarge = "uq_goblin_weapon_01.png";
 		this.m.Icon = "uq_goblin_weapon_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

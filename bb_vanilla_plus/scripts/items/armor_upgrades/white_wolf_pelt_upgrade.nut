@@ -5,7 +5,7 @@ this.white_wolf_pelt_upgrade <- this.inherit("scripts/items/armor_upgrades/armor
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.white_wolf_pelt";
 		this.m.Name = "Накидка из шкур снежных волков";
-		this.m.Description = "Из шкур свирепых снежных волков была пошита накидка, которую можно носить как охотничий трофей. Облачившись в шкуру зверя, можно обрести воистину внушительный вид.";
+		this.m.Description = "Накидка из шкур свирепых снежных волков. Охотничий трофей, придающий владельцу по-настоящему внушительный вид.";
 		this.m.ArmorDescription = "К этой броне прикреплена накидка из шкур снежных волков, придающая владельцу воистину внушительный вид.";
 		this.m.Icon = "armor_upgrades/upgrade_white_wolf.png";
 		this.m.IconLarge = this.m.Icon;

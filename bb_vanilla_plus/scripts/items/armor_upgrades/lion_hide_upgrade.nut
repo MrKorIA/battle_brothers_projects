@@ -5,8 +5,8 @@ this.lion_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.lion_hide";
 		this.m.Name = "Накидка из шкуры льва";
-		this.m.Description = "Накидка, изготовленная из красивых шкур кошек. Дает преимущество в инициативе, прочности доспехов и здоровью носителю накидки.";
-		this.m.ArmorDescription = "К этой броне прикреплена накидка из шкуры кошачьих, благодаря чему дает преимущество в инициативе, прочности доспехов и здоровью носителю брони.";
+		this.m.Description = "Накидка из красивой львиной шкуры. Увеличивает инициативу, прочность доспеха и здоровье владельца.";
+		this.m.ArmorDescription = "К этой броне прикреплена накидка из львиной шкуры. Она увеличивает инициативу, прочность доспеха и здоровье владельца.";
 		this.m.Icon = "armor_upgrades/leon_upgrade.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "armor_upgrades/icon_leon_upgrade.png";

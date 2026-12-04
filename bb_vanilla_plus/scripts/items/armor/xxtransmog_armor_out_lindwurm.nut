@@ -4,8 +4,8 @@ this.xxtransmog_armor_out_lindwurm <- this.inherit("scripts/items/armor/named/na
 	{
 		this.named_armor.create();
 		this.m.ID = "armor.body.lindwurm_armor";
-		this.m.Name = "Lindwurm Scales";
-		this.m.Description = "The sturdy scales of a fierce Lindwurm sewn together ontop a heavy chainmail. Not only is it a trophy to a great hunter, but it also deflects the fiercest of blows, and the shimmering scales remain untouched by any corroding Lindwurm blood.";
+		this.m.Name = "Доспех линдвурма";
+		this.m.Description = "Прочная чешуя свирепого линдвурма покрывает эту длинную кольчугу. Это не только свидетельство охотничьего мастерства, но и прекрасная защита даже от самых яростных ударов, а блеск чешуи не померкнет и от едкой крови линдвурма.";
 		this.m.ShowOnCharacter = true;
 		this.m.IsIndestructible = true;
 		this.m.VariantString = "body";
@@ -31,7 +31,7 @@ this.xxtransmog_armor_out_lindwurm <- this.inherit("scripts/items/armor/named/na
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Unaffected by acidic Lindwurm blood"
+			text = "Невосприимчивость к едкой крови линдвурма"
 		});
 		return result;
 	}

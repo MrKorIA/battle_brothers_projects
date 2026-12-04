@@ -4,9 +4,9 @@ this.uq_xxmstaff <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxmstaff";
-		this.m.Name = "Hextech Staff (Named)";
-		this.m.Description = "A highly accurate ranged weapon. It exposes the target\'s weaknesses.";
-		this.m.Categories = "Weapon, Two-Handed";
+		this.m.Name = "Рунный посох (именной)";
+		this.m.Description = "Высокоточное дальнобойное оружие. Обнажает слабые места цели.";
+		this.m.Categories = "Оружие, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_04.png";
 		this.m.Icon = "uq_xx_weapon_04_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

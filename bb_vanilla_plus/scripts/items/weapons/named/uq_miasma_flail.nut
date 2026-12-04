@@ -4,9 +4,9 @@ this.uq_miasma_flail <- this.inherit("scripts/items/weapons/named/named_weapon",
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.miasma_flail";
-		this.m.Name = "Censer of the Diviner (Named)";
-		this.m.Description = "A heavy censer, repurposed into a vicious flail-head, on a long handle. You know not what incense the Grand Diviner used to fuel his mad visions, but it burns like poison and the weapon produces it from some unknown, inexorable source.";
-		this.m.Categories = "Flail, Two-Handed";
+		this.m.Name = "Кадило пророка (именное)";
+		this.m.Description = "Тяжёлое кадило, переделанное в било кистеня на длинной рукояти. Неизвестно, какие благовония питали безумные видения Великого пророка, но они пышут ядом, а оружие неиссякаемо производит его из неведомого источника.";
+		this.m.Categories = "Кистень, двуручное";
 		this.m.IconLarge = "uq_miasma_flail_01.png";
 		this.m.Icon = "uq_miasma_flail_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

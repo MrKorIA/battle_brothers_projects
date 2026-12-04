@@ -5,8 +5,8 @@ this.tiger_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgr
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.tiger_hide";
 		this.m.Name = "Накидка из шкуры тигра";
-		this.m.Description = "Накидка, изготовленная из красивых шкур кошек. Дает преимущество в инициативе, прочности доспехов и здоровью носителю накидки.";
-		this.m.ArmorDescription = "К этой броне прикреплена накидка из шкуры кошачьих, благодаря чему дает преимущество в инициативе, прочности доспехов и здоровью носителю брони.";
+		this.m.Description = "Накидка из красивой тигриной шкуры. Увеличивает инициативу, прочность доспеха и здоровье владельца.";
+		this.m.ArmorDescription = "К этой броне прикреплена накидка из тигриной шкуры. Она увеличивает инициативу, прочность доспеха и здоровье владельца.";
 		this.m.Icon = "armor_upgrades/tiger_upgrade.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "armor_upgrades/icon_tiger_upgrade.png";

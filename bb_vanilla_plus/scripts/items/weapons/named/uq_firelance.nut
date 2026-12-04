@@ -4,9 +4,9 @@ this.uq_firelance <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.firelance";
-		this.m.Name = "Fire Lance (Named)";
-		this.m.Description = "A spear of southern design with an explosive charge that will spew fire over two tiles when ignited.";
-		this.m.Categories = "Spear/Firearm, One-Handed";
+		this.m.Name = "Огненное копьё (именное)";
+		this.m.Description = "Южное копьё с пороховым зарядом, извергающим пламя на две клетки при поджигании.";
+		this.m.Categories = "Копьё/пищаль, одноручное";
 		this.m.IconLarge = "uq_firelance_01.png";
 		this.m.Icon = "uq_firelance_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

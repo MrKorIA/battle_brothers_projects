@@ -3,11 +3,11 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.fantasy_monster_encounter_9_event";
-		this.m.Title = "Неожиданное события...";
+		this.m.Title = "Неожиданное событие...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_36.png[/img]{Вы остановились перед небольшой, но ухоженной могилой. Судя по цветам, оставленным людьми, это, похоже, была могила кого-то очень уважаемого. На надгробном камне была высечена следующая надпись.%SPEECH_ON%Здесь покоится безымянный воин, пожертвовавший собой, чтобы спасти многих.%SPEECH_OFF%Вы вспомнили, что слышали об этой могиле раньше. Говорили, что это место упокоения доблестного воина, который пожертвовал своей жизнью, сражаясь со злом, чтобы защитить жизни других. Колдун, который был его товарищем, наложил заклятие на могилу, чтобы грабители не могли бездумно потревожить ее.}",
+			Text = "[img]gfx/ui/events/event_36.png[/img]{Вы останавливаетесь перед небольшой ухоженной могилой. На камне лежат свежие цветы: покойного здесь явно помнят и почитают. На надгробии высечена надпись.%SPEECH_ON%Здесь покоится безымянный воин, пожертвовавший собой ради спасения многих.%SPEECH_OFF%Вы припоминаете старые рассказы об этом месте. Воин отдал жизнь, защищая людей от нечисти, а его спутник-колдун наложил на могилу заклятие, чтобы грабители не тревожили прах.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -33,7 +33,7 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_12.png[/img]{В конце раскопок гробницы вы обнаружили артефакт, которым когда-то владел воин. Однако, когда вы его извлекли, вас окружил тревожный туман. Может быть, в гробнице действительно таится проклятие?}",
+			Text = "[img]gfx/ui/events/event_12.png[/img]{На дне могилы вы находите вещь, некогда принадлежавшую воину. Едва вы поднимаете её, вокруг сгущается холодный туман. Похоже, слухи о проклятии были правдой.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -61,7 +61,7 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 								TimeWithCompany = this.Math.max(1, bro.getDaysWithCompany()),
 								Kills = bro.getLifetimeStats().Kills,
 								Battles = bro.getLifetimeStats().Battles,
-								KilledBy = "Died suddenly",
+								KilledBy = "Внезапная смерть",
 								Expendable = false
 							};
 							this.World.Statistics.addFallen(fallen);
@@ -92,7 +92,7 @@ this.fantasy_monster_encounter_9_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 12,
 					icon = "ui/items/supplies/money.png",
-					text = "You lost " + rr + " gold"
+					text = "Вы потеряли " + rr + " крон"
 				});
 				local weapons = [
 						"weapons/named/named_axe",

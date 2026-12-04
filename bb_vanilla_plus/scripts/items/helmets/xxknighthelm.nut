@@ -5,7 +5,7 @@ this.xxknighthelm <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.xxknighthelm";
 		this.m.Name = "Рыцарский шлем";
-		this.m.Description = "Средства защиты головы.";
+		this.m.Description = "Прочный шлем для защиты головы.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;

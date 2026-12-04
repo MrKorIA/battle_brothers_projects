@@ -9,7 +9,7 @@ this.fantasy_monster_encounter_7b_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_64.png[/img]{%swornbroa% подходит к тебе.%SPEAK_ON% Я устал, босс. Мой брат тоже ушел, а жизнь наемника стала отвратительной. Отныне я ухожу в отставку. Свое снаряжение я оставлю здесь, так что поступай, как хочешь.%SPEECH_OFF%Ты хотел отговорить его, но вместо этого решил уважать его выбор, попросив пожать руку.}",
+			Text = "[img]gfx/ui/events/event_64.png[/img]{%swornbroa% подходит к вам.%SPEECH_ON%Я устал, босс. Мой побратим ушёл, и жизнь наёмника стала мне в тягость. Я ухожу. Своё снаряжение оставлю здесь — поступай с ним, как хочешь.%SPEECH_OFF%Вы хотите отговорить его, но вместо этого молча пожимаете руку.}",
 			Image = "",
 			List = [],
 			Characters = [],

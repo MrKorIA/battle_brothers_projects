@@ -4,9 +4,9 @@ this.uq_xxkusarigama <- this.inherit("scripts/items/weapons/named/named_weapon",
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxkusarigama";
-		this.m.Name = "Kusarigama (Named)";
-		this.m.Description = "It is a weapon for self-defense that has been modified from agricultural equipment. It is difficult to handle, but very powerful when used by professionals.";
-		this.m.Categories = "Cleaver/Flail, Two-Handed";
+		this.m.Name = "Кусаригама (именная)";
+		this.m.Description = "Сельскохозяйственный серп на цепи, переделанный в оружие. Требует немалого умения, но смертельно опасен в опытных руках.";
+		this.m.Categories = "Тесак/кистень, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_17.png";
 		this.m.Icon = "uq_xx_weapon_17_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -37,13 +37,13 @@ this.uq_xxkusarigama <- this.inherit("scripts/items/weapons/named/named_weapon",
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "On Hit: 15% chance to inflict 150 Pain (non-lethal, counts as bleeding)"
+			text = "При попадании: 15% шанс нанести 150 урона болью (не убивает, считается кровотечением)"
 		});
 		ret.push({
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+30%[/color] Experience Gain"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+30%[/color] к получаемому опыту"
 		});
 		return ret;
 	}

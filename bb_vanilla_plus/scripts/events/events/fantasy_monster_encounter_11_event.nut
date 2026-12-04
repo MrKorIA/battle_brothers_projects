@@ -10,16 +10,16 @@ this.fantasy_monster_encounter_11_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_58.png[/img]{Пока компания отдыхает, %hedgeknight1% просит вас о личной встрече. %SPEECH_ON%Босс, можно вас на минутку? Во время моих приключений я наткнулся на редкий и ценный предмет. Изначально я планировал продать его после ухода на пенсию, но поскольку мне нравится жизнь наемника, я считаю, что лучше будет использовать его в нашей группе наемников, чем продавать где-то еще. Однако я также должен получить что-то в обмен. Как насчет увеличения моей зарплаты в 2 раза? Я считаю, что это справедливая сделка.%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_58.png[/img]{Пока отряд отдыхает, %hedgeknight1% просит вас уделить ему минуту.%SPEECH_ON%Босс, во время странствий мне попалась редкая вещь. Думал продать её, когда завяжу с наёмным ремеслом, но здесь она принесёт больше пользы. Однако и я должен что-то получить взамен. Удвой моё жалованье — и она твоя. По-моему, честно.%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Принять предложение %hedgeknight1%",
+					Text = "Принять предложение: %hedgeknight1%",
 					function getResult( _event )
 					{
-						_event.m.HedgeKnight1.improveMood(this.Math.rand(2, 3), "Предложение было принято");
+						_event.m.HedgeKnight1.improveMood(this.Math.rand(2, 3), "Вы приняли предложение");
 						_event.m.HedgeKnight1.getBaseProperties().DailyWage += (_event.m.HedgeKnight1.getDailyCost() * 1) + 1;
 						_event.m.HedgeKnight1.getSkills().update();
 						_event.m.SSitem = null;
@@ -27,10 +27,10 @@ this.fantasy_monster_encounter_11_event <- this.inherit("scripts/events/event", 
 					}
 				},
 				{
-					Text = "Отклонить предложение %hedgeknight1%",
+					Text = "Отклонить предложение: %hedgeknight1%",
 					function getResult( _event )
 					{
-						_event.m.HedgeKnight1.worsenMood(this.Math.rand(2, 3), "Предложение было отклонено.");
+						_event.m.HedgeKnight1.worsenMood(this.Math.rand(2, 3), "Вы отклонили предложение.");
 						this.World.Assets.getStash().remove(_event.m.SSitem);
 						_event.m.SSitem = null;
 						return 0;
@@ -53,7 +53,7 @@ this.fantasy_monster_encounter_11_event <- this.inherit("scripts/events/event", 
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + iitem.getIcon(),
-					text = "Предлагаемый предмет: " + this.Const.Strings.getArticle(item.getName()) + iitem.getName()
+					text = "Предлагаемая вещь: " + this.Const.Strings.getArticle(item.getName()) + iitem.getName()
 				});
 				_event.m.SSitem = iitem;
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());

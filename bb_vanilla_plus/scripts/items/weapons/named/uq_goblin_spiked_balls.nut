@@ -14,9 +14,9 @@ this.uq_goblin_spiked_balls <- this.inherit("scripts/items/weapons/named/named_w
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.goblin_spiked_balls";
-		this.m.Name = "Bundle of Spiked Bolas (Named)";
-		this.m.Description = "Small and heavy iron balls with metal spikes to be hurled at a target.";
-		this.m.Categories = "Throwing Weapon, One-Handed";
+		this.m.Name = "Связка бол (именная)";
+		this.m.Description = "Небольшие тяжёлые железные шары с металлическими шипами, предназначенные для метания в цель.";
+		this.m.Categories = "Метательное оружие, одноручное";
 		this.m.IconLarge = "uq_goblin_weapon_07.png";
 		this.m.Icon = "uq_goblin_weapon_07_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

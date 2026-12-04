@@ -4,9 +4,9 @@ this.xxruneblade <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxruneblade";
-		this.m.Name = "Рунический клинок";
-		this.m.Description = "Оружие с клинком, на котором выгравирована руническая магия.";
-		this.m.Categories = "тесак/меч, двуручное";
+		this.m.Name = "Рунная глефа";
+		this.m.Description = "Оружие с клинком, покрытым магическими рунами.";
+		this.m.Categories = "Тесак, двуручное";
 		this.m.IconLarge = "xx_weapon_06.png";
 		this.m.Icon = "xx_weapon_06_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -36,7 +36,7 @@ this.xxruneblade <- this.inherit("scripts/items/weapons/weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Бонус к максимальному урону: Дальняя защита x 1 (макс.: +100)"
+			text = "Бонус к максимальному урону: защита в дальнем бою × 1 (максимум +100)"
 		});
 		return ret;
 	}

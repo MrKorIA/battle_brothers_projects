@@ -4,9 +4,9 @@ this.bear_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 	{
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.bear_hide";
-		this.m.Name = "Накидка из шкуры медведя";
-		this.m.Description = "Накидка из грубой цепи и медвежьего меха. Добавляет непробиваемости носителю.";
-		this.m.ArmorDescription = "К этой броне прикреплена накидка из грубой цепи и медвежьего меха, благодаря чему добавляет живучести носителю, прочности доспехов и здоровью носителю брони.";
+		this.m.Name = "Накидка с капюшоном из шкуры медведя";
+		this.m.Description = "Накидка с капюшоном из грубого медвежьего меха. Укрепляет доспех и защищает владельца.";
+		this.m.ArmorDescription = "К этой броне прикреплена накидка с капюшоном из грубого медвежьего меха, благодаря чему добавляет прочности доспехов и здоровья носителю брони.";
 		this.m.Variant = this.Math.rand(1, 5);
 //		this.m.SpriteFront = null;
 //		this.m.SpriteDamagedFront = null;

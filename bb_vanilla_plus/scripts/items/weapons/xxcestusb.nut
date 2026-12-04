@@ -35,13 +35,13 @@ this.xxcestusb <- this.inherit("scripts/items/weapons/weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Даёт бонус за каждый [color=" + this.Const.UI.Color.PositiveValue + "]Уровень[/color] персонажа к попаданию в голову"
+			text = "+1% к шансу попасть в голову за каждый [color=" + this.Const.UI.Color.PositiveValue + "]уровень[/color] персонажа"
 		});
 		ret.push({
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20[/color] Инициативе \n[color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] к Защите в ближнем бою \n(Если не освоен навык \'Быстрые руки\'.)"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20[/color] к инициативе\n[color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] к защите в ближнем бою\n(Если не изучен перк \'Быстрые руки\'.)"
 		});
 		return ret;
 	}

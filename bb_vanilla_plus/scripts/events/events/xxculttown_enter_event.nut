@@ -3,12 +3,12 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxculttown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_111.png[/img]{Эта заброшенная деревня захвачена безумными сектантами. Сектанты похищают здесь невинных жертв и приносят их в жертву своему богу.}",
+			Text = "[img]gfx/ui/events/event_111.png[/img]{Заброшенная деревня захвачена безумными сектантами. Они тащат сюда невинных путников и режут их во имя своего бога.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -129,7 +129,7 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_111.png[/img]{Кровавая битва закончилась. Вы и ваши товарищи обыскали местность в поисках ценностей. Собрав все ценности, группа решила уйти.}",
+			Text = "[img]gfx/ui/events/event_111.png[/img]{Битва окончена. Вы с братьями собираете добычу и покидаете это место.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -229,7 +229,7 @@ this.xxculttown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

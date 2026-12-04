@@ -5,7 +5,7 @@ this.xxmagicstaff <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxmagicstaff";
 		this.m.Name = "Магический посох";
-		this.m.Description = "Деревянный посох, наделенный таинственной силой. Он становится еще более мощным, если его используют люди, обладающие магическими способностями.";
+		this.m.Description = "Деревянный посох, наделённый таинственной силой. В руках чародея он становится ещё мощнее.";
 		this.m.Categories = "Булава, двуручное";
 		this.m.IconLarge = "xx_weapon_14.png";
 		this.m.Icon = "xx_weapon_14_70x70.png";
@@ -58,7 +58,7 @@ this.xxmagicstaff <- this.inherit("scripts/items/weapons/weapon", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Текущая решимость составляет 80 или более: максимальный урон увеличивается на 50% от текущей решимости ( макс.: +100)"
+			text = "При решимости 80 или выше: максимальный урон увеличивается на 50% от текущей решимости (максимум +60)"
 		});
 		ret.push({
 			id = 5,

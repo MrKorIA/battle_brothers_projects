@@ -5,7 +5,7 @@ this.longbug_shell_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_u
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.longbug_shell";
 		this.m.Name = "Наплечники из пластины анкхега";
-		this.m.Description = "Хитиновые пластины анкхега легки и прочны. Дают очень хорошую броню за небольшую плату весом.";
+		this.m.Description = "Лёгкие и прочные хитиновые пластины анкхега. Дают отличную защиту при небольшой прибавке веса.";
 		this.m.ArmorDescription = "К этой броне прикреплены хитиновые пластины анкхега, которые дают очень хорошую броню за небольшую плату весом.";
 		this.m.Icon = "armor_upgrades/longbug_upgrade.png";
 		this.m.IconLarge = this.m.Icon;

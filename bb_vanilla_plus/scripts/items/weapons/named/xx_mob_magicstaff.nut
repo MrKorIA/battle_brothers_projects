@@ -4,8 +4,8 @@ this.xx_mob_magicstaff <- this.inherit("scripts/items/weapons/named/named_weapon
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_magicstaff";
-		this.m.Name = "X Mage Staff";
-		this.m.Description = "Only Monster";
+		this.m.Name = "Посох мага";
+		this.m.Description = "Только для чудовищ";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.RangedWeapon | this.Const.Items.ItemType.Defensive;

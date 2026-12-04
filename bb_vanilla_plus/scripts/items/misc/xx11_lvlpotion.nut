@@ -5,7 +5,7 @@ this.xx11_lvlpotion <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xx11_lvlpotion";
 		this.m.Name = "Зелье превосходства";
-		this.m.Description = "Повышает уровень пользователя до 11. Если уровень уже 11 или выше, повышает на 1 уровень.";
+		this.m.Description = "Повышает уровень персонажа до 11. Если уровень уже 11 или выше, повышает его ещё на 1.";
 		this.m.Icon = "xx_item_05_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xx11_lvlpotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот головы выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

@@ -5,7 +5,7 @@ this.xxmysteriouspotion <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxmysteriouspotion";
 		this.m.Name = "Таинственное зелье";
-		this.m.Description = "Постоянно получайте +5 ко всем характеристикам.";
+		this.m.Description = "Навсегда повышает все характеристики на 5.";
 		this.m.Icon = "xx_item_03_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -54,7 +54,7 @@ this.xxmysteriouspotion <- this.inherit("scripts/items/item", {
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот головы выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

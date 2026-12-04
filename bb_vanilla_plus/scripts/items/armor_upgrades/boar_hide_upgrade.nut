@@ -5,8 +5,8 @@ this.boar_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 		this.armor_upgrade.create();
 		this.m.ID = "armor_upgrade.boar_hide";
 		this.m.Name = "Шипованная накидка";
-		this.m.Description = "Прочная накидка изготовленная из шкуры и шипов шиповепря. Любой кто атакует получает урон от шипов, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение.";
-		this.m.ArmorDescription = "К этой броне прикреплены шипы Шиповепря, из-за которых любой, кто атакует владельца, получает урон, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение.";
+		this.m.Description = "Прочная накидка из шкуры шиповепря. Повреждает броню нападающих, а если она уже разрушена — вызывает кровотечение.";
+		this.m.ArmorDescription = "К этой броне прикреплены шипы шиповепря. Они ранят нападающих и повреждают их броню, а если она уже разрушена — вызывают кровотечение.";
 		this.m.Icon = "armor_upgrades/boar_upgrade.png";
 		this.m.IconLarge = this.m.Icon;
 		this.m.OverlayIcon = "armor_upgrades/icon_boar_upgrade.png";
@@ -41,7 +41,7 @@ this.boar_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 			id = 15,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Любой, кто атакует владельца, получает урон от шипов, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение"
+			text = "Нападающий получает урон от шипов и теряет прочность брони, а если она уже разрушена — начинает истекать кровью"
 		});
 		return result;
 	}
@@ -52,7 +52,7 @@ this.boar_hide_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_upgra
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Любой, кто атакует владельца, получает урон от шипов, уменьшая броню нападавшего, если броня сломана, то накладывает кровотечение"
+			text = "Нападающий получает урон от шипов и теряет прочность брони, а если она уже разрушена — начинает истекать кровью"
 		});
 	}
 

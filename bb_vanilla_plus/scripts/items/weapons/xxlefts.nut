@@ -5,7 +5,7 @@ this.xxlefts <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxlefts";
 		this.m.Name = "Меч для левой руки";
-		this.m.Description = "Леворучное дополнительное оружие для двойного оружия. Для атаки необходимо иметь основное оружие.";
+		this.m.Description = "Дополнительный клинок для левой руки. Для атаки необходимо основное оружие.";
 		this.m.IconLarge = "xx_weapon_03.png";
 		this.m.Icon = "xx_weapon_03_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Offhand;
@@ -78,7 +78,7 @@ this.xxlefts <- this.inherit("scripts/items/weapons/weapon", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Специальный навык, добавляемый при оснащении одной рукой оружием ближнего боя (за некоторыми исключениями)"
+			text = "Даёт особый навык, если в другой руке оружие ближнего боя (есть исключения)"
 		});
 		return ret;
 	}

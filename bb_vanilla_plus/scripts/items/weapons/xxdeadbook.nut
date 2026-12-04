@@ -4,7 +4,7 @@ this.xxdeadbook <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxdeadbook";
-		this.m.Name = "Книга мертвых";
+		this.m.Name = "Книга мёртвых";
 		this.m.Description = "Книга, содержащая все знания о смерти.";
 		this.m.IconLarge = "xx_weapon_09.png";
 		this.m.Icon = "xx_weapon_09_70x70.png";

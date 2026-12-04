@@ -3,12 +3,12 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxogretown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_123.png[/img]{В воздухе витает запах смерти и страха. Это место правит гигантское зло, существующее с мифических времен. Существо, наполненное невообразимой злобой и жаждой, не проявит пощады ни к кому, кто осмелится вторгнуться в его владения.}",
+			Text = "[img]gfx/ui/events/event_123.png[/img]{Здесь пахнет смертью. Этими землями испокон веков заправляет исполинская тварь. Она не знает пощады, и каждый, кто вторгается в её владения, становится очередной добычей.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -76,13 +76,13 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryA",
-			Text = "[img]gfx/ui/events/event_134.png[/img]{Жестокая битва закончилась. Вы и ваши товарищи обыскали местность в поисках ценностей. Собрав все ценности, группа решила уйти.}",
+			Text = "[img]gfx/ui/events/event_134.png[/img]{Битва окончена. Вы с братьями собираете добычу и покидаете это место.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Survivor (Epic Hero Joins)",
+					Text = "Спасённый (к отряду присоединяется легендарный герой)",
 					function getResult( _event )
 					{
 						if (!this.World.Flags.has("xxepicM"))
@@ -101,7 +101,7 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Item",
+					Text = "Добыча",
 					function getResult( _event )
 					{
 						return "VictoryC";
@@ -110,7 +110,7 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "After the battle...";
+				_event.m.Title = "После битвы...";
 				if (this.World.State.getLastLocation() != null)
 				{
 					this.World.State.getLastLocation().die();
@@ -119,13 +119,13 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "VictoryB",
-			Text = "[img]gfx/ui/events/event_28.png[/img]A survivor has been found during the search. Having survived this hellish place, they must be a seasoned warrior. Impressed by your heroic deeds, they wish to join your mercenary group.",
+			Text = "[img]gfx/ui/events/event_28.png[/img]Во время поисков вы находите уцелевшего. Выжить в этом проклятом месте мог лишь бывалый воин. Поражённый вашей победой, он просится в отряд.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Welcome.",
+					Text = "Добро пожаловать.",
 					function getResult( _event )
 					{
 						return 0;
@@ -162,19 +162,19 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 10,
 					icon = "ui/perks/perk_28_active.png",
-					text = "A new brother joins the party"
+					text = "В отряд вступает новый брат"
 				});
 			}
 		});
 		this.m.Screens.push({
 			ID = "VictoryC",
-			Text = "[img]gfx/ui/events/event_04.png[/img]Useful items have been secured. Some rare objects are among them. After gathering enough loot, preparations for a quick departure are made.",
+			Text = "[img]gfx/ui/events/event_04.png[/img]Вы собираете полезные вещи, среди которых попадаются по-настоящему редкие. Набрав достаточно добычи, отряд готовится к быстрому отходу.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Good.",
+					Text = "Хорошо.",
 					function getResult( _event )
 					{
 						return 0;
@@ -189,7 +189,7 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				item = this.new("scripts/items/special/fountain_of_youth_item");
 				this.World.Assets.getStash().add(item);
@@ -208,7 +208,7 @@ this.xxogretown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

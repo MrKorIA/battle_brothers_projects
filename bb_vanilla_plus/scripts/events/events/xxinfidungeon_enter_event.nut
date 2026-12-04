@@ -3,12 +3,12 @@ this.xxinfidungeon_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxinfidungeon_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 0.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_132.png[/img]{Это злое место — бедствие, вызванное бесконечными желаниями волшебников. Здесь материализуются галлюцинации, и те, кто ступает сюда, никогда не возвращаются. Кажется, что здесь скрываются зловещие существа. %SPEECH_START%Черт, только дураки могут быть одержимы сокровищами и приходить сюда!%SPEECH_OFF%%randombrother% ворчит. Вы киваете и горько улыбаетесь. Многие искатели приключений и злодеи приходили сюда в поисках чего-то ценного, но встретили здесь свою смерть. Теперь вы исследуете эту местность, чтобы подтвердить слухи.}",
+			Text = "[img]gfx/ui/events/event_132.png[/img]{Это проклятое место порождено ненасытной жадностью чародеев. Здесь наваждения обретают плоть, а вошедшие не возвращаются. В темноте кто-то шевелится.%SPEECH_ON%Чёрт, только одержимые сокровищами дураки могут сюда сунуться!%SPEECH_OFF%%randombrother% ворчит. Вы киваете и горько улыбаетесь: многие до вас пришли сюда за добычей и остались здесь навсегда. Пора выяснить, насколько правдивы остальные слухи.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -174,7 +174,7 @@ this.xxinfidungeon_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_132.png[/img]{Жестокая битва закончилась. Вы и ваши товарищи обыскали местность в поисках ценностей. Собрав все ценности, группа решила уйти.}",
+			Text = "[img]gfx/ui/events/event_132.png[/img]{Битва окончена. Вы с братьями собираете добычу и покидаете это место.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -190,7 +190,7 @@ this.xxinfidungeon_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "Псле битвы...";
+				_event.m.Title = "После битвы...";
 				this.World.Assets.getStash().makeEmptySlots(2);
 				local item = this.new("scripts/items/misc/xxsbook_se");
 				this.World.Assets.getStash().add(item);
@@ -214,7 +214,7 @@ this.xxinfidungeon_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за безумное место? Увидев возможность сбежать, вы решаете отступить отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

@@ -14,9 +14,9 @@ this.uq_throwing_spear <- this.inherit("scripts/items/weapons/named/named_weapon
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.throwing_spear";
-		this.m.Name = "Impaled Throwing Spear (Named)";
-		this.m.Description = "Lighter than a common spear, but heavier than a javelin, this weapon is intended to be thrown over short distances.";
-		this.m.Categories = "Throwing Weapon, One-Handed";
+		this.m.Name = "Пронзающее метательное копьё (именное)";
+		this.m.Description = "Легче обычного копья, но тяжелее дротика. Предназначено для метания на короткие расстояния.";
+		this.m.Categories = "Метательное оружие, одноручное";
 		this.m.IconLarge = "uq_throwing_spear_01.png";
 		this.m.Icon = "uq_throwing_spear_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -42,9 +42,9 @@ this.uq_throwing_spear <- this.inherit("scripts/items/weapons/named/named_weapon
 	{
 		this.named_weapon.onEquip();
 		local qq = this.new("scripts/skills/actives/throw_javelin");
-		qq.m.Name = "Throw Spear";
-		qq.m.Description = "Hurl a spear at a target. Ignores the opponent\'s shield. Can not be used while engaged in melee.";
-		qq.m.KilledString = "Impaled";
+		qq.m.Name = "Метнуть копьё";
+		qq.m.Description = "Метает копьё в цель, игнорируя щит противника. Нельзя использовать в ближнем бою.";
+		qq.m.KilledString = "Пронзён";
 		qq.m.Icon = "skills/active_138.png";
 		qq.m.IconDisabled = "skills/active_138_sw.png";
 		qq.m.Overlay = "active_138";

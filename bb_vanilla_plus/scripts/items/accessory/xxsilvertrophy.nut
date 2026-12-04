@@ -5,7 +5,7 @@ this.xxsilvertrophy <- this.inherit("scripts/items/accessory/accessory", {
 		this.accessory.create();
 		this.m.ID = "accessory.xxsilvertrophy";
 		this.m.Name = "Ожерелье-оберег";
-		this.m.Description = "Говорят, что это ожерелье носили стражи древних времен, и оно символизирует сильную волю защищать свой народ.";
+		this.m.Description = "Говорят, такие ожерелья носили древние стражи в знак готовности защищать свой народ.";
 		this.m.SlotType = this.Const.ItemSlot.Accessory;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
@@ -57,7 +57,7 @@ this.xxsilvertrophy <- this.inherit("scripts/items/accessory/accessory", {
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Мои атаки не наносят урона союзникам. При атаке на расстоянии препятствия игнорируются, если вокруг цели находятся союзники. (некоторые навыки не применяются)"
+			text = "Атаки владельца не наносят урона союзникам. При дальней атаке союзники рядом с целью не мешают прицелиться. (На некоторые навыки не распространяется.)"
 		});
 		return result;
 	}

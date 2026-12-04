@@ -9,13 +9,13 @@ this.fantasy_monster_encounter_21_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 50.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% has settled into %companyname% and is now a veteran brother. It brings to mind when you first hired him. He looked like a hopeless weakling who would never survive as a mercenary, yet through his stubborn grit and resilience, he has remained with you to this day. He may lack natural talent, but his hard work and diligence have carried him this far.",
+			Text = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% освоился в отряде «%companyname%» и стал бывалым бойцом. Вы вспоминаете день, когда наняли его: тогда он казался безнадёжным хлюпиком, не способным выжить в наёмном ремесле. Природного таланта у него немного, но упрямство и ежедневный труд сделали своё дело.",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "A genius forged through sheer hard work!",
+					Text = "Труд способен сотворить гения!",
 					function getResult( _event )
 					{
 						return 0;
@@ -32,42 +32,42 @@ this.fantasy_monster_encounter_21_event <- this.inherit("scripts/events/event", 
 				{
 					case 0:
 						props.MeleeSkill += r;
-						statName = "Melee Skill";
+						statName = "Навык ближнего боя";
 						break;
 					case 1:
 						props.RangedSkill += r;
-						statName = "Ranged Skill";
+						statName = "Навык дальнего боя";
 						break;
 					case 2:
 						props.MeleeDefense += r;
-						statName = "Melee Defense";
+						statName = "Защита в ближнем бою";
 						break;
 					case 3:
 						props.RangedDefense += r;
-						statName = "Ranged Defense";
+						statName = "Защита в дальнем бою";
 						break;
 					case 4:
 						props.Hitpoints += r;
-						statName = "Hitpoints";
+						statName = "Здоровье";
 						break;
 					case 5:
 						props.Stamina += r;
-						statName = "Stamina";
+						statName = "Выносливость";
 						break;
 					case 6:
 						props.Initiative += r;
-						statName = "Initiative";
+						statName = "Инициатива";
 						break;
 					case 7:
 						props.Bravery += r;
-						statName = "Bravery";
+						statName = "Решимость";
 						break;
 				}
 				_event.m.HedgeKnight1.getSkills().update();
 				this.List.push({
 					id = 11,
 					icon = "ui/icons/special.png",
-					text = _event.m.HedgeKnight1.getName() + "\'s " + statName + " increases by " + r
+					text = _event.m.HedgeKnight1.getName() + ": " + statName + " +" + r
 				});
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 			}

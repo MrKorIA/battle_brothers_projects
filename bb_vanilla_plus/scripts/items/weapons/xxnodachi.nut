@@ -5,7 +5,7 @@ this.xxnodachi <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xxnodachi";
 		this.m.Name = "Нодати";
-		this.m.Description = "Это экзотический двуручный меч с очень длинным клинком. Только опытные воины могут правильно им пользоваться.";
+		this.m.Description = "Заморский двуручный меч с очень длинным клинком. Только опытный воин сможет использовать его как следует.";
 		this.m.Categories = "Меч, двуручный";
 		this.m.IconLarge = "xx_weapon_07.png";
 		this.m.Icon = "xx_weapon_07_70x70.png";
@@ -36,13 +36,13 @@ this.xxnodachi <- this.inherit("scripts/items/weapons/weapon", {
 			id = 7,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+2.5[/color] Урон за уровень (макс : +70)"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+2.5[/color] к урону за уровень (максимум +50)"
 		});
 		ret.push({
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-50%[/color] Ближняя, Дальняя защита"
+			text = "[color=" + this.Const.UI.Color.NegativeValue + "]-30%[/color] к защите в ближнем и дальнем бою"
 		});
 		return ret;
 	}

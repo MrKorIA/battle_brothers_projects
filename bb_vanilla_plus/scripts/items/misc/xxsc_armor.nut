@@ -4,8 +4,8 @@ this.xxsc_armor <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxsc_armor";
-		this.m.Name = "Случайная (броня)";
-		this.m.Description = "Скопируйте форму брони выбранной цели, сделав ее случайной опцией брони. Если у цели нет брони, создайте невидимую мантию.";
+		this.m.Name = "Случайный доспех";
+		this.m.Description = "Копирует облик доспеха выбранного персонажа и создаёт доспех со случайными характеристиками. Если доспеха нет, создаёт невидимое одеяние.";
 		this.m.Icon = "xx_item_02_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -57,12 +57,12 @@ this.xxsc_armor <- this.inherit("scripts/items/item", {
 			id = 64,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Опция товара: [color=" + this.Const.UI.Color.PositiveValue + "](100 ~ 400 Прочность), (-40 ~ -10 Максимальная усталость)[/color]"
+			text = "Возможные характеристики: [color=" + this.Const.UI.Color.PositiveValue + "]100–400 к прочности, от -40 до -10 к максимальной усталости[/color]"
 		});
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот тела выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на нужный слот снаряжения выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

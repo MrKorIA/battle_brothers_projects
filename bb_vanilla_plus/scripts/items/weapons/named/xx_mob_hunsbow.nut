@@ -4,8 +4,8 @@ this.xx_mob_hunsbow <- this.inherit("scripts/items/weapons/named/named_weapon", 
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xx_mob_hunsbow";
-		this.m.Name = "Восточный Лук Кочевника";
-		this.m.Description = "Очень легкий короткий лук";
+		this.m.Name = "Восточный лук кочевника";
+		this.m.Description = "Очень лёгкий короткий лук.";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.RangedWeapon | this.Const.Items.ItemType.Defensive;
 		this.m.EquipSound = this.Const.Sound.ArmorLeatherImpact;

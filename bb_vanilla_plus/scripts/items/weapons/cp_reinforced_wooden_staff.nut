@@ -4,8 +4,8 @@ this.cp_reinforced_wooden_staff <- this.inherit("scripts/items/weapons/weapon", 
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.cp_reinforced_wooden_staff";
-		this.m.Name = "Укреплённый Деревянный Посох";
-		this.m.Description = "Крепкий деревянный посох, укреплённый на обоих концах, способный наносить мощные удары с безопасного расстояния.";
+		this.m.Name = "Укреплённый деревянный посох";
+		this.m.Description = "Крепкий деревянный посох с окованными концами. Позволяет наносить сильные удары с безопасного расстояния.";
 		this.m.Categories = "Булава, Двуручный";
 		this.m.IconLarge = "weapons/melee/cp_reinforced_wooden_staff_01.png";
 		this.m.Icon = "weapons/melee/cp_reinforced_wooden_staff_01_70x70.png";

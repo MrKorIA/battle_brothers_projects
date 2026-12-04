@@ -4,9 +4,9 @@ this.uq_nomad_sling <- this.inherit("scripts/items/weapons/named/named_weapon", 
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.nomad_sling";
-		this.m.Name = "Nomad Sling (Named)";
-		this.m.Description = "A leather sling on a metal-reinforced staff, used to hurl stones at the enemy. With stones abundant everywhere, it will never run out of ammunition.";
-		this.m.Categories = "Throwing Weapon, Two-Handed";
+		this.m.Name = "Праща кочевников (именная)";
+		this.m.Description = "Кожаная праща на обитой железом рукояти для метания камней во врага. Камни можно найти повсюду, поэтому боеприпасы никогда не закончатся.";
+		this.m.Categories = "Метательное оружие, двуручное";
 		this.m.IconLarge = "uq_warriors_sling_01.png";
 		this.m.Icon = "uq_warriors_sling_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

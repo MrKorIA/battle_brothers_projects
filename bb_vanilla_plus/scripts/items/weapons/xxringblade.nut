@@ -4,9 +4,9 @@ this.xxringblade <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.xxringblade";
-		this.m.Name = "Лезвие кольца";
-		this.m.Description = "Древнее оружие с кольцеобразным лезвием. Оно обладает таинственной способностью возвращаться к тому, кто его бросил, что делает его более смертоносным оружием в руках воина, обученного как ближнему, так и дальнему бою.";
-		this.m.Categories = "оружие, одноручное";
+		this.m.Name = "Кольцевой клинок";
+		this.m.Description = "Древнее оружие с кольцевым лезвием, способное возвращаться к метателю. Особенно смертоносно в руках воина, обученного и ближнему, и дальнему бою.";
+		this.m.Categories = "Тесак/метательное оружие, одноручное";
 		this.m.IconLarge = "xx_weapon_05.png";
 		this.m.Icon = "xx_weapon_05_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

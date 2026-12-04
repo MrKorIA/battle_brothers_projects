@@ -4,9 +4,9 @@ this.uq_xxmeteor <- this.inherit("scripts/items/weapons/named/named_weapon", {
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxmeteor";
-		this.m.Name = "Meteor Hammer (Named)";
-		this.m.Description = "A weapon with iron balls at the ends of both ropes. This weapon has a long range.";
-		this.m.Categories = "Flail/Mace/Hammer, Two-Handed";
+		this.m.Name = "Метеорный молот (именной)";
+		this.m.Description = "Два железных шара на длинных верёвках. Позволяет атаковать с большого расстояния.";
+		this.m.Categories = "Кистень/булава/молот, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_02.png";
 		this.m.Icon = "uq_xx_weapon_02_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;

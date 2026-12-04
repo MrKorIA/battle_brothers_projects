@@ -4,8 +4,8 @@ this.xxsc_helmet <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.xxsc_helmet";
-		this.m.Name = "Случайний (шлем)";
-		this.m.Description = "Copy the helmet shape of the selected target, making it a random option helmet. If the target doesn\'t have helmet, create an invisible hat.";
+		this.m.Name = "Случайный шлем";
+		this.m.Description = "Копирует облик шлема выбранного персонажа и создаёт шлем со случайными характеристиками. Если шлема нет, создаёт невидимый капюшон.";
 		this.m.Icon = "xx_item_01_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
@@ -57,12 +57,12 @@ this.xxsc_helmet <- this.inherit("scripts/items/item", {
 			id = 64,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Опция товара: [color=" + this.Const.UI.Color.PositiveValue + "](100 ~ 400 Прочность), (-20 ~ -5 Максимальная усталость), (-3 ~ 0 Зрение)[/color]"
+			text = "Возможные характеристики: [color=" + this.Const.UI.Color.PositiveValue + "]100–400 к прочности, от -20 до -5 к максимальной усталости, от -3 до 0 к обзору[/color]"
 		});
 		result.push({
 			id = 65,
 			type = "text",
-			text = "Используйте, щелкнув правой кнопкой мыши или перетащив на слот тела выбранного персонажа. Этот предмет будет израсходован в процессе."
+			text = "Используйте, щёлкнув правой кнопкой мыши или перетащив на нужный слот снаряжения выбранного персонажа. Этот предмет будет израсходован."
 		});
 		return result;
 	}

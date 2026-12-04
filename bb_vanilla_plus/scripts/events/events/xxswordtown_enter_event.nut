@@ -3,12 +3,12 @@ this.xxswordtown_enter_event <- this.inherit("scripts/events/event", {
 	function create()
 	{
 		this.m.ID = "event.xxswordtown_enter_event";
-		this.m.Title = "По мере приближения...";
+		this.m.Title = "По пути...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_20.png[/img]{Вы попали в Зал испытаний, академию фехтования, которая воспитала многих легендарных мастеров меча. Те, кто заканчивают Зал испытаний, обычно следуют по пути меча на протяжении всей своей жизни и доказывают свою ценность как воины. Секретные книги, хранящиеся на поле битвы испытаний, являются сокровищами, которые любой воин хотел бы заполучить. Если вы хотите войти в это место, вы сможете сделать это только в том случае, если ваши выдающиеся навыки будут признаны в ходе противостояния с мастерами меча, охраняющими это место.}",
+			Text = "[img]gfx/ui/events/event_20.png[/img]{Вы попадаете в Зал испытаний — школу фехтования, воспитавшую немало легендарных мастеров меча. В её библиотеке хранятся тайные фолианты, за которые любой воин отдаст последние кроны. Но войти сюда позволено лишь тому, кто докажет своё мастерство в бою со стражами Зала.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -92,7 +92,7 @@ this.xxswordtown_enter_event <- this.inherit("scripts/events/event", {
 						local setDisciple = function( _entity, _tag )
 						{
 							_entity.assignRandomEquipment = function() {};
-							_entity.setName("Sword Disciple");
+							_entity.setName("Ученик меча");
 							_entity.getItems().clear();
 						        _entity.getSprite("surcoat").setBrush("surcoat_03");
 						        _entity.getSprite("surcoat").Visible = true;
@@ -139,7 +139,7 @@ this.xxswordtown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_68.png[/img]{Ваша группа наемников победила множество мастеров меча и заслужила право войти в это место. Вы собираете полезные предметы из секретной книги и готовитесь покинуть это место.}",
+			Text = "[img]gfx/ui/events/event_68.png[/img]{Ваш отряд одолел мастеров меча и заслужил право войти в Зал. Вы забираете тайные фолианты и другое ценное имущество, после чего готовитесь к отходу.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -180,7 +180,7 @@ this.xxswordtown_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]{Что это за место? Увидев возможность сбежать, вы решаете убежать отсюда.}",
+			Text = "[img]gfx/ui/events/event_88.png[/img]{Вы покидаете это проклятое место, радуясь, что ещё можете идти своими ногами.}",
 			Image = "",
 			List = [],
 			Characters = [],

@@ -5,7 +5,7 @@ this.xxgoldtrophy <- this.inherit("scripts/items/accessory/accessory", {
 		this.accessory.create();
 		this.m.ID = "accessory.xxgoldtrophy";
 		this.m.Name = "Пояс завоевателя";
-		this.m.Description = "Пояс, который носил великий человек.";
+		this.m.Description = "Пояс, некогда принадлежавший великому воину.";
 		this.m.SlotType = this.Const.ItemSlot.Accessory;
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
@@ -57,13 +57,13 @@ this.xxgoldtrophy <- this.inherit("scripts/items/accessory/accessory", {
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+50%[/color] Получение опыта"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+50%[/color] к получаемому опыту"
 		});
 		result.push({
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+7[/color] Все Статы"
+			text = "[color=" + this.Const.UI.Color.PositiveValue + "]+7[/color] ко всем характеристикам"
 		});
 		return result;
 	}

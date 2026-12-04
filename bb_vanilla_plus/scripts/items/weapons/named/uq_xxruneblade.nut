@@ -4,9 +4,9 @@ this.uq_xxruneblade <- this.inherit("scripts/items/weapons/named/named_weapon", 
 	{
 		this.named_weapon.create();
 		this.m.ID = "weapon.xxruneblade";
-		this.m.Name = "Rune Glaive (Named)";
-		this.m.Description = "A weapon with a blade engraved with runic magic.";
-		this.m.Categories = "Cleaver, Two-Handed";
+		this.m.Name = "Рунная глефа (именная)";
+		this.m.Description = "Оружие с клинком, покрытым магическими рунами.";
+		this.m.Categories = "Тесак, двуручное";
 		this.m.IconLarge = "uq_xx_weapon_06.png";
 		this.m.Icon = "uq_xx_weapon_06_70x70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -37,7 +37,7 @@ this.uq_xxruneblade <- this.inherit("scripts/items/weapons/named/named_weapon", 
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Max Damage Bonus : Ranged Defense x 1 (max : +100)"
+			text = "Бонус к максимальному урону: защита в дальнем бою × 1 (максимум +100)"
 		});
 		return ret;
 	}

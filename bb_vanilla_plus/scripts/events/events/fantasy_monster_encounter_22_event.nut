@@ -3,17 +3,17 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 	function create()
 	{
 		this.m.ID = "event.fantasy_monster_encounter_22_event";
-		this.m.Title = "Sudden Events...";
+		this.m.Title = "Неожиданное событие...";
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_31.png[/img]{You have lost your way in the village and stepped into a building at the end of a secluded alley. The place is filled with the sticky, pungent smell of sweat and the sounds of moaning. What you find is a group of masked, naked people tangled together, indulging in their secret pleasures.\n\nCould this be the very place the drunkards whispered about, where the high and mighty come to indulge in their secret vices? With a bitter smile, you are about to turn away when you notice a strange idol standing at the center of the gathering. The hideous and repulsive idol resembles no creature of this world. Simply looking at it sends a chill down your spine.\n\nSuddenly, one of the men notices your presence. He comes charging toward you, his grotesque member dangling as he shouts.%SPEECH_ON%You bastard! Who the hell are you? How did you get in here? What sewer did you crawl out of, you rat?%SPEECH_OFF%Before you can even offer an explanation, the mood turns hostile in an instant. One by one, the others begin drawing their weapons. It seems they have no intention of letting you leave alive. %SPEECH_ON%What the hell are these bastards, Boss? What\'s going on here?%SPEECH_OFF%You have never been so glad to hear %randombrother%'s voice.}",
+			Text = "[img]gfx/ui/events/event_31.png[/img]{Заблудившись в деревенских переулках, вы заходите в дом на краю глухого проулка. Внутри стоит липкий смрад пота, а из темноты доносятся стоны. Приглядевшись, вы различаете сплетённые тела: толпа обнажённых людей в масках предаётся утехам прямо на полу.\n\nНе здесь ли, по рассказам пьяниц, знать утоляет свои тайные прихоти? Вы уже собираетесь уйти, но замечаете в центре круга странного идола. Его уродливый облик не похож ни на одну тварь в этом мире, и от одного взгляда на него по спине пробегает холодок.\n\nОдин из мужчин замечает вас. Он бросается навстречу, неуклюже размахивая руками.%SPEECH_ON%Ублюдок! Кто ты такой? Как сюда попал? Из какой сточной канавы выполз, крыса?%SPEECH_OFF%Вы не успеваете ответить: остальные один за другим хватаются за оружие. Живым вас отсюда явно не собираются выпускать.%SPEECH_ON%Босс, кто эти ублюдки? Что здесь, к чёрту, творится?%SPEECH_OFF%Вы ещё никогда вы не были так рады, что рядом %randombrother%.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Attack!",
+					Text = "К оружию!",
 					function getResult( _event )
 					{
 						local pp = this.World.State.getLocalCombatProperties(this.World.State.getPlayer().getPos());
@@ -27,7 +27,7 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 						local setNaked = function( _entity, _tag )
 						{
 							_entity.assignRandomEquipment = function() {};
-							_entity.setName("Naked Man");
+							_entity.setName("Обнажённый мужчина");
 							_entity.getItems().clear();
 							_entity.getItems().equip(this.new("scripts/items/weapons/arming_sword"));
 							_entity.getSprite("beard").setBrush("");
@@ -48,7 +48,7 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 						setNaked = function( _entity, _tag )
 						{
 							_entity.assignRandomEquipment = function() {};
-							_entity.setName("Naked Woman");
+							_entity.setName("Обнажённая женщина");
 							_entity.getItems().clear();
 							_entity.getItems().equip(this.new("scripts/items/weapons/battle_whip"));
 							_entity.m.Sound[this.Const.Sound.ActorEvent.DamageReceived] = ["sounds/enemies/ghost_death_01.wav"];
@@ -78,7 +78,7 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 						setNaked = function( _entity, _tag )
 						{
 							_entity.assignRandomEquipment = function() {};
-							_entity.setName("Naked Noble Knight");
+							_entity.setName("Обнажённый благородный рыцарь");
 							_entity.getItems().clear();
 							_entity.getItems().equip(this.new("scripts/items/weapons/greataxe"));
 							_entity.getSkills().add(this.new("scripts/skills/racial/champion_racial"));
@@ -103,7 +103,7 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 					}
 				},
 				{
-					Text = "Run!",
+					Text = "Бежим!",
 					function getResult( _event )
 					{
 						return 0;
@@ -117,13 +117,13 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_31.png[/img]{You have slain all of the Naked. After the battle, while searching the area, you discover that the hideous idol you saw earlier has mysteriously vanished without a trace. What on earth could have been going on here?}",
+			Text = "[img]gfx/ui/events/event_31.png[/img]{Все обнажённые враги мертвы. Обыскивая дом после боя, вы обнаруживаете, что мерзкий идол бесследно исчез. Что здесь происходило — вам остаётся только гадать.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "It was a strange place...",
+					Text = "Странное было место...",
 					function getResult( _event )
 					{
 						return 0;
@@ -133,12 +133,12 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 			],
 			function start( _event )
 			{
-				_event.m.Title = "After the battle...";
+				_event.m.Title = "После битвы...";
 				this.World.Assets.addMoney(200);
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "You gain 200 crown"
+					text = "Вы получаете 200 крон"
 				});
 				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/misc/xxnakedpotion");
@@ -146,30 +146,30 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 				this.List.push({
 					id = 11,
 					icon = "ui/items/" + item.getIcon(),
-					text = "You gain "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
+					text = "Вы получаете "  + this.Const.Strings.getArticle(item.getName()) + item.getName()
 				});
 				this.List.push({
 					id = 11,
 					icon = "ui/icons/mood_01.png",
-					text = "A noble house has turned hostile against you."
+					text = "Один из дворянских родов отныне считает вас врагом."
 				});
 				local nobles = this.World.FactionManager.getFactionsOfType(this.Const.FactionType.NobleHouse);
 				nobles = nobles[this.Math.rand(0, nobles.len() - 1)];
 				if (nobles != null)
 				{
-					nobles.addPlayerRelation(-100.0, "You are considered traitors");
+					nobles.addPlayerRelation(-100.0, "Вас считают предателями");
 				}
 			}
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_31.png[/img]{You were defeated in battle and barely managed to escape with your life.}",
+			Text = "[img]gfx/ui/events/event_31.png[/img]{Вы потерпели поражение и едва спаслись бегством.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Damn it!",
+					Text = "Проклятье!",
 					function getResult( _event )
 					{
 						return 0;
@@ -178,7 +178,7 @@ this.fantasy_monster_encounter_22_event <- this.inherit("scripts/events/event", 
 			],
 			function start( _event )
 			{
-				_event.m.Title = "After the battle...";
+				_event.m.Title = "После битвы...";
 			}
 		});
 	}

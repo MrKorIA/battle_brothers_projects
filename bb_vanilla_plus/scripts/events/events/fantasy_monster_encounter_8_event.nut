@@ -7,13 +7,13 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 999999.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_80.png[/img]{Когда ваша группа наемников вошла в соседнюю деревню, к нам подбежала плачущая девочка. %SPEECH_ON%Пожалуйста, помогите мне, сэр. Меня похитили. Если они снова поймают меня, я могу погибнуть. Пожалуйста, спасите меня! %SPEECH_OFF%Вскоре за ней прибежала группа вооруженных мужчин и столкнулась с вами.%SPEECH_ON%{Эй, я не знаю, что ты слышал от этой суки, но это все ложь. Мы ведем бизнес в городе на законных основаниях, и эта сука — наша собственность. Просто убирайся! | Сэр, не верьте ее лжи! Она злая ведьма. Мы просто выполняем свою работу по просьбе жителей деревни. Пожалуйста, уходите!}%SPEECH_OFF%Женщина плакала и кричала.%SPEECH_ON%Эти злобные ублюдки убили мою семью и сожгли мой дом. Я лучше покончу с собой здесь, чем позволю этим ублюдкам утащить меня!%SPEECH_OFF%}",
+			Text = "[img]gfx/ui/events/event_80.png[/img]{Едва отряд входит в деревню, к вам подбегает плачущая девушка.%SPEECH_ON%Помогите, господин! Меня похитили. Если они снова поймают меня, то убьют. Спасите, прошу!%SPEECH_OFF%Следом появляются вооружённые мужчины.%SPEECH_ON%{Эй, не слушай эту суку. Она всё врёт. Мы ведём законное дело, а эта девка — наша собственность. Убирайся! | Господин, не верьте её лжи! Она злая ведьма. Мы лишь исполняем волю деревенских старейшин. Идите своей дорогой!}%SPEECH_OFF%Девушка кричит сквозь слёзы:%SPEECH_ON%Эти ублюдки убили мою семью и сожгли дом! Лучше я умру здесь, чем позволю утащить себя!%SPEECH_OFF%}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Надо спасти эту женщину. Готовьтесь к бою.!",
+					Text = "Спасти девушку. К бою!",
 					function getResult( _event )
 					{
 						local pp = this.World.State.getLocalCombatProperties(this.World.State.getPlayer().getPos());
@@ -45,13 +45,13 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_91.png[/img]{После ожесточенной схватки все похитители были убиты. Это кровопролитие в деревне напугало людей. Спасенная женщина благодарна и хочет присоединиться к %companyname%, говоря, что ей больше некуда идти.}",
+			Text = "[img]gfx/ui/events/event_91.png[/img]{После ожесточённой схватки похитители лежат мёртвыми, а жители прячутся по домам. Спасённая девушка благодарит вас и просится в отряд «%companyname%»: ей больше некуда идти.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Добро пожаловать к нам. (Нужно свободное место в списке наемников)",
+					Text = "Добро пожаловать. (Нужно свободное место в отряде)",
 					function getResult( _event )
 					{
 						if (this.World.getPlayerRoster().getSize() < this.World.Assets.getBrothersMax())
@@ -75,7 +75,7 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					}
 				},
 				{
-					Text = "Нет, я не хочу, чтобы в нашей группе были незнакомцы.",
+					Text = "Нет, чужаки нам не нужны.",
 					function getResult( _event )
 					{
 						return 0;
@@ -89,7 +89,7 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 				this.List.push({
 					id = 11,
 					icon = "ui/items/supplies/money.png",
-					text = "Вы получаете " + xxmoney + " золота"
+					text = "Вы получаете " + xxmoney + " крон"
 				});
 				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 				_event.m.Title = "После битвы...";
