@@ -7,6 +7,7 @@ this.rat_engineer_armor <- this.inherit("scripts/items/armor/armor", {
 			1,
 			2
 		];
+		this.m.Variant = variants[this.Math.rand(0, variants.len() - 1)];
 		this.updateVariant();
 		this.m.ID = "armor.body.rat_engineer_armor";
 		this.m.Name = "Броня варп-инженера крыс";
