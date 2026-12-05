@@ -15,7 +15,7 @@ ModItemComparison.Attributes = [
     { Section: 'defense', Keys: ['Vision'], Label: 'Обзор', Kinds: ['helmet'], Visible: function(a, b) { return a.Vision !== 0 || b.Vision !== 0; } },
     { Section: 'general', Keys: ['ConditionMax'], Label: 'Прочность', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.ConditionMax > 1 || b.ConditionMax > 1; } },
     { Section: 'general', Keys: ['Stamina'], Label: 'Вес', Visible: function(a, b) { return a.Stamina !== 0 || b.Stamina !== 0; } },
-    { Section: 'general', Keys: ['SkillFatigue'], Label: 'Доп. расход выносливости', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.SkillFatigue !== 0 || b.SkillFatigue !== 0; } },
+    { Section: 'general', Keys: ['SkillFatigue'], Label: 'Расход выносливости', Kinds: ['weapon', 'shield'], LowerIsBetter: true, Visible: function(a, b) { return a.SkillFatigue !== 0 || b.SkillFatigue !== 0; } },
     { Section: 'general', Keys: ['Value'], Label: 'Стоимость', Suffix: ' крон', Visible: function() { return true; } }
 ];
 
@@ -35,11 +35,14 @@ ModItemComparison.setParsedText = function(_element, _text)
     _element.html(parsed.html);
 };
 
-ModItemComparison.addValue = function(_parent, _value, _otherValue, _suffix)
+ModItemComparison.addValue = function(_parent, _value, _otherValue, _suffix, _lowerIsBetter)
 {
     var value = Number(_value) || 0;
     var otherValue = Number(_otherValue) || 0;
-    var cssClass = value > otherValue ? 'is-better' : (value < otherValue ? 'is-worse' : 'is-equal');
+    var comparison = value - otherValue;
+    if (_lowerIsBetter === true)
+        comparison = -comparison;
+    var cssClass = comparison > 0 ? 'is-better' : (comparison < 0 ? 'is-worse' : 'is-equal');
     $('<span class="comparison-value ' + cssClass + '"/>').text(value + (_suffix || '')).appendTo(_parent);
 };
 
@@ -49,7 +52,7 @@ ModItemComparison.addValues = function(_parent, _definition, _stats, _otherStats
     {
         if (i > 0)
             $('<span class="value-separator"/>').text(' – ').appendTo(_parent);
-        ModItemComparison.addValue(_parent, _stats[_definition.Keys[i]], _otherStats[_definition.Keys[i]], _definition.Suffix);
+        ModItemComparison.addValue(_parent, _stats[_definition.Keys[i]], _otherStats[_definition.Keys[i]], _definition.Suffix, _definition.LowerIsBetter);
     }
 };
 
@@ -184,13 +187,13 @@ TooltipModule.prototype.buildItemComparison = function(_data)
 
     var header = $('<div class="comparison-header"/>').appendTo(content);
     header.append(ModItemComparison.createItemHeader(_data.Equipped, 'Экипировано'));
-    var versus = $('<div class="comparison-vs title-font-normal font-bold"/>').appendTo(header);
-    $('<span/>').text('VS').appendTo(versus);
     header.append(ModItemComparison.createItemHeader(_data.Selected, 'Выбрано'));
 
     var icons = $('<div class="comparison-icons"/>').appendTo(content);
     icons.append(ModItemComparison.createItemIcon(_data.Equipped));
-    $('<div class="comparison-icon-spacer"/>').appendTo(icons);
+    var spacer = $('<div class="comparison-icon-spacer"/>').appendTo(icons);
+    var versus = $('<div class="comparison-vs title-font-normal font-bold"/>').appendTo(spacer);
+    $('<span/>').text('VS').appendTo(versus);
     icons.append(ModItemComparison.createItemIcon(_data.Selected));
 
     ModItemComparison.addSection(content, 'attack', _data.Equipped, _data.Selected);
