@@ -6,7 +6,7 @@
 
 ::modBackgroundBonuses.HooksMod <- ::Hooks.register(::modBackgroundBonuses.ID, ::modBackgroundBonuses.Version, ::modBackgroundBonuses.Name);
 
-::modBackgroundBonuses.HooksMod.queue(">mod_msu", function() {
+::modBackgroundBonuses.HooksMod.queue(">mod_msu", ">mod_reforged_lite", function() {
 
 	::modBackgroundBonuses.Mod <- ::MSU.Class.Mod(::modBackgroundBonuses.ID, ::modBackgroundBonuses.Version, ::modBackgroundBonuses.Name);
 
@@ -3041,13 +3041,9 @@
 			{
 				__original(_skill, _targetEntity, _properties);	
 	
-				local weapon = _skill.getItem();
-				if (weapon != null)
+				if (_skill.getID() == "actives.sling_stone")
 				{
-					if (weapon.getID() == "weapon.staff_sling" || weapon.getID() == "weapon.nomad_sling")
-					{
-						_properties.RangedSkill += 10;
-					}
+					_properties.RangedSkill += 10;
 				}
 			}
 		});
@@ -3425,12 +3421,32 @@
 
 		q.isUsable = @(__original) function()
 		{
-			if(this.getContainer().getActor().isPlayerControlled() && ("getBackground" in this.getContainer().getActor()) && this.getContainer().getActor().getBackground() != null && this.getContainer().getActor().getBackground().getID() == "background.shepherd")
+			if (this.getContainer().hasSkill("background.shepherd"))
 			{
 				return this.skill.isUsable();
 			}
 			return __original();
-		}	
+		}
+
+		q.getTooltip = @(__original) function()
+		{
+			local ret = __original();
+			if (this.getContainer().hasSkill("background.shepherd"))
+			{
+				for (local i = ret.len() - 1; i >= 0; i--)
+				{
+					if (ret[i].id == 2)
+					{
+						ret[i].text = "Метнуть камень из пращи в цель. Точность резко падает с расстоянием. Пастух может использовать этот навык в ближнем бою.";
+					}
+					else if (ret[i].id == 9 && ret[i].type == "text" && ret[i].icon == "ui/tooltips/warning.png")
+					{
+						ret.remove(i);
+					}
+				}
+			}
+			return ret;
+		}
 	});
 
 	//hooks into skill_container so shepherd slings have ZOC
@@ -3439,10 +3455,13 @@
 		q.getAttackOfOpportunity = @(__original) function()
 		{
 			local ret = __original();
-			local weapon = this.getActor().getMainhandItem();
-			if(ret == null && this.getActor().isPlayerControlled() && ("getBackground" in this.getActor()) && this.getActor().getBackground() != null && this.getActor().getBackground().getID() == "background.shepherd" && weapon != null && weapon.isItemType(::Const.Items.ItemType.Weapon) && weapon.isWeaponType(::Const.Items.WeaponType.Sling))
+			if(ret == null && this.hasSkill("background.shepherd"))
 			{
-				return this.getSkillByID("actives.sling_stone");
+				local sling = this.getSkillByID("actives.sling_stone");
+				if (sling != null && sling.isUsable())
+				{
+					return sling;
+				}
 			}
 			return ret;
 		}
