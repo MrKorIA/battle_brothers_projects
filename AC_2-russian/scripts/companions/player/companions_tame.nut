@@ -86,6 +86,7 @@ this.companions_tame <- this.inherit("scripts/skills/skill", {
 		if (_target.getCurrentProperties().IsRooted) effects++;
 		if (_target.getSkills().hasSkill("effects.stunned")) effects++;
 		if (_target.getSkills().hasSkill("effects.taunted")) effects++;
+		if (_target.getSkills().hasSkill("effects.catching_enemy")) effects++;
 		chance *= 1 + 0.25 * effects;
 
 		// Morale
