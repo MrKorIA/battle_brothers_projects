@@ -24,6 +24,25 @@ var ModItemComparison = {
         return null;
     },
 
+    getCharacterScreen: function(_targetDIV)
+    {
+        if (typeof Screens !== 'undefined' && _targetDIV !== null && _targetDIV !== undefined)
+        {
+            var container = _targetDIV.closest('.character-screen');
+            if (container.length > 0)
+            {
+                var names = ['WorldCharacterScreen', 'TacticalCharacterScreen'];
+                for (var i = 0; i < names.length; ++i)
+                {
+                    var screen = Screens[names[i]];
+                    if (screen !== undefined && screen !== null && screen.mContainer && screen.mContainer.is(container))
+                        return screen;
+                }
+            }
+        }
+        return ModItemComparison.getVisibleCharacterScreen();
+    },
+
     isCharacterItem: function(_screen, _data)
     {
         if (_screen === null || _data === null || _data === undefined || _data.contentType !== 'ui-item' || !('itemId' in _data))
@@ -70,6 +89,7 @@ var ModItemComparison = {
     {
         _module.mItemComparisonRequest = (_module.mItemComparisonRequest || 0) + 1;
         _module.mItemComparisonActive = false;
+        _module.mItemComparisonAvailable = false;
     },
 
     restoreTooltip: function(_module)

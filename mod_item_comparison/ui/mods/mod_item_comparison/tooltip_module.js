@@ -1,29 +1,23 @@
 ModItemComparison.Attributes = [
-    { Section: 'attack', Keys: ['DamageMin', 'DamageMax'], Label: 'Базовый урон', Kinds: ['weapon'], Visible: function(a, b) { return a.DamageMax > 0 || b.DamageMax > 0; } },
-    { Section: 'attack', Keys: ['DirectDamage'], Label: 'Урон по ОЗ', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.DirectDamage !== 0 || b.DirectDamage !== 0; } },
-    { Section: 'attack', Keys: ['ArmorDamage'], Label: 'Урон по броне', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.ArmorDamage !== 0 || b.ArmorDamage !== 0; } },
-    { Section: 'attack', Keys: ['ShieldDamage'], Label: 'Повреждение щита', Kinds: ['weapon'], Visible: function(a, b) { return a.ShieldDamage !== 0 || b.ShieldDamage !== 0; } },
-    { Section: 'attack', Keys: ['Accuracy'], Label: 'К шансу попадания', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.Accuracy !== 0 || b.Accuracy !== 0; } },
-    { Section: 'attack', Keys: ['Headshot'], Label: 'Шанс попасть в голову', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.Headshot !== 0 || b.Headshot !== 0; } },
-    { Section: 'attack', Keys: ['RangeMin', 'RangeMax'], Label: 'Дальность', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
-    { Section: 'attack', Keys: ['RangeIdeal'], Label: 'Оптимальная дальность', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
-    { Section: 'attack', Keys: ['RangeMaxBonus'], Label: 'Макс. бонус дальности', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
-    { Section: 'attack', Keys: ['Ammo', 'AmmoMax'], Label: 'Боеприпасы', Kinds: ['weapon'], Visible: function(a, b) { return a.AmmoMax > 0 || b.AmmoMax > 0; } },
-    { Section: 'defense', Keys: ['ArmorMax'], Label: 'Максимальная броня', Kinds: ['armor', 'helmet'], Visible: function(a, b) { return a.ArmorMax > 0 || b.ArmorMax > 0; } },
-    { Section: 'defense', Keys: ['MeleeDefense'], Label: 'Защита в ближнем бою', Kinds: ['shield'], Visible: function(a, b) { return a.MeleeDefense !== 0 || b.MeleeDefense !== 0; } },
-    { Section: 'defense', Keys: ['RangedDefense'], Label: 'Защита в дальнем бою', Kinds: ['shield'], Visible: function(a, b) { return a.RangedDefense !== 0 || b.RangedDefense !== 0; } },
-    { Section: 'defense', Keys: ['Vision'], Label: 'Обзор', Kinds: ['helmet'], Visible: function(a, b) { return a.Vision !== 0 || b.Vision !== 0; } },
-    { Section: 'general', Keys: ['ConditionMax'], Label: 'Прочность', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.ConditionMax > 1 || b.ConditionMax > 1; } },
-    { Section: 'general', Keys: ['Stamina'], Label: 'Вес', Visible: function(a, b) { return a.Stamina !== 0 || b.Stamina !== 0; } },
-    { Section: 'general', Keys: ['SkillFatigue'], Label: 'Расход выносливости', Kinds: ['weapon', 'shield'], LowerIsBetter: true, Visible: function(a, b) { return a.SkillFatigue !== 0 || b.SkillFatigue !== 0; } },
-    { Section: 'general', Keys: ['Value'], Label: 'Стоимость', Suffix: ' крон', Visible: function() { return true; } }
+    { Section: 'attack', Keys: ['DamageMin', 'DamageMax'], LabelKey: 'Damage', Kinds: ['weapon'], Visible: function(a, b) { return a.DamageMax > 0 || b.DamageMax > 0; } },
+    { Section: 'attack', Keys: ['DirectDamage'], LabelKey: 'DirectDamage', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.DirectDamage !== 0 || b.DirectDamage !== 0; } },
+    { Section: 'attack', Keys: ['ArmorDamage'], LabelKey: 'ArmorDamage', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.ArmorDamage !== 0 || b.ArmorDamage !== 0; } },
+    { Section: 'attack', Keys: ['ShieldDamage'], LabelKey: 'ShieldDamage', Kinds: ['weapon'], Visible: function(a, b) { return a.ShieldDamage !== 0 || b.ShieldDamage !== 0; } },
+    { Section: 'attack', Keys: ['Accuracy'], LabelKey: 'Accuracy', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.Accuracy !== 0 || b.Accuracy !== 0; } },
+    { Section: 'attack', Keys: ['Headshot'], LabelKey: 'Headshot', Suffix: '%', Kinds: ['weapon'], Visible: function(a, b) { return a.Headshot !== 0 || b.Headshot !== 0; } },
+    { Section: 'attack', Keys: ['RangeMin', 'RangeMax'], LabelKey: 'Range', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
+    { Section: 'attack', Keys: ['RangeIdeal'], LabelKey: 'RangeIdeal', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
+    { Section: 'attack', Keys: ['RangeMaxBonus'], LabelKey: 'RangeMaxBonus', Kinds: ['weapon'], Visible: function(a, b) { return a.RangeMax > 1 || b.RangeMax > 1; } },
+    { Section: 'attack', Keys: ['Ammo', 'AmmoMax'], LabelKey: 'Ammo', Kinds: ['weapon'], Visible: function(a, b) { return a.AmmoMax > 0 || b.AmmoMax > 0; } },
+    { Section: 'defense', Keys: ['ArmorMax'], LabelKey: 'ArmorMax', Kinds: ['armor', 'helmet'], Visible: function(a, b) { return a.ArmorMax > 0 || b.ArmorMax > 0; } },
+    { Section: 'defense', Keys: ['MeleeDefense'], LabelKey: 'MeleeDefense', Kinds: ['shield'], Visible: function(a, b) { return a.MeleeDefense !== 0 || b.MeleeDefense !== 0; } },
+    { Section: 'defense', Keys: ['RangedDefense'], LabelKey: 'RangedDefense', Kinds: ['shield'], Visible: function(a, b) { return a.RangedDefense !== 0 || b.RangedDefense !== 0; } },
+    { Section: 'defense', Keys: ['Vision'], LabelKey: 'Vision', Kinds: ['helmet'], Visible: function(a, b) { return a.Vision !== 0 || b.Vision !== 0; } },
+    { Section: 'general', Keys: ['ConditionMax'], LabelKey: 'ConditionMax', Kinds: ['weapon', 'shield'], Visible: function(a, b) { return a.ConditionMax > 1 || b.ConditionMax > 1; } },
+    { Section: 'general', Keys: ['Stamina'], LabelKey: 'Stamina', Visible: function(a, b) { return a.Stamina !== 0 || b.Stamina !== 0; } },
+    { Section: 'general', Keys: ['SkillFatigue'], LabelKey: 'SkillFatigue', Kinds: ['weapon', 'shield'], LowerIsBetter: true, Visible: function(a, b) { return a.SkillFatigue !== 0 || b.SkillFatigue !== 0; } },
+    { Section: 'general', Keys: ['Value'], LabelKey: 'Value', SuffixKey: 'Crowns', Visible: function() { return true; } }
 ];
-
-ModItemComparison.SectionNames = {
-    attack: 'Атакующие характеристики',
-    defense: 'Защитные характеристики',
-    general: 'Общие характеристики'
-};
 
 ModItemComparison.setParsedText = function(_element, _text)
 {
@@ -46,13 +40,21 @@ ModItemComparison.addValue = function(_parent, _value, _otherValue, _suffix, _lo
     $('<span class="comparison-value ' + cssClass + '"/>').text(value + (_suffix || '')).appendTo(_parent);
 };
 
+ModItemComparison.getSuffix = function(_definition)
+{
+    if (_definition.SuffixKey !== undefined)
+        return ModItemComparison.Text.Suffixes[_definition.SuffixKey];
+    return _definition.Suffix;
+};
+
 ModItemComparison.addValues = function(_parent, _definition, _stats, _otherStats)
 {
+    var suffix = ModItemComparison.getSuffix(_definition);
     for (var i = 0; i < _definition.Keys.length; ++i)
     {
         if (i > 0)
             $('<span class="value-separator"/>').text(' – ').appendTo(_parent);
-        ModItemComparison.addValue(_parent, _stats[_definition.Keys[i]], _otherStats[_definition.Keys[i]], _definition.Suffix, _definition.LowerIsBetter);
+        ModItemComparison.addValue(_parent, _stats[_definition.Keys[i]], _otherStats[_definition.Keys[i]], suffix, _definition.LowerIsBetter);
     }
 };
 
@@ -65,10 +67,11 @@ ModItemComparison.formatDifference = function(_value, _suffix)
 ModItemComparison.addDifference = function(_parent, _definition, _equipped, _selected)
 {
     var parts = [];
+    var suffix = ModItemComparison.getSuffix(_definition);
     for (var i = 0; i < _definition.Keys.length; ++i)
     {
         var key = _definition.Keys[i];
-        parts.push(ModItemComparison.formatDifference((Number(_selected[key]) || 0) - (Number(_equipped[key]) || 0), _definition.Suffix));
+        parts.push(ModItemComparison.formatDifference((Number(_selected[key]) || 0) - (Number(_equipped[key]) || 0), suffix));
     }
     _parent.text(parts.join(' / '));
 };
@@ -127,7 +130,7 @@ ModItemComparison.addSection = function(_parent, _section, _equipped, _selected)
         return;
 
     var section = $('<div class="comparison-section"/>').appendTo(_parent);
-    section.append(ModItemComparison.createSectionTitle(ModItemComparison.SectionNames[_section]));
+    section.append(ModItemComparison.createSectionTitle(ModItemComparison.Text.Sections[_section]));
 
     for (var i = 0; i < rows.length; ++i)
     {
@@ -137,7 +140,7 @@ ModItemComparison.addSection = function(_parent, _section, _equipped, _selected)
         ModItemComparison.addValues(leftValue, definition, _equipped.Stats, _selected.Stats);
 
         var center = $('<div class="comparison-attribute-center"/>').appendTo(row);
-        $('<div class="comparison-attribute-label"/>').text(definition.Label).appendTo(center);
+        $('<div class="comparison-attribute-label"/>').text(ModItemComparison.Text.Attributes[definition.LabelKey]).appendTo(center);
         var difference = $('<div class="comparison-difference"/>').appendTo(center);
         ModItemComparison.addDifference(difference, definition, _equipped.Stats, _selected.Stats);
 
@@ -151,7 +154,7 @@ ModItemComparison.createSkillList = function(_item)
     var column = $('<div class="comparison-skill-column"/>');
     if (_item.Skills.length === 0)
     {
-        $('<div class="comparison-no-skills text-font-small"/>').text('Нет навыков').appendTo(column);
+        $('<div class="comparison-no-skills text-font-small"/>').text(ModItemComparison.Text.NoSkills).appendTo(column);
         return column;
     }
 
@@ -175,6 +178,7 @@ ModItemComparison.createSkillList = function(_item)
 
 TooltipModule.prototype.buildItemComparison = function(_data)
 {
+    ModItemComparison.Text = _data.Text;
     this.mContainer.removeClass('is-full-width is-tile-content is-entity-content is-skill-content is-status-effect-content is-ui-element-content is-ui-item-content');
     this.mContainer.addClass('is-full-width is-ui-item-content mod-item-comparison');
     this.mContainer.empty();
@@ -186,8 +190,8 @@ TooltipModule.prototype.buildItemComparison = function(_data)
     var content = $('<div class="item-comparison-content"/>').appendTo(this.mContainer);
 
     var header = $('<div class="comparison-header"/>').appendTo(content);
-    header.append(ModItemComparison.createItemHeader(_data.Equipped, 'Экипировано'));
-    header.append(ModItemComparison.createItemHeader(_data.Selected, 'Выбрано'));
+    header.append(ModItemComparison.createItemHeader(_data.Equipped, ModItemComparison.Text.Equipped));
+    header.append(ModItemComparison.createItemHeader(_data.Selected, ModItemComparison.Text.Selected));
 
     var icons = $('<div class="comparison-icons"/>').appendTo(content);
     icons.append(ModItemComparison.createItemIcon(_data.Equipped));
@@ -203,7 +207,7 @@ TooltipModule.prototype.buildItemComparison = function(_data)
     if (_data.Equipped.Skills.length > 0 || _data.Selected.Skills.length > 0)
     {
         var section = $('<div class="comparison-section comparison-skills"/>').appendTo(content);
-        section.append(ModItemComparison.createSectionTitle('Навыки предметов'));
+        section.append(ModItemComparison.createSectionTitle(ModItemComparison.Text.ItemSkills));
         var columns = $('<div class="comparison-skill-columns"/>').appendTo(section);
         columns.append(ModItemComparison.createSkillList(_data.Equipped));
         $('<div class="comparison-skill-divider"/>').appendTo(columns);
@@ -214,7 +218,7 @@ TooltipModule.prototype.buildItemComparison = function(_data)
 ModItemComparison.Hooks.showTooltip = TooltipModule.prototype.showTooltip;
 TooltipModule.prototype.showTooltip = function(_targetDIV, _data)
 {
-    var screen = ModItemComparison.getVisibleCharacterScreen();
+    var screen = ModItemComparison.getCharacterScreen(_targetDIV);
     var isCharacterItem = ModItemComparison.isCharacterItem(screen, _data);
     var query = isCharacterItem ? ModItemComparison.prepareQuery(screen, _data) : _data;
     if (!ModItemComparison.ShiftDown || !isCharacterItem)
@@ -232,6 +236,7 @@ TooltipModule.prototype.showTooltip = function(_targetDIV, _data)
         return;
 
     var self = this;
+    var showFallback = !this.mIsVisible || this.mCurrentElement === null || !_targetDIV.is(this.mCurrentElement);
     var request = (this.mItemComparisonRequest || 0) + 1;
     this.mItemComparisonRequest = request;
     this.mItemComparisonActive = true;
@@ -254,6 +259,8 @@ TooltipModule.prototype.showTooltip = function(_targetDIV, _data)
         else
         {
             self.mItemComparisonActive = false;
+            if (!showFallback)
+                return;
             self.buildFromData(_tooltipData, false, query.contentType);
         }
         self.setupUITooltip(_targetDIV, query);
@@ -264,6 +271,7 @@ ModItemComparison.Hooks.buildFromData = TooltipModule.prototype.buildFromData;
 TooltipModule.prototype.buildFromData = function(_data, _shouldBeUpdated, _contentType)
 {
     this.mContainer.removeClass('mod-item-comparison');
+    this.mItemComparisonAvailable = ModItemComparison.extract(_data) !== null;
     ModItemComparison.Hooks.buildFromData.call(this, _data, _shouldBeUpdated, _contentType);
 };
 
@@ -296,14 +304,27 @@ ModItemComparison.Hooks.setupUITooltip = TooltipModule.prototype.setupUITooltip;
 TooltipModule.prototype.setupUITooltip = function(_targetDIV, _data)
 {
     ModItemComparison.Hooks.setupUITooltip.call(this, _targetDIV, _data);
-    if (!this.mItemComparisonActive)
+    if (!this.mItemComparisonActive && !this.mItemComparisonAvailable)
         return;
 
     var margin = 10;
     var width = this.mContainer.outerWidth(true);
     var height = this.mContainer.outerHeight(true);
-    var left = Math.max(margin, Math.min(parseFloat(this.mContainer.css('left')), this.mParent.width() - width - margin));
-    var top = Math.max(margin, Math.min(parseFloat(this.mContainer.css('top')), this.mParent.height() - height - margin));
+    var left = parseFloat(this.mContainer.css('left'));
+    var top = parseFloat(this.mContainer.css('top'));
+
+    if (!this.mItemComparisonActive && top + height > this.mParent.height() - margin)
+    {
+        top = margin;
+        var targetOffset = _targetDIV.offset();
+        if (targetOffset.left > this.mParent.width() / 2)
+            left = targetOffset.left - width;
+        else
+            left = targetOffset.left + _targetDIV.outerWidth(true);
+    }
+
+    left = Math.max(margin, Math.min(left, this.mParent.width() - width - margin));
+    top = Math.max(margin, Math.min(top, this.mParent.height() - height - margin));
     this.mContainer.css({ left: left, top: top });
 };
 

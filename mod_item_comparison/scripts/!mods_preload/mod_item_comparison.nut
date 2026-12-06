@@ -1,10 +1,85 @@
 ::ItemComparison <- {
 	ID = "mod_item_comparison",
 	Name = "Item Comparison",
-	Version = "1.3.9",
+	Version = "1.0.0",
 	DummyPlayer = null,
 	DummyRosterID = "mod_item_comparison_dummy"
 }
+
+::ItemComparison.Translations <- {
+	EN = {
+		SkillError = "Failed to get skills for item",
+		CompareHint = "Compare with equipped item",
+		Equipped = "Equipped",
+		Selected = "Selected",
+		NoSkills = "No skills",
+		ItemSkills = "Item skills",
+		Sections = {
+			attack = "Offensive stats",
+			defense = "Defensive stats",
+			general = "General stats"
+		},
+		Attributes = {
+			Damage = "Base damage",
+			DirectDamage = "Direct damage",
+			ArmorDamage = "Armor damage",
+			ShieldDamage = "Shield damage",
+			Accuracy = "Additional hit chance",
+			Headshot = "Chance to hit head",
+			Range = "Range",
+			RangeIdeal = "Optimal range",
+			RangeMaxBonus = "Maximum range bonus",
+			Ammo = "Ammunition",
+			ArmorMax = "Maximum armor",
+			MeleeDefense = "Melee defense",
+			RangedDefense = "Ranged defense",
+			Vision = "Vision",
+			ConditionMax = "Durability",
+			Stamina = "Weight",
+			SkillFatigue = "Skill fatigue cost",
+			Value = "Value"
+		},
+		Suffixes = {
+			Crowns = " crowns"
+		}
+	},
+	RU = {
+		SkillError = "Не удалось получить навыки предмета",
+		CompareHint = "Сравнить с экипированным предметом",
+		Equipped = "Экипировано",
+		Selected = "Выбрано",
+		NoSkills = "Нет навыков",
+		ItemSkills = "Навыки предметов",
+		Sections = {
+			attack = "Атакующие характеристики",
+			defense = "Защитные характеристики",
+			general = "Общие характеристики"
+		},
+		Attributes = {
+			Damage = "Базовый урон",
+			DirectDamage = "Урон по ОЗ",
+			ArmorDamage = "Урон по броне",
+			ShieldDamage = "Повреждение щита",
+			Accuracy = "К шансу попадания",
+			Headshot = "Шанс попасть в голову",
+			Range = "Дальность",
+			RangeIdeal = "Оптимальная дальность",
+			RangeMaxBonus = "Макс. бонус дальности",
+			Ammo = "Боеприпасы",
+			ArmorMax = "Максимальная броня",
+			MeleeDefense = "Защита в ближнем бою",
+			RangedDefense = "Защита в дальнем бою",
+			Vision = "Обзор",
+			ConditionMax = "Прочность",
+			Stamina = "Вес",
+			SkillFatigue = "Расход выносливости",
+			Value = "Стоимость"
+		},
+		Suffixes = {
+			Crowns = " крон"
+		}
+	}
+};
 
 ::ItemComparison.HooksMod <- ::Hooks.register(::ItemComparison.ID, ::ItemComparison.Version, ::ItemComparison.Name);
 ::ItemComparison.HooksMod.require(["mod_msu", "mod_modern_hooks"]);
@@ -137,7 +212,7 @@
 	}
 	catch (_error)
 	{
-		::logWarning(this.ID + ": не удалось получить навыки предмета " + _item.getID() + ": " + _error);
+		::logWarning(this.ID + ": " + this.Text.SkillError + " " + _item.getID() + ": " + _error);
 	}
 
 	if (cloneItem.getContainer() != null)
@@ -219,8 +294,8 @@
 
 	if (kind == "weapon")
 	{
-		ret.IsMelee = _item.isItemType(::Const.Items.ItemType.MeleeWeapon);
 		ret.IsRanged = _item.isItemType(::Const.Items.ItemType.RangedWeapon);
+		ret.IsMelee = _item.isItemType(::Const.Items.ItemType.MeleeWeapon) || !ret.IsRanged;
 		ret.Stats.DamageMin <- _item.getDamageMin();
 		ret.Stats.DamageMax <- _item.getDamageMax();
 		ret.Stats.DirectDamage <- ::Math.floor((_item.m.DirectDamageMult + _item.m.DirectDamageAdd) * 100);
@@ -265,10 +340,10 @@
 
 	if (selectedKind == "weapon")
 	{
-		local selectedMelee = _selected.isItemType(::Const.Items.ItemType.MeleeWeapon);
-		local equippedMelee = _equipped.isItemType(::Const.Items.ItemType.MeleeWeapon);
 		local selectedRanged = _selected.isItemType(::Const.Items.ItemType.RangedWeapon);
 		local equippedRanged = _equipped.isItemType(::Const.Items.ItemType.RangedWeapon);
+		local selectedMelee = _selected.isItemType(::Const.Items.ItemType.MeleeWeapon) || !selectedRanged;
+		local equippedMelee = _equipped.isItemType(::Const.Items.ItemType.MeleeWeapon) || !equippedRanged;
 		return selectedMelee == equippedMelee && selectedRanged == equippedRanged;
 	}
 
@@ -277,6 +352,15 @@
 
 ::ItemComparison.HooksMod.queue(">mod_msu", ">mod_modern_hooks", function() {
 	::ItemComparison.Mod <- ::MSU.Class.Mod(::ItemComparison.ID, ::ItemComparison.Version, ::ItemComparison.Name);
+
+	local isRussianLanguage = false;
+	if ("Const" in ::getroottable() && "Credits" in ::Const)
+	{
+		local creditsText = ::Const.Credits;
+		if (typeof creditsText == "string" && creditsText.len() >= 2 && creditsText.slice(0, 2) == "Б")
+			isRussianLanguage = true;
+	}
+	::ItemComparison.Text <- ::ItemComparison.Translations[isRussianLanguage ? "RU" : "EN"];
 
 	::ItemComparison.HooksMod.hookTree("scripts/items/item", function(q) {
 		q.getTooltip = @(__original) function()
@@ -344,11 +428,12 @@
 				id = 2000,
 				type = "hint",
 				icon = "ui/icons/shift.png",
-				text = "Сравнить с экипированным предметом"
+				text = ::ItemComparison.Text.CompareHint
 			});
 			result.push({
 				id = 2001,
 				type = "mod_item_comparison",
+				Text = ::ItemComparison.Text,
 				Equipped = ::ItemComparison.getItemData(equipped),
 				Selected = ::ItemComparison.getItemData(selected)
 			});
