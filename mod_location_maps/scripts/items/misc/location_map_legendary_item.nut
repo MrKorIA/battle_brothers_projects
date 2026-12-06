@@ -4,9 +4,9 @@ this.location_map_legendary_item <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.location_map_legendary";
-		this.m.Name = "Карта легендарной локации";
+		this.m.Name = ::LocationMaps.Text.Legendary.Name;
 		this.m.Icon = "misc/map_legendary.png";
-		this.m.Description = "Выцветшая карта с пометками о далёком, легендарном месте. Картограф неизвестен, а путь обозначен тщательно — словно кто-то искал его сам и нашёл.\nЩёлкните правой кнопкой мыши, чтобы изучить её.";
+		this.m.Description = ::LocationMaps.Text.Legendary.Description;
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
 		this.m.IsUsable = true;

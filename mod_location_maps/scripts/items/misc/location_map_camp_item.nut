@@ -4,9 +4,9 @@ this.location_map_camp_item <- this.inherit("scripts/items/item", {
 	{
 		this.item.create();
 		this.m.ID = "misc.location_map_camp";
-		this.m.Name = "Карта большого лагеря";
+		this.m.Name = ::LocationMaps.Text.Camp.Name;
 		this.m.Icon = "misc/map_camp.png";
-		this.m.Description = "Карта с примечаниями следопыта. На ней отмечено логово врага — большое, сильно укреплённое и, судя по всему, богатое добычей.\nЩёлкните правой кнопкой мыши, чтобы изучить её.";
+		this.m.Description = ::LocationMaps.Text.Camp.Description;
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;
 		this.m.IsUsable = true;

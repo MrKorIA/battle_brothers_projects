@@ -5,15 +5,42 @@
 	// Rarity-поле записи магазина: больше = реже (шанс ~ (100-R)% при RarityMult 1.0)
 	LegendaryShopRarity = 92,
 	CampShopRarity = 85,
-	// Высокий шанс в магазинах «Деревни Меча» (mod_Samurai)
 	SamuraiShopRarity = 55,
-	// Лагерь считается «большим», если его ресурсы не ниже порога.
-	// Ванильное разделение по тирм: обычные лагеря <= 200, большие >= 220
-	// (убежище варваров 325, города гоблинов/крепости орков 500, шайки-города 300,
-	// юрты кочевников 300, раскопанный замок 350; у модов: лагеря джурчжэней/mgl 300,
-	// большой лагерь скавенов 220, лагеря ушу 300/500, лагеря орды 350).
 	CampMinResources = 220
 }
+
+::LocationMaps.Translations <- {
+	EN = {
+		Camp = {
+			Name = "Map of a Large Camp",
+			Description = "A map with a tracker's notes. It marks an enemy lair — large, heavily fortified, and apparently rich with loot.\nRight-click to study it."
+		},
+		Legendary = {
+			Name = "Map of a Legendary Location",
+			Description = "A faded map with notes about a distant, legendary place. The cartographer is unknown, but the route is marked with great care — as if someone had searched for the place and found it themselves.\nRight-click to study it."
+		},
+		FakeEvent = {
+			Title = "Old Map",
+			Text = "[img]gfx/ui/events/event_58.png[/img]You unfold the map and study it carefully. The markings are vague, the names mean nothing, and the marked trail ends in the middle of the wilderness. It would seem the map is a fake, crudely drawn to make an easy profit off gullible mercenaries. Having cost no small amount of crowns, it is now not worth even the scrap of cloth it is drawn on.",
+			Option = "Swindlers! Then again, who am I to judge..."
+		}
+	},
+	RU = {
+		Camp = {
+			Name = "Карта большого лагеря",
+			Description = "Карта с примечаниями следопыта. На ней отмечено логово врага — большое, сильно укреплённое и, судя по всему, богатое добычей.\nЩёлкните правой кнопкой мыши, чтобы изучить её."
+		},
+		Legendary = {
+			Name = "Карта легендарной локации",
+			Description = "Выцветшая карта с пометками о далёком, легендарном месте. Картограф неизвестен, а путь обозначен тщательно — словно кто-то искал его сам и нашёл.\nЩёлкните правой кнопкой мыши, чтобы изучить её."
+		},
+		FakeEvent = {
+			Title = "Старая карта",
+			Text = "[img]gfx/ui/events/event_58.png[/img]Вы разворачиваете карту и внимательно изучаете её. Пометки расплывчаты, названия ничего не говорят, а обозначенный путь обрывается посреди диких земель. Судя по всему, эта карта — подделка, нарисованная неумелой рукой для лёгкого заработка на доверчивых наёмниках. Стоившая немало крон, она теперь не стоит и лоскута, которым и является.",
+			Option = "Мошенники! Хотя кто я такой, чтобы судить..."
+		}
+	}
+};
 
 ::LocationMaps.HooksMod <- ::Hooks.register(::LocationMaps.ID, ::LocationMaps.Version, ::LocationMaps.Name);
 ::LocationMaps.HooksMod.require(["mod_modern_hooks"]);
@@ -89,9 +116,15 @@
 }
 
 ::LocationMaps.HooksMod.queue(">mod_modern_hooks", function() {
-	// settlement.updateShop() для каждого здания со стешем вызывает building.onUpdateShopList(),
-	// поэтому одного хука на базовый класс хватает для рынков замков/поселений/южных
-	// городов и для магазинов «Деревни Меча» (mod_Samurai) — они идут через тот же метод.
+	local isRussianLanguage = false;
+	if ("Const" in ::getroottable() && "Credits" in ::Const)
+	{
+		local creditsText = ::Const.Credits;
+		if (typeof creditsText == "string" && creditsText.len() >= 2 && creditsText.slice(0, 2) == "Б")
+			isRussianLanguage = true;
+	}
+	::LocationMaps.Text <- ::LocationMaps.Translations[isRussianLanguage ? "RU" : "EN"];
+
 	::LocationMaps.HooksMod.hook("scripts/entity/world/settlements/buildings/building", function(q) {
 		q.onUpdateShopList = @(__original) { function onUpdateShopList( _list = [] )
 		{
