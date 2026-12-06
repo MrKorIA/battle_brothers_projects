@@ -48,12 +48,8 @@ this.ret_gladiator <- this.inherit("scripts/scenarios/world/starting_scenario", 
 		]);
 		bros[0].getSkills().getAllSkillsOfType(this.Const.SkillType.Background)[0].m.RawDescription = "Приятно снова оказаться под открытым небом - пусть вы уже не тот первоклассный боец, каким были раньше, но вы всё ещё можете поставить на место любого меченосца, будь то в канаве, в пустыне или на виду у беснующейся толпы.";
 		bros[0].setPlaceInFormation(4);
-//		bros[0].setVeteranPerks(2);
-//		bros[0].getSkills().add(this.new("scripts/skills/perks/perk_legend_mastery_nets"));
-//		bros[0].getSkills().add(this.new("scripts/skills/perks/perk_legend_net_repair"));
 		bros[0].getSkills().add(this.new("scripts/skills/perks/perk_retglad_path"));
 		bros[0].m.PerkPointsSpent += 1;
-//        bros[0].m.PerkPoints = 1;
 		//rep, money and stash
 		this.World.Assets.getStash().add(this.new("scripts/items/supplies/dried_lamb_item"));
 		this.World.Assets.m.Money = this.World.Assets.m.Money * 0.0;
@@ -122,12 +118,6 @@ this.ret_gladiator <- this.inherit("scripts/scenarios/world/starting_scenario", 
 	{
 		bro.improveMood(0.3, "Готов к грязной борьбе!");
         bro.getSkills().add(this.new("scripts/skills/perks/perk_legend_throw_sand"));
-//		this.m.Skills.add(this.new("scripts/skills/actives/throw_dirt_skill"));
-//		bro.getSkills().add(this.new("scripts/skills/actives/throw_dirt_skill"));
-//        if (!bro.getSkills().hasSkill("actives.throw_dirt"))
-//        {
-//        }
-//		bro.getSkills().add(this.new("scripts/skills/perks/perk_legend_throw_sand"));
  		bro.getSprite("socket").setBrush("bust_base_nomads");
  		onGenerateBro(bro);
 	}
@@ -148,24 +138,8 @@ this.ret_gladiator <- this.inherit("scripts/scenarios/world/starting_scenario", 
 	{
 	    if (isSouthernBro(bro))
 	    {
-//			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.75) //1.0 = default
-//			bro.getBaseProperties().DailyWageMult *= 0.75; //1.0 = default
 			bro.getSkills().add(this.new("scripts/skills/perks/perk_retglad_path"));
-//			bro.getSkills().update();
 	    }
-//	    else if (bro.getBackground().getID() == "background.legend_muladi" || bro.getBackground().getID() == "background.gladiator" || bro.getBackground().getID() == "background.beastslayer_gladiator" || bro.getBackground().getID() == "background.slave" || bro.getBackground().getID() == "background.legend_qiyan" || bro.getBackground().getID() == "background.pit_fighter")
-//	    {
-//			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 0.75) //1.0 = default
-//			bro.getBaseProperties().DailyWageMult *= 0.75; //1.0 = default
-//			bro.getSkills().add(this.new("scripts/skills/perks/perk_retglad_path"));
-////			bro.getSkills().update();
-//	    }
-//	    else //(bro.getEthnicity() == 0)
-//	    {
-//			bro.m.HiringCost = this.Math.floor(bro.m.HiringCost * 1.25) //1.0 = default
-//			bro.getBaseProperties().DailyWageMult *= 1.25; //1.0 = default
-////			bro.getSkills().update();
-//	    }
 	}
 
     function getBroRetCostMult(_bro) {
@@ -178,7 +152,10 @@ this.ret_gladiator <- this.inherit("scripts/scenarios/world/starting_scenario", 
 
 	function isSouthernBro(_bro)
 	{
-		return _bro.getEthnicity() == 1 || _bro.getEthnicity() == 4 || _bro.getEthnicity() == 7 || _bro.getEthnicity() == 8 || _bro.getBackground().getID() == "background.legend_muladi" || _bro.getBackground().getID() == "background.gladiator" || _bro.getBackground().getID() == "background.beastslayer_gladiator" || _bro.getBackground().getID() == "background.slave" || _bro.getBackground().getID() == "background.legend_qiyan" || _bro.getBackground().getID() == "background.pit_fighter";
+	    local ret = _bro.getEthnicity() == 1 || _bro.getEthnicity() == 4 || _bro.getEthnicity() == 7 || _bro.getEthnicity() == 8;
+	    if (!ret && ("getID" in _bro.getBackground()))
+	        ret = _bro.getBackground().getID() == "background.legend_muladi" || _bro.getBackground().getID() == "background.gladiator" || _bro.getBackground().getID() == "background.beastslayer_gladiator" || _bro.getBackground().getID() == "background.slave" || _bro.getBackground().getID() == "background.legend_qiyan" || _bro.getBackground().getID() == "background.pit_fighter";
+		return ret;
 	}
 
 	function onInit()
