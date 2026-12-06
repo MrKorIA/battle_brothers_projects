@@ -7,7 +7,7 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sb_slander_skill";
 		this.m.Name = "Проклятье";
-		this.m.Description = "Снижает боевой дух одной цели.";
+		this.m.Description = "Выбивает дух цели и снижает её решимость.";
 		this.m.Icon = "ui/xx66.png";
 		this.m.IconDisabled = "ui/xx66_sw.png";
 		this.m.Overlay = "active_117";
@@ -52,7 +52,7 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Навык \'Насмешка\' увеличивает лимит использования на 2."
+			text = "Навык \'Провокация\' увеличивает лимит использования на 2."
 		});
 		if (this.Tactical.isActive())
 		{
@@ -60,7 +60,7 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Может использоваться ещё [color=#8f1e1e]" + this.m.Skillcharge + "[/color] раз в этой битве."
+				text = "Может использоваться ещё [color=#8f1e1e]" + this.m.Skillcharge + "[/color] раз(а) в этой битве."
 			});
 		}
 		else
@@ -116,7 +116,7 @@ this.sb_slander_skill <- this.inherit("scripts/skills/skill", {
 			target.getSkills().add(this.new("scripts/skills/effects/dazed_effect"));
 			if (!target.isHiddenToPlayer())
 			{
-				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " is dazed");
+				this.Tactical.EventLog.log("Выбил дух из " + this.Const.UI.getColorizedEntityName(target));
 			}
 		}
 		if (this.Math.rand(3, 6) == 6)

@@ -43,12 +43,24 @@ this.sb_bloodletting_skill <- this.inherit("scripts/skills/skill", {
 			icon = "ui/icons/special.png",
 			text = "Снимает эффекты \'Отравления\'/\'Опьянения\'/\'Похмелья\'. Наносит цели случайный урон от эффекта кровотечения."
 		});
-		ret.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Перезарядка: 5 ходов\nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход(а)"
-		});
+		if (this.Tactical.isActive())
+		{
+            ret.push({
+                id = 6,
+                type = "text",
+                icon = "ui/icons/special.png",
+                text = "Перезарядка: 5 ходов\nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход(а)"
+            });
+		}
+		else
+		{
+            ret.push({
+                id = 6,
+                type = "text",
+                icon = "ui/icons/special.png",
+                text = "Перезарядка: 5 ходов"
+            });
+		}
 		return ret;
 	}
 
