@@ -1,6 +1,24 @@
 ::mods_registerMod("mod_AC", 2.1, "Accessory Companions (fixed by hackflow)");
 ::mods_queue("mod_AC", null, function()
 {
+	local hookPerkTranslation = function(_script, _name, _description)
+	{
+		::mods_hookNewObject(_script, function(o)
+		{
+			local create = o.create;
+			o.create = function()
+			{
+				create();
+				this.m.Name = _name;
+				this.m.Description = _description;
+			}
+		});
+	}
+
+	hookPerkTranslation("skills/perks/perk_devastating_strikes", "Сокрушительные удары", "Весь наносимый урон увеличивается на [color=" + this.Const.UI.Color.PositiveValue + "]+20%[/color] для любого оружия. Кто теперь сможет перед тобой устоять?");
+	hookPerkTranslation("skills/perks/perk_steadfast", "Неутомимый", "Обычные атаки больше не вызывают потерю выносливости при попадании по персонажу. Атаки, специально нацеленные на выносливость, по-прежнему действуют.");
+	hookPerkTranslation("skills/perks/perk_battle_flow", "Своим чередом", "Один раз за ход убийство противника уменьшает накопленную усталость на [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] от базового максимума выносливости (до применения штрафов от брони).");
+
 	if (::mods_getRegisteredMod("stupid_game")) {
 		this.Const.Companions.TameChance.Default *= 5;
 		this.Const.Companions.TameChance.Beastmaster *= 5;
