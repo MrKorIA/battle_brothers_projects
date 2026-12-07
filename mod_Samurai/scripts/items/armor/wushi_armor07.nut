@@ -15,7 +15,7 @@ this.wushi_armor07 <- this.inherit("scripts/items/armor/armor", {
 		this.m.Value = 300;
 		this.m.Condition = 90;
 		this.m.ConditionMax = 90;
-		this.m.StaminaModifier = -6;
+		this.m.StaminaModifier = -8;
 	}
 
 	function updateVariant()
