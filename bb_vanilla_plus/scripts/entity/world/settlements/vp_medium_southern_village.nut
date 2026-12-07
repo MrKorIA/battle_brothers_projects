@@ -50,13 +50,23 @@ this.vp_medium_southern_village <- this.inherit("scripts/entity/world/settlement
 		this.m.UIDescription = "Разрозненная деревня в пустыне, живущая за счёт торговли и того немногого, что дают пески";
 		this.m.Description = "Разрозненная деревня в пустыне, живущая за счёт торговли и того немногого, что дают пески.";
 
-		this.m.UIBackgroundCenter = "ui/settlements/desert_stronghold_03";	// TODO: find a permanent solution
+		this.m.UIBackgroundCenter = "ui/settlements/desert_stronghold_03";
 		this.m.UIBackgroundLeft = "ui/settlements/desert_bg_houses_03_left";
 		this.m.UIBackgroundRight = "ui/settlements/desert_bg_houses_03_right";
 		this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
 		this.m.UISprite = "ui/settlement_sprites/southern_village_townhall_01.png";
 		this.m.Sprite = "world_southern_village_townhall_01";
 		this.m.Lighting = "world_southern_village_townhall_01_light";
+		if (::mods_getRegisteredMod("mod_stronghold_southern_visuals") != null)
+		{
+			this.m.UIBackgroundCenter = "ui/settlements/desert_stronghold_01";
+			this.m.UIBackgroundLeft = "ui/settlements/desert_bg_houses_02_left";
+			this.m.UIBackgroundRight = "ui/settlements/desert_bg_houses_02_right";
+			this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
+			this.m.UISprite = "ui/settlement_sprites/southern_visuals_02.png";
+			this.m.Sprite = "world_south_visual_01";
+			this.m.Lighting = "world_south_visual_01_light";
+		}
 		this.m.Rumors = ::Const.Strings.RumorsDesertSettlement;
 		this.m.Culture = ::Const.World.Culture.Southern;
 		this.m.IsMilitary = false;
