@@ -97,7 +97,12 @@ this.sb_bloodletting_skill <- this.inherit("scripts/skills/skill", {
 		this.Sound.play("sounds/bottle_01.wav", this.Const.Sound.Volume.Inventory);
 		target.playSound(this.Const.Sound.ActorEvent.DamageReceived, 2);
 		this.Tactical.getShaker().shake(target, myTile, 4, this.Const.Combat.ShakeEffectHitpointsHitColor, this.Const.Combat.ShakeEffectHitpointsHitHighlight, this.Const.Combat.ShakeEffectHitpointsHitFactor, this.Const.Combat.ShakeEffectHitpointsSaturation, this.Const.ShakeCharacterLayers[this.Const.BodyPart.All], 5.0);
-		target.setHitpoints(this.Math.min(target.getHitpoints() + this.Math.rand(0, 50), target.getHitpointsMax()));
+		local heal = this.Math.rand(0, 50);
+		target.setHitpoints(this.Math.min(target.getHitpoints() + heal, target.getHitpointsMax()));
+        if (_targetTile.IsVisibleForPlayer)
+        {
+            this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " восстановил " + this.Const.UI.getColorizedEntityName(target) + "у " + heal + " ОЗ");
+        }
 		local effect = this.new("scripts/skills/effects/bleeding_effect");
 		effect.setDamage(this.Math.rand(0, 8));
 		target.getSkills().add(effect);

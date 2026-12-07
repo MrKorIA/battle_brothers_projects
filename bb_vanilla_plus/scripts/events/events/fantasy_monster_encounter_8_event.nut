@@ -91,7 +91,6 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 					icon = "ui/items/supplies/money.png",
 					text = "Вы получаете " + xxmoney + " крон"
 				});
-				this.Characters.push(_event.m.HedgeKnight1.getImagePath());
 				_event.m.Title = "После битвы...";
 			}
 		});
