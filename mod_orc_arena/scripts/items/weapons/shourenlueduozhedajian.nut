@@ -6,8 +6,8 @@ this.shourenlueduozhedajian <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.shourenlueduozhedajian";
-		this.m.Name = "Большой меч Калуареша";
-		this.m.Description = "Большой меч Калуареша — возможно, лучшее из его трофеев.";
+		this.m.Name = "Большой меч Калуареса";
+		this.m.Description = "Один из трофеев Калуареса. Похоже, этот клинок он ценил больше остальных.";
 		this.m.Categories = "Меч, двуручный";
 		this.m.IconLarge = "weapons/melee/lueduozhedajian.png";
 		this.m.Icon = "weapons/melee/lueduozhedajian_70.png";

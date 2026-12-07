@@ -4,8 +4,8 @@ this.shourenbusirendafu01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.shourenbusirendafu01_01";
 		this.m.Name = "Добивание";
-		this.m.Description = "Наносит огромный урон недееспособным целям.";
-		this.m.KilledString = "Stabbed";
+		this.m.Description = "Наносит на 80% больше урона оглушённым врагам.";
+		this.m.KilledString = "Изрублен";
 		this.m.Icon = "skills/active_100.png";
 		this.m.IconDisabled = "skills/active_100_sw.png";
 		this.m.Overlay = "active_100";
@@ -44,7 +44,7 @@ this.shourenbusirendafu01_01 <- this.inherit("scripts/skills/skill", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts [color=" + this.Const.UI.Color.DamageValue + "]80%[/color] more damage against that have the Stunned effects"
+			text = "Наносит на [color=" + this.Const.UI.Color.DamageValue + "]80%[/color] больше урона оглушённым врагам"
 		});
 		return ret;
 	}

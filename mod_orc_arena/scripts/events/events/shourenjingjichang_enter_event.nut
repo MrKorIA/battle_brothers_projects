@@ -8,7 +8,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		this.m.IsSpecial = true;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_74.png[/img]{Вы подходите к огромной крепости и с удивлением обнаруживаете, что это орский лагерь. Появляются орки, и, к вашему изумлению, один из них говорит на человеческом языке. «Приветствую, великие воины. Эта арена построена мной. Меня называют наставником орков. В молодости я был вождём, а затем воздвиг это место, чтобы обучать молодых орков бою. Если хотите испытать свои силы — милости прошу на арену. Здесь вы встретите врагов, каких не сыскать за пределами этих стен!»}",
+			Text = "[img]gfx/ui/events/event_74.png[/img]{Вы подходите к огромной крепости. Из-за стен доносятся орочьи вопли, но вместо нападения навстречу выходит орк и на ломаном человеческом языке приветствует вас. «Приветствую, великие воины. Я построил эту арену. Меня называют наставником орков. В молодости я был вождём, а теперь обучаю здесь молодых бойцов. Хотите испытать себя? Выбирайте противника и выходите на песок. Таких врагов вы не встретите за этими стенами!»}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -22,7 +22,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				},
 				{
-					Text = "Не стоит тревожить то, что обитает здесь.",
+					Text = "Не будем тревожить это гнездо.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -42,7 +42,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "B",
-			Text = "[img]gfx/ui/events/event_67.png[/img]{Мастер орков проводил вас на арену и объявил: «Игра началась. Если вы хотели сбежать — уже поздно. Выбирайте противника. Я тоже в списке». И он ухмыльнулся.}",
+			Text = "[img]gfx/ui/events/event_67.png[/img]{Наставник орков проводит вас на арену. «Бой начнётся, когда вы выберете противника. Бежать уже поздно. Я и сам могу стать вашим противником». Он ухмыляется.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -90,7 +90,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 				},
 				
 				{
-					Text = "Есть ли противник сильнее?",
+					Text = "Есть противники посильнее?",
 					function getResult( _event )
 					{
 						return "H";
@@ -109,13 +109,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "C",
-			Text = "[img]gfx/ui/events/event_49.png[/img]{Когда вы сделали выбор, мастер орков расхохотался. Вы спросили, чему он так рад, но он ничего не ответил. Следом на арену вышел высокий орк. Толпа взревела — похоже, он здесь знаменитость. Когда он приблизился, вы поняли: с этим орком что-то не так... его дух словно не принадлежит этому миру!}",
+			Text = "[img]gfx/ui/events/event_49.png[/img]{Услышав ваш выбор, наставник орков расхохотался, но так и не объяснил причину. На арену вышел высокий орк, и толпа взревела: похоже, здесь его знают. Вблизи вы замечаете пустоту в его глазах. Ни страха, ни ярости — словно его душа давно покинула это тело.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Надеюсь, мы переживём эту встречу!!",
+					Text = "Лишь бы нам пережить эту встречу.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -169,7 +169,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "D",
-			Text = "[img]gfx/ui/events/event_49.png[/img]{Вы выбрали /Великого вождя/ Блэйка Эндрю. Из-за двери поднялась огромная фигура. Это самый большой и сильный орк, которого вы когда-либо видели. Говорить уже поздно. Остаётся только победить его — иначе смерть!!!}",
+			Text = "[img]gfx/ui/events/event_49.png[/img]{Ворота открываются, и из темноты выступает огромный орк. Такого громилу вы ещё не видели. \'Великий вождь\' Блэйк Эндрю. Теперь остаётся лишь одно — убить его прежде, чем он убьёт вас.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -243,13 +243,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "E",
-			Text = "[img]gfx/ui/events/event_93.png[/img]{Вдалеке показался орк, сверкающий доспехами человеческой работы. Он осклабился — похоже, он намеревался поживиться вашим снаряжением. Но у этого типа такой богатый вид, что скорее стоит отрубить ему голову и забрать его сокровища.}",
+			Text = "[img]gfx/ui/events/event_93.png[/img]{На противоположной стороне арены появляется орк в сверкающих доспехах человеческой работы. Он осклабился и окинул взглядом ваше снаряжение. Похоже, он уже примеряет его на себя. Судя по его богатому убору, с этой встречи можно унести куда больше, чем шрамы.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Этот парень — ходячее сокровище. Забираем его!",
+					Text = "Ходячий клад. Забираем его!",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -308,7 +308,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "F",
-			Text = "[img]gfx/ui/events/event_93.png[/img]{К вашему удивлению, противник оказался молодым орком. Вы спросили мастера, в чём дело. Он медленно произнёс: «Этот юный орк одолел трёх орских вождей. Возможно, он самый молодой и самый перспективный боец из всех, кто здесь выступал».}",
+			Text = "[img]gfx/ui/events/event_93.png[/img]{Навстречу вам выходит молодой орк. Вы спрашиваете наставника, не ошибка ли это. Тот медленно качает головой. «Этот юнец одолел трёх вождей. Среди всех, кто выступал здесь, он самый молодой. И, пожалуй, самый одарённый».}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -374,13 +374,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "G",
-			Text = "[img]gfx/ui/events/event_25.png[/img]{Издалека донёсся волчий вой. Похоже, ваш противник не так прост. Через мгновение на арену вышел высокий и могучий орк, а за ним... волки!!!}",
+			Text = "[img]gfx/ui/events/event_25.png[/img]{Над ареной разносится волчий вой. Затем на песок выходит высокий орк, а за ним — целая стая. Звери водят носами и рычат, едва завидев вас. Трудитруди. Голос бесплодных земель и его зубастый хор.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Разве это орская арена?",
+					Text = "Орки, волки... Кто следующий?",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -445,7 +445,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "H",
-			Text = "[img]gfx/ui/events/event_67.png[/img]{Если вам кажется, что вышеперечисленного мало, вы можете вызвать более могущественных воинов! И, конечно же, меня!}",
+			Text = "[img]gfx/ui/events/event_67.png[/img]{Наставник орков разводит руками. «Если этих бойцов вам мало, выберите кого-нибудь познатнее. Или меня. Я не откажусь от хорошего боя».}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -460,7 +460,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 				},
 				
 				{
-					Text = "Мастер орков",
+					Text = "Наставник орков",
 					function getResult( _event )
 					{
 						return "J";
@@ -489,7 +489,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 				  
 				  
 				{
-					Text = "Таурен-монстр",
+					Text = "Бешеный бык",
 					function getResult( _event )
 					{
 						return "M";
@@ -498,7 +498,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 				}, 
 				
 				{
-					Text = "Вернемся к обсуждению старых претендентов.",
+					Text = "Вернёмся к прежним бойцам.",
 					function getResult( _event )
 					{
 						return "B";
@@ -516,13 +516,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "I",
-			Text = "[img]gfx/ui/events/event_49.png[/img]{Орк выглядит обычно, но чутьё подсказывает вам, что он не прост. Глядя на его огромный клинок, вы словно видите перед собой искусного фехтовальщика.}",
+			Text = "[img]gfx/ui/events/event_49.png[/img]{На первый взгляд этот орк ничем не примечателен, но огромный меч в его руке будто не имеет веса. Он ступает по песку легко и плавно. Такого обращения с клинком не ждёшь от орка.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Может, он мечник среди орков?",
+					Text = "Среди орков есть фехтовальщики?.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -591,13 +591,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "J",
-			Text = "[img]gfx/ui/events/event_49.png[/img]{Мастер орков улыбнулся, ничего не сказал, развернулся и поднял свой топор. Когда он вышел на арену, толпа взревела. Тогда он заговорил: «Я жду того, кто сможет победить хозяина этой арены. Но такого ещё не было. Если вы одолеете меня — я отдам вам свой шлем и доспехи, которые сковал собственноручно. Они придадут вам огромную силу в битвах с орками. Разумеется, эти вещи сейчас при мне. Шлем? Он у меня на голове». И с громким рёвом мастер орков ринулся в атаку, крича: «Сможете ли вы одолеть меня?!»}",
+			Text = "[img]gfx/ui/events/event_49.png[/img]{Наставник орков молча поднимает топор и выходит на арену под рёв толпы. «Я жду того, кто одолеет хозяина этой арены. Жду давно. Победите меня — и мой шлем ваш. Я сам его выковал. С ним вы будете лучше бить моих сородичей». Он стукает себя по шлему. «Как видите, отдавать придётся прямо с головой. Ну что, готовы?»}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Я покажу тебе, кто здесь хозяин.",
+					Text = "Посмотрим, кто здесь хозяин.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -671,13 +671,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "K",
-			Text = "[img]gfx/ui/events/event_29.png[/img]{Вы спросили мастера орков о вашем противнике, но он сказал, что не знает его. Орк появился недавно, но число его сторонников растёт с каждым днём. Это его первое публичное выступление. Никто не знает, на что он способен, но орки-вожди и воины, что раньше сражались с ним, относятся к нему с необъяснимым почтением.}",
+			Text = "[img]gfx/ui/events/event_29.png[/img]{Вы спрашиваете наставника орков о колдуне. Он пожимает плечами. Тот появился недавно и уже снискал немало почитателей, хотя на арене выступает впервые. Никто не знает, на что он способен, но даже вожди и бывалые воины разговаривают с ним с непривычным почтением.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Загадочный тип.",
+					Text = "Посмотрим, чем он их всех сразил.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -753,13 +753,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "L",
-			Text = "[img]gfx/ui/events/event_93.png[/img]{Выйдя на арену, вы видите, что ваш противник один. У вас дурное предчувствие. На голове и теле орка — странные узоры. А зрителей вокруг становится всё меньше... Похоже, этот орк очень опасен.}",
+			Text = "[img]gfx/ui/events/event_93.png[/img]{Ваш противник выходит на арену один. Голова и тело орка испещрены странными узорами. Зрители один за другим покидают места. Похоже, они знают, что будет дальше.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Странно.",
+					Text = "Нехороший знак.",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -807,13 +807,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		
 		this.m.Screens.push({
 			ID = "M",
-			Text = "[img]gfx/ui/events/event_146.png[/img]{Мастер орков улыбнулся и сказал: «Это дитя не из нашего племени. Я нашёл его далеко в диких землях и привёл сюда. Я обучил его боевым навыкам, чтобы приручить его дикость. Попробуйте свои силы с ним, наёмник. Возможно, он окажется сильнее меня».}",
+			Text = "[img]gfx/ui/events/event_146.png[/img]{Наставник орков улыбается. «Это дитя не из нашего племени. Я нашёл его в диких землях и привёл сюда. Обучил сражаться. Приручить — так и не сумел. Попробуйте свои силы, наёмники. Возможно, он даже сильнее меня».}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Да это же ОРК с головой быка!!!",
+					Text = "У него бычья голова!",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -873,13 +873,13 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_65.png[/img]{После тяжёлой битвы вы наконец одержали победу. «Возможно, в мире много таких сильных воинов», — подумали вы, глубоко вздыхая. Мастер орков подошёл и хлопнул вас по плечу. «Ваши навыки действительно впечатляют. Это подарки для вас. Вы всегда можете вернуться сюда вновь».}",
+			Text = "[img]gfx/ui/events/event_65.png[/img]{Последний враг падает на окровавленный песок. Вы переводите дыхание и оглядываете живых братьев. Трибуны ревут, требуя ещё крови, но на сегодня её хватит. Вы всегда можете вернуться сюда вновь.}",
 			Image = "",
 			List = [],
 			Characters = [],
 			Options = [
 				{
-					Text = "Отличная работа, парни.",
+					Text = "Хорошая работа, парни.",
 					function getResult( _event )
 					{
 						return 0;
@@ -889,7 +889,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "После битвы...";
+				_event.m.Title = "После битвы";
 
 
 				this.World.Assets.getStash().makeEmptySlots(1);
@@ -907,7 +907,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Defeat",
-			Text = "[img]gfx/ui/events/event_88.png[/img]Вы и ваши братья были повержены орками! Выжившие, перевязав раны, поспешили покинуть это место. Мастер орков улыбнулся вам вслед: «Надеюсь, вы вернётесь сюда, когда станете сильнее».",
+			Text = "[img]gfx/ui/events/event_88.png[/img]Ваш отряд разбит. Выжившие перевязывают раны и спешат покинуть арену, пока орки не передумали выпускать их. Вслед раздаётся голос наставника: «Возвращайтесь, когда станете сильнее».",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -923,7 +923,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
-				_event.m.Title = "После битвы...";
+				_event.m.Title = "После битвы";
 
 				if (this.World.State.getLastLocation() != null)
 				{

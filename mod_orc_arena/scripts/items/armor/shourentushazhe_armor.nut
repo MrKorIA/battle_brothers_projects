@@ -5,7 +5,7 @@ this.shourentushazhe_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.shourentushazhe_armor";
 		this.m.Name = "Доспехи мясника орков";
-		this.m.Description = "После истребления множества орков их головы повешены на пояс, а плечи прикрыты орскими наплечниками. Эта броня особенно эффективна в боях с орками. Увеличивает наносимый оркам урон на 10% в сражениях против них.";
+		this.m.Description = "На поясе этого доспеха висят головы убитых орков, а плечи прикрыты их же наплечниками. Увеличивает урон, наносимый оркам и гоблинам, на 10%.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 1;

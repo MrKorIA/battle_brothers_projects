@@ -5,7 +5,7 @@ this.daqiuzhangdafu <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.daqiuzhangdafu";
 		this.m.Name = "Дробитель";
-		this.m.Description = "Топор великого вождя Блэйка Эндрю невероятно тяжёл, словно молот.";
+		this.m.Description = "Топор великого вождя Блэйка Эндрю. Тяжёл, словно кузнечный молот, и бьёт ничуть не мягче.";
 		this.m.Categories = "Топор, двуручный";
 		this.m.IconLarge = "weapons/melee/daqiuzhangdafu.png";
 		this.m.Icon = "weapons/melee/daqiuzhangdafu_70.png";

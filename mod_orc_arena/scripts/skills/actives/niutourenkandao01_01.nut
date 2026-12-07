@@ -4,7 +4,7 @@ this.niutourenkandao01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.niutourenkandao01_01";
 		this.m.Name = "Кровопускание";
-		this.m.Description = "Атака по кровоточащей ране, раздирающая её и наносящая огромный урон истекающему кровью врагу.";
+		this.m.Description = "Атака, наносящая на 50% больше урона кровоточащим врагам.";
 		this.m.KilledString = "Пронзён";
 		this.m.Icon = "skills/active_100.png";
 		this.m.IconDisabled = "skills/active_100_sw.png";
@@ -45,7 +45,7 @@ this.niutourenkandao01_01 <- this.inherit("scripts/skills/skill", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Inflicts [color=" + this.Const.UI.Color.DamageValue + "]50%[/color] more damage against that have the bleeding effects"
+			text = "Наносит на [color=" + this.Const.UI.Color.DamageValue + "]50%[/color] больше урона кровоточащим врагам"
 		});
 		return ret;
 	}

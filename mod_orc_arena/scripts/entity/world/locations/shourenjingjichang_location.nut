@@ -2,7 +2,7 @@ this.shourenjingjichang_location <- this.inherit("scripts/entity/world/location"
 	m = {},
 	function getDescription()
 	{
-		return "Огромное роскошное здание. Странно, но оттуда доносятся вопли орков.";
+		return "Огромное каменное здание, над которым реет орочье знамя. Изнутри доносятся рёв толпы и лязг оружия.";
 	}
 
 	function create()

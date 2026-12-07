@@ -4,7 +4,7 @@ this.fengzishuangfu01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.fengzishuangfu01_01";
 		this.m.Name = "Безумная рубка";
-		this.m.Description = "Непрерывная череда ударов.";
+		this.m.Description = "Наносит три быстрых удара подряд, каждый с уменьшенным уроном.";
 		this.m.KilledString = "Изрублен";
 		this.m.Icon = "skills/active_25.png";
 		this.m.IconDisabled = "skills/active_25_sw.png";

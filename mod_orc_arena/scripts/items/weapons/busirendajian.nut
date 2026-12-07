@@ -7,7 +7,7 @@ this.busirendajian <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.busirendajian";
 		this.m.Name = "Длинный двуручный меч";
-		this.m.Description = "Длинный двуручный клинок — универсальное оружие.";
+		this.m.Description = "Длинный двуручный клинок — оружие универсальное, если хватит сил его поднять.";
 		this.m.Categories = "Меч, двуручный";
 		this.m.IconLarge = "weapons/melee/longsword_01.png";
 		this.m.Icon = "weapons/melee/longsword_01_70x70.png";

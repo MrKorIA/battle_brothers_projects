@@ -5,7 +5,7 @@ this.tiepidafu <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.tiepidafu";
 		this.m.Name = "Боевой топор";
-		this.m.Description = "Тяжёлый и длинный двуручный топор, созданный для битвы. Каждый удар обрушивается с сокрушительной силой, способной разрубить человека пополам.";
+		this.m.Description = "Длинный и тяжёлый двуручный топор. Одним ударом такого лезвия можно разрубить человека пополам.";
 		this.m.Categories = "Топор, двуручный";
 		this.m.IconLarge = "weapons/melee/axe_two_handed_01.png";
 		this.m.Icon = "weapons/melee/axe_two_handed_01_70x70.png";

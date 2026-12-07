@@ -5,7 +5,7 @@ this.xuerendabang <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.xuerendabang";
 		this.m.Name = "Двуручная булава";
-		this.m.Description = "Огромная деревянная дубина с шипами на конце. Удар этого оружия ошеломляет любого, заставляя хватать ртом воздух, даже сквозь лучшие доспехи.";
+		this.m.Description = "Огромная деревянная дубина с шипами. Даже сквозь добрый доспех её удар выбивает дух.";
 		this.m.Categories = "Булава, двуручная";
 		this.m.IconLarge = "weapons/melee/mace_two_handed_01.png";
 		this.m.Icon = "weapons/melee/mace_two_handed_01_70x70.png";

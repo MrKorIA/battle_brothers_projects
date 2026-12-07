@@ -4,8 +4,8 @@ this.qiuzhangquanjian01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.qiuzhangquanjian01_01";
 		this.m.Name = "Охота";
-		this.m.Description = "Удар по врагу клинком, зажатым в кулаке. Есть шанс оглушить противника.";
-		this.m.KilledString = "Stabbed";
+		this.m.Description = "Быстрый удар клинком, зажатым в кулаке.";
+		this.m.KilledString = "Заколот";
 		this.m.Icon = "skills/active_08.png";
 		this.m.IconDisabled = "skills/active_08_sw.png";
 		this.m.Overlay = "active_08";

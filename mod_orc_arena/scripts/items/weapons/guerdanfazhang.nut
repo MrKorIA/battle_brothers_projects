@@ -5,7 +5,7 @@ this.guerdanfazhang <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.guerdanfazhang";
 		this.m.Name = "Костяной посох";
-		this.m.Description = "Странный посох из кости.";
+		this.m.Description = "Посох, вырезанный из кости. О чём думал его мастер, лучше не спрашивать.";
 		this.m.Categories = "Булава, двуручная";
 		this.m.IconLarge = "weapons/melee/guerdanfazhuang.png";
 		this.m.Icon = "weapons/melee/guerdanfazhuang_70.png";

@@ -1,6 +1,6 @@
 ::OrcArena <- {
 	ID = "mod_shourenjingjichang",
-	Name = "Арена Орков",
+	Name = "Арена орков",
 	Version = "1.0.0"
 }
 ::OrcArena.HooksMod <- ::Hooks.register(::OrcArena.ID, ::OrcArena.Version, ::OrcArena.Name);

@@ -5,7 +5,7 @@ this.pochengzhedachui <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.pochengzhedachui";
 		this.m.Name = "Разрушитель городов";
-		this.m.Description = "Как знают многие орки, после удара Глена этим молотом на арене подняться почти невозможно...";
+		this.m.Description = "Многие орки на арене познакомились с молотом Глена. Некоторым даже удалось подняться после этого.";
 		this.m.Categories = "Молот, двуручный";
 		this.m.IconLarge = "weapons/melee/pochengzhedachui.png";
 		this.m.Icon = "weapons/melee/pochengzhedachui_70.png";

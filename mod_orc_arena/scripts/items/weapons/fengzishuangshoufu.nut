@@ -5,7 +5,7 @@ this.fengzishuangshoufu <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.fengzishuangshoufu";
 		this.m.Name = "Двойной топор безумца";
-		this.m.Description = "Уникальный стиль боя безумца — возможно, держать два топора сразу действительно хорошая идея.";
+		this.m.Description = "Держать по топору в каждой руке — безумие. Безумец же считал это здравой мыслью.";
 		this.m.Categories = "Топор, двуручный";
 		this.m.IconLarge = "weapons/melee/fengzishuangshoufu.png";
 		this.m.Icon = "weapons/melee/fengzishuangshoufu_70.png";

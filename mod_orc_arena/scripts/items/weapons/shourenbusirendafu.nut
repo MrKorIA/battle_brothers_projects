@@ -4,8 +4,8 @@ this.shourenbusirendafu <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.shourenbusirendafu";
-		this.m.Name = "Топор таурена";
-		this.m.Description = "Этот топор настолько тяжёл, что трудно представить, кто способен им орудовать.";
+		this.m.Name = "Топор быкоголова";
+		this.m.Description = "Этот топор так тяжёл, что трудно представить воина, способного им орудовать.";
 		this.m.Categories = "Топор, двуручный";
 		this.m.IconLarge = "weapons/melee/shourenbusirendafu.png";
 		this.m.Icon = "weapons/melee/shourenbusirendafu_70.png";

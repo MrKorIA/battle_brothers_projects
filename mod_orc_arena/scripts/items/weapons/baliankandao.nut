@@ -7,7 +7,7 @@ this.baliankandao <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.baliankandao";
 		this.m.Name = "Огромный клинок";
-		this.m.Description = "Огромное лезвие, насаженное на рукоять, похоже на длинный меч.";
+		this.m.Description = "Огромный клинок на длинной рукояти. Не всякий мечник сможет поднять его, не то что фехтовать им.";
 		this.m.Categories = "Меч, двуручный";
 		this.m.IconLarge = "weapons/melee/baliankandao.png";
 		this.m.Icon = "weapons/melee/baliankandao_70.png";

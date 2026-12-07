@@ -5,7 +5,7 @@ this.shourendashidafu <- this.inherit("scripts/items/weapons/weapon", {
 		this.weapon.create();
 		this.m.ID = "weapon.shourendashidafu";
 		this.m.Name = "Сокрушитель щитов";
-		this.m.Description = "Оружие мастера орков. Любой щит перед ним — всего лишь хрупкая преграда.";
+		this.m.Description = "Оружие наставника орков. Для этого топора любой щит — лишь хрупкая преграда.";
 		this.m.Categories = "Топор, двуручный";
 		this.m.IconLarge = "weapons/melee/shourendashidafu.png";
 		this.m.Icon = "weapons/melee/shourendashidafu_70.png";

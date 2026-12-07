@@ -49,7 +49,7 @@ this.zuie01_02 <- this.inherit("scripts/skills/skill", {
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Give up to [color=" + this.Const.UI.Color.DamageValue + "]7[/color] targets the Dazed status effect for 2 turns"
+			text = "Оглушает до [color=" + this.Const.UI.Color.DamageValue + "]7[/color] целей на 2 хода"
 		});
 		return ret;
 	}

@@ -4,8 +4,8 @@ this.qiuzhangquanjian <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.qiuzhangquanjian";
-		this.m.Name = "Кулаки Телтру";
-		this.m.Description = "Телтру предпочитает сражаться, словно зверь. С этим оружием на руках он разрывает врагов, точно дикий хищник.";
+		this.m.Name = "Кулаки Трудитруди";
+		this.m.Description = "Трудитруди предпочитает сражаться, словно зверь. Эти клинки позволяют ему рвать врагов на части.";
 		this.m.Categories = "Кинжал, двуручный";
 		this.m.IconLarge = "weapons/melee/qiuzhangquanjian.png";
 		this.m.Icon = "weapons/melee/qiuzhangquanjian_70.png";

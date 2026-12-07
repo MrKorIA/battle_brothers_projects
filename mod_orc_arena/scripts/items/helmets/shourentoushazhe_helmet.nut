@@ -4,8 +4,8 @@ this.shourentoushazhe_helmet <- this.inherit("scripts/items/helmets/helmet", {
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.shourentoushazhe_helmet";
-		this.m.Name = "Шлем мастера окров";
-		this.m.Description = "Шлем, который носит хозяин орской арены и наставник орков. Вы сможете получить это сокровище, только одолев его в бою. Увеличивает наносимый оркам урон на 10% в сражениях против них.";
+		this.m.Name = "Шлем наставника орков";
+		this.m.Description = "Его носит хозяин орской арены. Получить этот шлем можно, только одолев владельца. Увеличивает урон, наносимый оркам и гоблинам, на 10%.";
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideCorpseHead = false;

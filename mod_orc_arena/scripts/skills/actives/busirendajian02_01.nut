@@ -10,7 +10,7 @@ this.busirendajian02_01 <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.busirendajian02_01";
 		this.m.Name = "Носитель света";
 		this.m.Description = "Стремительная рубящая атака. При попадании призывает молнию, которая перекидывается с одного врага на другого.";
-		this.m.KilledString = "Повергнуть";
+		this.m.KilledString = "Повержен";
 		this.m.Icon = "skills/active_155.png";
 		this.m.IconDisabled = "skills/active_155_sw.png";
 		this.m.Overlay = "active_155";
@@ -54,13 +54,13 @@ this.busirendajian02_01 <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/icons/special.png",
-				text = "Inflicts an additional [color=" + this.Const.UI.Color.DamageValue + "]10[/color] - [color=" + this.Const.UI.Color.DamageValue + "]20[/color] damage that ignores armor to up to three targets"
+				text = "Наносит по трём целям дополнительные [color=" + this.Const.UI.Color.DamageValue + "]10[/color]–[color=" + this.Const.UI.Color.DamageValue + "]20[/color] урона, игнорирующего броню"
 			},
 			{
 				id = 7,
 				type = "text",
 				icon = "ui/icons/hitchance.png",
-				text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] chance to hit"
+				text = "Имеет [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] к шансу попадания"
 			}
 		]);
 		return ret;
