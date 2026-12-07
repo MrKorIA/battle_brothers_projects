@@ -76,7 +76,7 @@ this.horde_camp_location <- this.inherit("scripts/entity/world/location", {
 	{
 		this.location.onInit();
 		local body = this.addSprite("body");
-		body.setBrush("jincamp");
+		body.setBrush("horde_camp_jin");
 	}
 
 	function onSpawned()
