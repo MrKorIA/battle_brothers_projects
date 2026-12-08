@@ -50,7 +50,7 @@ this.vp_medium_southern_village <- this.inherit("scripts/entity/world/settlement
 		this.m.UIDescription = "Разрозненная деревня в пустыне, живущая за счёт торговли и того немногого, что дают пески";
 		this.m.Description = "Разрозненная деревня в пустыне, живущая за счёт торговли и того немногого, что дают пески.";
 
-		this.m.UIBackgroundCenter = "ui/settlements/desert_stronghold_03";
+		this.m.UIBackgroundCenter = "ui/settlements/southern_village_townhall_01";
 		this.m.UIBackgroundLeft = "ui/settlements/desert_bg_houses_03_left";
 		this.m.UIBackgroundRight = "ui/settlements/desert_bg_houses_03_right";
 		this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
@@ -59,7 +59,6 @@ this.vp_medium_southern_village <- this.inherit("scripts/entity/world/settlement
 		this.m.Lighting = "world_southern_village_townhall_01_light";
 		if (::mods_getRegisteredMod("mod_stronghold_southern_visuals") != null)
 		{
-			this.m.UIBackgroundCenter = "ui/settlements/desert_stronghold_01";
 			this.m.UIBackgroundLeft = "ui/settlements/desert_bg_houses_02_left";
 			this.m.UIBackgroundRight = "ui/settlements/desert_bg_houses_02_right";
 			this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
