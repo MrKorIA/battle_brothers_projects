@@ -38,3 +38,49 @@
 		return __original();
 	}}.isAlliedWithPlayer;
 });
+
+::ReforgedLite.HooksMod.hookTree("scripts/entity/world/world_entity", function(q) {
+	q.RF_getKnownContractsTooltip <- { function RF_getKnownContractsTooltip()
+	{
+		local knownContractsEntries = [];
+		foreach (c in ::World.Contracts.RF_getKnownContracts())
+		{
+			if (::MSU.isEqual(c.getHome(), this))
+				continue;
+
+			foreach (d in c.RF_getDestinations())
+			{
+				if (::MSU.isEqual(this, d))
+				{
+					knownContractsEntries.push({
+						id = 200, type = "hint", icon = c.RF_getTooltipIcon(),
+						text = ::ReforgedLite.Mod.Tooltips.parseString(::ReforgedLite.NestedTooltips.getNestedObjectName(c, "func:RF_getTooltip,contentType:settlement-status-effect"))
+					});
+					break;
+				}
+			}
+		}
+
+		if (knownContractsEntries.len() != 0)
+		{
+			return [{
+				id = 200, type = "hint", icon = "ui/icons/contract_scroll.png",
+				text = ::World.Retinue.hasFollower("follower.agent") ? "Соответствующие контракты" : "Известные соответствующие контракты",
+				children = knownContractsEntries
+			}];
+		}
+
+		return [];
+	}}.RF_getKnownContractsTooltip;
+
+	q.getTooltip = @(__original) { function getTooltip()
+	{
+		local ret = __original();
+		if (this.getFaction() == 0)
+			return ret;
+
+		if (::ReforgedLite.getTooltipSetting("Contracts_KnownContracts"))
+			ret.extend(this.RF_getKnownContractsTooltip());
+		return ret;
+	}}.getTooltip;
+});

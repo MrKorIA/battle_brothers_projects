@@ -6,6 +6,7 @@ CharacterScreenStatsModule.prototype.setProgressbarValues = function (_data)
 
     var selectedBrother = this.mDataSource.getSelectedBrother();
     if (selectedBrother === null) return;
+    ReforgedLite.Potential.updateStats(this, selectedBrother[CharacterScreenIdentifier.Entity.Stats]);
 
     // We replace the static vanilla tooltipsEvents. The difference is that we also push the 'entityId: entityID' inside so that the tooltips on squirrel side can reference the respective entity
     this.removeEventHandler();

@@ -16,7 +16,7 @@
 
 	function isApplyingNestingForEvents()
 	{
-		return this.__IsApplyingNestingForEvents != 0;
+		return this.__IsApplyingNestingForEvents != 0 && ::ReforgedLite.getTooltipSetting("Events_NestedTooltips");
 	}
 
 	function getNestedPerkName( _obj, _extraData = null )

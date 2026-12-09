@@ -1,7 +1,7 @@
 ::ReforgedLite <- {
 	ID = "mod_reforged_lite",
 	Name = "Reforged Lite",
-	Version = "0.1.0",
+	Version = "0.2.0",
 	__IsDuringGetRumor = false,
     QueueBucket = {
         Late = [],

@@ -1,0 +1,25 @@
+.rf-contract-character
+{
+	position: absolute;
+	margin-top: 8.6rem;
+	margin-left: -1.45rem;
+	pointer-events: auto;
+}
+
+.rf-contract-character .name-layer,
+.rf-contract-character .asset-layer
+{
+	pointer-events: none;
+}
+
+.rf-contract-character.is-disabled .highlight-layer
+{
+	display: none !important;
+}
+
+.rf-contract-character .image-layer
+{
+	overflow: visible;
+	background-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 70%);
+	-webkit-mask-image: -webkit-linear-gradient(top, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+}

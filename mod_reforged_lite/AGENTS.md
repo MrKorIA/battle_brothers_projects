@@ -90,13 +90,14 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
 - Вложенные тултипы: зависимость **mod_nested_tooltips** (полная версия в data, сейчас 0.5.5);
   Concept-словарь мода — `mod_reforged_lite/tooltips/concepts.nut`, ссылки в текстах —
   `::ReforgedLite.Mod.Tooltips.parseString`
-- Фикс «залипания» тултипов mod_nested_tooltips 0.5.5 (JS-патч поверх `MSU.NestedTooltip` —
+- Фикс «залипания» тултипов mod_nested_tooltips 0.5.5–0.5.6 (JS-патч поверх `MSU.NestedTooltip` —
   `ui/mods/mod_reforged_lite/js_hooks/msu/nested_tooltips.js`, регистрация в load.nut; сторонний
   zip в data НЕ правим): 0.5.5 подавляет `showTileTooltip`, пока открыт залоченный тултип
   (коммит f763bbf; лок любого тултипа через lockDelay 500 мс), и тултип тайла под неподвижным
   курсором после резкого переноса на другого юнита не появлялся до следующего движения мыши
   (порог mMinMouseMovement 4 px) — разработчики мода знают («separate issue» в
-  tests/tooltip_mouse.nut), фикса нет. Патч запоминает подавленный запрос
+  tests/tooltip_mouse.nut), в 0.5.6 фикса всё ещё нет (showTileTooltip по-прежнему делает return
+  при залоченном стеке, updateStack не восстанавливает запрос). Патч запоминает подавленный запрос
   (`__rflPendingTileTooltip`) и выполняет его из обёртки `updateStack`, когда стек освободился
   (залоченный тултип закрылся по grace). Защиты от ложного показа: свежесть запроса
   (grace+1000 мс) и проверка, что курсор не над UI-источником тултипа. UI-тултипы (навыки и пр.)
@@ -202,10 +203,10 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   world_town_screen.nut; JS — js_hooks/screens/world/** (town screen), rf_image в
   js_hooks/screens/tooltip/modules/tooltip_module.js + css/tooltip_module.css; ассеты
   gfx/ui/icons/rf_difficulty_*_tooltip.png (из mod_reforged_assets-0.1.4).
-  НЕ перенесено из референса: авто-переговоры/скип сцен, портрет заказчика в списке,
-  last-visit система поселений (ситуация в тултипе ищется только в живых ситуациях:
-  текущего города без Агента / всех городов с Агентом), EventActor/Skill/Item-ссылки
-  в текстах сцен, Contract.FocusOnObjective (панель активного контракта на карте мира).
+  С 0.2.0 доперенесены все 13 специализированных хуков маршрутов, RF_fakeStart для Агента,
+  last-visit система поселений/ситуаций с сериализацией, известные контракты у world entities,
+  портрет заказчика в списке, EventActor/Skill/Item-ссылки в сценах и Contract.FocusOnObjective.
+  НЕ перенесены авто-переговоры/скип сцен — это не тултип-функционал.
   ЛОВУШКА: contentType «settlement-status-effect» — НЕ бесполезный маркер: ванильный
   TooltipModule.buildFromData по нему вешает тултипу is-full-width is-status-effect-content
   (Reforged вставляет его первой записью тултипа контракта/фракции — копируем).
@@ -214,6 +215,32 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   RF_getOfferedByText): идентификатор кодируется байтами, JS держит его как Latin-1,
   транспорт JS->SQ кодирует в UTF-8 повторно → в тултипе иероглифы. Ссылки на объекты
   с русскими именами — только ID на проводе + резолв имени на стороне SQ (тип WorldActor).
+- Расширение тултипов 0.2.0: независимые Concept-словари (без Reach/RF-механик), ванильные
+  тексты опыта/уровня; базовые диапазоны предысторий и прогноз характеристик (hooks/skills/
+  backgrounds/character_background.nut + hooks/entity/tactical/player.nut; в mod_useful_pack
+  пересечений не найдено; RF-рандомизация 2-звёздочных талантов НЕ переносится). BAR пересекается
+  полностью и безопасен для отключения (его skill IsSerialized=false); из BAR дополнительно
+  перенесены предел 7 уровня рабов Manhunters, отметки исключённых талантов и свойства предыстории.
+  Крестик исключённого таланта находится внутри его attributePredictionItem: отдельный flex-child
+  ломает раскладку. В автоконцептах lambda захватывает local c = concept (как в Core): захват
+  переменной цикла concept направляет ВСЕ автоконцепты на последний assets.MoralReputation.
+  Идея ViewPotential реализована заново: hooks/ui/global/data_helper.nut передаёт rflPotential
+  (целевой уровень, Expected/RollAverage/RollMult), potential.js рисует средние на полосах и
+  high/low-roll иконки, учитывая фактический выбранный бросок без двойного счёта. Для полос
+  прогноз стартует от CurrentProperties (перки, снаряжение, эффекты — включая Уклонение);
+  инициатива в этом режиме считается через actor.getInitiative (вес снаряжения и усталость),
+  значения на полосах округляются вниз до целого. Прогноз базовых характеристик в тултипе
+  предыстории по-прежнему использует только базу, черты и постоянные травмы. Выбранные
+  getHitFactors (числа/голова/игнор щита) — tooltips/hooks/vanilla/hit_factors.nut; перенос
+  предупреждений вниз — skill_container.nut. Рецепты предметов обходят живой Crafting.m.Blueprints
+  (все модовые blueprints менеджера; без вывода умений предметов), строго как в Core: добавленные
+  в Lite гварды `"PreviewComponents" in b.m` / `MSU.isNull(PreviewCraftable)` отсекали ВСЕ рецепты,
+  их нельзя возвращать. Дочерние hint-строки рецептов и других тултипов удерживаются на экране
+  clamp'ом в tooltip_module.js. Аксессуары используют getStaminaModifier. События: hooks/events/event.nut + tooltips/event_nesting.nut +
+  event_actor.nut + JS world_event_screen.js; подробный EventActor использует фиксированные
+  lite-настройки, а не полную тактическую систему Core. Рендер rawHTMLInText/rf_divider —
+  tooltip_module.js; стили — css/generic.css. Страница MSU «Подсказки» —
+  msu_systems/mod_settings.nut, динамические гварды ::ReforgedLite.getTooltipSetting.
 - НЕ переносится: система Reach (досягаемость), rf-перки без ванильных аналогов
   (menacing/wear_them_down у zombie_orc, sweeping_strikes у vampire_lord — завязаны на Reach),
   addPerkGroupOfEquippedWeapon, anatomist-зелья, легендарные сущности кроме перечисленных кризисных

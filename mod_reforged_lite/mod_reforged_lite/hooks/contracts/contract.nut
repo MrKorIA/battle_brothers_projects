@@ -1,6 +1,36 @@
 // Тултип контракта на экране города (зависит от mod_nested_tooltips для рендера
 // вложенных ссылок) + вложенные ссылки на города/фракции в текстах сцен контракта.
 ::ReforgedLite.HooksMod.hook("scripts/contracts/contract", function(q) {
+	q.RF_fakeStart <- { function RF_fakeStart()
+	{
+		if (this.isStarted())
+			return;
+
+		if (::MSU.isNull(this.getHome()))
+		{
+			local settlements = ::World.FactionManager.getFaction(this.getFaction()).getSettlements();
+			if (settlements.len() == 1)
+			{
+				this.setHome(settlements[0]);
+			}
+		}
+
+		if (!::MSU.isNull(this.getHome()))
+		{
+			local original_LastEnteredTown = ::World.State.m.LastEnteredTown;
+			::World.State.m.LastEnteredTown = ::MSU.asWeakTableRef(this.getHome());
+
+			local contractManager = ::World.Contracts;
+			local original_updateActiveContract = contractManager.updateActiveContract;
+			contractManager.updateActiveContract = @() null;
+
+			this.start();
+
+			contractManager.updateActiveContract = original_updateActiveContract;
+			::World.State.m.LastEnteredTown = original_LastEnteredTown;
+		}
+	}}.RF_fakeStart;
+
 	q.RF_getDescription <- { function RF_getDescription()
 	{
 		local ret = this.RF_getOriginText();
@@ -80,7 +110,7 @@
 
 					// We use getDaysAndHalf function to generate text but we actually show
 					// only days (not half) to keep the tooltip concise.
-					ret += format("Цель: %s. В пути примерно: %s. к %s ",
+					ret += format("Цель: %s. В пути примерно: %s, к %s. ",
 									destRegion != null ? "" : ::ReforgedLite.NestedTooltips.getNestedWorldEntityName(d),
 									::ReforgedLite.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d)) * ::World.getTime().SecondsPerDay),
 									::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]);
@@ -138,6 +168,7 @@
 
 	q.RF_getTooltip <- { function RF_getTooltip()
 	{
+		if (!::ReforgedLite.getTooltipSetting("Contracts_ExtendedTooltip")) return [];
 		local daysRemaining = (this.m.TimeOut - ::Time.getVirtualTimeF()) / ::World.getTime().SecondsPerDay;
 
 		local ret = [
@@ -228,6 +259,11 @@
 		return ret;
 	}}.RF_getTooltip;
 
+	q.RF_getTooltipIcon <- { function RF_getTooltipIcon()
+	{
+		return this.isNegotiated() ? "ui/icons/rf_contract_scroll_negotiated.png" : "ui/icons/contract_scroll.png";
+	}}.RF_getTooltipIcon;
+
 	// This is a close copy of how vanilla calculates their distance duration in getDaysRequiredToTravel.
 	// НОВЫЙ член класса (в ванили функции нет — только инлайн внутри getDaysRequiredToTravel),
 	// поэтому объявляется через <-, а не обёрткой @(__original).
@@ -237,6 +273,84 @@
 		if (_onRoadOnly) _speed *= ::Const.World.MovementSettings.RoadMult;
 		return _numTiles * 170.0 / _speed;
 	}}.getSecondsRequiredToTravel;
+
+	q.RF_getUICharacterTooltipID <- { function RF_getUICharacterTooltipID( _index = 0 )
+	{
+		local image = this.getUICharacterImage(_index);
+		if (image == null)
+			return null;
+
+		local imagePath = image.Image;
+
+		if ("Destination" in this.m && !::MSU.isNull(this.m.Destination) && this.m.Destination.getImagePath() == imagePath)
+		{
+			return "WorldEntity+" + this.m.Destination.getID();
+		}
+
+		if ("Characters" in this.m.ActiveScreen && this.m.ActiveScreen.Characters.len() > _index)
+		{
+			foreach (k, v in this.m)
+			{
+				if (::MSU.isKindOf(v, "actor") && imagePath.find("," + v.getID() + ",") != null)
+				{
+					return "EventActor+" + v.getID();
+				}
+			}
+		}
+
+		if ("Banner" in this.m.ActiveScreen && imagePath == this.m.ActiveScreen.Banner)
+		{
+			foreach (f in ::World.FactionManager.getFactions())
+			{
+				if (f != null && (imagePath == f.getUIBanner() || imagePath == f.getUIBannerSmall()))
+				{
+					return "Faction+" + f.getID();
+				}
+			}
+		}
+
+		if (("ShowEmployer" in this.m.ActiveScreen) && this.m.ActiveScreen.ShowEmployer)
+		{
+			if (_index == 0)
+			{
+				return "EventActor+" + this.m.EmployerID;
+			}
+			else if (::World.FactionManager.getFaction(this.m.Faction).getType() == ::Const.FactionType.NobleHouse)
+			{
+				return "Faction+" + ::World.FactionManager.getFaction(this.getFaction()).getID();
+			}
+			else
+			{
+				return null;
+			}
+		}
+	}}.RF_getUICharacterTooltipID;
+
+	q.getUICharacterImage = @(__original) { function getUICharacterImage( _index = 0 )
+	{
+		if ((!("Characters" in this.m.ActiveScreen) || !this.m.ActiveScreen.Characters.len()) &&
+			(!("Banner" in this.m.ActiveScreen) || _index == 0) &&
+			"ShowEmployer" in this.m.ActiveScreen &&
+			this.m.ActiveScreen.ShowEmployer &&
+			_index != 0 &&
+			"Destination" in this.m &&
+			this.m.Destination != null &&
+			!this.m.Destination.isNull() &&
+			this.m.Destination.isLocation() &&
+			this.m.Destination.isLocationType(::Const.World.LocationType.Settlement) &&
+			this.m.Destination.isDiscovered()
+		)
+		{
+			return {
+				Image = this.m.Destination.getImagePath(),
+				IsProcedural = false
+			};
+		}
+		else
+		{
+			return __original(_index);
+		}
+	}}.getUICharacterImage;
 
 	// Вложенные ссылки (имена городов/фракций) в текстах сцен контракта:
 	// buildText подставляет переменные (%townname%, %origin%, %faction% и т.д.) через

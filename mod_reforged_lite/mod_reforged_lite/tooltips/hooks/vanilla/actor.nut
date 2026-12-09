@@ -9,6 +9,7 @@
 		if (!this.isPlacedOnMap() || !this.isAlive() || this.isDying()) return ret;
 		if (this.isDiscovered() == false) return ret;
 		if (this.isHiddenToPlayer()) return ret;
+		if (!::ReforgedLite.getTooltipSetting("TacticalTooltip_ActorEffectLinks")) return ret;
 
 		local extraData = "entityId:" + this.getID();
 		local statusEffects = this.getSkills().query(::Const.SkillType.StatusEffect | ::Const.SkillType.TemporaryInjury, false, true);

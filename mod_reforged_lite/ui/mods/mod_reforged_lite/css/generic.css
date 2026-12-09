@@ -1,0 +1,93 @@
+.attributePredictionHeader
+{
+	border-top: 1px solid black;
+	margin-top: 1rem;
+}
+.attributePredictionContainer
+{
+	display: flex;
+	flex-wrap: wrap;
+}
+.attributePredictionContainer > .attributePredictionItem
+{
+	width: 50%;
+	display: flex;
+	align-items: center;
+}
+.attributePredictionContainer > .attributePredictionItem > .attributePredictionSingle
+{
+	width: 30px;
+	font-size: 16px;
+	text-align: right;
+}
+.attributePredictionContainer > .attributePredictionItem > img
+{
+	width: 20px;
+	height: 20px;
+}
+.attributePredictionContainer > .attributePredictionItem .attributePredictionRange
+{
+	font-size: 12px;
+	padding-left: 3px;
+}
+
+.rf_tacticalTooltipAttributeList
+{
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	width: 22.5rem;
+}
+.rf_tacticalTooltipAttributeEntry
+{
+	width: 7rem;
+	display: flex;
+	justify-content: flex-start;
+	flex-shrink: 1;
+}
+.rf_tacticalTooltipAttributeEntry .rf_tacticalTooltipAttributeValue
+{
+	padding-left: 2px;
+}
+.rf_tacticalTooltipAttributeEntry img
+{
+	width: 20px;
+	height: 20px;
+}
+.rf_tacticalTooltipAttributeDelta
+{
+	padding-left: 1px;
+	font-size: 12px;
+}
+.rf_tacticalTooltipAttributeDelta > span
+{
+	font-family: 'Arsenal-Regular', monospace;
+	font-weight: bolder;
+	vertical-align: -1px;
+}
+.rf-nested-skill-image
+{
+	height: 2.5rem !important;
+}
+
+span.rfl-potential
+{
+	padding-left: 0.5rem;
+	color: #b8b8b8;
+}
+span.rfl-potential:before
+{
+	content: "(";
+}
+span.rfl-potential:after
+{
+	content: ")";
+}
+img.rfl-roll-icon
+{
+	position: absolute;
+	z-index: 20;
+	width: 1.5rem;
+	height: 1.5rem;
+}

@@ -189,6 +189,9 @@
 	// Пост-обработка результата getTooltip: линкификация словарём + parseString.
 	function linkifyTooltip( _tooltip, _scope = null )
 	{
+		if (!::ReforgedLite.getTooltipSetting("NestedTooltips_LinkifySkills"))
+			return _tooltip;
+
 		foreach (entry in _tooltip)
 		{
 			if (typeof entry != "table" || !("text" in entry) || typeof entry.text != "string")

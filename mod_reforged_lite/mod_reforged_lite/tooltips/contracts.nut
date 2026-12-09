@@ -29,7 +29,11 @@
 		return ret;
 	}),
 	Contract = {
+		FocusOnObjective = ::MSU.Class.BasicTooltip("Нажмите для сосредоточения", "Нажмите, чтобы сосредоточиться на целях этого контракта"),
 		Tooltip = ::MSU.Class.CustomTooltip(function(_data) {
+			if (!::ReforgedLite.getTooltipSetting("Contracts_ExtendedTooltip"))
+				return null;
+
 			local id = _data.ExtraData.tointeger();
 			local contract;
 			local active = ::World.Contracts.getActiveContract();

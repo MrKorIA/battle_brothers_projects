@@ -2,6 +2,7 @@
 	q.general_queryUIElementTooltipData = @(__original) { function general_queryUIElementTooltipData( _entityId, _elementId, _elementOwner )
 	{
 		// Overwrites
+		if (::ReforgedLite.getTooltipSetting("CharacterScreen_ImprovedDescriptions"))
 		switch (_elementId)
 		{
 			case "character-screen.left-panel-header-module.Experience":
@@ -14,7 +15,21 @@
 					{
 						id = 2,
 						type = "description",
-						text = "Персонажи получают опыт в бою. После накопления достаточного количества опыта, персонаж повышает уровень.\n\nОпыт зарабатывается при убийстве врагов, независимо от причины их смерти, если ваш отряд нанес этому врагу хоть какой-либо урон. Опыт пропорционален доле общего урона, нанесенного врагу вашими людьми. Из этого опыта " + (::Const.XP.XPForKillerPct * 100) + "% пропорционально распределяется между братьями, нанесшими урон. Остальные " + (100 - ::Const.XP.XPForKillerPct * 100) + "% распределяются поровну между всеми членами отряда."
+						text = ::ReforgedLite.Mod.Tooltips.parseString("Персонажи получают опыт, когда они или их союзники убивают врагов в бою. Если у персонажа накопилось достаточное количество опыта, он [повысит уровень|Concept.Level] и сможет улучшить свои [характеристики|Concept.CharacterAttribute] и получить [навык|Concept.Perk], дающий уникальный бонус.\n\nПри достижении " + ::Const.XP.MaxLevelWithPerkpoints + "-го уровня персонажи становятся ветеранами и больше не будут получать очки навыков, но смогут и дальше совершенствоваться.")
+					}
+				];
+
+			case "character-screen.left-panel-header-module.Level":
+				return [
+					{
+						id = 1,
+						type = "title",
+						text = "Уровень"
+					},
+					{
+						id = 2,
+						type = "description",
+						text = ::ReforgedLite.Mod.Tooltips.parseString("Уровень персонажа отображает полученный и накопленный в боях [опыт|Concept.Experience]. Новые уровни позволяют увеличивать [характеристики|Concept.CharacterAttribute] персонажа и получать [навыки|Concept.Perk], благодаря которым персонаж может стать лучше как наёмник.\n\nПосле " + ::Const.XP.MaxLevelWithPerkpoints + "-го уровня персонажи становятся ветеранами и больше не получают очки навыков. Они по-прежнему могут улучшать свои характеристики, но прирост будет намного меньше.")
 					}
 				];
 		}
@@ -24,8 +39,21 @@
 
 		if (ret != null)
 		{
+			if (::ReforgedLite.getTooltipSetting("CharacterScreen_ImprovedDescriptions"))
 			switch (_elementId)
 			{
+				case "character-stats.Bravery":
+					foreach (entry in ret)
+					{
+						if (entry.id == 2 && entry.type == "description")
+						{
+							entry.text = ::String.replace(entry.text, "Смотри также: Боевой дух.", ::ReforgedLite.Mod.Tooltips.parseString("Смотри также: [Боевой дух.|Concept.Morale]"));
+							entry.text = ::String.replace(entry.text, "См. также: Боевой дух.", ::ReforgedLite.Mod.Tooltips.parseString("См. также: [Боевой дух.|Concept.Morale]"));
+							break;
+						}
+					}
+					break;
+
 				case "character-stats.MeleeDefense":
 				case "character-stats.RangeDefense":
 					if (::Const.Tactical.Settings.AttributeDefenseSoftCap != 0)
@@ -34,7 +62,7 @@
 						{
 							if (entry.id == 2 && entry.type == "description")
 							{
-								entry.text += " Каждый пункт текущей защиты выше " + ::Const.Tactical.Settings.AttributeDefenseSoftCap + " считается за полпункта.";
+								entry.text += ::ReforgedLite.Mod.Tooltips.parseString("\n\nКаждый пункт [текущей|Concept.CurrentAttribute] защиты выше " + ::Const.Tactical.Settings.AttributeDefenseSoftCap + " считается за полпункта.");
 								break;
 							}
 						}
@@ -42,7 +70,8 @@
 					break;
 			}
 
-			ret.extend(this.getBaseAttributesTooltip(_entityId, _elementId, _elementOwner));
+			if (::ReforgedLite.getTooltipSetting("CharacterScreen_ShowBaseAttributeValues"))
+				ret.extend(this.getBaseAttributesTooltip(_entityId, _elementId, _elementOwner));
 		}
 
 		return ret;
@@ -52,7 +81,7 @@
 	{
 		local entity = _entityId == null ? null : ::Tactical.getEntityByID(_entityId);
 
-		if (entity == null)
+		if (entity == null || entity == ::MSU.getDummyPlayer())
 		{
 			return [];
 		}

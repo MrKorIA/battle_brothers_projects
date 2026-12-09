@@ -109,4 +109,20 @@
 
 		return "менее дня";
 	}
+
+	function getDaysAgoAsText( _numDays )
+	{
+		if (_numDays > 8)
+			return "очень давно";
+		if (_numDays >= 6)
+			return "около недели назад";
+		if (_numDays >= 4)
+			return "несколько дней назад";
+		if (_numDays >= 2)
+			return "пару дней назад";
+		if (_numDays == 1)
+			return "вчера";
+
+		return "сегодня";
+	}
 }
