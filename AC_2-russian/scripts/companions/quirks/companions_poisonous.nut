@@ -38,12 +38,7 @@ this.companions_poisonous <- this.inherit("scripts/skills/skill", {
 
 	function onTargetHit( _skill, _targetEntity, _bodyPart, _damageInflictedHitpoints, _damageInflictedArmor )
 	{
-		if (_targetEntity.getCurrentProperties().IsImmuneToPoison || _damageInflictedHitpoints < this.Const.Combat.PoisonEffectMinDamage || _targetEntity.getHitpoints() <= 0)
-		{
-			return;
-		}
-
-		if (!_targetEntity.isAlive())
+		if (!_targetEntity.isAlive() || _targetEntity.getHitpoints() <= 0 || _damageInflictedHitpoints < this.Const.Combat.PoisonEffectMinDamage || _targetEntity.getCurrentProperties().IsImmuneToPoison)
 		{
 			return;
 		}

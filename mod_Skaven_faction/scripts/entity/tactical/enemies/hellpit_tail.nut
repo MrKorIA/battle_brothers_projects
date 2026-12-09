@@ -5,11 +5,21 @@ this.hellpit_tail <- this.inherit("scripts/entity/tactical/actor", {
 	},
 	function getBaseProperties()
 	{
+		if (this.m.Body == null || this.m.Body.isNull())
+		{
+			return this.actor.getBaseProperties();
+		}
+
 		return this.m.Body.m.BaseProperties;
 	}
 
 	function getCurrentProperties()
 	{
+		if (this.m.Body == null || this.m.Body.isNull())
+		{
+			return this.actor.getCurrentProperties();
+		}
+
 		return this.m.Body.m.CurrentProperties;
 	}
 
@@ -442,8 +452,9 @@ this.hellpit_tail <- this.inherit("scripts/entity/tactical/actor", {
 		if (this.m.Body != null && !this.m.Body.isNull() && this.m.Body.isAlive() && !this.m.Body.isDying())
 		{
 			this.m.Body.kill(_killer, _skill, _fatalityType, _silent);
-			this.m.Body = null;
 		}
+
+		this.m.Body = null;
 	}
 
 	function onInit()

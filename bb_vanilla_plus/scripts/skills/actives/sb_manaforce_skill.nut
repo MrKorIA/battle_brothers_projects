@@ -136,6 +136,7 @@ this.sb_manaforce_skill <- this.inherit("scripts/skills/skill", {
 			foreach( t in targets )
 			{
 				if (!_user.isAlive() || _user.isDying()) break;
+				if (!t.isAlive() || t.isDying()) continue;
 				this.Sound.play("sounds/combat/dlc2/legendary_lightning_0" + this.Math.rand(1, 2) + ".wav", 1.0, t.getPos());
 				for( local j = 0; j < this.Const.Tactical.LightningParticles.len(); j = ++j )
 				{
