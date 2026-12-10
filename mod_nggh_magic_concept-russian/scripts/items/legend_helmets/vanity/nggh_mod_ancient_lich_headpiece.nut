@@ -1,9 +1,8 @@
-this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/legend_helmet_upgrade", {
+this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet_upgrade.create();
-		this.m.Type = ::Const.Items.HelmetUpgrades.Vanity;
+		this.helmet.create();
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 		this.m.ID = "armor.head.nggh_ancient_lich_headpiece";
 		this.m.Name = "Головной убор древнего первосвященника";
@@ -19,8 +18,7 @@ this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/
 		this.m.ImpactSound = ::Const.Sound.ArmorChainmailImpact;
 		this.m.InventorySound = ::Const.Sound.ArmorChainmailImpact;
 		this.m.Value = 12000;
-		this.m.Condition = 25;
-		this.m.ConditionMax = 25;
+		this.m.ConditionModifier = 25;
 		this.m.StaminaModifier = 0;
 		this.m.Vision = 0;
 		this.m.HideHair = true;
@@ -28,7 +26,7 @@ this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/
 
 	function getTooltip()
 	{
-		local result = this.legend_helmet_upgrade.getTooltip();
+		local result = this.helmet.getTooltip();
 		this.onArmorTooltip(result);
 		return result;
 	}
@@ -61,7 +59,7 @@ this.nggh_mod_ancient_lich_headpiece <- ::inherit("scripts/items/legend_helmets/
 
     function onUpdateProperties(_properties)
     {
-    	this.legend_helmet_upgrade.onUpdateProperties(_properties);
+    	this.helmet.onUpdateProperties(_properties);
   		_properties.MoraleCheckBraveryMult[::Const.MoraleCheckType.MentalAttack] *= 2.0;
   		_properties.IsAffectedByNight = false;
 		_properties.TargetAttractionMult *= 1.2;

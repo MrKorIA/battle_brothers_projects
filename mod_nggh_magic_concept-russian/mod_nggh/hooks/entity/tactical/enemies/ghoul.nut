@@ -56,7 +56,7 @@
 		__original();
 		local chance = 15;
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 100;
 
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 125)

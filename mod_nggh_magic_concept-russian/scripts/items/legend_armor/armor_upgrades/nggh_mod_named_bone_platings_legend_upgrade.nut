@@ -1,13 +1,12 @@
-this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Костяные пластины",
 		SpecialValue = 1
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.bone_platings";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
 		this.m.Name = "Костяные пластины";
 		this.m.Description = "Изготовленные из прочных, но удивительно лёгких костей, эти пластины можно носить как украшение поверх обычного доспеха.";
 		this.m.ArmorDescription = "Этот доспех украшен костяными пластинами.";
@@ -22,8 +21,7 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 		this.m.SpriteCorpseFront = null;
 		this.m.SpriteCorpseBack = "upgrade_06_back_dead";
 		this.m.Value = 850;
-		this.m.Condition = 10;
-		this.m.ConditionMax = 10;
+		this.m.ConditionModifier = 10;
 		this.m.ConditionModifier = 10;
 		this.m.StaminaModifier = -2;
 		this.randomizeValues();
@@ -36,8 +34,7 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 
 		local max = this.m.SpecialValue >= 2 ? 133 : 200;
 		local min = this.m.SpecialValue >= 2 ? 115 : 150;
-		this.m.Condition = ::Math.floor(this.m.Condition * ::Math.rand(min, max) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -59,7 +56,7 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 15,
 			type = "text",
@@ -89,7 +86,7 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 	function onSerialize( _out )
 	{
 		_out.writeI16(this.m.SpecialValue);
-		this.legend_named_armor_upgrade.onSerialize(_out);
+		this.nggh_mod_named_armor_upgrade.onSerialize(_out);
 	}
 
 	function onDeserialize( _in )
@@ -97,7 +94,7 @@ this.nggh_mod_named_bone_platings_legend_upgrade <- ::inherit("scripts/items/leg
 		if (::Nggh_MagicConcept.Mod.Serialization.isSavedVersionAtLeast("3.0.0-beta.76", _in.getMetaData()))
 			this.m.SpecialValue = _in.readI16();
 	
-		this.legend_named_armor_upgrade.onDeserialize(_in);
+		this.nggh_mod_named_armor_upgrade.onDeserialize(_in);
 	}
 
 

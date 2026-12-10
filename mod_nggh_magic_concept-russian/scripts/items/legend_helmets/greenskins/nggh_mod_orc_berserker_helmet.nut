@@ -1,8 +1,8 @@
-this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -17,8 +17,6 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.ConditionMax = 120;
 		this.m.StaminaModifier = -10;
 
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Helm] = true;
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Top] = true;
 	}
 
 	function updateVariant()
@@ -31,12 +29,12 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 
 	function getLootLayers()
 	{
-		return [::new("scripts/items/legend_helmets/vanity/legend_helmet_orc_bones")];
+		return [];
 	}
 
 	function onEquip()
 	{
-		this.legend_helmet.onEquip();
+		this.helmet.onEquip();
 		local c = this.getContainer();
 
 		if (c != null && c.getActor() != null && !c.getActor().isNull())
@@ -50,12 +48,12 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 		if (c != null && c.getActor() != null && !c.getActor().isNull())
 			c.getActor().getFlags().remove("berserker_helmet");
 
-		this.legend_helmet.onUnequip();
+		this.helmet.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_helmet.getTooltip();
+		local result = this.helmet.getTooltip();
 		result.push({
 			id = 10,
 			type = "text",
@@ -88,7 +86,7 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_helmet.onUpdateProperties(_properties);
+		this.helmet.onUpdateProperties(_properties);
 		local actor = this.getContainer().getActor();
 
 		if (!actor.getFlags().has("berserker_armor"))
@@ -103,7 +101,7 @@ this.nggh_mod_orc_berserker_helmet <- ::inherit("scripts/items/legend_helmets/le
 
 	function onCombatStarted()
 	{
-		this.legend_helmet.onCombatStarted();
+		this.helmet.onCombatStarted();
 		local actor = this.getContainer().getActor();
 
 		if (actor.getMoraleState() == ::Const.MoraleState.Ignore)

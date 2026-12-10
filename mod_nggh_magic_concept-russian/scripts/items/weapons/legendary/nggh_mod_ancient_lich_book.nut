@@ -8,7 +8,7 @@ this.nggh_mod_ancient_lich_book <- ::inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "Древний, жутко выглядящий фолиант, обтянутый человеческой кожей. Его страницы заполнены непостижимыми письменами и таинственными рисунками, которые вы не в силах понять. Чем дольше вы смотрите в книгу, тем больший страх испытываете. Возможно, кто-то более сведущий в древних языках сможет разгадать её предназначение.";
 		this.m.IconLarge = "tools/ancient_lich_book.png";
 		this.m.Icon = "tools/ancient_lich_book_70x70.png";
-		this.m.WeaponType = ::Const.Items.WeaponType.MagicStaff;
+		this.m.Categories = "Магический посох";
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
 		this.m.ItemType = ::Const.Items.ItemType.Tool | ::Const.Items.ItemType.TwoHanded | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.Legendary;
@@ -24,7 +24,7 @@ this.nggh_mod_ancient_lich_book <- ::inherit("scripts/items/weapons/weapon", {
 	function getTooltip()
 	{
 		local result = this.weapon.getTooltip();
-		local index = this.isRuned() ? result.len() - 2 : result.len() - 1;
+		local index = result.len() - 1;
 		local find;
 
 		result.insert(index, {

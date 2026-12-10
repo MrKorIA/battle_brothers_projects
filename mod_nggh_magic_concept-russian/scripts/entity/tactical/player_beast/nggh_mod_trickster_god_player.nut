@@ -222,7 +222,7 @@ this.nggh_mod_trickster_god_player <- ::inherit("scripts/entity/tactical/nggh_mo
 		local head = this.addSprite("head");
 		head.setBrush("bust_trickster_god_head_01");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -244,7 +244,7 @@ this.nggh_mod_trickster_god_player <- ::inherit("scripts/entity/tactical/nggh_mo
 	{
 		local v = ::createVec(23, 0);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

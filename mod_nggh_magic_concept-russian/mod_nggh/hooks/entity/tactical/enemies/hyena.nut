@@ -8,7 +8,7 @@
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 50)
 			chance = ::Math.min(100, chance + ::Math.max(10, ::World.getTime().Days - 50));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 100;
 
 		::Nggh_MagicConcept.HooksHelper.randomlyRollPerk(this, [::Const.Perks.PerkDefs.NggHHyenaBite, ::Const.Perks.PerkDefs.NggHWolfEnrage], chance - 35);

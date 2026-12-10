@@ -122,7 +122,7 @@ this.talent_filler <- {
 			this.setMinStars(_info.StarsMin);
 		}
 
-		if (!_isForce && (::Math.rand(1, 100) < this.m.UntalentedChance || (_bro.getBackground() != null && _bro.getBackground().isBackgroundType(::Const.BackgroundType.Untalented))))
+		if (!_isForce && (::Math.rand(1, 100) < this.m.UntalentedChance || (_bro.getBackground() != null && _bro.getBackground().isBackgroundType(::Nggh_MagicConcept.BackgroundType.Untalented))))
 		{
 			return;
 		}

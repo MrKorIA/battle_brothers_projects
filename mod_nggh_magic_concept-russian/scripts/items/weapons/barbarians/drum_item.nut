@@ -9,7 +9,7 @@ this.drum_item <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.IconLarge = "accessory/wildmen_10.png";
 		this.m.Icon = "accessory/wildmen_10_70x70.png";
 		this.m.BreakingSound = "sounds/combat/lute_break_01.wav";
-		this.m.WeaponType = this.Const.Items.WeaponType.Musical | this.Const.Items.WeaponType.Mace;
+		this.m.Categories = "Музыкальный инструмент/булава, двуручное";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded;

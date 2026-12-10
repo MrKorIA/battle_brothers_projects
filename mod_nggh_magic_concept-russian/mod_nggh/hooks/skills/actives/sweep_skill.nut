@@ -55,7 +55,7 @@
 
 	q.onAfterUpdate <- function( _properties )
 	{
-		m.FatigueCostMult = _properties.IsSpecializedInFists ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
+		m.FatigueCostMult = getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist") ? ::Const.Combat.WeaponSpecFatigueMult : 1.0;
 	}
 
 	q.onUpdate = @(__original) function( _properties )

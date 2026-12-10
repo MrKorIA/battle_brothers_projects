@@ -147,7 +147,7 @@ this.nggh_mod_schrat_small_player <- ::inherit("scripts/entity/tactical/nggh_mod
 			if (_fatalityType == ::Const.FatalityType.Unconscious)
 				::new("scripts/items/loot/ancient_amber_item").drop(_tile);
 			else
-				::new("scripts/items/misc/" + (this.isGreenWood() ? "legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);	
+				::new("scripts/items/misc/" + (this.isGreenWood() ? "nggh_legends/misc/legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);	
 		}
 	}
 

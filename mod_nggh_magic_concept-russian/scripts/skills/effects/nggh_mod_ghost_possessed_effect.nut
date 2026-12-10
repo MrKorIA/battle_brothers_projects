@@ -216,7 +216,7 @@ this.nggh_mod_ghost_possessed_effect <- ::inherit("scripts/skills/skill", {
 		touch.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(touch);
 		this.m.GhostSkills.push(touch);
-		local scream = this.m.Possessor.getType() == ::Const.EntityType.LegendBanshee ? ::new("scripts/skills/actives/legend_banshee_scream") : ::new("scripts/skills/actives/horrific_scream");
+		local scream = ::new("scripts/skills/actives/nggh_mod_banshee_scream");
 		scream.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(scream);
 		this.m.GhostSkills.push(scream);

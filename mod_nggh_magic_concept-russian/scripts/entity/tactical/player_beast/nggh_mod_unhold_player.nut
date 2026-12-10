@@ -12,7 +12,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 
 	function isBear()
 	{
-		return this.getFlags().get("Type") == ::Const.EntityType.LegendBear;
+		return ::Nggh_MagicConcept.isBearType(this.getFlags().get("Type"));
 	}
 	
 	function getStrengthMult()
@@ -274,13 +274,13 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 				if (r <= 20)
 					::new("scripts/items/misc/unhold_heart_item").drop(_tile);
 				else if (r <= 60)
-					::new("scripts/items/misc/" + (isRockUnhold ? "legend_rock_unhold_bones_item" : "unhold_bones_item")).drop(_tile);
+					::new("scripts/items/misc/" + (isRockUnhold ? "nggh_legends/misc/legend_rock_unhold_bones_item" : "unhold_bones_item")).drop(_tile);
 				else
 				{
 					switch(true)
 					{
 					case isRockUnhold:
-						::new("scripts/items/misc/legend_rock_unhold_bones_item").drop(_tile);
+						::new("scripts/items/nggh_legends/misc/legend_rock_unhold_bones_item").drop(_tile);
 						break;
 
 					case isFrostUnhold:
@@ -306,7 +306,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		this.getSprite("accessory").setHorizontalFlipping(!flip);
 		this.getSprite("accessory_special").setHorizontalFlipping(!flip);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (a == "helmet")
 				continue;
@@ -339,7 +339,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		this.addSprite("accessory_special");
 		this.addSprite("head");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -367,16 +367,19 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 
 		switch (true) 
 		{
-	    case _isBear:
+	    case _isBear && ::Hooks.hasMod("mod_fantasybro"):
 	        this.m.Variant = 4;
 	        this.m.Flags.add("bear");
 	        this.m.Flags.add("regen_armor");
-	       	type = ::Const.EntityType.LegendBear;
-	       	b.setValues(::Const.Tactical.Actor.LegendBear);
-	       	body.setBrush("bear_01");
-			head.setBrush("bear_head_01");
+			type = ::Const.EntityType.XXMobBear;
+			b.setValues(::Const.Tactical.Actor.Unhold);
+			b.Hitpoints += 200;
+			b.DamageReceivedMeleeMult *= 0.7;
+			b.DamageReceivedRangedMult *= 1.5;
+			body.setBrush("bust_bear_0" + ::Math.rand(1, 2));
+			head.setBrush("bust_unhold_01_head");
 			injury_body.Visible = false;
-			injury_body.setBrush("bear_01_injured");
+			injury_body.setBrush("bust_orc_02_body_bloodied_02");
 	        break;
 
 	    case _isRockUnhold:
@@ -447,7 +450,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	{
 		local helmet = this.m.Items.getItemAtSlot(::Const.ItemSlot.Head);
 
-		if (_appearance.Helmet != "bust_armored_unhold_head_01" && _appearance.Helmet != "bust_armored_unhold_head_02" && helmet != null && ::isKindOf(helmet, "legend_helmet"))
+		if (_appearance.Helmet != "bust_armored_unhold_head_01" && _appearance.Helmet != "bust_armored_unhold_head_02" && helmet != null)
 		{
 			_appearance.HelmetDamage = "";
 			_appearance.Helmet = "";
@@ -464,7 +467,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		local v = isBear ? ::createVec(23, 17) : ::createVec(30, 20);
 		local offset = isBear ? ::createVec(-5, 13) : ::createVec(20, 10);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (a == "helmet")
 				continue;
@@ -540,7 +543,6 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	        	"bust_unhold_body_03",
 	        	"bust_unhold_body_04",
 	        	"bust_unhold_rock_body_02",
-	        	//"bear_01",
 	        ];
 
 	    case "head":
@@ -552,7 +554,6 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	        	"bust_unhold_head_05",
 	        	"bust_unhold_head_06",
 	        	"bust_unhold_rock_head_02",
-	        	//"bear_head_01",
 	        ];
 		}
 
@@ -589,7 +590,7 @@ this.nggh_mod_unhold_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 
 		switch(this.getFlags().get("Type"))
 		{
-		case ::Const.EntityType.LegendBear:
+		case ::Nggh_MagicConcept.getBearType():
 			b.DamageRegularMin = 30;
 			b.DamageRegularMax = 60;
 			b.DailyFood = 7;

@@ -1,8 +1,8 @@
-this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -17,7 +17,6 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 		this.m.ConditionMax = 600;
 		this.m.StaminaModifier = -50;
 		this.blockUpgrades();
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Rune] = false;
 	}
 
 	function updateVariant()
@@ -31,13 +30,13 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_armor.getTooltip();
+		local result = this.armor.getTooltip();
 		result.push({
 			id = 10,
 			type = "text",
@@ -49,7 +48,7 @@ this.nggh_mod_orc_warlord_armor <- ::inherit("scripts/items/legend_armor/legend_
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_armor.onUpdateProperties(_properties);
+		this.armor.onUpdateProperties(_properties);
 		_properties.BraveryMult *= 1.1;
 	}
 

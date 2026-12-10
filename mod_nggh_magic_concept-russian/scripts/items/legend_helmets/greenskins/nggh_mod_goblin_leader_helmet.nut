@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -18,8 +18,6 @@ this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.StaminaModifier = -7;
 		this.m.Value = 40;
 
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Helm] = true;
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Top] = true;
 	}
 
 	function updateVariant()
@@ -37,7 +35,7 @@ this.nggh_mod_goblin_leader_helmet <- ::inherit("scripts/items/legend_helmets/le
 			return [this];
 		}
 		
-		return [::new("scripts/items/legend_helmets/top/legend_helmet_goblin_spiked_helm")];
+		return [];
 	}
 
 });

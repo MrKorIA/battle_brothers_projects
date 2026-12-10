@@ -17,7 +17,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.Underdog,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
 		::Const.Perks.PerkDefs.NggHAlpAfterimage,
 		::Const.Perks.PerkDefs.NggHAlpSleepSpec,
 	],
@@ -27,12 +26,9 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggHAlpAfterWake,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendReturnFavor,
 		::Const.Perks.PerkDefs.NggHAlpLivingNightmare,
-		::Const.Perks.PerkDefs.LegendMindOverBody,
-	],
+		],
 	[
-		::Const.Perks.PerkDefs.LegendLevitate,
 		::Const.Perks.PerkDefs.NggHAlpNightmareSpec,
 	],
 	[],
@@ -56,7 +52,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.Underdog,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
 		::Const.Perks.PerkDefs.NggHAlpControlFlame,
 	],
 	[
@@ -66,14 +61,10 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggHMiscNighttime,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendReturnFavor,
 		::Const.Perks.PerkDefs.NggHAlpShadowCopy,
-		::Const.Perks.PerkDefs.LegendMindOverBody,
-	],
+		],
 	[
-		::Const.Perks.PerkDefs.LegendLevitate,
-		::Const.Perks.PerkDefs.LegendDistantVisions,
-	],
+		],
 	[],
 	[],
 	[],
@@ -83,27 +74,21 @@ if (!("PerksCharmedUnit" in ::Const)) {
 ::Const.PerksCharmedUnit.KrakenTree <- [
 	[
 		::Const.Perks.PerkDefs.SunderingStrikes,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyCivilization,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenDevour,
 		::Const.Perks.PerkDefs.Backstabber,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyUndead,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenMove,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyBeast,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenBite,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyGreenskin,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyOccult,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenSwing,
 		::Const.Perks.PerkDefs.Fearsome,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemyOutlaw,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenEnsnare,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
@@ -111,8 +96,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.NggHKrakenTentacle,
-		//::Const.Perks.PerkDefs.LegendFavouredEnemySwordmaster,
-	],
+		],
 	[],
 	[],
 	[],
@@ -130,8 +114,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.BattleForged,
 		::Const.Perks.PerkDefs.NggHMiscNighttime,
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.Relentless,
 		::Const.Perks.PerkDefs.Footwork,
@@ -145,11 +128,9 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	[
 		::Const.Perks.PerkDefs.Berserk,
 		::Const.Perks.PerkDefs.LoneWolf,
-		::Const.Perks.PerkDefs.LegendTrueBeliever,
 		::Const.Perks.PerkDefs.DevastatingStrikes
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSecondWind,
 		::Const.Perks.PerkDefs.NggHWolfThickHide,
 		::Const.Perks.PerkDefs.NggHWolfEnrage,
 	],
@@ -172,7 +153,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.Backstabber,
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 		::Const.Perks.PerkDefs.NggHMiscNighttime,
 	],
 	[
@@ -194,9 +174,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.Berserk,
-		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-		::Const.Perks.PerkDefs.LegendSecondWind,
-		::Const.Perks.PerkDefs.LegendLastStand,
 		::Const.Perks.PerkDefs.NggHWolfEnrage,
 	],
 	[
@@ -269,18 +246,14 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggHHyenaBite,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 		::Const.Perks.PerkDefs.Fearsome,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-		::Const.Perks.PerkDefs.LegendSecondWind,
 		::Const.Perks.PerkDefs.NggHWolfThickHide,
 		::Const.Perks.PerkDefs.NggHWolfEnrage,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSlaughterer,
 		::Const.Perks.PerkDefs.KillingFrenzy,
 		::Const.Perks.PerkDefs.BattleFlow,
 	],
@@ -308,8 +281,6 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.NggHLindwurmBody,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-		::Const.Perks.PerkDefs.LegendComposure,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
@@ -339,14 +310,11 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.SteelBrow,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendLacerate,
 		::Const.Perks.PerkDefs.ShieldExpert,
 		::Const.Perks.PerkDefs.NggHSchratShield,
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSpecialistShieldSkill,
-		::Const.Perks.PerkDefs.LegendSpecialistShieldPush,
 		::Const.Perks.PerkDefs.NggHSchratUproot,
 	],
 	[
@@ -355,8 +323,7 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[],
 	[
-		::Const.Perks.PerkDefs.LegendRoots,
-	],
+		],
 	[],
 	[],
 	[],
@@ -376,20 +343,16 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.SteelBrow,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendLacerate,
 		::Const.Perks.PerkDefs.ShieldExpert,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSpecialistShieldSkill,
-		::Const.Perks.PerkDefs.LegendSpecialistShieldPush,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.DevastatingStrikes
 	],
 	[],
 	[
-		::Const.Perks.PerkDefs.LegendRoots,
-	],
+		],
 	[],
 	[],
 	[],
@@ -398,19 +361,15 @@ if (!("PerksCharmedUnit" in ::Const)) {
 
 ::Const.PerksCharmedUnit.SerpentTree <- [
 	[
-		::Const.Perks.PerkDefs.LegendAlert,
 		::Const.Perks.PerkDefs.Pathfinder,
-		::Const.Perks.PerkDefs.LegendBoondockBlade,
 		::Const.Perks.PerkDefs.SunderingStrikes,
 	],
 	[
 		::Const.Perks.PerkDefs.Backstabber,
 		::Const.Perks.PerkDefs.Dodge,
-		::Const.Perks.PerkDefs.LegendEntice,
-	],
+		],
 	[
 		::Const.Perks.PerkDefs.NggHSerpentVenom,
-		::Const.Perks.PerkDefs.LegendPoisonImmunity,
 		::Const.Perks.PerkDefs.Anticipation,
 		::Const.Perks.PerkDefs.Relentless,
 	],
@@ -420,10 +379,8 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.Nimble,
-		::Const.Perks.PerkDefs.LegendClarity,
-	],
+		],
 	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 	],
 	[
@@ -440,12 +397,10 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.FastAdaption,
 		::Const.Perks.PerkDefs.Pathfinder,
 		::Const.Perks.PerkDefs.Recover,
-		::Const.Perks.PerkDefs.LegendBoondockBlade,
 		::Const.Perks.PerkDefs.SunderingStrikes,
 	],
 	[
 		::Const.Perks.PerkDefs.Backstabber,
-		::Const.Perks.PerkDefs.LegendLeap,
 		::Const.Perks.PerkDefs.NggHMiscNighttime,
 	],
 	[
@@ -455,26 +410,22 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Spider_Venom,
-		::Const.Perks.PerkDefs.LegendPoisonImmunity,
 		::Const.Perks.PerkDefs.InspiringPresence,
 		::Const.Perks.PerkDefs.Nimble,
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Spider_Web,
-		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
 		::Const.Perks.PerkDefs.Underdog,
 		::Const.Perks.PerkDefs.DevastatingStrikes,
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Spider_ToughCarapace,
 		::Const.Perks.PerkDefs.BattleForged,
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 		::Const.Perks.PerkDefs.KillingFrenzy,
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Spider_Bite,
-		::Const.Perks.PerkDefs.LegendFreedomOfMovement,
-	],
+		],
 	[],
 	[],
 	[],
@@ -494,22 +445,14 @@ if (!("PerksCharmedUnit" in ::Const)) {
 	],
 	[
 		::Const.Perks.PerkDefs.NggH_Unhold_UnarmedTraining,
-		::Const.Perks.PerkDefs.LegendSmackdown,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendBloodyHarvest,
 		::Const.Perks.PerkDefs.NggH_Unhold_SpecFists,
 		::Const.Perks.PerkDefs.NggH_Unhold_Fling,
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
-	[
-		// Removed in
-		// ::Const.Perks.PerkDefs.LegendFullForce,
-	],
-	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-		::Const.Perks.PerkDefs.LegendReturnFavor,
-	],
+	[],
+	[],
 	[
 		::Const.Perks.PerkDefs.KillingFrenzy,
 	],
@@ -530,19 +473,14 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.SteelBrow,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendSmackdown,
-	],
+		],
 	[
-		::Const.Perks.PerkDefs.LegendBloodyHarvest,
-	],
+		],
 	[
 		// Removed in 19.2
-		// ::Const.Perks.PerkDefs.LegendFullForce,
-		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
+		// ::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
-		::Const.Perks.PerkDefs.LegendReturnFavor,
 		::Const.Perks.PerkDefs.Berserk,
 	],
 	[
@@ -575,15 +513,11 @@ if (!("PerksCharmedUnit" in ::Const)) {
 		::Const.Perks.PerkDefs.Overwhelm,
 	],
 	[
-		::Const.Perks.PerkDefs.LegendGruesomeFeast,
 		::Const.Perks.PerkDefs.LoneWolf,
 		::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 		::Const.Perks.PerkDefs.DevastatingStrikes
 	],
 	[
-		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-		::Const.Perks.PerkDefs.LegendSecondWind,
-		::Const.Perks.PerkDefs.LegendLastStand,
 		::Const.Perks.PerkDefs.InspiringPresence,
 		::Const.Perks.PerkDefs.NggHWolfEnrage,
 		::Const.Perks.PerkDefs.Fearsome,
@@ -600,275 +534,14 @@ if (!("PerksCharmedUnit" in ::Const)) {
 
 /////////////////////////////greenskins////////////////////////////////////////
 
-::Const.PerksCharmedUnit.GoblinAmbusher <- {
-	Weapon = [
-		::Const.Perks.DaggerTree,
-		::Const.Perks.CrossbowTree,
-		::Const.Perks.BowTree,
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree
-	],
-	Traits = [
-		::Const.Perks.AgileTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.FitTree,
-		::Const.Perks.DeviousTree
-	],
-	Enemy = [],
-	Class = [
-		::Const.Perks.ShortbowClassTree,
-	],
-	Magic = [
-		::Const.Perks.NggH_GoblinMountTree
-	]
-};
-
-::Const.PerksCharmedUnit.GoblinFighter <- {
-	Weapon = [
-		::Const.Perks.SwordTree,
-		::Const.Perks.PolearmTree,
-		::Const.Perks.DaggerTree,
-		::Const.Perks.ThrowingTree,
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.AgileTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.FitTree,
-		::Const.Perks.CalmTree
-	],
-	Enemy = [],
-	Class = [
-		::Const.Perks.BeastClassTree,
-	],
-	Magic = [
-		::Const.Perks.NggH_GoblinMountTree
-	]
-};
-
-::Const.PerksCharmedUnit.GoblinLeader <- {
-	Weapon = [
-		::Const.Perks.CleaverTree,
-		::Const.Perks.SwordTree,
-		::Const.Perks.CrossbowTree,
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree,
-		::Const.Perks.MediumArmorTree,
-	],
-	Traits = [
-		::Const.Perks.InspirationalTree,
-		::Const.Perks.AgileTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.FitTree,
-	],
-	Enemy = [],
-	Class = [],
-	Magic = [
-		::Const.Perks.NggH_GoblinMountTree
-	]
-};
-
-::Const.PerksCharmedUnit.GoblinShaman <- {
-	Weapon = [
-		::Const.Perks.SwordTree,
-		::Const.Perks.DaggerTree,
-		::Const.Perks.PolearmTree
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree
-	],
-	Traits = [
-		::Const.Perks.IntelligentTree,
-		::Const.Perks.AgileTree,
-		::Const.Perks.FastTree,
-		::Const.Perks.CalmTree
-	],
-	Enemy = [],
-	Class = [
-		::Const.Perks.HealerClassTree,
-	],
-	Magic = [
-		::Const.Perks.EvocationMagicTree,
-		::Const.Perks.NggH_GoblinMountTree
-	]
-};
-
-::Const.PerksCharmedUnit.GoblinWolfrider <- {
-	Weapon = [
-		::Const.Perks.SwordTree,
-		::Const.Perks.SpearTree,
-		::Const.Perks.ThrowingTree,
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.AgileTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.FitTree,
-		::Const.Perks.SturdyTree
-	],
-	Enemy = [],
-	Class = [
-		::Const.Perks.BeastClassTree
-	],
-	Magic = [
-		::Const.Perks.NggH_GoblinMountTree
-	]
-};
-
-::Const.PerksCharmedUnit.OrcYoung <- {
-	Weapon = [
-		::Const.Perks.SwordTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-		::Const.Perks.MaceTree,
-	],
-	Defense = [
-		::Const.Perks.MediumArmorTree,
-		::Const.Perks.HeavyArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.ViciousTree,
-		::Const.Perks.LargeTree,
-		::Const.Perks.SturdyTree,
-		::Const.Perks.TrainedTree
-	],
-	Enemy = [
-		::Const.Perks.UndeadTree,
-	],
-	Class = [],
-	Magic = []
-};
-
-::Const.PerksCharmedUnit.OrcBerserker <- {
-	Weapon = [
-		::Const.Perks.FlailTree,
-		::Const.Perks.HammerTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-	],
-	Defense = [
-		::Const.Perks.LightArmorTree,
-		::Const.Perks.MediumArmorTree
-	],
-	Traits = [
-		::Const.Perks.IndestructibleTree,
-		::Const.Perks.MartyrTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.SturdyTree,
-	],
-	Enemy = [
-		::Const.Perks.UndeadTree,
-	],
-	Class = [],
-	Magic = []
-};
-
-::Const.PerksCharmedUnit.OrcWarrior <- {
-	Weapon = [
-		::Const.Perks.HammerTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-		::Const.Perks.SwordTree,
-	],
-	Defense = [
-		::Const.Perks.HeavyArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.IndestructibleTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.LargeTree,
-		::Const.Perks.SturdyTree,
-	],
-	Enemy = [
-		::Const.Perks.UndeadTree,
-	],
-	Class = [],
-	Magic = []
-};
-
-::Const.PerksCharmedUnit.OrcWarlord <- {
-	Weapon = [
-		::Const.Perks.FlailTree,
-		::Const.Perks.HammerTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-	],
-	Defense = [
-		::Const.Perks.HeavyArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.IndestructibleTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.InspirationalTree,
-		::Const.Perks.LargeTree,
-		::Const.Perks.SturdyTree,
-	],
-	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
-		::Const.Perks.BeastTree,
-	],
-	Class = [],
-	Magic = []
-};
-
-::Const.PerksCharmedUnit.LegendOrcBehemoth <- {
-	Weapon = [
-		::Const.Perks.MaceTree,
-		::Const.Perks.FlailTree,
-		::Const.Perks.HammerTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-	],
-	Defense = [
-		::Const.Perks.HeavyArmorTree
-	],
-	Traits = [
-		::Const.Perks.IndestructibleTree,
-		::Const.Perks.MartyrTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.SturdyTree,
-	],
-	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
-		::Const.Perks.BeastTree,
-	],
-	Class = [],
-	Magic = []
-};
-
-::Const.PerksCharmedUnit.LegendOrcElite <- {
-	Weapon = [
-		::Const.Perks.HammerTree,
-		::Const.Perks.AxeTree,
-		::Const.Perks.CleaverTree,
-		::Const.Perks.SwordTree,
-	],
-	Defense = [
-		::Const.Perks.HeavyArmorTree,
-		::Const.Perks.ShieldTree,
-	],
-	Traits = [
-		::Const.Perks.IndestructibleTree,
-		::Const.Perks.ViciousTree,
-		::Const.Perks.SturdyTree,
-	],
-	Enemy = [
-		::Const.Perks.GreenskinTree,
-		::Const.Perks.UndeadTree,
-	],
-	Class = [],
-	Magic = []
-};
+::Const.PerksCharmedUnit.GoblinAmbusher <- [];
+::Const.PerksCharmedUnit.GoblinFighter <- [];
+::Const.PerksCharmedUnit.GoblinLeader <- [];
+::Const.PerksCharmedUnit.GoblinShaman <- [];
+::Const.PerksCharmedUnit.GoblinWolfrider <- [];
+::Const.PerksCharmedUnit.OrcYoung <- [];
+::Const.PerksCharmedUnit.OrcBerserker <- [];
+::Const.PerksCharmedUnit.OrcWarrior <- [];
+::Const.PerksCharmedUnit.OrcWarlord <- [];
+::Const.PerksCharmedUnit.LegendOrcBehemoth <- [];
+::Const.PerksCharmedUnit.LegendOrcElite <- [];

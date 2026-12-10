@@ -8,7 +8,7 @@ this.nggh707_skull_of_the_dead <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "Жуткий череп, вырезанный из цельного кристалла. На его поверхности не видно царапин или других следов. Он убивает огонь надежды всякого человека, что узрит его, ломает волю и порождает сомнения.";
 		this.m.IconLarge = "";
 		this.m.Icon = "accessory/skull_of_death.png";
-		this.m.WeaponType = this.Const.Items.WeaponType.Musical | this.Const.Items.WeaponType.Mace;
+		this.m.Categories = "Музыкальный инструмент/булава, двуручное";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.ItemType = this.Const.Items.ItemType.Accessory | this.Const.Items.ItemType.Tool | this.Const.Items.ItemType.Defensive;
 		this.m.AddGenericSkill = true;

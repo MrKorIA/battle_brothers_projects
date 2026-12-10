@@ -1,8 +1,9 @@
-this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_food_blueprint", {
+this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/blueprint", {
 	m = {},
 	function create()
 	{
-		this.legend_food_blueprint.create();
+		this.blueprint.create();
+		this.m.Cost = 40;
 		this.m.ID = "blueprint.black_marsh_stew";
 		this.m.PreviewCraftable = ::new("scripts/items/supplies/black_marsh_stew_item");
 		this.init([
@@ -10,13 +11,6 @@ this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_f
 				Script = "scripts/items/supplies/ground_grains_item",
 				Num = 1,
 			},
-		]);
-		this.initSkills([
-			{
-				Scripts = [
-					"scripts/skills/hexe/nggh_mod_hex_spell"
-				]
-			}
 		]);
 	}
 
@@ -27,7 +21,14 @@ this.nggh_mod_black_marsh_stew_blueprint <- ::inherit("scripts/crafting/legend_f
 	
 	function isQualified()
 	{
-		return true;
+		if (!this.isCraftable())
+			return false;
+		foreach (bro in ::World.getPlayerRoster().getAll())
+		{
+			if (bro.getSkills().hasSkill("spells.hex"))
+				return true;
+		}
+		return false;
 	}
 
 });

@@ -1,8 +1,8 @@
-this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [2, 5];
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
@@ -16,8 +16,6 @@ this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/legend_helme
 		this.m.ConditionMax = 325;
 		this.m.StaminaModifier = -21;
 		
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Helm] = true;
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Top] = true;
 	}
 
 	function updateVariant()
@@ -30,7 +28,7 @@ this.nggh_mod_orc_warrior_medium_helmet <- ::inherit("scripts/items/legend_helme
 
 	function onEquip()
 	{
-		this.legend_helmet.onEquip();
+		this.helmet.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 	}
 

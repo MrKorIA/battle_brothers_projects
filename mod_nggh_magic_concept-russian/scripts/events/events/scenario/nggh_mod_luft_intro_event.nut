@@ -144,19 +144,10 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					Text = "Как пользоваться оружием ближнего боя",
 					function getResult( _event )
 					{	
-						local exclude = [];
-
-						while (exclude.len() < 3)
-						{
-							local new = ::Const.Perks.MeleeWeaponTrees.getRandom(exclude);
-							exclude.push(new.ID);
-							_event.m.Luft.getBackground().addPerkGroup(new.Tree);
-						}
-
 						_event.m.Weapon = ::new("scripts/items/weapons/" + ::MSU.Array.rand([
 							"wooden_stick",
 							"wooden_flail",
-							"legend_staff",
+							"nggh_legends/weapons/legend_staff",
 							"shortsword",
 							"scramasax",
 							"militia_spear",
@@ -166,7 +157,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						if (::Is_PTR_Exist)
 						{
-							_event.m.Luft.getBackground().addPerkGroup(::Math.rand(1, 2) == 1 ? ::Const.Perks.OneHandedTree.Tree : ::Const.Perks.TwoHandedTree.Tree);
 						}
 
 						return "A";
@@ -177,8 +167,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					Text = "Как пользоваться луком и стрелами",
 					function getResult( _event )
 					{
-						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.BowTree.Tree);
-						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.CrossbowTree.Tree);
 						_event.m.Luft.getBackground().addPerk(::Const.Perks.PerkDefs.QuickHands, 1);
 						_event.m.Luft.getTalents()[::Const.Attributes.RangedSkill] = 3;
 						_event.m.Luft.m.Attributes = [];
@@ -194,7 +182,6 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 						if (::Is_PTR_Exist)
 						{
-							_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.RangedTree.Tree);
 						}
 
 						return "A";
@@ -205,18 +192,15 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 					Text = "Как метать камень и пращу",
 					function getResult( _event )
 					{
-						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.SlingTree.Tree);
-						_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.ThrowingTree.Tree);
 						_event.m.Luft.getBackground().addPerk(::Const.Perks.PerkDefs.QuickHands, 1);
 						_event.m.Luft.getTalents()[::Const.Attributes.RangedSkill] = 2;
 						_event.m.Luft.m.Attributes = [];
 						_event.m.Luft.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
-						_event.m.Weapon = ::new("scripts/items/weapons/legend_sling");
+						_event.m.Weapon = ::new("scripts/items/nggh_legends/weapons/legend_dilapitated_sling");
 						_event.m.Luft.getItems().equip(_event.m.Weapon);
 
 						if (::Is_PTR_Exist)
 						{
-							_event.m.Luft.getBackground().addPerkGroup(::Const.Perks.RangedTree.Tree);
 						}
 
 						return "A";
@@ -366,37 +350,34 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				switch (_event.m.DiscordMember)
 				{
 				case "Посс":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.NggHMiscChampion];
+					def = ::Const.Perks.PerkDefs.NggHMiscChampion;
 					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 					break;
 
 				case "MuffledMagda":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendTeacher];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendTeacher, 4);
+					def = ::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), 4);
 					break;
 
 				case "Воин-альфа-самец (Люк)":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendFavouredEnemyBeast];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendFavouredEnemyBeast, 2);
+					def = ::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), 2);
 					break;
 
 				case "Некро":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.NggHAlpShadowCopy];
+					def = ::Const.Perks.PerkDefs.NggHAlpShadowCopy;
 					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.NggHAlpShadowCopy, 5);
 					break;
 
 				case "LordMidas":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.PTRDiscoveredTalent];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.PTRDiscoveredTalent, 3);
+					def = ::Const.Perks.PerkDefs.Gifted;
+					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.Gifted, 3);
 					break;
 
 				case "Эндуриэль":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendSkillfulStacking];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendSkillfulStacking, 4);
+					def = ::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), 4);
 					break;
 
 				case "TaroEld":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.HoldOut];
+					def = ::Const.Perks.PerkDefs.HoldOut;
 					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.HoldOut, 1);
 
 					local trait = ::new("scripts/skills/traits/strong_trait");
@@ -411,19 +392,18 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 				case "Убербагель":
 					if (::Is_PTR_Exist)
 					{
-						def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.PTRRisingStar];
+						def = ::Const.Perks.PerkDefs.PTRRisingStar;
 						::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.PTRRisingStar, 6);
 					}
 					else 
 					{
-						def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.Gifted];
+						def = ::Const.Perks.PerkDefs.Gifted;
 						::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.Gifted, 2);
 					}
 					break;
 				
 				case "Вусяньцзиньсин":
-					def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.LegendPackleader];
-					::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), ::Const.Perks.PerkDefs.LegendPackleader, 5);
+					def = ::World.Assets.getOrigin().addScenarioPerk(_event.m.Luft.getBackground(), 5);
 					break;
 				}
 
@@ -506,7 +486,7 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 							Text = "Длинная палка",
 							function getResult( _event )
 							{
-								_event.m.Weapon = ::new("scripts/items/weapons/legend_staff");
+								_event.m.Weapon = ::new("scripts/items/nggh_legends/weapons/legend_staff");
 								_event.m.Luft.getItems().equip(_event.m.Weapon);
 								return "Weapons";
 							}
@@ -959,9 +939,9 @@ this.nggh_mod_luft_intro_event <- ::inherit("scripts/events/event", {
 
 		local foods = [
 			"strange_meat_item",
-			"legend_pie_item",
+			"nggh_legends/supplies/legend_pie_item",
 			"goat_cheese_item",
-			"legend_yummy_sausages",
+			"nggh_legends/supplies/legend_yummy_sausages",
 			"fermented_unhold_heart_item",
 			"pickled_mushrooms_item",
 			"dried_lamb_item",

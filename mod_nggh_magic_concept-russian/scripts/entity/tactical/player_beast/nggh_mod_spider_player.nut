@@ -276,7 +276,7 @@ this.nggh_mod_spider_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 				for( local i = 0; i < n; ++i )
 				{
 					if (::Math.rand(1, 100) <= 50)
-						::new("scripts/items/misc/" + (this.isRedback() ? "legend_redback_poison_gland_item" : "poison_gland_item")).drop(_tile);
+						::new("scripts/items/misc/" + (this.isRedback() ? "nggh_legends/misc/legend_redback_poison_gland_item" : "poison_gland_item")).drop(_tile);
 					else
 						::new("scripts/items/misc/spider_silk_item").drop(_tile);
 				}
@@ -356,7 +356,7 @@ this.nggh_mod_spider_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		local injury = this.addSprite("injury");
 		injury.Visible = false;
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -388,7 +388,7 @@ this.nggh_mod_spider_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		local v = ::createVec(this.m.HelmetOffset[0] * this.m.Size, this.m.HelmetOffset[1] * this.m.Size);
 		local s = 0.9 * this.m.Size;
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;
@@ -484,7 +484,7 @@ this.nggh_mod_spider_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		this.moveSpriteOffset("body", this.m.DistortTargetPrevA, this.m.DistortTargetA, 1.0, this.m.DistortAnimationStartTimeA);
 		this.moveSpriteOffset("injury", this.m.DistortTargetPrevA, this.m.DistortTargetA, 1.0, this.m.DistortAnimationStartTimeA);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (this.getSprite(a).HasBrush && this.getSprite(a).Visible)
 				this.moveSpriteOffset(a, this.m.DistortTargetPrevHelmet, this.m.DistortTargetHelmet, 1.0, this.m.DistortAnimationStartTimeA);

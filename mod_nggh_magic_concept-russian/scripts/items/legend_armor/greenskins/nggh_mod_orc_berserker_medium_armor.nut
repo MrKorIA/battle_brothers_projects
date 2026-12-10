@@ -1,8 +1,8 @@
-this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.Variants = [2];
 		this.m.Variant = 2;
 		this.updateVariant();
@@ -17,8 +17,6 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 		this.m.ConditionMax = 125;
 		this.m.StaminaModifier = -10;
 
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Chain] = true;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Plate] = true;
 	}
 
 	function updateVariant()
@@ -32,7 +30,7 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 
 		local c = this.getContainer();
@@ -48,12 +46,12 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 		if (c != null && c.getActor() != null && !c.getActor().isNull())
 			c.getActor().getFlags().remove("berserker_armor");
 
-		this.legend_armor.onUnequip();
+		this.armor.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_armor.getTooltip();
+		local result = this.armor.getTooltip();
 		result.push({
 			id = 10,
 			type = "text",
@@ -86,7 +84,7 @@ this.nggh_mod_orc_berserker_medium_armor <- ::inherit("scripts/items/legend_armo
 
 	function onUpdateProperties ( _properties )
 	{
-		this.legend_armor.onUpdateProperties(_properties);
+		this.armor.onUpdateProperties(_properties);
 		_properties.Bravery += 50;
 	}
 

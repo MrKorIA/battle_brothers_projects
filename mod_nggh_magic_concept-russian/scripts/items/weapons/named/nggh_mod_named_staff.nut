@@ -10,7 +10,7 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 		this.m.ID = "weapon.named_staff";
 		this.m.NameList = ["Посох"];
 		this.m.Description = "Этот посох особенно хорошо сделан. Вы можете почувствовать магическую ауру вокруг него, в нем заключена неестественная сила.";
-		this.m.WeaponType = ::Const.Items.WeaponType.Staff | ::Const.Items.WeaponType.MagicStaff;
+		this.m.Categories = "Посох, Магический посох";
 		this.m.SlotType = ::Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = ::Const.ItemSlot.Offhand;
 		this.m.ItemType = ::Const.Items.ItemType.Named | ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.MeleeWeapon | ::Const.Items.ItemType.TwoHanded | ::Const.Items.ItemType.Defensive;
@@ -37,9 +37,7 @@ this.nggh_mod_named_staff <- ::inherit("scripts/items/weapons/named/named_weapon
 	function getTooltip()
 	{
 		local ret = this.named_weapon.getTooltip();
-		local index = this.isRuned() ? ret.len() - 2 : ret.len() - 1;
-
-		// due to how the rune tooltip is added, i have to do this to make sure it is above the rune tooltip
+		local index = ret.len() - 1;
 		ret.insert(index, {
 			id = 64,
 			type = "text",

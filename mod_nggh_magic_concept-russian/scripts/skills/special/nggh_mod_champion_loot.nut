@@ -56,9 +56,9 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	if (this.getContainer().getActor().getSize() == 3)
 	    	{
 		    	this.m.LootScript.extend([
-	    			[1, ["accessory/legend_skin_ghoul_blood_flask_item"]],
+	    			[1, ["nggh_legends/accessory/legend_skin_ghoul_blood_flask_item"]],
 	    			[1, ["accessory/named/nggh_mod_named_ghoul_trophy_item"]],
-	        		[1, ["misc/legend_ancient_scroll_item"]]
+	        		[1, ["nggh_legends/misc/legend_ancient_scroll_item"]]
 	       		]);
 	    	}
 	    	else
@@ -66,7 +66,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    		this.m.LootScript.extend([
 	    			[2, ["loot/growth_pearls_item"]],
 	    			[1, ["accessory/named/nggh_mod_named_ghoul_trophy_item"]],
-	        		[1, ["misc/legend_ancient_scroll_item"]]
+	        		[1, ["nggh_legends/misc/legend_ancient_scroll_item"]]
 	       		]);
 	    	}
 	        break;
@@ -85,7 +85,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
         	]);
 	        break;
 
-	    case ::Const.EntityType.LegendWhiteDirewolf:
+	    case ::Nggh_MagicConcept.getWhiteWolfType():
 	    	this.m.LootScript.extend([
 	    		[2, ["loot/sabertooth_item"]],
 	    		[1, ["legend_armor/armor_upgrades/nggh_mod_named_white_wolf_pelt_legend_upgrade"]]
@@ -129,15 +129,15 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	   		this.m.BonusXP += 250;
 	        this.m.LootScript.extend([
 	        	[1, ["loot/deformed_valuables_item"]],
-	        	[2, ["misc/legend_rock_unhold_hide_item"]],
-	        	[1, ["misc/legend_rock_unhold_bones_item"]]
+	        	[2, ["nggh_legends/misc/legend_rock_unhold_hide_item"]],
+	        	[1, ["nggh_legends/misc/legend_rock_unhold_bones_item"]]
 	        ]);
 	        break;
 
-	    case ::Const.EntityType.LegendBear:
+	    case ::Nggh_MagicConcept.getBearType():
 	    	this.m.BonusXP += 125;
 	        this.m.LootScript.extend([
-	        	[1, ["loot/legend_bear_fur_item"]],
+	        	[1, ["misc/bear_hide_item"]],
 	        	[1, ["special/bodily_reward_item", "special/spiritual_reward_item"]],
 	        ]);
 	        break;
@@ -167,8 +167,8 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.LegendDemonAlp:
 	    	this.m.BonusXP += 100;
 	        this.m.LootScript.extend([
-	        	[1, ["misc/legend_demon_third_eye_item", "misc/legend_demon_alp_skin_item"]],
-	        	[1, ["accessory/legend_demonalp_trophy_item", "special/fountain_of_youth_item"]]
+	        	[1, ["nggh_legends/misc/legend_demon_third_eye_item", "nggh_legends/misc/legend_demon_alp_skin_item"]],
+	        	[1, ["nggh_legends/accessory/legend_demonalp_trophy_item", "special/fountain_of_youth_item"]]
 	        ]);
 	        break;
 
@@ -184,7 +184,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    	this.m.BonusXP += 100;
 	        this.m.LootScript.extend([
 	        	[1, ["misc/heart_of_the_forest_item"]],
-	        	[1, ["misc/legend_ancient_green_wood_item"]],
+	        	[1, ["nggh_legends/misc/legend_ancient_green_wood_item"]],
 	        	[1, ["shields/named/mod_nggh_named_schrat_shield"]]
 	        ]);
 	        break;
@@ -201,7 +201,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	    case ::Const.EntityType.TricksterGod:
 	    	this.m.BonusXP += 900;
 	    	this.m.LootScript.extend([
-	    		[1, ["legend_armor/legendary/legend_ijirok_armor"]],
+	    		[1, ["nggh_legends/legend_armor/legendary/legend_ijirok_armor"]],
 	    		[1, ["helmets/legendary/ijirok_helmet"]],
 	    	]);
 	        break;
@@ -216,7 +216,7 @@ this.nggh_mod_champion_loot <- ::inherit("scripts/skills/skill", {
 	     default:
 	     	this.m.BonusXP *= 2;
 	     	this.m.LootScript.extend([
-	    		[2, ["misc/legend_ancient_scroll_item", "misc/potion_of_oblivion_item", "misc/potion_of_knowledge_item", "misc/potion_of_knowledge_item"]]
+	    		[2, ["nggh_legends/misc/legend_ancient_scroll_item", "misc/potion_of_oblivion_item", "misc/potion_of_knowledge_item", "misc/potion_of_knowledge_item"]]
         	]);
 		}
 	}

@@ -68,56 +68,13 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 
 	function getDefaultCustomPerkTree() {
 		return [
-			[ // 0
-				::Const.Perks.PerkDefs.Pathfinder,
-				::Const.Perks.PerkDefs.HoldOut,
-				::Const.Perks.PerkDefs.Student,
-				::Const.Perks.PerkDefs.Recover,
-				::Const.Perks.PerkDefs.QuickHands,
-				::Const.Perks.PerkDefs.LegendAlert,
-			],
-			[ // 1
-				::Const.Perks.PerkDefs.Dodge,
-				::Const.Perks.PerkDefs.Gifted,
-				::Const.Perks.PerkDefs.RallyTheTroops,
-				::Const.Perks.PerkDefs.LegendEntice,
-				::Const.Perks.PerkDefs.LegendFieldTreats,
-			],
-			[ // 2
-				::Const.Perks.PerkDefs.Relentless,
-				::Const.Perks.PerkDefs.Anticipation,
-				::Const.Perks.PerkDefs.Rotation,
-				::Const.Perks.PerkDefs.Footwork,
-				::Const.Perks.PerkDefs.LegendInspire,
-				::Const.Perks.PerkDefs.LegendGatherer,
-			],
-			[ // 3
-				::Const.Perks.PerkDefs.Nimble,
-				::Const.Perks.PerkDefs.FortifiedMind,
-				::Const.Perks.PerkDefs.LegendRebound,
-				::Const.Perks.PerkDefs.InspiringPresence,
-				//::Const.Perks.PerkDefs.LegendValaInscribeShield,
-				::Const.Perks.PerkDefs.LegendHerbcraft,
-				::Const.Perks.PerkDefs.LegendPotionBrewer,
-			],
-			[ // 4
-				::Const.Perks.PerkDefs.LegendClarity,
-				::Const.Perks.PerkDefs.Duelist,
-				//::Const.Perks.PerkDefs.LegendValaInscribeWeapon,
-				::Const.Perks.PerkDefs.LegendDistantVisions,
-				::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-			],
-			[ // 5
-				//::Const.Perks.PerkDefs.LegendValaInscriptionMastery,
-				//::Const.Perks.PerkDefs.LegendValaInscribeHelmet,
-				//::Const.Perks.PerkDefs.LegendValaInscribeArmor,
-				::Const.Perks.PerkDefs.LegendMindOverBody,
-				::Const.Perks.PerkDefs.Berserk,
-			],
-			[ // 6
-				::Const.Perks.PerkDefs.LegendPerfectFocus,
-				::Const.Perks.PerkDefs.KillingFrenzy,
-			],
+			[::Const.Perks.PerkDefs.Pathfinder, ::Const.Perks.PerkDefs.HoldOut, ::Const.Perks.PerkDefs.Student, ::Const.Perks.PerkDefs.Recover, ::Const.Perks.PerkDefs.QuickHands],
+			[::Const.Perks.PerkDefs.Dodge, ::Const.Perks.PerkDefs.Gifted, ::Const.Perks.PerkDefs.RallyTheTroops],
+			[::Const.Perks.PerkDefs.Relentless, ::Const.Perks.PerkDefs.Anticipation, ::Const.Perks.PerkDefs.Rotation, ::Const.Perks.PerkDefs.Footwork],
+			[::Const.Perks.PerkDefs.Nimble, ::Const.Perks.PerkDefs.FortifiedMind, ::Const.Perks.PerkDefs.InspiringPresence],
+			[::Const.Perks.PerkDefs.Duelist],
+			[::Const.Perks.PerkDefs.Berserk],
+			[::Const.Perks.PerkDefs.KillingFrenzy],
 			[],
 			[],
 			[],
@@ -126,31 +83,10 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 	}
 
 	function addSpecializePerks() {
-		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [
-			::Const.Perks.MediumArmorTree,
-			::Const.Perks.PhilosophyMagicTree,
-			::Const.Perks.ChefProfessionTree,
-			::Const.Perks.HealerClassTree
-		]);
-
-		if (::Math.rand(1, 100) >= 95) {
+		if (::Math.rand(1, 100) >= 95)
 			this.m.CustomPerkTree[2].push(::Const.Perks.PerkDefs.NggHMiscFairGame);
-		}
-
-		if (::Math.rand(1, 100) == 100) {
+		if (::Math.rand(1, 100) == 100)
 			this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.NggHMiscChampion);
-		}
-
-		if (this.m.IsHavingWhipTree) {
-			return;
-		}
-
-		this.m.CustomPerkTree[0].extend([::Const.Perks.PerkDefs.Bullseye, ::Const.Perks.PerkDefs.LegendMagicMissile]);
-		this.m.CustomPerkTree[2].push(::Const.Perks.PerkDefs.LegendBallistics);
-		this.m.CustomPerkTree[3].push(::Const.Perks.PerkDefs.LegendMagicMissileFocus);
-		this.m.CustomPerkTree[5].push(::Const.Perks.PerkDefs.LegendHeightenedReflexes);
-		this.m.CustomPerkTree[6].push(::Const.Perks.PerkDefs.LegendMagicMissileMastery);
-		this.addPerkTreesToCustomPerkTree(this.m.CustomPerkTree, [::Const.Perks.PolearmTree, ::Const.Perks.SlingTree]);
 	}
 
 	function addPTR_Perks() {
@@ -270,16 +206,18 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 			items.equip(::new("scripts/items/weapons/greenskins/goblin_staff"));
 		}
 
-		items.equip(::Const.World.Common.pickArmor([
-			[1, "ragged_dark_surcoat"],
-			[1, "thick_dark_tunic"]
-		]));
-		items.equip(::Const.World.Common.pickHelmet([
-			[1, "witchhunter_hat"],
-			[2, "dark_cowl"],
-			[1, "hood"],
-			[1, ""]
-		]));
+		items.equip(::new(::MSU.Class.WeightedContainer([
+			[1, "scripts/items/armor/ragged_dark_surcoat"],
+			[1, "scripts/items/armor/thick_dark_tunic"]
+		]).roll()));
+		local helmScript = ::MSU.Class.WeightedContainer([
+			[1, "scripts/items/helmets/witchhunter_hat"],
+			[2, "scripts/items/helmets/dark_cowl"],
+			[1, "scripts/items/helmets/hood"],
+			[1, false]
+		]).roll();
+		if (helmScript != false)
+			items.equip(::new(helmScript));
 	}
 
 	function onCombatStarted() {
@@ -453,7 +391,7 @@ this.nggh_mod_hexe_commander_background <- ::inherit("scripts/skills/backgrounds
 		// witch can shred hair a lot XD
 		if (stash.getNumberOfEmptySlots() > 0 && ::Math.rand(1, 100) <= 10) {
 			stash.add(::new("scripts/items/misc/" + (::Math.rand(1, 3) == 3
-				? "legend_witch_leader_hair_item"
+				? "nggh_legends/misc/legend_witch_leader_hair_item"
 				: "witch_hair_item")));
 		}
 

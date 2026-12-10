@@ -11,14 +11,46 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 		this.m.Difficulty = 1;
 		this.m.Order = 109;
 		this.m.IsFixedLook = true;
-		this.m.StartingBusinessReputation = 50;
-		this.m.StartingRosterTier = ::Const.Roster.getTierForSize(12);
-		this.setRosterReputationTiers(::Const.Roster.createReputationTiers(this.m.StartingBusinessReputation));
+
 	}
 
 	function getDescription()
 	{
 		return this.m.Description + "\n[color=#bcad8c]Цена за красоту:[/color] Необходимо проводить ритуал каждые 7 дней, чтобы избежать негативных последствий.\n[color=#bcad8c]Аватар:[/color] Если ваша ведьма умрёт, то игра закончится.[/p]";
+	}
+
+	function addScenarioPerk( _background, _perk = null, _row = 0 )
+	{
+		local def = _perk;
+
+		if (typeof def == "integer")
+		{
+			_row = def;
+			def = null;
+		}
+
+		if (def == null)
+		{
+			if (_background.m.CustomPerkTree == null || _row >= _background.m.CustomPerkTree.len())
+				return null;
+
+			local choices = [];
+			foreach (perk in _background.m.CustomPerkTree[_row])
+			{
+				if (perk != null && !_background.getContainer().hasSkill(perk.ID))
+					choices.push(perk);
+			}
+
+			if (choices.len() == 0)
+				return null;
+
+			def = ::MSU.Array.rand(choices);
+		}
+
+		_background.addPerk(def, _row);
+		if (_background.getContainer() != null && !_background.getContainer().hasSkill(def.ID))
+			_background.getContainer().add(::new(def.Script));
+		return def;
 	}
 
 	function onSpawnAssets()
@@ -51,7 +83,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			hexe.m.Level = 1;
 			hexe.m.Talents = [];
 			hexe.m.Attributes = [];
-			hexe.fillTalentValues(3);
+			hexe.fillTalentValues();
 			hexe.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 
 			if (forced_start_ID == null)
@@ -70,10 +102,12 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 		
 		foreach ( b in roster.getAll() )
 		{
-			b.setVeteranPerks(2);
+			b.m.PerkPoints = 1;
+			b.m.LevelUps = 1;
+			b.m.Level = 2;
 		}
 		
-		::World.Assets.addBusinessReputation(this.m.StartingBusinessReputation);
+		::World.Assets.addBusinessReputation(50);
 		::World.Assets.getStash().add(::new("scripts/items/supplies/dates_item"));
 		::World.Assets.getStash().add(::new("scripts/items/supplies/black_marsh_stew_item"));
 		::World.Assets.getStash().add(::new("scripts/items/supplies/black_marsh_stew_item"));
@@ -574,7 +608,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 				local items = _b.getItems();
 				items.unequip(items.getItemAtSlot(::Const.ItemSlot.Head));
-				items.equip(::Const.World.Common.pickHelmet([[1, "jesters_hat"]]));
+				items.equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/helmets/jesters_hat"]]).roll()));
 			}
 			break;
 
@@ -612,8 +646,8 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 		case 19:
 			local donation = 0;
 			_hexe.setPlaceInFormation(22);
-			_hexe.getSkills().add(::new(::Const.Perks.PerkDefObjects[::MSU.Array.rand([::Const.Perks.PerkDefs.NggHCharmSpec, ::Const.Perks.PerkDefs.NggHCharmNudist, ::Const.Perks.PerkDefs.NggHCharmAppearance])].Script));
-			_hexe.getSkills().add(::new("scripts/skills/traits/legend_seductive_trait"));
+			_hexe.getSkills().add(::new(::MSU.Array.rand([::Const.Perks.PerkDefs.NggHCharmSpec, ::Const.Perks.PerkDefs.NggHCharmNudist, ::Const.Perks.PerkDefs.NggHCharmAppearance]).Script));
+			_hexe.getSkills().add(::new("scripts/skills/nggh_legends/traits/legend_seductive_trait"));
 			_hexe.getItems().addToBag(::new("scripts/items/weapons/barbarians/thorned_whip"));
 
 			for( local i = 0; i < 5; ++i )
@@ -657,14 +691,14 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			_hexe.setName("Ширке");
 			_hexe.setTitle("");
 			_hexe.getSkills().add(::new("scripts/skills/traits/tiny_trait"));
-			_hexe.getSkills().add(::new("scripts/skills/traits/legend_light_trait"));
-			_hexe.getItems().equip(::new("scripts/items/weapons/legend_staff_gnarled"));
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "dark_cowl"]]));
-			this.addScenarioPerk(_hexe.getBackground(), ::Const.Perks.PerkDefs.LegendMagicMissile);
+			_hexe.getSkills().add(::new("scripts/skills/nggh_legends/traits/legend_light_trait"));
+			_hexe.getItems().equip(::new("scripts/items/nggh_legends/weapons/legend_staff_gnarled"));
+			_hexe.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/helmets/dark_cowl"]]).roll()));
+			this.addScenarioPerk(_hexe.getBackground());
 
 			// berserker
 			local guts = roster.create("scripts/entity/tactical/player");
-			guts.setStartValuesEx(["legend_berserker_background"], true, 0, false);
+			guts.setStartValuesEx(["nggh_legends/legend_berserker_background"], true);
 			guts.setTitle("Чёрный мечник");
 			guts.setName("Кишки");
 			guts.onHired();
@@ -672,13 +706,13 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			this.removeTraitsFrom(guts);
 			this.addScenarioPerk(guts.getBackground(), ::Const.Perks.PerkDefs.SpecSword);
 			guts.getSkills().add(::new("scripts/skills/traits/huge_trait"));
-			guts.getSkills().add(::new("scripts/skills/traits/legend_heavy_trait"));
+			guts.getSkills().add(::new("scripts/skills/nggh_legends/traits/legend_heavy_trait"));
 			guts.getSkills().add(::new("scripts/skills/traits/tough_trait"));
 			guts.getSkills().add(::new("scripts/skills/traits/strong_trait"));
 			guts.getSkills().add(::new("scripts/skills/injury_permanent/missing_eye_injury"));
 			guts.getItems().equip(::new("scripts/items/weapons/greatsword"));
-			guts.getItems().equip(::Const.World.Common.pickHelmet([[1, "full_helm"]]));
-			guts.getItems().equip(::Const.World.Common.pickArmor([[1, "coat_of_plates"]]));
+			guts.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/helmets/full_helm"]]).roll()));
+			guts.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/armor/coat_of_plates"]]).roll()));
 
 			// branded peasant
 			local casca = roster.create("scripts/entity/tactical/player");
@@ -706,7 +740,7 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 
 			// knight woman
 			local farnese = roster.create("scripts/entity/tactical/player");
-			farnese.setStartValuesEx(["female_adventurous_noble_background"], true, 1, false);
+			farnese.setStartValuesEx(["female_adventurous_noble_background"], true);
 			farnese.getSprite("hair").setBrush("hair_blonde_21");
 			farnese.setTitle("де Вандимион");
 			farnese.setName("Фарнезе");
@@ -717,11 +751,11 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			farnese.getSkills().add(::new("scripts/skills/traits/hesitant_trait"));
 			farnese.getSkills().add(::new("scripts/skills/traits/fainthearted_trait"));
 			farnese.getItems().equip(::new("scripts/items/weapons/noble_sword"));
-			farnese.getItems().equip(::Const.World.Common.pickArmor([[1, "mail_hauberk"]]));
+			farnese.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/armor/mail_hauberk"]]).roll()));
 
 			// knight woman's servant
 			local serpico = roster.create("scripts/entity/tactical/player");
-			serpico.setStartValuesEx(["servant_background"], true, -1, false);
+			serpico.setStartValuesEx(["servant_background"], true);
 			serpico.getSprite("hair").setBrush("hair_blonde_03");
 			serpico.setName("Серпико");
 			serpico.setTitle("");
@@ -733,10 +767,10 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			serpico.getSkills().add(::new("scripts/skills/traits/loyal_trait"));
 			serpico.getSkills().add(::new("scripts/skills/traits/bright_trait"));
 			serpico.getItems().equip(::new("scripts/items/weapons/fencing_sword"));
-			serpico.getItems().equip(::Const.World.Common.pickArmor([
-				[1, "seedmaster_noble_armor"],
-				[1, "citreneking_noble_armor"],
-			]));
+			serpico.getItems().equip(::new(::MSU.Class.WeightedContainer([
+				[1, "scripts/items/armor/noble_mail_armor"],
+				[1, "scripts/items/armor/noble_mail_armor"],
+			]).roll()));
 			break;
 
 		case 21:
@@ -770,23 +804,21 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 				beast.onHired();
 
 				// why not?
-				beast.getItems().equip(::new("scripts/items/weapons/legend_swordstaff"));
+				beast.getItems().equip(::new("scripts/items/nggh_legends/weapons/legend_swordstaff"));
 				beast.setTitle("Страж ада");
 
 				// add specialized perk group too
 				local background = beast.getBackground();
-				background.addPerkGroup(::Const.Perks.SpearTree.Tree);
 
 				if (::Is_PTR_Exist)
 				{
-					background.addPerkGroup(::Const.Perks.TwoHandedTree.Tree);
 				}
 			}
 			
 			_hexe.setTitle("Графиня демонов");
 			_hexe.getItems().equip(::new("scripts/items/weapons/barbarians/claw_club"));
-			_hexe.getItems().equip(::Const.World.Common.pickArmor([[3, "oriental/vizier_gear"]]));
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "cultist_leather_hood"]]));
+			_hexe.getItems().equip(::new(::MSU.Class.WeightedContainer([[3, "scripts/items/armor/oriental/vizier_gear"]]).roll()));
+			_hexe.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/helmets/cultist_leather_hood"]]).roll()));
 			_hexe.getBaseProperties().Hitpoints += 15;
 			_hexe.getBaseProperties().Stamina += 20;
 			_hexe.getBaseProperties().MeleeSkill += 20;
@@ -838,13 +870,13 @@ this.nggh_mod_hexe_scenario <- ::inherit("scripts/scenarios/world/starting_scena
 			if (main != null)
 				_hexe.getItems().addToBag(main);
 
-			_hexe.getItems().equip(::new("scripts/items/weapons/legend_mystic_staff"));
+			_hexe.getItems().equip(::new("scripts/items/nggh_legends/weapons/legend_mystic_staff"));
 			// a nice dress
-			local armor = ::Const.World.Common.pickArmor([[1, "beautiful_robe"]]);
-			armor.setUpgrade(::new("scripts/items/legend_armor/armor_upgrades/legend_unhold_fur_upgrade"));
+			local armor = ::new(::MSU.Class.WeightedContainer([[1, "scripts/items/armor/wizard_robe"]]).roll());
+			armor.setUpgrade(::new("scripts/items/armor_upgrades/unhold_fur_upgrade"));
 			_hexe.getItems().equip(armor);
 			// a nice headress
-			_hexe.getItems().equip(::Const.World.Common.pickHelmet([[1, "legend_southern_cloth_headress"]]));
+			_hexe.getItems().equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/nggh_legends/helmets/legend_southern_cloth_headress"]]).roll()));
 			_hexe.setTitle("Принцесса-беглянка");
 			break;
 

@@ -5,7 +5,7 @@
 		__original();
 		local chance = 15;
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 115;
 
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 50)
@@ -36,7 +36,7 @@
 				getSkills().add(::new("scripts/skills/perks/perk_fearsome"));
 
 			if (::World.getTime().Days >= 200)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_ubernimble"));
+				getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_ubernimble"));
 		}
 
 		setHitpointsPct(1.0);

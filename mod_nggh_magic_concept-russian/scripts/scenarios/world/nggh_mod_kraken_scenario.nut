@@ -8,10 +8,7 @@ this.nggh_mod_kraken_scenario <- ::inherit("scripts/scenarios/world/starting_sce
 		this.m.Description = "[p=c][img]gfx/ui/events/event_103.png[/img][/p][p]Что если вы сможете играть за кракена? \n\n[color=#bcad8c]Только ты:[/color] Начинайте только с одним персонажем, и кампания закончится, если он умрет.\n[color=#bcad8c]Зверь из зверей:[/color] Очевидно, вы - страшный кракен.\n[color=#bcad8c]Странная вещь:[/color] Ваша еда портится гораздо медленнее, не спрашивайте почему.\n[color=#c90000]Бой кайдзю:[/color] Устройте эпическую битву с другим кракеном в самом начале, но это не обязательно.[/p].";
 		this.m.Difficulty = 1;
 		this.m.Order = 110;
-		this.m.StartingBusinessReputation = 500;
-		this.m.StartingRosterTier = ::Const.Roster.getTierForSize(1);
-		this.m.RosterTierMax = ::Const.Roster.getTierForSize(15);
-		this.setRosterReputationTiers(::Const.Roster.createReputationTiers(this.m.StartingBusinessReputation));
+
 	}
 
 	/*
@@ -34,9 +31,11 @@ this.nggh_mod_kraken_scenario <- ::inherit("scripts/scenarios/world/starting_sce
 		kraken.getSkills().removeByID("trait.disloyal");
 		kraken.getSkills().removeByID("trait.greedy");
 		kraken.setPlaceInFormation(13);
-		kraken.setVeteranPerks(2);
+		kraken.m.PerkPoints = 1;
+		kraken.m.LevelUps = 1;
+		kraken.m.Level = 2;
 		
-		::World.Assets.addBusinessReputation(this.m.StartingBusinessReputation);
+		::World.Assets.addBusinessReputation(500);
 		::World.Assets.m.Money += 1000;
 
 		for (local i = 0; i < 10; ++i)

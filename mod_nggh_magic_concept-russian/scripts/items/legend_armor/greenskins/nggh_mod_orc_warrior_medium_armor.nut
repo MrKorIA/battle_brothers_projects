@@ -1,8 +1,8 @@
-this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.Variants = [2];
 		this.m.Variant = 2;
 		this.updateVariant();
@@ -16,8 +16,6 @@ this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/legend_armor/
 		this.m.Condition = 350;
 		this.m.ConditionMax = 350;
 		this.m.StaminaModifier = -26;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Chain] = true;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Plate] = true;
 	}
 
 	function updateVariant()
@@ -31,7 +29,7 @@ this.nggh_mod_orc_warrior_medium_armor <- ::inherit("scripts/items/legend_armor/
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 	}
 

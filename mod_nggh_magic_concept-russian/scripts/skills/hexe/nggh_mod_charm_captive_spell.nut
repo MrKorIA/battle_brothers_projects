@@ -764,6 +764,10 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 	function checkRequirement( _targetEntity , _isForToolTips = false )
 	{
 		local _user = this.getContainer().getActor();
+
+		if (_targetEntity.getType() == ::Const.EntityType.AlpShadow && !::MSU.isKindOf(_targetEntity, "xxmob_amazon") && !::MSU.isKindOf(_targetEntity, "xxmob_archlich"))
+			return _isForToolTips ? ["Невозможно очаровать"] : false;
+
 		local requirements = ::Const.CharmedUtilities.TypeToInfo(_targetEntity, true);
 		
 		if (requirements == null || typeof requirements != "array")
@@ -779,7 +783,7 @@ this.nggh_mod_charm_captive_spell <- ::inherit("scripts/skills/skill", {
 		
 		foreach ( _const in requirements )
 		{
-			local def = ::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs[_const]];
+			local def = ::Const.Perks.PerkDefs[_const];
 
 			if (this.getContainer().hasSkill(def.ID))
 				continue;

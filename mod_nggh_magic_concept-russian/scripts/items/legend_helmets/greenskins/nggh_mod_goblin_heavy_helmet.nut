@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [2];
 		this.m.Variant = 2;
 		this.updateVariant();
@@ -18,7 +18,6 @@ this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.StaminaModifier = -4;
 		this.m.Value = 40;
 
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Helm] = true;
 	}
 
 	function updateVariant()
@@ -36,7 +35,7 @@ this.nggh_mod_goblin_heavy_helmet <- ::inherit("scripts/items/legend_helmets/leg
 			return [this];
 		}
 		
-		return [::Const.World.Common.pickHelmet([[1, "legend_goblin_heavy_helmet"]])];
+		return [this];;
 	}
 
 });

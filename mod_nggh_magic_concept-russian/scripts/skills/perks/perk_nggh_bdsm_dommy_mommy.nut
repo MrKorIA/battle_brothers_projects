@@ -24,7 +24,7 @@ this.perk_nggh_bdsm_dommy_mommy <- ::inherit("scripts/skills/skill", {
  	function onRemoved()
  	{
  		this.getContainer().getActor().getBackground().removePerk(::Const.Perks.PerkDefs.Fearsome);
- 		this.getContainer().removeByID(::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.Fearsome].ID);
+ 		this.getContainer().removeByID(::Const.Perks.PerkDefs.Fearsome.ID);
  	}
 
 });

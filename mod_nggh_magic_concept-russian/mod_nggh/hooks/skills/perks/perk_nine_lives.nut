@@ -73,6 +73,8 @@
 
 	q.setSpent = @(__original) function(_f)
 	{
+		if (_f && m.NineLivesCount > 0)
+			--m.NineLivesCount;
 		__original(_f);
 		m.IsSpent = isSpent();
 
@@ -80,9 +82,5 @@
 			m.LastFrameUsed = 0;
 	}
 	
-	q.onProc = @(__original) function()
-	{
-		__original();
-		return --m.NineLivesCount;
-	}
+
 });

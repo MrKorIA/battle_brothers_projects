@@ -6,7 +6,7 @@
 		{
 			if (::Math.rand(1, 100) <= _chance)
 			{
-				_actor.getSkills().add(::new(::Const.Perks.PerkDefObjects[_const].Script));
+				_actor.getSkills().add(::new(_const.Script));
 			}
 		}
 	},

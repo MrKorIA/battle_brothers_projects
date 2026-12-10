@@ -14,7 +14,7 @@
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 120)
 			chance = ::Math.min(100, chance + ::Math.max(1, ::World.getTime().Days - 120));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 110;
 
 		::Nggh_MagicConcept.HooksHelper.randomlyRollPerk(this, [::Const.Perks.PerkDefs.NggHAlpSleepSpec, ::Const.Perks.PerkDefs.NggHAlpNightmareSpec], chance - 10);

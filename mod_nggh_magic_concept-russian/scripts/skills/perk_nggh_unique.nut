@@ -9,7 +9,7 @@ this.perk_nggh_unique <- ::inherit("scripts/skills/skill", {
 		{
 			foreach (perkConst in row)
 			{
-				local def = ::Const.Perks.PerkDefObjects[perkConst];
+				local def = perkConst;
 
 				if (def.ID == this.getID()) continue;
 
@@ -27,7 +27,7 @@ this.perk_nggh_unique <- ::inherit("scripts/skills/skill", {
 		{
 			foreach (perkConst in row)
 			{
-				local def = ::Const.Perks.PerkDefObjects[perkConst];
+				local def = perkConst;
 
 				if (def.ID == this.getID()) continue;
 

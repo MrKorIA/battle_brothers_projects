@@ -183,8 +183,7 @@
 		m.Items.equip(::new("scripts/items/weapons/named/nggh_mod_named_staff"));
 		m.Items.equip(::new("scripts/items/accessory/wolf_item"));
 		getSkills().add(::new("scripts/skills/perks/perk_nimble"));
-		getSkills().add(::new("scripts/skills/actives/legend_magic_missile_skill"));
-
+	
 		local rune = ::new("scripts/skills/rune_sigils/nggh_mod_RSH_shielding");
 		rune.m.IsForceEnabled = true;
 		rune.m.HitpointsThreshold = 100;

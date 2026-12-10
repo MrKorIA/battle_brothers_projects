@@ -330,7 +330,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		this.getSprite("accessory").setHorizontalFlipping(flip);
 		this.getSprite("accessory_special").setHorizontalFlipping(flip);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 			{
@@ -399,7 +399,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		injury.Visible = false;
 		injury.setBrush("bust_goblin_01_head_injured");
 		
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -484,7 +484,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		this.setSpriteOffset("accessory_special", offset);
 		this.setSpriteOffset("body_blood", offset);
 		
-		foreach( h in ::Const.CharacterSprites.Helmets )
+		foreach( h in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(h))
 			{
@@ -594,7 +594,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 
 		//if (_randomizedTalents)
 		{
-			this.player.fillTalentValues(3);
+			this.player.fillTalentValues();
 		}
 		/*else
 		{
@@ -619,10 +619,10 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 			this.getBackground().addPerk(::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 		}
 
-		this.getBackground().addPerk(::Const.Perks.PerkDefs.LegendBoondockBlade, 0);
+		this.getBackground().addPerk(0);
 
 		if (!this.m.Skills.hasSkill("trait.legend_intensive_training_trait"))
-			this.m.Skills.add(::new("scripts/skills/traits/legend_intensive_training_trait"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/traits/legend_intensive_training_trait"));
 
 		this.getFlags().set("Type", _type);
 		this.updateVariant();
@@ -825,8 +825,8 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		this.m.Items.equip(::new("scripts/items/weapons/" + ::MSU.Array.rand([
 			"greenskins/goblin_falchion",
 			"greenskins/goblin_spear",
-			"greenskins/goblin_pike"
-			"legend_chain"
+			"greenskins/goblin_pike",
+			"nggh_legends/weapons/legend_chain"
 		])));
 
 		// pick side arm
@@ -838,7 +838,7 @@ this.nggh_mod_player_goblin <- ::inherit("scripts/entity/tactical/nggh_mod_inhum
 		if (this.m.Items.getItemAtSlot(::Const.ItemSlot.Offhand) == null) {
 			if (::Math.rand(1, 100) <= 50) {
 				// a bit bias for net thrower
-				::World.Assets.getOrigin().addScenarioPerk(this.getBackground(), ::Const.Perks.PerkDefs.LegendNetRepair, 1);
+				::World.Assets.getOrigin().addScenarioPerk(this.getBackground(), 1);
 				this.m.Items.equip(::new("scripts/items/tools/throwing_net"));
 			}
 			else {

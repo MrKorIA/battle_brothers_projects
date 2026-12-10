@@ -8,7 +8,7 @@
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 170)
 			chance = ::Math.min(100, chance + ::Math.max(10, ::World.getTime().Days - 170));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 75;
 
 		::Nggh_MagicConcept.HooksHelper.randomlyRollPerk(this, [::Const.Perks.PerkDefs.NggHLindwurmAcid, ::Const.Perks.PerkDefs.NggHLindwurmBody], chance);
@@ -22,12 +22,12 @@
 		m.BaseProperties.ActionPoints = 8;
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_body"));
 		getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_acid"));
-		getSkills().add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
+		getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_bloody_harvest"));
 
 		if (!::MSU.isNull(m.Tail)) {
 			m.Tail.makeMiniboss();
 			m.Tail.getSkills().add(::new("scripts/skills/perks/perk_nggh_lindwurm_body"));
-			m.Tail.getSkills().add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
+			m.Tail.getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_bloody_harvest"));
 		}
 
 		if (!::Tactical.State.isScenarioMode() && ::World.getTime().Days >= 150)

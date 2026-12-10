@@ -10,7 +10,7 @@
 		if (!this.m.IsForceEnabled) {
 			local weapon = this.getContainer().getActor().getMainhandItem();
 
-			if (weapon == null || !weapon.isWeaponType(::Const.Items.WeaponType.Sword))
+			if (weapon == null || !weapon.getCategories().find("Меч") != null)
 				return;
 		}
 

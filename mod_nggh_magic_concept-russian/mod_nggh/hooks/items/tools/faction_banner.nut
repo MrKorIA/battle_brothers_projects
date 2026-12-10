@@ -9,7 +9,7 @@
 		m.Condition = 1.0;
 		m.ConditionMax = 1.0;
 
-		setWeaponType(::Const.Items.WeaponType.Polearm);
+		this.m.Categories = "Древковое";;
 	}
 
 	q.onEquip = @(__original) function()

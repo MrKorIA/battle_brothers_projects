@@ -13,11 +13,6 @@ this.perk_nggh_unhold_mastery_fist <- ::inherit("scripts/skills/skill", {
 		this.m.IsHidden = false;
 	}
 
-	function onUpdate( _properties )
-	{
-		_properties.IsSpecializedInFists = true;
-	}
-
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{
 		if (_skill == null || _skill.getID() != "actives.unhold_grapple")

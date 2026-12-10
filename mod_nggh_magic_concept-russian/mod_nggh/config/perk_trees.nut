@@ -201,8 +201,7 @@
 	Descriptions = ["всякое"],
 	Tree = [
 		[
-			::Const.Perks.PerkDefs.LegendBoondockBlade,
-			::Const.Perks.PerkDefs.NggHMiscDaytime
+						::Const.Perks.PerkDefs.NggHMiscDaytime
 		],
 		[],
 		[
@@ -222,20 +221,13 @@
 	ID = "NggH_GoblinMountTree",
 	Name = "всадник",
 	Descriptions = ["гоблин всадник"],
-	WeightMultipliers = [
-		{Multiplier = 0.0, Tree = ::Const.Perks.DaggerTree},
-		{Multiplier = 0.0, Tree = ::Const.Perks.CrossbowTree},
-		{Multiplier = 0.0, Tree = ::Const.Perks.PolearmTree},
-	],
 	Tree = [
 		[],
 		[],
 		[
 			::Const.Perks.PerkDefs.NggHGoblinMountTraining
 		],
-		[
-			::Const.Perks.PerkDefs.LegendHorseLiberty
-		],
+		[],
 		[
 			::Const.Perks.PerkDefs.NggHGoblinMountedCharge
 		],
@@ -414,8 +406,7 @@
 		],
 		[],
 		[
-			::Const.Perks.PerkDefs.LegendRoots,
-		],
+					],
 	]
 };
 
@@ -431,8 +422,7 @@
 		[],
 		[],
 		[
-			::Const.Perks.PerkDefs.LegendRoots,
-		],
+					],
 	]
 };
 
@@ -443,8 +433,7 @@
 	Tree = [
 		[],
 		[
-			::Const.Perks.PerkDefs.LegendEntice,
-		],
+					],
 		[
 			::Const.Perks.PerkDefs.NggHSerpentVenom,
 		],
@@ -466,8 +455,7 @@
 	Descriptions = ["паук"],
 	Tree = [
 		[
-			::Const.Perks.PerkDefs.LegendBoondockBlade,
-		],
+					],
 		[],
 		[],
 		[

@@ -283,7 +283,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 		this.addSprite("accessory");
 		this.addSprite("accessory_special");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -336,7 +336,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 		this.m.BodyOffset = [adjust_x, adjust_y];
 
 		local v = ::createVec(this.m.HelmetOffset[0] * this.m.Size, this.m.HelmetOffset[1] * this.m.Size);
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;
@@ -430,7 +430,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 			this.m.DistortAnimationStartTimeA = ::Time.getVirtualTimeF() - ::Math.rand(10, 100) * 0.01;
 		}
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (this.getSprite(a).HasBrush && this.getSprite(a).Visible)
 				this.moveSpriteOffset(a, this.m.DistortTargetPrevHelmet, this.m.DistortTargetHelmet, 1.0, this.m.DistortAnimationStartTimeA);
@@ -448,7 +448,7 @@ this.nggh_mod_spider_eggs_player <- ::inherit("scripts/entity/tactical/nggh_mod_
 
 	function fillTalentValues( _num, _force = false )
 	{
-		this.player.fillTalentValues(_num, _force);
+		this.player.fillTalentValues();
 	}
 
 	function onRetreating()

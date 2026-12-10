@@ -343,7 +343,7 @@ this.nggh_mod_ghoul_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 				local r = ::Math.rand(1, 100);
 
 				if (isSkinGhoul && r <= 35)
-					::new("scripts/items/misc/legend_skin_ghoul_skin_item").drop(_tile);
+					::new("scripts/items/nggh_legends/misc/legend_skin_ghoul_skin_item").drop(_tile);
 				else if (r <= 35)
 					::new("scripts/items/misc/ghoul_teeth_item").drop(_tile);
 				else if (r <= 70)
@@ -437,14 +437,14 @@ this.nggh_mod_ghoul_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 		injury.setBrush("bust_ghoul_01_injured");
 		injury.Visible = false;
 		
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
 		
 		/* i probably should remove this part
 		local v = ::createVec(5, -10);
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 			{
@@ -513,7 +513,7 @@ this.nggh_mod_ghoul_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 		local v = ::createVec(offSetX[i], offSetY[i]);
 		local s = size == 3 ? 1.15 : 1.0;
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

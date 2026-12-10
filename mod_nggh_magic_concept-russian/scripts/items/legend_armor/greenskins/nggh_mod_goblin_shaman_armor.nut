@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -18,8 +18,6 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 		this.m.ConditionMax = 75;
 		this.m.StaminaModifier = -1;
 		this.m.Value = 40;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Chain] = true;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Plate] = true;
 	}
 
 	function updateVariant()
@@ -32,7 +30,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 		local c = this.getContainer();
 
@@ -44,7 +42,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 		if (!c.getActor().getFlags().has("shaman_helmet"))
 			return;
 
-		local perk = ::new("scripts/skills/perks/perk_legend_mind_over_body");
+		local perk = ::new("scripts/skills/nggh_legends/perks/perk_legend_mind_over_body");
 		perk.m.IsSerialized = false;
 		this.addSkill(perk);
 	}
@@ -63,12 +61,12 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 		if (perk != null && !perk.isSerialized())
 			c.getActor().getSkills().remove(perk);
 
-		this.legend_armor.onUnequip();
+		this.armor.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_armor.getTooltip();
+		local result = this.armor.getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
@@ -103,7 +101,7 @@ this.nggh_mod_goblin_shaman_armor <- ::inherit("scripts/items/legend_armor/legen
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_armor.onUpdateProperties(_properties);
+		this.armor.onUpdateProperties(_properties);
 		_properties.MoraleCheckBravery[::Const.MoraleCheckType.MentalAttack] += 25;
 	}
 

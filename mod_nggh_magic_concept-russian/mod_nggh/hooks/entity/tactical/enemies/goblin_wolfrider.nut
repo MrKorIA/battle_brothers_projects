@@ -11,7 +11,7 @@
 		this.m.Skills.add(::new("scripts/skills/perks/perk_nimble"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_dodge"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
-		this.m.Skills.add(::new("scripts/skills/perks/perk_legend_hair_splitter"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_hair_splitter"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_relentless"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_nine_lives"));
 		return true;
@@ -32,7 +32,7 @@
 			{
 				entity.makeMiniboss();
 				entity.m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
-				entity.m.Skills.add(::new("scripts/skills/perks/perk_legend_hair_splitter"));
+				entity.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_hair_splitter"));
 			}
 		}
 	}
@@ -49,7 +49,7 @@
 				entity.makeMiniboss();
 				entity.m.Items.clear();
 				entity.m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
-				entity.m.Skills.add(::new("scripts/skills/perks/perk_legend_hair_splitter"));
+				entity.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_hair_splitter"));
 			}
 
 			local newBody = entity.getSprite("body");

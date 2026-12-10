@@ -54,7 +54,6 @@ this.perk_nggh_locked <- ::inherit("scripts/skills/skill", {
 
 					perk.Icon = this.m.Icon;
 					perk.Tooltip = "[color=" + ::Const.UI.Color.NegativeValue + "][b](Этот навык заблокирован)[/b][/color]\n\n" + this.m.Description;
-					perk.IsRefundable = false;
 				}
 			}
 		}
@@ -72,7 +71,6 @@ this.perk_nggh_locked <- ::inherit("scripts/skills/skill", {
 				{
 					perk.Icon = this.m.OldIcon;
 					perk.Tooltip = this.m.OldTooltip;
-					perk.IsRefundable = true;
 				}
 			}
 		}

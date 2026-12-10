@@ -177,7 +177,7 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 					local r = ::Math.rand(1, 100);
 
 					if (r <= 40)
-						::new("scripts/items/misc/" + (this.isGreenWood() ? "legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);
+						::new("scripts/items/misc/" + (this.isGreenWood() ? "nggh_legends/misc/legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);
 					else if (r <= 80)
 						::new("scripts/items/misc/glowing_resin_item").drop(_tile);
 					else
@@ -185,10 +185,10 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 				}
 			}
 
-			::new("scripts/items/misc/ancient_amber_item").drop(_tile);
+			::new("scripts/items/loot/ancient_amber_item").drop(_tile);
 
 			if (::Math.rand(1, 100) <= 5)
-				::new("scripts/items/misc/" + (this.isGreenWood() ? "legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);
+				::new("scripts/items/misc/" + (this.isGreenWood() ? "nggh_legends/misc/legend_ancient_green_wood_item" : "ancient_wood_item")).drop(_tile);
 		}
 	}
 
@@ -201,7 +201,7 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 				return;
 			
 			if (this.isGreenWood())
-				this.getItems().equip(::new("scripts/items/shields/beasts/legend_greenwood_schrat_shield"));
+				this.getItems().equip(::new("scripts/items/nggh_legends/shields/beasts/legend_greenwood_schrat_shield"));
 			else 
 			 	this.getItems().equip(::new("scripts/items/shields/beasts/schrat_shield"));
 		}
@@ -267,7 +267,7 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 		injury.Visible = false;
 		injury.setBrush("bust_schrat_01_injured");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -296,7 +296,7 @@ this.nggh_mod_schrat_player <- ::inherit("scripts/entity/tactical/nggh_mod_playe
 	{
 		local v = ::createVec(14, 0);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

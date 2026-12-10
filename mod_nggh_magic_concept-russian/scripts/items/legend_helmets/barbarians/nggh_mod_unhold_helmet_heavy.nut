@@ -1,8 +1,8 @@
-this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -23,7 +23,6 @@ this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/legend_helmets/leg
 		this.m.StaminaModifier = -35;
 		this.m.Vision = -2;
 		this.blockUpgrades();
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Rune] = false;
 	}
 
 	function updateVariant()
@@ -37,7 +36,7 @@ this.nggh_mod_unhold_helmet_heavy <- ::inherit("scripts/items/legend_helmets/leg
 
 	function getLootLayers()
 	{
-		return [::new("scripts/items/legend_helmets/top/legend_helmet_unhold_head_spike")];
+		return [];
 	}
 
 });

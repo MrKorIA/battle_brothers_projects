@@ -369,7 +369,7 @@ this.witness_true_necromancer_event <- this.inherit("scripts/events/event", {
 
 		for (local i = 0; i < num; i++) 
 		{
-		    ret.push("scripts/items/misc/legend_ancient_scroll_item");
+		    ret.push("scripts/items/nggh_legends/misc/legend_ancient_scroll_item");
 		}
 
 		local potions = [
@@ -383,10 +383,10 @@ this.witness_true_necromancer_event <- this.inherit("scripts/events/event", {
 			"lionheart_potion_item",
 			"night_vision_elixir_item",
 			"night_vision_elixir_item",
-			"legend_heartwood_sap_flask_item",
-			"legend_hexen_ichor_potion_item",
-			"legend_skin_ghoul_blood_flask_item",
-			"legend_stollwurm_blood_flask_item",
+			"nggh_legends/accessory/legend_heartwood_sap_flask_item",
+			"nggh_legends/accessory/legend_hexen_ichor_potion_item",
+			"nggh_legends/accessory/legend_skin_ghoul_blood_flask_item",
+			"nggh_legends/accessory/legend_stollwurm_blood_flask_item",
 		];
 
 		for (local i = 0; i < 3; i++) 

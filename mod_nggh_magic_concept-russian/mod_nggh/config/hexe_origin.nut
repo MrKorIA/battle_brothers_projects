@@ -206,8 +206,9 @@ if (!("HexeOrigin" in ::Const))
 	::Const.EntityType.Wardog,
 	::Const.EntityType.ArmoredWardog,
 	::Const.EntityType.Warhound,
-	::Const.EntityType.LegendWhiteWarwolf,
 ];
+if (::Hooks.hasMod("mod_fantasybro"))
+	::Const.HexenCharmablePet.push(::Const.EntityType.XXMobWhiteWolf);
 ::Const.CharmedListRegularContract <- [
 	"nggh_mod_spider_player",
 	"nggh_mod_spider_player",
@@ -239,10 +240,10 @@ if (!("HexeOrigin" in ::Const))
 	[10, "accessory/recovery_potion_item"],
 	[10, "accessory/lionheart_potion_item"],
 	[10, "accessory/night_vision_elixir_item"],
-	[ 5, "accessory/legend_heartwood_sap_flask_item"],
-	[ 5, "accessory/legend_hexen_ichor_potion_item"],
-	[ 5, "accessory/legend_skin_ghoul_blood_flask_item"],
-	[ 5, "accessory/legend_stollwurm_blood_flask_item"],
+	[ 5, "nggh_legends/accessory/legend_heartwood_sap_flask_item"],
+	[ 5, "nggh_legends/accessory/legend_hexen_ichor_potion_item"],
+	[ 5, "nggh_legends/accessory/legend_skin_ghoul_blood_flask_item"],
+	[ 5, "nggh_legends/accessory/legend_stollwurm_blood_flask_item"],
 	[ 1, "special/bodily_reward_item"],
 	[ 1, "special/spiritual_reward_item"],
 ];

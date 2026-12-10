@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [1, 2, 3];
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
@@ -17,8 +17,6 @@ this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/legend_helmet
 		this.m.ConditionMax = 50;
 		this.m.StaminaModifier = 0;
 		this.m.Value = 40;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Chain] = true;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Plate] = true;
 	}
 
 	function updateVariant()
@@ -31,12 +29,12 @@ this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/legend_helmet
 
 	function getLootLayers()
 	{
-		return [::Const.World.Common.pickHelmet([[1, "legend_goblin_skirmisher_helmet"]])];
+		return [this];;
 	}
 
 	function onEquip()
 	{
-		this.legend_helmet.onEquip();
+		this.helmet.onEquip();
 		local c = this.getContainer();
 
 		if (c == null || c.getActor() == null || c.getActor().isNull())
@@ -53,12 +51,12 @@ this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/legend_helmet
 			return;
 
 		c.getActor().getFlags().remove("skirmisher_helmet");
-		this.legend_helmet.onUnequip();
+		this.helmet.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_helmet.getTooltip();
+		local result = this.helmet.getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
@@ -103,7 +101,7 @@ this.nggh_mod_goblin_skirmisher_helmet <- ::inherit("scripts/items/legend_helmet
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_helmet.onUpdateProperties(_properties);
+		this.helmet.onUpdateProperties(_properties);
 		_properties.RangedDefense += 5;
 		_properties.TargetAttractionMult *= 0.9;
 	}

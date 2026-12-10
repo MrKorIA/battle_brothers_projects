@@ -39,7 +39,17 @@
 		}
 
 		local hasNoble = ::Math.rand(1, 100) <= 40;
-		local party = _faction.spawnEntity(waypoints[0].getTile(), waypoints[0].getName() + " " + (hasNoble ? "Отряд инквизиторов" : "Охотники на ведьм"), hasNoble, hasNoble ? ::Const.World.Spawn.Nggh_WitchHunterAndNoble : ::Const.World.Spawn.Nggh_WitchHunter, ::Math.rand(150, 325) * getReputationToDifficultyLightMult());
+		local party = _faction.spawnEntity(waypoints[0].getTile(), waypoints[0].getName() + " " + (hasNoble ? "Отряд инквизиторов" : "Охотники на ведьм"), hasNoble, null, 0);
+		local template = ::Const.World.Common.buildDynamicTroopList(hasNoble ? ::Const.World.Spawn.Nggh_WitchHunterAndNoble : ::Const.World.Spawn.Nggh_WitchHunter, ::Math.rand(150, 325) * getReputationToDifficultyLightMult());
+		party.getSprite("body").setBrush(template.Body);
+		party.setMovementSpeed(::Const.World.MovementSettings.Speed * template.MovementSpeedMult);
+		party.setVisibilityMult(template.VisibilityMult);
+		party.setVisionRadius(::Const.World.Settings.Vision * template.VisionMult);
+		foreach (troop in template.Troops) {
+			for (local i = 0; i < troop.Num; ++i)
+				::Const.World.Common.addTroop(party, troop, false, 0);
+		}
+		party.updateStrength();
 		party.setDescription(hasNoble ? "Опытные воины на службе у местной знати." : "Опытные охотники на ведьм, нанимаемые местными лордами для борьбы с проблемными культами и ведьмами.");
 		party.setFootprintType(hasNoble ? ::Const.World.FootprintsType.Nobles : ::Const.World.FootprintsType.Militia);
 		party.setVisionRadius(::Const.World.Settings.Vision * 1.25);

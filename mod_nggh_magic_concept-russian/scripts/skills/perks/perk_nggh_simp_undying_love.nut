@@ -31,7 +31,6 @@ this.perk_nggh_simp_undying_love <- ::inherit("scripts/skills/skill", {
 				if (perk.ID != this.m.ID)
 					continue;
 
-				perk.IsRefundable = false;
 				break;
 			}
 		}

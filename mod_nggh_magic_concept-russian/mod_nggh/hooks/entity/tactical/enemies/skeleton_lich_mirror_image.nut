@@ -16,13 +16,13 @@
 		getSkills().add(::new("scripts/skills/perks/perk_rotation"));
 		getSkills().add(::new("scripts/skills/perks/perk_fearsome"));
 		getSkills().add(::new("scripts/skills/perks/perk_fortified_mind"));
-		getSkills().add(::new("scripts/skills/perks/perk_legend_terrifying_visage"));
+		getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_terrifying_visage"));
 		getSkills().add(::new("scripts/skills/perks/perk_underdog"));
-		getSkills().add(::new("scripts/skills/perks/perk_ghost_ghastly_touch"));
-		getSkills().add(::new("scripts/skills/perks/perk_ghost_vanish"));
+		getSkills().add(::new("scripts/skills/perks/perk_nggh_ghost_ghastly_touch"));
+		getSkills().add(::new("scripts/skills/perks/perk_nggh_ghost_vanish"));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
-			getSkills().add(::new("scripts/skills/perks/perk_ghost_soul_eater"));
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
+			getSkills().add(::new("scripts/skills/perks/perk_nggh_ghost_soul_eater"));
 
 		local NineLives = getSkills().getSkillByID("perk.nine_lives");
 		
@@ -63,9 +63,9 @@
 		else if (type <= 60)
 			loot = ::new("scripts/items/" + ::MSU.Array.rand(clone ::Const.Items.NamedShields));
 		else if (type <= 80)
-			loot = ::Const.World.Common.pickHelmet(::Const.World.Common.convNameToList(clone ::Const.Items.NamedHelmets));
+			loot = ::new(::MSU.Class.WeightedContainer(::Const.World.Common.convNameToList(clone ::Const.Items.NamedHelmets)).roll());
 		else if (type <= 100)
-			loot = ::Const.World.Common.pickArmor(::Const.World.Common.convNameToList( clone ::Const.Items.NamedArmors));
+			loot = ::new(::MSU.Class.WeightedContainer(::Const.World.Common.convNameToList( clone ::Const.Items.NamedArmors)).roll());
 
 		if (loot != null)
 			loot.drop(_tile);

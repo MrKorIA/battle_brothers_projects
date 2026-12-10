@@ -9,62 +9,11 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 		this.m.Faces = ::Const.HexeOrigin.TrueHead;
 		this.m.Hairs = ::Const.HexeOrigin.TrueHair;
 		this.m.Level = ::Math.rand(2, 5);
-		this.addBackgroundType(::Const.BackgroundType.Outlaw);
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Outlaw);
 		this.m.Modifiers.Enchanting = 0.67;
 
-		this.m.PerkTreeDynamic = {
-			Weapon = [
-				::Const.Perks.DaggerTree,
-				::Const.Perks.PolearmTree,
-			],
-			Defense = [
-				::Const.Perks.LightArmorTree
-			],
-			Traits = [
-				::Const.Perks.IntelligentTree,
-				::Const.Perks.CalmTree,
-				::Const.Perks.InspirationalTree,
-			],
-			Enemy = [],
-			Class = [],
-			Profession = [],
-			Magic = []
-		};
-
-		if (::Math.rand(0, 1) == 0) {
-			this.m.PerkTreeDynamic.Profession.push(::Const.Perks.ChefProfessionTree);
-		} else {
-			this.m.PerkTreeDynamic.Magic.push(::Const.Perks.BardMagicTree);
-		}
-
-		if (::Is_PTR_Exist) {
-			this.m.PerkTreeDynamic = {
-				//ExpertiseMultipliers = [],
-				//WeightMultipliers = [],
-				Traits = [
-					::Const.Perks.TalentedTree,
-					::Const.Perks.CalmTree
-				],
-				Defense = [
-					::Const.Perks.LightArmorTree
-				],
-				Weapon = [
-					::Const.Perks.PolearmTree,
-				],
-				Profession = [
-					::Const.Perks.ApothecaryProfessionTree,
-					::Const.Perks.ServiceProfessionTree,
-				],
-				Styles = [
-					::Const.Perks.TwoHandedTree,
-				],
-				Magic = []
-			};
-
-			if (::Math.rand(1, 100) <= 25) {
-				this.m.PerkTreeDynamic.Weapon.push(::Const.Perks.SlingTree);
-			}
-		}
+		this.m.CustomPerkTree = ::Nggh_MagicConcept.getEmptyPerkTree();
+		this.onFinishingPerkTree();
 	}
 
 	function onAdded() {
@@ -203,15 +152,17 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 
 	function onAddEquipment() {
 		local items = this.getContainer().getActor().getItems();
-		items.equip(::Const.World.Common.pickArmor([
-			[1, "thick_dark_tunic"]
-		]));
-		items.equip(::Const.World.Common.pickHelmet([
-			[1, "witchhunter_hat"],
-			[1, "dark_cowl"],
-			[1, "hood"],
-			[1, ""]
-		]));
+		items.equip(::new(::MSU.Class.WeightedContainer([
+			[1, "scripts/items/armor/thick_dark_tunic"]
+		]).roll()));
+		local helmScript = ::MSU.Class.WeightedContainer([
+			[1, "scripts/items/helmets/witchhunter_hat"],
+			[1, "scripts/items/helmets/dark_cowl"],
+			[1, "scripts/items/helmets/hood"],
+			[1, false]
+		]).roll();
+		if (helmScript != false)
+			items.equip(::new(helmScript));
 	}
 
 	function onNewDay() {
@@ -223,10 +174,9 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 	}
 
 	function onFinishingPerkTree() {
-		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissile);
-		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissileFocus, 3);
-		this.addPerk(::Const.Perks.PerkDefs.LegendMagicMissileMastery, 6);
-		this.addPerk(::Const.Perks.PerkDefs.LegendPotionBrewer, 3);
+		this.addPerk(3);
+		this.addPerk(6);
+		this.addPerk(3);
 
 		this.addPerkGroup(::Const.Perks.HexeHexTree.Tree);
 		this.addPerkGroup(::Const.Perks.HexeSpecializedHexTree.Tree);
@@ -258,10 +208,7 @@ this.nggh_mod_hexe_regular_background <- ::inherit("scripts/skills/backgrounds/n
 
 		/*
 		this.addPerk(::MSU.Array.rand([
-			::Const.Perks.PerkDefs.LegendValaInscribeShield,
-			::Const.Perks.PerkDefs.LegendValaInscribeWeapon,
-			::Const.Perks.PerkDefs.LegendValaInscribeHelmet,
-			::Const.Perks.PerkDefs.LegendValaInscribeArmor
+												null
 		]), 2);
 		*/
 

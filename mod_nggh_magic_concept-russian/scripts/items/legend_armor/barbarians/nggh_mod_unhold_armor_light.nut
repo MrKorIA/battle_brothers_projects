@@ -1,8 +1,8 @@
-this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.ID = "armor.body.unhold_armor_light";
 		this.m.Name = "Оковы тролля";
 		this.m.Description = "Варвары севера часто используют их для усмирения троллей.";
@@ -18,7 +18,6 @@ this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/legend_armor/legend
 		this.m.ConditionMax = 60;
 		this.m.StaminaModifier = 0;
 		this.blockUpgrades();
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Rune] = false;
 	}
 
 	function updateVariant()
@@ -32,7 +31,7 @@ this.nggh_mod_unhold_armor_light <- ::inherit("scripts/items/legend_armor/legend
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 	}
 

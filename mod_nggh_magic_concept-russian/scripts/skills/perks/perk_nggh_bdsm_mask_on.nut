@@ -96,7 +96,7 @@ this.perk_nggh_bdsm_mask_on <- ::inherit("scripts/skills/skill", {
 		{
 			foreach (_def in row)
 			{
-				if (this.getContainer().hasSkill(::Const.Perks.PerkDefObjects[_def].ID))
+				if (this.getContainer().hasSkill(_def.ID))
 					++count;
 			}
 		}

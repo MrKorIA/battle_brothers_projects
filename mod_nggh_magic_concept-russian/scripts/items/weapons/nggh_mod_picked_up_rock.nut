@@ -8,7 +8,7 @@ this.nggh_mod_picked_up_rock <- ::inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "Камень, который вы только что подняли. Он довольно тяжёлый.";
 		this.m.IconLarge = "weapons/ranged/huge_ass_rock.png";
 		this.m.Icon = "weapons/ranged/huge_ass_rock_70x70.png";
-		this.m.WeaponType = ::Const.Items.WeaponType.Throwing;
+		this.m.Categories = "Метательное";
 		this.m.SlotType = ::Const.ItemSlot.Offhand;
 		this.m.ItemType = ::Const.Items.ItemType.Weapon | ::Const.Items.ItemType.RangedWeapon | ::Const.Items.ItemType.Ammo | ::Const.Items.ItemType.Defensive | ::Const.Items.ItemType.OneHanded;
 		this.m.AddGenericSkill = true;

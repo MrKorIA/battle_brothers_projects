@@ -236,9 +236,9 @@ this.nggh_mod_alp_player <- ::inherit("scripts/entity/tactical/nggh_mod_player_b
 					local loot;
 
 					if (::Math.rand(1, 100) <= 50)
-						loot = ::new("scripts/items/misc/legend_demon_alp_skin_item");
+						loot = ::new("scripts/items/nggh_legends/misc/legend_demon_alp_skin_item");
 					else
-						loot = ::new("scripts/items/misc/legend_demon_third_eye_item");
+						loot = ::new("scripts/items/nggh_legends/misc/legend_demon_third_eye_item");
 					
 					loot.drop(_tile);
 				}
@@ -325,7 +325,7 @@ this.nggh_mod_alp_player <- ::inherit("scripts/entity/tactical/nggh_mod_player_b
 		injury.setBrush("bust_alp_01_injured");
 		injury.Visible = false;
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -362,7 +362,7 @@ this.nggh_mod_alp_player <- ::inherit("scripts/entity/tactical/nggh_mod_player_b
 	{
 		local v = ::createVec(5, 0)
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (this.hasSprite(a))
 				this.setSpriteOffset(a, v);

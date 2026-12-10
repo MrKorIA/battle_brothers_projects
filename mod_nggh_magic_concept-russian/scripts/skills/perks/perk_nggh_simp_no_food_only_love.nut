@@ -33,7 +33,6 @@ this.perk_nggh_simp_no_food_only_love <- ::inherit("scripts/skills/skill", {
 				if (perk.ID != this.m.ID)
 					continue;
 
-				perk.IsRefundable = false;
 				break;
 			}
 		}

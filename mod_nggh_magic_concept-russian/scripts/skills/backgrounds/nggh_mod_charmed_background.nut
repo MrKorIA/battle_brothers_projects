@@ -83,8 +83,8 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		this.m.Beards = null;
 		this.m.BeardChance = 0;
 		this.m.Ethnicity = 0
-		this.m.AlignmentMin = this.Const.LegendMod.Alignment.NeutralMin;
-		this.m.AlignmentMax = this.Const.LegendMod.Alignment.NeutralMax;
+		this.m.AlignmentMin = ::Nggh_MagicConcept.Alignment.NeutralMin;
+		this.m.AlignmentMax = ::Nggh_MagicConcept.Alignment.NeutralMax;
 		this.m.CustomPerkTree = null;
 	}
 
@@ -114,8 +114,8 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		if (this.isOrc() || this.isGoblin())
 		{
-			this.m.AlignmentMin = ::Const.LegendMod.Alignment.Cruel;
-			this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
+			this.m.AlignmentMin = ::Nggh_MagicConcept.Alignment.Cruel;
+			this.m.AlignmentMax = ::Nggh_MagicConcept.Alignment.Merciless;
 		}
 
 		if (data != null && ("Skills" in data) && data.Skills != null && data.Skills.len() != 0)
@@ -133,13 +133,14 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		
 		if (data != null) this.m.AttMods = ::nggh_deepCopy(data.StatMod);
 
-		if (!this.isHuman()) this.addBackgroundType(::Const.BackgroundType.Combat);
+		if (!this.isHuman()) this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Combat);
 
 		if (!this.m.IsSavingModifier && data != null && ("Custom" in data) && typeof data.Custom == "table" && ("BgModifiers" in data.Custom) && data.Custom.BgModifiers != null) this.m.Modifiers = ::nggh_deepCopy(data.Custom.BgModifiers);
 
 		if (data != null && ("onAdded" in data) && typeof data.onAdded == "function") data.onAdded.call(this);
 
 		this.character_background.onAdded();
+		this.buildPerkTree();
 	}
 
 	function onAddEquipment()
@@ -241,26 +242,9 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 	{
 		local perkTree = ::Const.CharmedUnits.getPerkTree(this.m.CharmID);
 
-		if (perkTree != null)
-		{
-			switch (typeof perkTree)
-			{
-			case "array":
-				this.m.CustomPerkTree = perkTree;
-				break;
+		if (perkTree != null && typeof perkTree == "array")
+			this.m.CustomPerkTree = perkTree;
 
-			case "table":
-				this.m.PerkTreeDynamic = perkTree;
-				break;
-			}
-		}
-
-		if (this.m.PerkGroupMultipliers.len() == 0 && this.m.PerkTreeDynamic != null && ("WeightMultipliers" in this.m.PerkTreeDynamic))
-		{
-			this.m.PerkGroupMultipliers = this.m.PerkTreeDynamic.WeightMultipliers;
-			delete this.m.PerkTreeDynamic.WeightMultipliers;
-		}
-		
 		local data = this.getCharmDataByID(this.m.CharmID);
 
 		if (data != null && ("onBeforeBuildPerkTree" in data) && typeof data.onBeforeBuildPerkTree == "function") data.onBeforeBuildPerkTree.call(this);
@@ -270,40 +254,22 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 	{
 		if (this.m.PerkTree != null)
 			return ::Const.DefaultChangeAttributes;
-		
-		if (!this.isBeast())
-		{
-			if (!this.m.IsOnDeserializing && this.m.TempData != null) 
-				this.onBeforeBuildPerkTree();
-			
-			local ret = this.character_background.buildPerkTree();
-			
-			if (!this.m.IsOnDeserializing) 
-				this.onBuildPerkTree();
 
-			return ret;
-		}
-		
 		if (!this.m.IsOnDeserializing && this.m.TempData != null)
-		{
 			this.onBeforeBuildPerkTree();
-			local isHumaniod = ::Const.HumanoidBeast.find(this.m.CharmID) != null;
-			local hasAoE = ::Const.BeastHasAoE.find(this.m.CharmID) != null;
-			local removeNimble = ::Const.BeastNeverHasNimble.find(this.m.CharmID) != null;
-			this.m.CustomPerkTree = ::Nggh_MagicConcept.PerkTreeBuilder.fillWithRandomPerk(this.m.CustomPerkTree, this.getContainer(), isHumaniod, hasAoE, removeNimble);
-		}
 
-		local origin = this.World.Assets.getOrigin();
-		local pT = this.Const.Perks.BuildCustomPerkTree(this.m.CustomPerkTree);
-		this.m.PerkTree = pT.Tree;
-		this.m.PerkTreeMap = pT.Map;
+		if (this.m.CustomPerkTree == null || typeof this.m.CustomPerkTree != "array")
+			this.m.CustomPerkTree = ::Nggh_MagicConcept.getEmptyPerkTree();
 
-		if (origin != null) 
-			this.World.Assets.getOrigin().onBuildPerkTree(this);
-
-		if (!this.m.IsOnDeserializing) 
+		if (!this.m.IsOnDeserializing)
 			this.onBuildPerkTree();
 
+		this.m.PerkTree = ::Nggh_MagicConcept.buildExtendedPerkTree(this.m.CustomPerkTree);
+		this.m.PerkTreeMap = {};
+		foreach (row in this.m.PerkTree) {
+			foreach (perk in row)
+				this.m.PerkTreeMap[perk.ID] <- perk;
+		}
 		return ::Const.DefaultChangeAttributes;
 	}
 
@@ -321,7 +287,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		foreach (i, Const in perks )
 		{
-			::World.Assets.getOrigin().addScenarioPerk(this, ::Const.Perks.PerkDefs[Const], i);
+			this.addPerk(::Const.Perks.PerkDefs[Const], i);
 		}
 
 		if (data != null && ("onBuildPerkTree" in data) && typeof data.onBuildPerkTree == "function") data.onBuildPerkTree.call(this);
@@ -338,11 +304,11 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 			if (_actor.m.Talents.len() == 0)
 				_actor.m.Talents.resize(::Const.Attributes.COUNT, 0);
 
-			_actor.fillTalentValues(3);
+			_actor.fillTalentValues();
 
 			if (data != null && ("onfillTalentsValues" in data) && typeof data.onfillTalentsValues == "function") data.onfillTalentsValues.call(this, _actor.getTalents());
 
-			this.getContainer().add(::new("scripts/skills/traits/legend_intensive_training_trait"));
+			this.getContainer().add(::new("scripts/skills/nggh_legends/traits/legend_intensive_training_trait"));
 			_actor.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
 			_actor.getFlags().set("Type", this.m.CharmID);
 			return;
@@ -412,18 +378,10 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 	{
 		local traits = [this];
 
-		if (this.m.IsGuaranteed.len() > 0)
-		{
-			_maxTraits -= this.m.IsGuaranteed.len();
-
-			foreach(trait in this.m.IsGuaranteed)
-				traits.push(::new("scripts/skills/traits/" + trait));
-		}
-
 		if (this.getContainer().getActor().getFlags().has("nggh_character"))
 			this.m.Excluded.extend(this.getContainer().getActor().getExcludedTraits());
 			
-		this.getContainer().getActor().pickTraits(traits, _maxTraits);
+		::Nggh_MagicConcept.pickTraits(traits, _maxTraits);
 
 		for( local i = 1; i < traits.len(); ++i )
 		{
@@ -477,7 +435,6 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 		if (data != null && ("addTooltip" in data) && typeof data.addTooltip == "function") data.addTooltip.call(this, ret);
 		
 		ret.extend(::Const.CharmedUtilities.getTooltip(actor));
-		ret.extend(this.getAttributesTooltip());
 		return ret;
 	}
 	
@@ -520,7 +477,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 		if (this.m.IsSavingBackgroundType) {
 			local backgroundTypes = [];
-			foreach(k, value in ::Const.BackgroundType)
+			foreach(k, value in ::Nggh_MagicConcept.BackgroundType)
 			{
 				if (isBackgroundType(value))
 					backgroundTypes.push(k);
@@ -580,7 +537,7 @@ this.nggh_mod_charmed_background <- ::inherit("scripts/skills/backgrounds/charac
 
 			for (local i = 0; i < num; ++i)
 			{
-				addBackgroundType(::Const.BackgroundType[_in.readString()]);
+				addBackgroundType(::Nggh_MagicConcept.BackgroundType[_in.readString()]);
 			}
 		}
 

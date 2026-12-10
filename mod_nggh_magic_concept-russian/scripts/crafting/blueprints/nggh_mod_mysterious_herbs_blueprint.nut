@@ -3,7 +3,6 @@ this.nggh_mod_mysterious_herbs_blueprint <- ::inherit("scripts/crafting/blueprin
 	function create()
 	{
 		this.blueprint.create();
-		this.m.Type = ::Const.Items.ItemType.Usable;
 		this.m.ID = "blueprint.mysterious_herbs";
 		this.m.PreviewCraftable = ::new("scripts/items/misc/mysterious_herbs_item");
 		this.m.Cost = 100;
@@ -13,20 +12,11 @@ this.nggh_mod_mysterious_herbs_blueprint <- ::inherit("scripts/crafting/blueprin
 				Num = 1
 			},
 			{
-				Script = "scripts/items/misc/legend_mistletoe_item",
+				Script = "scripts/items/nggh_legends/misc/legend_mistletoe_item",
 				Num = 1
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/hexe/nggh_mod_hex_spell",
-					"scripts/skills/perks/perk_legend_herbcraft"
-				],
-			}
-		];
-		this.initSkills(skills);
 	}
 
 	function onCraft( _stash )
@@ -36,7 +26,14 @@ this.nggh_mod_mysterious_herbs_blueprint <- ::inherit("scripts/crafting/blueprin
 	
 	function isQualified()
 	{
-		return true;
+		if (!this.isCraftable())
+			return false;
+		foreach (bro in ::World.getPlayerRoster().getAll())
+		{
+			if (bro.getSkills().hasSkill("spells.hex") || bro.getSkills().hasSkill("perk.legend_potion_brewer"))
+				return true;
+		}
+		return false;
 	}
 
 });

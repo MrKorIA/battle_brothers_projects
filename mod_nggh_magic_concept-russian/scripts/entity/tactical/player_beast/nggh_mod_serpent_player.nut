@@ -222,7 +222,7 @@ this.nggh_mod_serpent_player <- ::inherit("scripts/entity/tactical/nggh_mod_play
 		injury.Visible = false;
 		injury.setBrush("bust_snake_injury");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -252,7 +252,7 @@ this.nggh_mod_serpent_player <- ::inherit("scripts/entity/tactical/nggh_mod_play
 	{
 		local v = ::createVec(48, 38);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

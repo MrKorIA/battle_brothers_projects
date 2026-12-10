@@ -10,7 +10,7 @@
 
 		::Nggh_MagicConcept.HooksHelper.randomlyRollPerk(this, [::Const.Perks.PerkDefs.NggH_Spider_Web, ::Const.Perks.PerkDefs.NggH_Spider_ToughCarapace], chance - 25);
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			chance = 110;
 
 		::Nggh_MagicConcept.HooksHelper.randomlyRollPerk(this, [::Const.Perks.PerkDefs.NggH_Spider_Bite, ::Const.Perks.PerkDefs.NggH_Spider_Venom], chance);
@@ -35,10 +35,10 @@
 
 		if (!::Tactical.State.isScenarioMode()) {
 			if (::World.getTime().Days >= 75)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_push_the_advantage"));
+				getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_push_the_advantage"));
 
 			if (::World.getTime().Days >= 150)
-				getSkills().add(::new("scripts/skills/perks/perk_legend_ubernimble"));
+				getSkills().add(::new("scripts/skills/nggh_legends/perks/perk_legend_ubernimble"));
 		}
 
 		setHitpointsPct(1.0);

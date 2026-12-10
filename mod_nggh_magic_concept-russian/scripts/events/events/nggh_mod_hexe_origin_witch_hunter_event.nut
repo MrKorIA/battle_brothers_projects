@@ -279,7 +279,7 @@ this.nggh_mod_hexe_origin_witch_hunter_event <- ::inherit("scripts/events/event"
 			local key = "Enemy" + troop.Type.ID;
 
 			if (!(key in troopMbMap))
-				troopMbMap[key] <- ::Const.LegendMod.GetFavEnemyBossChance(troop.Type.ID);
+				troopMbMap[key] <- ::Nggh_MagicConcept.getFavEnemyBossChance(troop.Type.ID);
 			
 			local mb = troopMbMap[key];
 

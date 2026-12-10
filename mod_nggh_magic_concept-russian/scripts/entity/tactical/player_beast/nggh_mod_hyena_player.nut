@@ -242,7 +242,7 @@ this.nggh_mod_hyena_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 		this.addSprite("head");
 		this.addSprite("injury");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -271,7 +271,7 @@ this.nggh_mod_hyena_player <- ::inherit("scripts/entity/tactical/nggh_mod_player
 	{
 		local v = ::createVec(21, -14)
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

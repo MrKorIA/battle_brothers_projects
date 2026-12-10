@@ -41,7 +41,8 @@ nggh_mod_RSH_shielding <- ::inherit("scripts/skills/skill", {
 	
 	function create()
 	{
-		::Legends.Effects.onCreate(this, ::Legends.Effect.NgGHRshShielding);
+		m.ID = "special.magic_shield";
+		m.Name = "Рунный знак: Барьер";
 		m.Description = "Невидимый магический барьер, который может защитить вас от большинства физических атак.";
 		m.Icon = "skills/effect_mc_02.png";
 		m.IconMini = "effect_mc_02_mini";

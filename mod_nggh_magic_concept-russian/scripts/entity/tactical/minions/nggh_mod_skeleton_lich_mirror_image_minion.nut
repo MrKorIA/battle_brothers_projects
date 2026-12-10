@@ -256,8 +256,8 @@ this.nggh_mod_skeleton_lich_mirror_image_minion <- ::inherit("scripts/entity/tac
 		this.addDefaultStatusSprites();
 		this.getSprite("status_rooted").Scale = 0.55;
 		this.setSpriteOffset("status_rooted", ::createVec(-5, -5));
-		this.m.Skills.add(::new("scripts/skills/perks/perk_legend_composure"));
-		this.m.Skills.add(::new("scripts/skills/perks/perk_legend_poison_immunity"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_composure"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_poison_immunity"));
 		this.m.Skills.add(::new("scripts/skills/racial/ghost_racial"));
 		this.m.Skills.add(::new("scripts/skills/actives/ghastly_touch"));
 		this.m.Skills.add(::new("scripts/skills/actives/wither_skill"));

@@ -1,13 +1,12 @@
-this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Накидка из шкуры",
 		SpecialValue = 20
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.unhold_fur";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = "Накидка из шкуры тролля";
 		this.m.Description = "Накидка, сделанная из густого белого меха снежных троллей. Может носиться поверх любого доспеха, защищая владельца от оружия дальнего боя.";
 		this.m.ArmorDescription = "Накидка из густого белого меха прикреплена к этому доспеху, защищая его от оружия дальнего боя.";
@@ -22,8 +21,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 		this.m.SpriteCorpseFront = "upgrade_02_front_dead";
 		this.m.SpriteCorpseBack = "upgrade_02_back_dead";
 		this.m.Value = 1000;
-		this.m.Condition = 10;
-		this.m.ConditionMax = 10;
+		this.m.ConditionModifier = 10;
 		this.m.ConditionModifier = 10;
 		this.randomizeValues();
 	}
@@ -32,8 +30,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 	{
 		this.m.SpecialValue = ::Math.min(30, ::Math.floor(this.m.SpecialValue * ::Math.rand(120, 150) * 0.01));
 		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
-		this.m.Condition = ::Math.floor(this.m.Condition * ::Math.rand(115, 150) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -55,7 +52,7 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 7,
 			type = "text",
@@ -86,13 +83,13 @@ this.nggh_mod_named_unhold_fur_legend_upgrade <- ::inherit("scripts/items/legend
 	function onSerialize( _out )
 	{
 		_out.writeI16(this.m.SpecialValue);
-		this.legend_named_armor_upgrade.onSerialize(_out);
+		this.nggh_mod_named_armor_upgrade.onSerialize(_out);
 	}
 
 	function onDeserialize( _in )
 	{
 		this.m.SpecialValue = _in.readI16();
-		this.legend_named_armor_upgrade.onDeserialize(_in);
+		this.nggh_mod_named_armor_upgrade.onDeserialize(_in);
 	}
 
 });

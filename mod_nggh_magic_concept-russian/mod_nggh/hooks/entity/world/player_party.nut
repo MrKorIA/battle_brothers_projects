@@ -38,7 +38,7 @@
 				m.Strength += (6 + (count / 2) + ((brolevel / 2) + (pow(brolevel,1.2))))* mult;
 				break;
 
-			case ::Const.Difficulty.Legendary:
+			case ::Const.Difficulty.Hard:
 				m.Strength += (count + (brolevel + (pow(brolevel,1.2)))) * mult;
 				break;
 			}

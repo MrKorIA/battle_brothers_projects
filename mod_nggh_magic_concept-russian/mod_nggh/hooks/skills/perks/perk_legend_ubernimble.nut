@@ -1,4 +1,4 @@
-::Nggh_MagicConcept.HooksMod.hook("scripts/skills/perks/perk_legend_ubernimble", function(q) 
+::Nggh_MagicConcept.HooksMod.hook("scripts/skills/nggh_legends/perks/perk_legend_ubernimble", function(q) 
 {
 	q.m.IsForceEnabled <- false;
 

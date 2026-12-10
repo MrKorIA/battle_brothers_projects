@@ -66,7 +66,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 		this.m.Skills.add(::new("scripts/skills/perks/perk_battle_forged"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_reach_advantage"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
-		this.m.Skills.add(::new("scripts/skills/perks/perk_last_stand"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_last_stand"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_rotation"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_recover"));
 		this.m.Skills.add(::new("scripts/skills/actives/rally_the_troops"));
@@ -79,12 +79,12 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			this.m.Skills.add(::new("scripts/skills/perks/perk_ptr_pattern_recognition"));
 		}
 
-		if("Assets" in ::World && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if("Assets" in ::World && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 		{
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_smashing_shields"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_forceful_swing"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_bloody_harvest"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_composure"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_smashing_shields"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_forceful_swing"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_bloody_harvest"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_composure"));
 			this.m.Skills.add(::new("scripts/skills/perks/perk_steel_brow"));
 			this.m.Skills.add(::new("scripts/skills/traits/fearless_trait"));
 
@@ -94,8 +94,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 			}
 			else
 			{
-				this.m.Skills.add(::new("scripts/skills/perks/perk_legend_full_force"));
-				this.m.Skills.add(::new("scripts/skills/perks/perk_legend_back_to_basics"));
+					this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_back_to_basics"));
 			}
 		}
 	}
@@ -112,7 +111,7 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 				"three_headed_flail",
 
 				// two-handed
-				"legend_swordstaff",
+				"nggh_legends/weapons/legend_swordstaff",
 				"two_handed_hammer",
 				"two_handed_flail",
 				"greataxe",
@@ -133,44 +132,44 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 
 			this.m.Skills.add(::new("scripts/skills/perks/perk_shield_bash"));
 			this.m.Skills.add(::new("scripts/skills/perks/perk_shield_expert"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_specialist_shield_skill"));
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_specialist_shield_push"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_specialist_shield_skill"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_specialist_shield_push"));
 		}
 
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Body))
 		{
-			this.m.Items.equip(::Const.World.Common.pickArmor([
-				[1, "coat_of_plates"],
-				[1, "coat_of_scales"]
-			]));
+			this.m.Items.equip(::new(::MSU.Class.WeightedContainer([
+				[1, "scripts/items/armor/coat_of_plates"],
+				[1, "scripts/items/armor/coat_of_scales"]
+			]).roll()));
 		}
 
 		if (this.m.Items.hasEmptySlot(::Const.ItemSlot.Head))
 		{
-			this.m.Items.equip(::Const.World.Common.pickHelmet([
-				[25, "full_helm"],
-				[5, "legend_helm_breathed"],
-				[5, "legend_helm_full"],
-				[5, "legend_helm_bearded"],
-				[5, "legend_helm_point"],
-				[5, "legend_helm_snub"],
-				[5, "legend_helm_wings"],
-				[5, "legend_helm_short"],
-				[5, "legend_helm_curved"],
-				[2, "legend_enclave_vanilla_great_helm_01"],
-				[2, "legend_enclave_vanilla_great_bascinet_01"],
-				[2, "legend_enclave_vanilla_great_bascinet_02"],
-				[2, "legend_enclave_vanilla_great_bascinet_03"],
-				[5, "legend_frogmouth_helm"],
-				[1, "legend_frogmouth_helm_crested"]
-			]))
+			this.m.Items.equip(::new(::MSU.Class.WeightedContainer([
+				[25, "scripts/items/helmets/full_helm"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_breathed"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_full"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_bearded"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_point"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_snub"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_wings"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_short"],
+				[5, "scripts/items/nggh_legends/helmets/legend_helm_curved"],
+				[2, "scripts/items/nggh_legends/helmets/legend_enclave_vanilla_great_helm_01"],
+				[2, "scripts/items/nggh_legends/helmets/legend_enclave_vanilla_great_bascinet_01"],
+				[2, "scripts/items/nggh_legends/helmets/legend_enclave_vanilla_great_bascinet_02"],
+				[2, "scripts/items/nggh_legends/helmets/legend_enclave_vanilla_great_bascinet_03"],
+				[5, "scripts/items/nggh_legends/helmets/legend_frogmouth_helm"],
+				[1, "scripts/items/nggh_legends/helmets/legend_frogmouth_helm_crested"]
+			]).roll()))
 		}
 
 		if (::Is_PTR_Exist)
 		{
 			local tier = 6
 
-			if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+			if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 			{
 				tier = 7;
 			}
@@ -213,32 +212,32 @@ this.nggh_mod_inquisitor <- ::inherit("scripts/entity/tactical/human", {
 				"named_greatsword",
 				"named_two_handed_flail",
 				"named_two_handed_hammer",
-				"legend_named_swordstaff",
+				"nggh_legends/weapons/named/legend_named_swordstaff",
 			])));
 			break;
 
 		case 2:
-			this.m.Items.equip(::Const.World.Common.pickArmor(::Const.World.Common.convNameToList([
+			this.m.Items.equip(::new(::MSU.Class.WeightedContainer(::Const.World.Common.convNameToList([
 				"armor/named/brown_coat_of_plates_armor",
 				"armor/named/golden_scale_armor",
 				"armor/named/green_coat_of_plates_armor",
 				"armor/named/heraldic_mail_armor"
-			])));
+			])).roll()));
 			break;
 
 		default:
 			this.m.Items.equip(::new("scripts/items/" + ::MSU.Array.rand(::Const.Items.NamedShields)));
 		}
 
-		this.m.Items.equip(::Const.World.Common.pickHelmet([
-			[3, "named/legend_frogmouth_helm_crested_painted"],
-			[3, "named/bascinet_named"],
-			[2, "named/kettle_helm_named"],
-			[3, "named/deep_sallet_named"],
-			[3, "named/barbute_named"],
-			[3, "named/italo_norman_helm_named"],
-			[1, "named/legend_helm_full_named"]
-		]))
+		this.m.Items.equip(::new(::MSU.Class.WeightedContainer([
+			[3, "scripts/items/nggh_legends/helmets/named/legend_frogmouth_helm_crested_painted"],
+			[3, "scripts/items/helmets/named/named_nordic_helmet_with_closed_mail"],
+			[2, "scripts/items/helmets/named/named_metal_skull_helmet"],
+			[3, "scripts/items/helmets/named/sallet_green_helmet"],
+			[3, "scripts/items/helmets/named/named_conic_helmet_with_faceguard"],
+			[3, "scripts/items/helmets/named/named_metal_nose_horn_helmet"],
+			[1, "scripts/items/nggh_legends/helmets/named/legend_helm_full_named"]
+		]).roll()))
 
 		this.m.Skills.add(::new("scripts/skills/perks/perk_killing_frenzy"));
 		this.m.Skills.add(::new("scripts/skills/perks/perk_hold_out"));

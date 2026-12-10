@@ -2,6 +2,5 @@
 {
 	q.m.PossibleSkills.extend([
 		"actives.alp_teleport",
-		"actives.legend_darkflight"
 	]);
 });

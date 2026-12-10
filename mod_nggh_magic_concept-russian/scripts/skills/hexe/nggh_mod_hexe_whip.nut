@@ -95,7 +95,7 @@ this.nggh_mod_hexe_whip <- ::inherit("scripts/skills/skill", {
 	{
 		local main = this.getContainer().getActor().getMainhandItem();
 
-		if (main == null || !main.isWeaponType(::Const.Items.WeaponType.Whip))
+		if (main == null || !main.getCategories().find("Кнут") != null)
 			return null;
 
 		return main;

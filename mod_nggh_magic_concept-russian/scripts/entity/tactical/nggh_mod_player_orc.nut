@@ -451,7 +451,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		this.getSprite("accessory").setHorizontalFlipping(!flip);
 		this.getSprite("accessory_special").setHorizontalFlipping(!flip);
 		
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 			{
@@ -537,7 +537,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 			this.getSprite(a).Scale = ::Const.Orc.ArmorScale[this.m.Variant];
 		}
 
-		foreach( h in ::Const.CharacterSprites.Helmets )
+		foreach( h in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (h == "helmet" && this.m.IsWearingOrcHelmet)
 			{
@@ -579,7 +579,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 
 		//if (_randomizedTalents)
 		{
-			this.player.fillTalentValues(3);
+			this.player.fillTalentValues();
 		}
 		/*else
 		{
@@ -599,7 +599,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 			this.getBackground().addPerk(::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 
 		if (!this.m.Skills.hasSkill("trait.legend_intensive_training_trait"))
-			this.m.Skills.add(::new("scripts/skills/traits/legend_intensive_training_trait"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/traits/legend_intensive_training_trait"));
 
 		this.getFlags().set("Type", _type);
 		this.updateVariant();
@@ -655,7 +655,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		this.m.CurrentProperties = clone this.m.BaseProperties;
 		this.addDefaultBackground(type, _isElite);
 
-		if (_addUniqueTrait)
+		if (_addUniqueTrait && ("scripts/traits/nggh_mod_born_to_fight_trait" in ::Hooks.BBClass))
 			this.m.Skills.add(::new("scripts/traits/nggh_mod_born_to_fight_trait"));
 
 		this.setScenarioValues(type, _isElite);
@@ -1030,10 +1030,10 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 	function assignOrcBehemothEquipment()
 	{
 		local weapons = [
-			"legend_limb_lopper",
-			"legend_bough",
-			"legend_man_mangler",
-			"legend_skullbreaker",
+			"nggh_legends/weapons/greenskins/legend_limb_lopper",
+			"nggh_legends/weapons/greenskins/legend_bough",
+			"nggh_legends/weapons/greenskins/legend_man_mangler",
+			"nggh_legends/weapons/greenskins/legend_skullbreaker",
 		];
 
 		// assign weapon
@@ -1054,8 +1054,8 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 		}
 		else {
 			weapons.extend([
-				"greenskins/legend_skullsmasher",
-				"greenskins/legend_skin_flayer",
+				"greenskins/orc_axe_2h",
+				"greenskins/orc_flail_2h",
 			]);
 		}
 
@@ -1262,7 +1262,7 @@ this.nggh_mod_player_orc <- ::inherit("scripts/entity/tactical/nggh_mod_inhuman_
 			return ::Const.Items.NotForOrcArmorList.find(_item.getID()) == null;
 		}
 		/*
-		else if (::Legends.Mod.ModSettings.getSetting("UnlayeredArmor").getValue() && _item.isItemType(::Const.Items.ItemType.Helmet))
+		else if (false && _item.isItemType(::Const.Items.ItemType.Helmet))
 		{
 			return ::Const.Items.NotForOrcHelmetList.find(_item.getID()) == null;
 		}

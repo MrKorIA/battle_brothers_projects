@@ -3,8 +3,8 @@ this.perk_nggh_goblin_mounted_charge <- ::inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "perk.mounted_charge";
-		this.m.Name = ::Const.Strings.PerkName.LegendHorseCharge;
-		this.m.Description = ::Const.Strings.PerkDescription.LegendHorseCharge;
+		this.m.Name = ::Const.Strings.PerkName.NggHGoblinMountedCharge;
+		this.m.Description = "Использовать вес и скорость скакуна для заряда на расстояние до четырёх клеток с атакой противника.";
 		this.m.Icon = "ui/perks/charge_perk.png";
 		this.m.Type = ::Const.SkillType.Perk;
 		this.m.Order = ::Const.SkillOrder.Perk;

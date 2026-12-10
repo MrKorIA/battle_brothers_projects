@@ -34,7 +34,6 @@ this.perk_nggh_simp_level_up <- ::inherit("scripts/skills/skill", {
 				if (perk.ID != this.m.ID)
 					continue;
 
-				perk.IsRefundable = false;
 				break;
 			}
 		}

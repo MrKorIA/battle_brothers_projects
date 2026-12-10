@@ -24,7 +24,7 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 	function onAfterFactionChanged()
 	{
 		local flip = !this.isAlliedWithPlayer();
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;
@@ -59,9 +59,7 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 	{
 		local helmet = this.m.Items.getItemAtSlot(::Const.ItemSlot.Head);
 
-		// remove the base layer of layered helmet
-		// why? that layer barely has any sprite suitable for beast
-		if (helmet != null && ::isKindOf(helmet, "legend_helmet"))
+		if (helmet != null)
 		{
 			_appearance.HelmetDamage = "";
 			_appearance.Helmet = "";
@@ -129,7 +127,10 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 				// a few dead sprites aren't generic so i have to put a specific sprite id for such entity
 				switch(this.getFlags().get("Type"))
 				{
-				case ::Const.EntityType.LegendWhiteDirewolf:
+				case ::Nggh_MagicConcept.getWhiteWolfType():
+					decal.setBrush(::Hooks.hasMod("mod_fantasybro") ? sprite_body.getBrush().Name + "_body_dead" : "bust_direwolf_01_body_dead");
+					break;
+
 				case ::Const.EntityType.Direwolf:
 					decal.setBrush("bust_direwolf_01_body_dead");
 					break;
@@ -250,7 +251,7 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 		}
 		else if (this.getFlags().has("egg"))*/
 		{
-			this.player.fillTalentValues(3);
+			this.player.fillTalentValues();
 		}
 		/*else
 		{
@@ -270,7 +271,7 @@ this.nggh_mod_player_beast <- ::inherit("scripts/entity/tactical/nggh_mod_inhuma
 			this.getBackground().addPerk(::Const.Perks.PerkDefs.NggHMiscChampion, 6);
 
 		if (!this.m.Skills.hasSkill("trait.legend_intensive_training_trait"))
-			this.m.Skills.add(::new("scripts/skills/traits/legend_intensive_training_trait"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/traits/legend_intensive_training_trait"));
 
 		this.getFlags().set("Type", _type);
 		this.updateVariant();

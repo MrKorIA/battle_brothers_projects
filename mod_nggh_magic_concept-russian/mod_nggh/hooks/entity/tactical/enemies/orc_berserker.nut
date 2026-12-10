@@ -26,8 +26,8 @@
 		m.Items.unequip(m.Items.getItemAtSlot(::Const.ItemSlot.Mainhand));
 		m.Items.equip(::new("scripts/items/weapons/named/" + ::MSU.Array.rand([
 			"named_heavy_rusty_axe",
-            "legend_named_orc_axe_2h",
-            "legend_named_orc_flail_2h",
+            "nggh_legends/weapons/named/legend_named_orc_axe_2h",
+            "nggh_legends/weapons/named/legend_named_orc_flail_2h",
             "named_orc_axe"
 		])));
 
@@ -37,17 +37,17 @@
 		if ((head == null && body == null) || ::Math.rand(1, 100) <= 33) {
 			m.Items.unequip(head);
 			m.Items.unequip(body);
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_forceful_swing"));
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_alert"));
+			m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_forceful_swing"));
+			m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_alert"));
 			m.Skills.add(::new("scripts/skills/perks/perk_fortified_mind"));
 			m.Skills.add(::new("scripts/skills/perks/perk_dodge"));
 
-			local nudist = ::new("scripts/skills/perks/perk_legend_ubernimble");
+			local nudist = ::new("scripts/skills/nggh_legends/perks/perk_legend_ubernimble");
 			nudist.m.IsForceEnabled = true;
 			m.Skills.add(nudist);
 		}
 		else {
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_bloody_harvest"));
+			m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_bloody_harvest"));
 			m.Skills.add(::new("scripts/skills/perks/perk_stalwart"));
 			m.Skills.add(::new("scripts/skills/perks/perk_underdog"));
 			m.Skills.add(::new("scripts/skills/perks/perk_colossus"));
@@ -59,11 +59,11 @@
 			m.Items.addToBag(::new("scripts/items/accessory/berserker_mushrooms_item"));
 		}
 		
-		m.Skills.add(::new("scripts/skills/perks/perk_legend_second_wind"));
+		m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_second_wind"));
 		m.Skills.add(::new("scripts/skills/perks/perk_nimble"));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary) {
-			m.Skills.add(::new("scripts/skills/perks/perk_legend_last_stand"));
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard) {
+			m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_last_stand"));
 			m.Skills.add(::new("scripts/skills/perks/perk_steel_brow"));
 		}
 

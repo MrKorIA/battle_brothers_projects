@@ -45,11 +45,12 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 			break;
 
 		case 2:
-			this.m.Skills.add(::new("scripts/skills/effects/blessed_shadow_demon_effect"));
+			if ("scripts/skills/effects/blessed_shadow_demon_effect" in ::Hooks.BBClass)
+				this.m.Skills.add(::new("scripts/skills/effects/blessed_shadow_demon_effect"));
 			break;
 
 		case 3:
-			this.m.Skills.add(::new("scripts/skills/effects/perk_nggh_afterimage_effect"));
+			this.m.Skills.add(::new("scripts/skills/effects/nggh_mod_afterimage_effect"));
 			this.m.Skills.getSkillByID("effects.afterimage").m.TurnsLeft = 2;
 			break;
 		}
@@ -105,7 +106,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 				],
 				[ // 3
 					1.40,
-					"perks/perk_legend_alert"
+					"nggh_legends/perks/perk_legend_alert"
 				], 
 				[ // 4
 					1.45,
@@ -307,7 +308,7 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 		}
 		else 
 		{
-			this.m.AIAgent = ::new("scripts/ai/tactical/agents/alp_shadow_agent");
+			this.m.AIAgent = ::new("scripts/ai/tactical/agents/alp_agent");
 			this.m.AIAgent.setActor(this);    
 		}
 	}
@@ -388,18 +389,16 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 	    	}
 	    	else
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_rust"));
 	    	}
 	        break;
 
 	    case 2: // tank
 	    	if (::Math.rand(1, 100) <= 50)
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_drain"));
 	    	}
 	    	else
 	    	{
-	    		local skill = ::new("scripts/skills/actives/legend_hex_skill");
+	    		local skill = ::new("scripts/skills/nggh_legends/actives/legend_hex_skill");
 	    		skill.m.Cooldown = 0;
 	    		skill.m.Delay = 0;
 		    	this.m.Skills.add(skill);
@@ -409,7 +408,6 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 	    case 3: // debuff
 	    	if (::Math.rand(1, 100) <= 50)
 	    	{
-	    		this.m.Skills.add(::new("scripts/skills/actives/legend_wither"));
 	    	}
 	    	else
 	    	{
@@ -420,7 +418,6 @@ this.nggh_mod_alp_shadow_demon <- ::inherit("scripts/entity/tactical/nggh_mod_mi
 
 		if (::Math.rand(1, 100) <= 25)
 		{
-			this.m.Skills.add(::new("scripts/skills/actives/legend_darkflight"));
 		}
 	}
 

@@ -87,7 +87,7 @@ this.nggh_mod_attach_egg <- ::inherit("scripts/skills/skill", {
 			foreach(perk in target_perks)
 			{
 				local quirk = "";
-				foreach( i, v in this.Const.Perks.PerkDefObjects )
+				foreach( i, v in this.Const.Perks.LookupMap )
 				{
 					if (perk.getID() == v.ID)
 					{

@@ -20,7 +20,7 @@ this.perk_nggh_bdsm_whip_lash <- ::inherit("scripts/skills/skill", {
 	function isEquippedWithWhip()
 	{
 		local main = this.getContainer().getActor().getMainhandItem();
-		return main != null && main.isWeaponType(::Const.Items.WeaponType.Whip);
+		return main != null && main.getCategories().find("Кнут") != null;
 	}
 
 	function onAfterUpdate( _properties )

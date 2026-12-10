@@ -4,7 +4,6 @@ this.nggh_mod_bodily_reward_blueprint <- ::inherit("scripts/crafting/blueprint",
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.bodily_reward";
-		this.m.Type = ::Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = ::new("scripts/items/special/bodily_reward_item");
 		this.m.Cost = 1000;
 		local ingredients = [
@@ -18,14 +17,6 @@ this.nggh_mod_bodily_reward_blueprint <- ::inherit("scripts/crafting/blueprint",
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/backgrounds/nggh_mod_hexe_commander_background"
-				]
-			}
-		];
-		this.initSkills(skills);
 	}
 
 	function onCraft( _stash )
@@ -35,7 +26,14 @@ this.nggh_mod_bodily_reward_blueprint <- ::inherit("scripts/crafting/blueprint",
 	
 	function isQualified()
 	{
-		return true;
+		if (!this.isCraftable())
+			return false;
+		foreach (bro in ::World.getPlayerRoster().getAll())
+		{
+			if (bro.getSkills().hasSkill("background.hexe_commander"))
+				return true;
+		}
+		return false;
 	}
 
 });

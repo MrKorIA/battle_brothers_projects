@@ -1,0 +1,76 @@
+this.perk_legend_push_the_advantage <- this.inherit("scripts/skills/skill", {
+	m = {
+		HighBonus = [
+			"effects.debilitated"
+		],
+		LowBonus = [
+			"effects.dazed",
+			"effects.distracted",
+			"effects.legend_grappled",
+			"effects.net",
+			"effects.rooted",
+			"effects.shellshocked",
+			"effects.sleeping",
+			"effects.staggered",
+			"effects.stunned",
+			"effects.web"
+		]
+	},
+	function create()
+	{
+		::Nggh_MagicConcept.setupPerk(this, ::Const.Perks.PerkDefs.LegendPushTheAdvantage);
+		this.m.Icon = "ui/perks/onslaught_circle.png";
+		this.m.IconDisabled = "ui/perks/onslaught_circle_bw.png";
+	}
+
+	function onBeforeTargetHit( _skill, _targetEntity, _hitInfo )
+	{
+		if ( _targetEntity != null && this.calculateBonus(_targetEntity) != 0)
+		{
+			this.spawnIcon("perk_16", this.getContainer().getActor().getTile());
+		}
+	}
+
+	function calculateBonus ( _targetEntity )
+	{
+
+		local bonus = 0;
+
+		if (_targetEntity.getSkills().hasSkillOfType(this.Const.SkillType.TemporaryInjury))
+		{
+			bonus += 20;
+		}
+		else
+		{
+			foreach (effect in this.m.HighBonus)
+			{
+				if (_targetEntity.getSkills().hasSkill(effect))
+				{
+					bonus += 20;
+					break;
+				}
+			}
+		}
+
+		foreach (effect in this.m.LowBonus)
+		{
+			if (_targetEntity.getSkills().hasSkill(effect))
+			{
+				bonus += 10;
+				break;
+			}
+		}
+
+		return bonus;
+	}
+
+	function onAnySkillUsed( _skill, _targetEntity, _properties )
+	{
+		if (_targetEntity == null)
+			return;
+
+		local bonus = this.calculateBonus(_targetEntity);
+		_properties.DamageAgainstMult[this.Const.BodyPart.Head] += 0.01 * bonus;
+		_properties.HitChance[this.Const.BodyPart.Head] += bonus;
+	}
+});

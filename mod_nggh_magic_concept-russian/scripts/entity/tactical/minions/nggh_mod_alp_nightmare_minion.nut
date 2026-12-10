@@ -167,7 +167,7 @@ this.nggh_mod_alp_nightmare_minion <- ::inherit("scripts/entity/tactical/nggh_mo
 		}
 		else 
 		{
-			this.m.AIAgent = ::new("scripts/ai/tactical/agents/alp_shadow_agent");
+			this.m.AIAgent = ::new("scripts/ai/tactical/agents/alp_agent");
 			this.m.AIAgent.setActor(this);    
 		}
 	}
@@ -282,7 +282,6 @@ this.nggh_mod_alp_nightmare_minion <- ::inherit("scripts/entity/tactical/nggh_mo
 		switch (this.Math.rand(0, 4))
 		{
 	    case 1:
-	        this.m.Skills.add(::new("scripts/skills/actives/legend_wither"));
 	        break;
 
 	    case 2:
@@ -294,7 +293,7 @@ this.nggh_mod_alp_nightmare_minion <- ::inherit("scripts/entity/tactical/nggh_mo
 	        break;
 
 	    default:
-	    	local skill = ::new("scripts/skills/actives/legend_hex_skill")
+	    	local skill = ::new("scripts/skills/nggh_legends/actives/legend_hex_skill")
 	    	skill.m.Cooldown = 0;
 	    	skill.m.Delay = 0;
 		    this.m.Skills.add(skill);

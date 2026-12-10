@@ -3,7 +3,7 @@
 	q.create = @(__original) function()
 	{
 		__original();
-		setWeaponType(::Const.Items.WeaponType.Mace | ::Const.Items.WeaponType.Staff | ::Const.Items.WeaponType.MagicStaff)
+		this.m.Categories = "Булава, Посох, Магический посох";
 	}
 	
 });

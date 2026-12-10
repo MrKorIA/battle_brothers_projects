@@ -56,12 +56,6 @@ if (!("CharmedUtilities" in ::Const))
 			{
 				_background.m.CustomPerkTree = bg.m.CustomPerkTree;
 			}
-			else if (bg.m.PerkTreeDynamic != null)
-			{
-				_background.m.CustomPerkTree = null;
-				_background.m.PerkTreeDynamic = bg.m.PerkTreeDynamic;
-			}
-
 			if ("PerkGroupMultipliers" in bg.m)
 				_background.m.PerkGroupMultipliers = bg.m.PerkGroupMultipliers;
 		}
@@ -85,7 +79,7 @@ if (!("CharmedUtilities" in ::Const))
 			if ("ExcludedTalents" in _data.Custom)
 			{
 				if (_data.Custom.ExcludedTalents.len() == ::Const.Attributes.COUNT)
-					_background.addBackgroundType(::Const.BackgroundType.Untalented);
+					_background.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Untalented);
 				else
 					_background.m.ExcludedTalents.extend(_data.Custom.ExcludedTalents);
 			}
@@ -112,7 +106,6 @@ if (!("CharmedUtilities" in ::Const))
 	{
 		local actor = _background.getContainer().getActor();
 		actor.m.Background = _background;
-		actor.m.StarWeights = this.buildAttributes.call(_background, null, null);
 		_background.onfillTalentsValues(actor);
 		local attributes = _background.buildPerkTree();
 		_background.setAppearance();
@@ -565,7 +558,7 @@ if (!("CharmedUtilities" in ::Const))
 	"accessory",
 	"accessory_special",
 ];
-::Const.CharmedUtilities.SpritesToRemove.extend(::Const.CharacterSprites.Helmets);
+::Const.CharmedUtilities.SpritesToRemove.extend(::Nggh_MagicConcept.HelmetSprites);
 
 ::Const.CharmedUtilities.SpritesToIgnoreOrc <- [
 	"quiver",
@@ -585,7 +578,7 @@ if (!("CharmedUtilities" in ::Const))
 	"armor_upgrade_front",
 	"body_blood",
 ];
-::Const.CharmedUtilities.SpritesToIgnoreOrc.extend(::Const.CharacterSprites.Helmets);
+::Const.CharmedUtilities.SpritesToIgnoreOrc.extend(::Nggh_MagicConcept.HelmetSprites);
 
 ::Const.CharmedUtilities.Armor <- [
 	"armor",

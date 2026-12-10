@@ -7,7 +7,7 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 
 	function isWhiteWolf()
 	{
-		return this.getFlags().get("Type") == ::Const.EntityType.LegendWhiteDirewolf;
+		return ::Nggh_MagicConcept.isWhiteWolfType(this.getFlags().get("Type"));
 	} 
 
 	function getStrengthMult()
@@ -221,7 +221,7 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 			{
 				if (::Math.rand(1, 100) <= 50) {
 					if (::Math.rand(1, 100) <= 70)
-						::new("scripts/items/misc/" + (this.isWhiteWolf() ? "legend_white_wolf_pelt_item" : "werewolf_pelt_item")).drop(_tile);
+						::new("scripts/items/misc/" + (this.isWhiteWolf() ? "white_wolf_hide_item" : "werewolf_pelt_item")).drop(_tile);
 					else
 						::new("scripts/items/misc/adrenaline_gland_item").drop(_tile);
 				}
@@ -263,7 +263,7 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 		this.addSprite("head_frenzy");
 		this.addSprite("injury");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -292,7 +292,7 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 	{
 		local v = ::createVec(17, -15);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;
@@ -313,7 +313,7 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 	function setStartValuesEx( _isElite = false , _isWhiteWolf = false , _isFrenzied = false , _FrenzyChance = 25 )
 	{
 		local b = this.m.BaseProperties;
-		local type = _isWhiteWolf ? ::Const.EntityType.LegendWhiteDirewolf : ::Const.EntityType.Direwolf;
+		local type = ::Nggh_MagicConcept.getWhiteWolfType();
 		local body = this.getSprite("body");
 		local head = this.getSprite("head");
 		local head_frenzy = this.getSprite("head_frenzy");
@@ -325,11 +325,13 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 
 		switch (true) 
 		{
-		case _isWhiteWolf:
-		    b.setValues(::Const.Tactical.Actor.LegendWhiteDirewolf);
-			body.setBrush("bust_direwolf_white_01_body");
-			head.setBrush("bust_direwolf_white_01_head");
-			injury.setBrush("bust_direwolf_white_injured");
+		case _isWhiteWolf && ::Hooks.hasMod("mod_fantasybro"):
+			b.setValues(::Const.Tactical.Actor.FrenziedDirewolf);
+			b.Hitpoints += 100;
+			b.DamageTotalMult += 0.5;
+			body.setBrush("bust_bigwolf_0" + ::Math.rand(1, 3));
+			head.setBrush("bust_direwolf_0" + ::Math.rand(1, 3) + "_head");
+			injury.setBrush("bust_direwolf_injured");
 		    break;
 
 		case _isFrenzied:
@@ -391,7 +393,6 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 	        	"bust_direwolf_01",
 	        	"bust_direwolf_02",
 	        	"bust_direwolf_03",
-	        	"bust_direwolf_white_01_body",
 	        ];
 
 	    case "head":
@@ -399,7 +400,6 @@ this.nggh_mod_direwolf_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 	        	"bust_direwolf_01_head",
 	        	"bust_direwolf_02_head",
 	        	"bust_direwolf_03_head",
-	        	"bust_direwolf_white_01_head",
 	        ];
 		}
 

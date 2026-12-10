@@ -1,4 +1,4 @@
-this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Шёлковый подбой",
 		SpecialValue = 40,
@@ -6,9 +6,8 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.light_padding_replacement";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
 		this.m.Name = "Лёгкий подбой";
 		this.m.Description = "Этот подбой, созданный из необычных материалов, предоставляет ту же защиту при меньшем весе.";
 		this.m.ArmorDescription = "Подбой этого доспеха заменён на более лёгкий, но столь же прочный.";
@@ -23,8 +22,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 		this.m.SpriteCorpseFront = null;
 		this.m.SpriteCorpseBack = "upgrade_05_back_dead";
 		this.m.Value = 5000;
-		this.m.Condition = 10;
-		this.m.ConditionMax = 10;
+		this.m.ConditionModifier = 10;
 		this.m.ConditionModifier = 10;
 		this.m.StaminaModifier = 0;
 		this.randomizeValues();
@@ -34,8 +32,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 	{
 		this.m.SpecialValue = ::Math.min(55, ::Math.floor(this.m.SpecialValue * ::Math.rand(105, 130) * 0.01));
 		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
-		this.m.Condition = ::Math.floor(this.m.Condition * ::Math.rand(115, 133) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -57,7 +54,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 14,
 			type = "text",
@@ -80,19 +77,19 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 	function onEquip()
 	{
 		this.m.StaminaModifier = -::Math.floor(this.m.Armor.getStaminaModifier() * this.m.SpecialValue * 0.01);
-		this.legend_armor_upgrade.onEquip();
+		this.armor_upgrade.onEquip();
 	}
 
 	function onUnequip()
 	{
 		this.m.StaminaModifier = 0;
-		this.legend_armor_upgrade.onUnequip();
+		this.armor_upgrade.onUnequip();
 	}
 
 	function onSerialize( _out )
 	{
 		_out.writeI16(this.m.SpecialValue);
-		this.legend_named_armor_upgrade.onSerialize(_out);
+		this.nggh_mod_named_armor_upgrade.onSerialize(_out);
 	}
 
 	function onDeserialize( _in )
@@ -100,7 +97,7 @@ this.nggh_mod_named_light_padding_replacement_legend_upgrade <- ::inherit("scrip
 		if (::Nggh_MagicConcept.Mod.Serialization.isSavedVersionAtLeast("3.0.0-beta.76", _in.getMetaData()))
 			this.m.SpecialValue = _in.readI16();
 	
-		this.legend_named_armor_upgrade.onDeserialize(_in);
+		this.nggh_mod_named_armor_upgrade.onDeserialize(_in);
 	}
 
 });

@@ -118,7 +118,7 @@ this.nggh_mod_fake_charmed_effect <- ::inherit("scripts/skills/skill", {
 		if (!::Nggh_MagicConcept.Mod.ModSettings.getSetting("can_betray").getValue())
 			return false;
 
-		return !this.getContainer().hasSkill(::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.NggH_Simp_UndyingLove].ID);
+		return !this.getContainer().hasSkill(::Const.Perks.PerkDefs.NggH_Simp_UndyingLove.ID);
 	}
 
 	function onUpdate( _properties )
@@ -211,7 +211,7 @@ this.nggh_mod_fake_charmed_effect <- ::inherit("scripts/skills/skill", {
 		if (this.getSimpLevel() < 10)
 			return;
 
-		local perk = this.getContainer().getSkillByID(::Const.Perks.PerkDefObjects[::Const.Perks.PerkDefs.NggH_Simp_NoFoodOnlyLove].ID);
+		local perk = this.getContainer().getSkillByID(::Const.Perks.PerkDefs.NggH_Simp_NoFoodOnlyLove.ID);
 	
 		if (perk == null)
 			return;

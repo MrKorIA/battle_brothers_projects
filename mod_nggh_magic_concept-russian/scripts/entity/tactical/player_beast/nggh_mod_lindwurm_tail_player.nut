@@ -652,7 +652,6 @@ this.nggh_mod_lindwurm_tail_player <- ::inherit("scripts/entity/tactical/nggh_mo
 
 		case ::Const.EntityType.LegendStollwurm:
 			this.m.IsStollWurm = true;
-			this.m.Skills.add(::new("scripts/skills/actives/legend_stollwurm_move_tail_skill"));
 			break;
 		}
 

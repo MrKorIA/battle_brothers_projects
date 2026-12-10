@@ -51,7 +51,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 	{
 		local ret = this.getDefaultUtilityTooltip();
 
-		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInFists)
+		if (this.getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist"))
 		{
 			ret.extend([
 				{
@@ -105,7 +105,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (main != null)
 			_user.getItems().unequip(main);
 
-		local weapon = ::new("scripts/items/weapons/greenskins/" + ::MSU.Array.rand(["orc_wooden_club", "legend_bough"]));
+		local weapon = ::new("scripts/items/weapons/greenskins/" + ::MSU.Array.rand(["orc_wooden_club", "nggh_legends/weapons/greenskins/legend_bough"]));
 
 		if (weapon.isItemType(::Const.Items.ItemType.TwoHanded)) {
 
@@ -161,7 +161,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 	function onAfterUpdate( _properties )
 	{
-		if (!_properties.IsSpecializedInFists)
+		if (!getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist"))
 			return;
 
 		this.m.FatigueCostMult *= this.Const.Combat.WeaponSpecFatigueMult;
@@ -234,12 +234,12 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 
 		if (toKnock == null)
 		{
-			target.getSkills().add(::new("scripts/skills/effects/legend_grappled_effect"));
+			target.getSkills().add(::new("scripts/skills/nggh_legends/effects/legend_grappled_effect"));
 
 			if (!_user.isHiddenToPlayer() && _targetTile.IsVisibleForPlayer)
 				::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " схватил противника " + ::Const.UI.getColorizedEntityName(target) + " на два хода (шанс: " + toHit + ", выпало: " + rolled + ")");
 
-			if (!target.getCurrentProperties().IsImmuneToDisarm && (::Math.rand(1, 100) <= this.m.DisarmChance || _user.getCurrentProperties().IsSpecializedInFists))
+			if (!target.getCurrentProperties().IsImmuneToDisarm && (::Math.rand(1, 100) <= this.m.DisarmChance || _user.getSkills().hasSkill("perk.unhold_mastery_fist")))
 				target.getSkills().add(::new("scripts/skills/effects/disarmed_effect"));
 			
 			this.applyEffectToTarget( _user, target, _targetTile )
@@ -395,7 +395,7 @@ this.nggh_mod_unhold_grapple <- this.inherit("scripts/skills/skill", {
 		if (a == null && h == null)
 			armor += ::Math.min(200, _targetEntity.getHitpoints() * 0.5);
 
-		return ::Math.max(1, (_properties.IsSpecializedInFists ? 10 : 0) + armor * 0.05);
+		return ::Math.max(1, (getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist") ? 10 : 0) + armor * 0.05);
 	}
 
 	function getExpectedDamage( _target )

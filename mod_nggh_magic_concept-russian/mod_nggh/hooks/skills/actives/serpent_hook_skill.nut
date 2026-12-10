@@ -30,11 +30,12 @@
 			::Const.EntityType.KrakenTentacle,
 			::Const.EntityType.TricksterGod,
 			::Const.EntityType.LegendOrcBehemoth,
-			::Const.EntityType.LegendWhiteDirewolf,
 			::Const.EntityType.LegendStollwurm,
 			::Const.EntityType.LegendRockUnhold,
 			::Const.EntityType.LegendGreenwoodSchrat,
 		];
+		if (::Hooks.hasMod("mod_fantasybro"))
+			m.CanNotBeDragEntityTypes.push(::Const.EntityType.XXMobWhiteWolf);
 	}
 
 	q.isImprovedDrag <- function() 
@@ -261,10 +262,9 @@
 		return true;
 	}
 
-	q.onPulledDown = @(__original) function( _entity, _tag )
+	q.onPulledDown <- function( _entity, _tag )
 	{
-		__original(_entity, _tag);
-		_tag.Skill.getContainer().onTargetHit(_tag.Skill, _entity, _tag.HitInfo.BodyPart, _tag.HitInfo.DamageInflictedHitpoints, _tag.HitInfo.DamageInflictedArmor);
+		_tag.Skill.attackEntity(_tag.Attacker, _entity, false);
 	}
 
 	q.onDone = @(__original) function( _data )

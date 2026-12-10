@@ -241,7 +241,7 @@ this.nggh_mod_ghost_possessed_player_effect <- ::inherit("scripts/skills/skill",
 			}
 		}
 
-		local depossess = ::new("scripts/skills/actives/mod_ghost_depossess");
+		local depossess = ::new("scripts/skills/actives/nggh_mod_ghost_depossess");
 		depossess.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(depossess);
 		this.m.GhostSkills.push(depossess);
@@ -249,7 +249,7 @@ this.nggh_mod_ghost_possessed_player_effect <- ::inherit("scripts/skills/skill",
 		//touch.m.IsRemovedAfterBattle = true;
 		//this.getContainer().add(touch);
 		//this.m.GhostSkills.push(touch);
-		local scream = this.m.Possessor.getType() == ::Const.EntityType.LegendBanshee ? ::new("scripts/skills/actives/mod_banshee_scream") : ::new("scripts/skills/actives/mod_horrific_scream");
+		local scream = this.m.Possessor.getType() == ::Const.EntityType.LegendBanshee ? ::new("scripts/skills/actives/nggh_mod_banshee_scream") : ::new("scripts/skills/actives/nggh_mod_horrific_scream");
 		scream.m.IsRemovedAfterBattle = true;
 		this.getContainer().add(scream);
 		this.m.GhostSkills.push(scream);

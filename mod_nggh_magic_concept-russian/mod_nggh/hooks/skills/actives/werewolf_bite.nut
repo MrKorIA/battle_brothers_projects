@@ -1,7 +1,7 @@
 ::Nggh_MagicConcept.HooksMod.hook("scripts/skills/actives/werewolf_bite", function ( q )
 {
-	q.m.IsRestrained = false;
-	q.m.IsSpent = false;
+	q.m.IsRestrained <- false;
+	q.m.IsSpent <- false;
 	q.m.IsFrenzied <- false;
 
 	q.create = @(__original) function()
@@ -12,7 +12,7 @@
 		m.IconDisabled = "skills/active_71_bw.png";
 	}
 
-	q.setRestrained = @() function( _f )
+	q.setRestrained <- function( _f )
 	{
 		m.IsRestrained = _f;
 	}

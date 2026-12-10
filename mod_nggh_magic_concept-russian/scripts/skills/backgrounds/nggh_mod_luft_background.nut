@@ -18,13 +18,13 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			"trait.superstitious"
 		];
 		
-		this.addBackgroundType(::Const.BackgroundType.Educated);
-		this.addBackgroundType(::Const.BackgroundType.Noble);
-		this.addBackgroundType(::Const.BackgroundType.Performing);
-		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
-		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[2];
-		this.m.Modifiers.Crafting = ::Const.LegendMod.ResourceModifiers.Crafting[1];
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Educated);
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Noble);
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Performing);
+		this.m.AlignmentMin = ::Nggh_MagicConcept.Alignment.Dreaded;
+		this.m.AlignmentMax = ::Nggh_MagicConcept.Alignment.Merciless;
+		this.m.Modifiers.Stash = ::Nggh_MagicConcept.ResourceModifiers.Stash[2];
+		this.m.Modifiers.Crafting = ::Nggh_MagicConcept.ResourceModifiers.Crafting[1];
 		this.m.Modifiers.Enchanting = 0.5;
 
 		this.m.CustomPerkTree = [
@@ -35,17 +35,14 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				::Const.Perks.PerkDefs.Backstabber,
 				::Const.Perks.PerkDefs.Pathfinder,
 				::Const.Perks.PerkDefs.CripplingStrikes,
-				::Const.Perks.PerkDefs.LegendOnslaught,
-				::Const.Perks.PerkDefs.LegendAlert,
-				::Const.Perks.PerkDefs.Recover
+												::Const.Perks.PerkDefs.Recover
 			],
 			[
 				// 1
 				::Const.Perks.PerkDefs.Dodge,
 				::Const.Perks.PerkDefs.SteelBrow,
 				::Const.Perks.PerkDefs.Gifted,
-				::Const.Perks.PerkDefs.LegendDebilitate,
-				::Const.Perks.PerkDefs.SunderingStrikes,
+								::Const.Perks.PerkDefs.SunderingStrikes,
 				::Const.Perks.PerkDefs.Taunt,
 				::Const.Perks.PerkDefs.NggHNachoFrenzy,
 				::Const.Perks.PerkDefs.NggHLuftUnholyFruits,
@@ -54,8 +51,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			[
 				// 2
 				::Const.Perks.PerkDefs.Anticipation,
-				::Const.Perks.PerkDefs.LegendSprint,
-				::Const.Perks.PerkDefs.Footwork,
+								::Const.Perks.PerkDefs.Footwork,
 				::Const.Perks.PerkDefs.Rotation,
 				::Const.Perks.PerkDefs.DevastatingStrikes,
 				::Const.Perks.PerkDefs.InspiringPresence,
@@ -66,22 +62,17 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 				// 3
 				::Const.Perks.PerkDefs.Adrenaline,
 				::Const.Perks.PerkDefs.Underdog,
-				::Const.Perks.PerkDefs.LegendLeap,
-				::Const.Perks.PerkDefs.Fearsome,
-				::Const.Perks.PerkDefs.LegendInspire,
-				::Const.Perks.PerkDefs.FortifiedMind,
-				::Const.Perks.PerkDefs.LegendMindOverBody,
-				::Const.Perks.PerkDefs.NggHNacho,
+								::Const.Perks.PerkDefs.Fearsome,
+								::Const.Perks.PerkDefs.FortifiedMind,
+								::Const.Perks.PerkDefs.NggHNacho,
 				::Const.Perks.PerkDefs.NggHLuftPattingSpec,
 				::Const.Perks.PerkDefs.NggHLuftInnocentLook,
 				::Const.Perks.PerkDefs.NggHCharmEnemyGhoul
 			],
 			[
 				// 4
-				::Const.Perks.PerkDefs.LegendPushTheAdvantage,
-				::Const.Perks.PerkDefs.Steadfast,
-				::Const.Perks.PerkDefs.LegendRebound,
-				::Const.Perks.PerkDefs.LoneWolf,
+								::Const.Perks.PerkDefs.Steadfast,
+								::Const.Perks.PerkDefs.LoneWolf,
 				::Const.Perks.PerkDefs.NggHMiscLineBreaker,
 				::Const.Perks.PerkDefs.NggHNachoEat,
 				::Const.Perks.PerkDefs.NggHCharmEnemyGoblin,
@@ -90,11 +81,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			[
 				// 5
 				::Const.Perks.PerkDefs.KillingFrenzy,
-				::Const.Perks.PerkDefs.LegendAssuredConquest,
-				::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-				::Const.Perks.PerkDefs.Berserk,
-				::Const.Perks.PerkDefs.LegendLastStand,
-				::Const.Perks.PerkDefs.Nimble,
+												::Const.Perks.PerkDefs.Berserk,
+								::Const.Perks.PerkDefs.Nimble,
 				::Const.Perks.PerkDefs.NggHNachoBigTummy,
 				::Const.Perks.PerkDefs.NggHCharmEnemyUnhold,
 				::Const.Perks.PerkDefs.NggHCharmEnemySchrat
@@ -102,9 +90,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			[
 				// 6
 				::Const.Perks.PerkDefs.Colossus,
-				::Const.Perks.PerkDefs.LegendMuscularity,
-				::Const.Perks.PerkDefs.LegendPerfectFocus,
-				::Const.Perks.PerkDefs.BattleFlow,
+												::Const.Perks.PerkDefs.BattleFlow,
 				::Const.Perks.PerkDefs.Indomitable,
 				::Const.Perks.PerkDefs.NggHCharmSpec,
 				::Const.Perks.PerkDefs.NggHLuftGhoulBeauty,
@@ -153,7 +139,6 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			this.getContainer().getActor().getFlags().set("Hexe", 0);
 			this.getContainer().getActor().getFlags().get("IsSpecial");
 			// build stats
-			this.getContainer().getActor().m.StarWeights = this.buildAttributes(null, null);
 			this.addBonusAttributes(this.buildPerkTree());
 		}
 		else if (m.StoredProperties.len() > 0) {
@@ -257,8 +242,7 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 			text = "Невосприимчив к [color=" + ::Const.UI.Color.NegativeValue + "]Очарованию[/color] и [color=" + ::Const.UI.Color.NegativeValue + "]Проклятию[/color]"
 		});
 		ret.extend(::Const.CharmedUtilities.getTooltip(actor));
-		ret.extend(this.getAttributesTooltip());
-		return ret;
+			return ret;
 	}
 
 	function getNachoAppearance()
@@ -404,17 +388,8 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 		local maxTraits = 2;
 		local traits = [this];
 
-		if (this.m.IsGuaranteed.len() > 0)
-		{
-			maxTraits = maxTraits - this.m.IsGuaranteed.len();
-			foreach(trait in this.m.IsGuaranteed)
-			{
-				traits.push(::new("scripts/skills/traits/" + trait));
-			}
-		}
-
 		this.m.Excluded.extend(this.getContainer().getActor().getExcludedTraits());
-		this.getContainer().getActor().pickTraits(traits, maxTraits);
+		::Nggh_MagicConcept.pickTraits(traits, maxTraits);
 
 		for( local i = 1; i < traits.len(); ++i )
 		{
@@ -485,12 +460,16 @@ this.nggh_mod_luft_background <- ::inherit("scripts/skills/backgrounds/character
 
 	function buildPerkTree()
 	{
-		local a = this.character_background.buildPerkTree();
-
 		if (!this.m.IsDeserializing)
 			this.onFinishingPerkTree();
 
-		return a;
+		this.m.PerkTree = ::Nggh_MagicConcept.buildExtendedPerkTree(this.m.CustomPerkTree);
+		this.m.PerkTreeMap = {};
+		foreach (row in this.m.PerkTree) {
+			foreach (perk in row)
+				this.m.PerkTreeMap[perk.ID] <- perk;
+		}
+		return ::Const.DefaultChangeAttributes;
 	}
 
 	function onSerialize( _out )

@@ -176,9 +176,9 @@ this.nggh_mod_lindwurm_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 				for( local i = 0; i < n; ++i )
 				{
 					if (::Math.rand(1, 100) <= 35)
-						::new("scripts/items/misc/" + (isStollwurm ? "legend_stollwurm_blood_item" : "lindwurm_blood_item")).drop(_tile);
+						::new("scripts/items/misc/" + (isStollwurm ? "nggh_legends/misc/legend_stollwurm_blood_item" : "lindwurm_blood_item")).drop(_tile);
 					else if (r <= 70)
-						::new("scripts/items/misc/" + (isStollwurm ? "legend_stollwurm_scales_item" : "lindwurm_scales_item")).drop(_tile);
+						::new("scripts/items/misc/" + (isStollwurm ? "nggh_legends/misc/legend_stollwurm_scales_item" : "lindwurm_scales_item")).drop(_tile);
 					else
 						::new("scripts/items/misc/lindwurm_bones_item").drop(_tile);
 				}
@@ -404,7 +404,7 @@ this.nggh_mod_lindwurm_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 		injury.Visible = false;
 		injury.setBrush("bust_lindwurm_body_01_injured");
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			this.addSprite(a);
 		}
@@ -436,7 +436,7 @@ this.nggh_mod_lindwurm_player <- ::inherit("scripts/entity/tactical/nggh_mod_pla
 	{
 		local v = ::createVec(20, 5);
 
-		foreach( a in ::Const.CharacterSprites.Helmets )
+		foreach( a in ::Nggh_MagicConcept.HelmetSprites )
 		{
 			if (!this.hasSprite(a))
 				continue;

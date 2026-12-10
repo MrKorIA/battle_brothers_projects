@@ -146,9 +146,9 @@ this.nggh_mod_legend_greenwood_schrat_small_minion <- ::inherit("scripts/entity/
 		this.m.Skills.add(::new("scripts/skills/actives/uproot_small_skill"));
 		this.m.Skills.add(::new("scripts/skills/actives/uproot_small_zoc_skill"));
 
-		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Legendary)
+		if (("Assets" in ::World) && ::World.Assets != null && ::World.Assets.getCombatDifficulty() == ::Const.Difficulty.Hard)
 		{
-			this.m.Skills.add(::new("scripts/skills/perks/perk_legend_lacerate"));
+			this.m.Skills.add(::new("scripts/skills/nggh_legends/perks/perk_legend_lacerate"));
 			this.m.Skills.add(::new("scripts/skills/perks/perk_fast_adaption"));
 			this.m.Skills.add(::new("scripts/skills/traits/fearless_trait"));
 		}

@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/legend_helmet", {
+this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/helmets/helmet", {
 	m = {},
 	function create()
 	{
-		this.legend_helmet.create();
+		this.helmet.create();
 		this.m.Variants = [1];
 		this.m.Variant = 1;
 		this.updateVariant();
@@ -18,8 +18,6 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 		this.m.StaminaModifier = -1;
 		this.m.Value = 40;
 
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Helm] = true;
-		this.m.Blocked[::Const.Items.HelmetUpgrades.Top] = true;
 	}
 
 	function updateVariant()
@@ -32,12 +30,12 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 
 	function getLootLayers()
 	{
-		return [::new("scripts/items/legend_helmets/vanity/legend_helmet_goblin_bones")];
+		return [];
 	}
 
 	function onEquip()
 	{
-		this.legend_helmet.onEquip();
+		this.helmet.onEquip();
 		local c = this.getContainer();
 
 		if (c == null || c.getActor() == null || c.getActor().isNull())
@@ -48,7 +46,7 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 		if (!c.getActor().getFlags().has("shaman_armor"))
 			return;
 
-		local perk = ::new("scripts/skills/perks/perk_legend_mind_over_body");
+		local perk = ::new("scripts/skills/nggh_legends/perks/perk_legend_mind_over_body");
 		perk.m.IsSerialized = false;
 		this.addSkill(perk);
 	}
@@ -67,12 +65,12 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 		if (perk != null && !perk.isSerialized())
 			c.getActor().getSkills().remove(perk);
 
-		this.legend_helmet.onUnequip();
+		this.helmet.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_helmet.getTooltip();
+		local result = this.helmet.getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
@@ -105,7 +103,7 @@ this.nggh_mod_goblin_shaman_helmet <- ::inherit("scripts/items/legend_helmets/le
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_helmet.onUpdateProperties(_properties);
+		this.helmet.onUpdateProperties(_properties);
 		_properties.MoraleCheckBravery[::Const.MoraleCheckType.MentalAttack] += 25;
 	}
 

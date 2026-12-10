@@ -162,7 +162,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 			MinR = 100,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendNobleGuard,
+					Type = ::Const.World.Spawn.Troops.Knight,
 					Cost = 60
 				}
 			]
@@ -172,7 +172,7 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 			MinR = 220,
 			Types = [
 				{
-					Type = ::Const.World.Spawn.Troops.LegendManAtArms,
+					Type = ::Const.World.Spawn.Troops.ManAtArms,
 					Cost = 100
 				}
 			]
@@ -202,23 +202,6 @@ inquisitor_titles.extend(::Const.Strings.PilgrimTitles);
 	]
 };
 
-
-local files = ::IO.enumerateFiles("mod_legends/afterHooks");
-
-if (files == null || files.len() == 0)
-	return;
-
-local notFound = true;
-foreach (script in files)
-{
-	if (script.find("/afterHooks/update_spawnlist") != null) {
-		notFound = false;
-		break;
-	}
-}
-
-if (!notFound)
-	return;
 
 function onCostCompare( _t1, _t2 )
 {

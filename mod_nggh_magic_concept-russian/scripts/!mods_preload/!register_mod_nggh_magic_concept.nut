@@ -9,10 +9,10 @@
 ::Nggh_MagicConcept.HooksMod <- ::Hooks.register(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, "NecrOwO's Forbidden Magic");
 
 // mods need to run this mod
-::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.2.7", "mod_legends >= 19.2.0"]);
+::Nggh_MagicConcept.HooksMod.require(["mod_msu >= 1.8.0", "mod_modern_hooks", "stdlib >= 2.1"]);
 
 // this queue is to load the mod
-::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_legends"], function () {
+::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_modern_hooks", ">stdlib"], function () {
 	// define mod class of this mod
 	::Nggh_MagicConcept.Mod <- ::MSU.Class.Mod(::Nggh_MagicConcept.ID, ::Nggh_MagicConcept.Version, ::Nggh_MagicConcept.Name);
 
@@ -38,8 +38,9 @@
 	::include("mod_nggh/load.nut");
 });
 
-::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_legends"], function () {
+::Nggh_MagicConcept.HooksMod.queue([">mod_msu", ">mod_modern_hooks", ">stdlib"], function () {
 	::include("mod_nggh/config/charmed_units.nut"); // read this last
-	//::nggh_processingEntries();
-	//::nggh_overwriteEntries();
+	::include("mod_nggh/config/charmed_mods.nut");
+	::nggh_processingEntries();
+	::nggh_overwriteEntries();
 }, ::Hooks.QueueBucket.AfterHooks);

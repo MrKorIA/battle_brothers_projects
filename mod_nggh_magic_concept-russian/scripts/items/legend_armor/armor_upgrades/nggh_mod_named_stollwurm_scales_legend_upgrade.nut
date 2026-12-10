@@ -1,12 +1,11 @@
-this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Накидка из чешуи"
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_armor_upgrade.legend_stollwurm_scales";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = "Накидка из чешуи штолльвурма";
 		this.m.Description = "Накидка из чешуи штоллвурма - это не только редкая и внушительная добыча, она также хорошо защищает.";
 		this.m.ArmorDescription = "Поверх этого доспеха надета накидка из чешуи штолльвурма, даруя дополнительную защиту.";
@@ -21,8 +20,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 		this.m.SpriteCorpseFront = null;
 		this.m.SpriteCorpseBack = "upgrade_stollwurm_back_dead";
 		this.m.Value = 6000;
-		this.m.Condition = 50;
-		this.m.ConditionMax = 50;
+		this.m.ConditionModifier = 50;
 		this.m.ConditionModifier = 50;
 		this.m.StaminaModifier = -4;
 		this.randomizeValues();
@@ -31,8 +29,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 	function randomizeValues()
 	{
 		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
-		this.m.Condition = ::Math.floor(this.m.Condition * ::Math.rand(115, 133) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -54,7 +51,7 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 15,
 			type = "text",
@@ -76,14 +73,14 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_named_armor_upgrade.onUpdateProperties(_properties);
+		this.nggh_mod_named_armor_upgrade.onUpdateProperties(_properties);
 		_properties.IsImmuneToStun = true;
 		_properties.IsImmuneToKnockBackAndGrab = true;
 	}
 
 	function onEquip()
 	{
-		this.legend_named_armor_upgrade.onEquip();
+		this.nggh_mod_named_armor_upgrade.onEquip();
 		local c = this.m.Armor.getContainer();
 
 		if (!::MSU.isNull(c) && !::MSU.isNull(c.getActor()))
@@ -97,6 +94,6 @@ this.nggh_mod_named_stollwurm_scales_legend_upgrade <- ::inherit("scripts/items/
 		if (!::MSU.isNull(c) && !::MSU.isNull(c.getActor()))
 			c.getActor().getFlags().remove("body_immune_to_acid");
 
-		this.legend_named_armor_upgrade.onUnequip();
+		this.nggh_mod_named_armor_upgrade.onUnequip();
 	}
 });

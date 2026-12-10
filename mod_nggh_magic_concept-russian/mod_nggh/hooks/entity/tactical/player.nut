@@ -15,6 +15,12 @@
 	}
 	*/
 
+	q.getBarterModifier <- function()
+	{
+		local background = this.getBackground();
+		return background != null && ("Modifiers" in background.m) && ("Barter" in background.m.Modifiers) ? background.m.Modifiers.Barter : 0.0;
+	}
+
 	q.getDailyFood = @(__original) function()
 	{
 		return ::Math.max(0, __original());

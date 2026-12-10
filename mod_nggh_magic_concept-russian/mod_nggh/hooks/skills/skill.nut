@@ -111,7 +111,7 @@
 	q.isActorArmedWithStaff <- function()
 	{
 		local mainhand = this.getContainer().getActor().getMainhandItem();
-		return mainhand != null && mainhand.isWeaponType(::Const.Items.WeaponType.Staff | ::Const.Items.WeaponType.MagicStaff);
+		return mainhand != null && mainhand.getCategories().find("Посох") != null;
 	}
 
 	q.factoringMagicalElements <- function( _targetEntity, _properties )

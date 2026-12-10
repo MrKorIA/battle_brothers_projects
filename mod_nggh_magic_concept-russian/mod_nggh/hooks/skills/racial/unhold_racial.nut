@@ -4,9 +4,7 @@
 	q.m.IsPlayer <- false;
 	q.m.ApplicablePoison <- [
 		"spider_poison",
-		"legend_redback_spider_poison",
-		"legend_RSW_poison_effect",
-		"goblin_poison",
+						"goblin_poison",
 		"legend_zombie_poison",
 		"legend_rat_poison",
 	];

@@ -4,7 +4,6 @@ this.nggh_mod_spiritual_reward_blueprint <- ::inherit("scripts/crafting/blueprin
 	{
 		this.blueprint.create();
 		this.m.ID = "blueprint.spiritual_reward";
-		this.m.Type = ::Const.Items.ItemType.Usable;
 		this.m.PreviewCraftable = ::new("scripts/items/special/spiritual_reward_item");
 		this.m.Cost = 1000;
 		local ingredients = [
@@ -18,15 +17,6 @@ this.nggh_mod_spiritual_reward_blueprint <- ::inherit("scripts/crafting/blueprin
 			}
 		];
 		this.init(ingredients);
-		local skills = [
-			{
-				Scripts = [
-					"scripts/skills/backgrounds/nggh_mod_hexe_commander_background",
-					"scripts/skills/perks/perk_legend_potion_brewer"
-				],
-			}
-		];
-		this.initSkills(skills);
 	}
 
 	function onCraft( _stash )
@@ -36,7 +26,14 @@ this.nggh_mod_spiritual_reward_blueprint <- ::inherit("scripts/crafting/blueprin
 	
 	function isQualified()
 	{
-		return true;
+		if (!this.isCraftable())
+			return false;
+		foreach (bro in ::World.getPlayerRoster().getAll())
+		{
+			if (bro.getSkills().hasSkill("background.hexe_commander") || bro.getSkills().hasSkill("perk.legend_potion_brewer"))
+				return true;
+		}
+		return false;
 	}
 
 });

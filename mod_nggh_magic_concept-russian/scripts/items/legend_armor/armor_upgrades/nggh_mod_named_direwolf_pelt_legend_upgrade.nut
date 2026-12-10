@@ -1,13 +1,12 @@
-this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Накидка из шкур лютоволков",
 		SpecialValue = 5
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.direwolf_pelt";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Attachment;
 		this.m.Name = "Накидка из шкур лютоволков";
 		this.m.Description = "Из шкур свирепых лютоволков была пошита накидка, которую можно носить как охотничий трофей. Облачившись в шкуру зверя, можно обрести воистину внушительный вид.";
 		this.m.ArmorDescription = "К этой броне прикреплена накидка из шкур лютоволков, придающая владельцу воистину внушительный вид.";
@@ -22,8 +21,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 		this.m.SpriteCorpseFront = "upgrade_01_front_dead";
 		this.m.SpriteCorpseBack = "upgrade_01_back_dead";
 		this.m.Value = 600;
-		this.m.Condition = 15;
-		this.m.ConditionMax = 15;
+		this.m.ConditionModifier = 15;
 		this.m.ConditionModifier = 15;
 		this.m.StaminaModifier = 0;
 		this.randomizeValues();
@@ -33,8 +31,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 	{
 		this.m.SpecialValue = ::Math.min(30, ::Math.floor(this.m.SpecialValue * ::Math.rand(135, 200) * 0.01));
 		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
-		this.m.Condition = ::Math.floor(this.m.Condition * ::Math.rand(115, 133) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -56,7 +53,7 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 15,
 			type = "text",
@@ -78,20 +75,20 @@ this.nggh_mod_named_direwolf_pelt_legend_upgrade <- ::inherit("scripts/items/leg
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_named_armor_upgrade.onUpdateProperties(_properties);
+		this.nggh_mod_named_armor_upgrade.onUpdateProperties(_properties);
 		_properties.Threat += this.m.SpecialValue;
 	}
 
 	function onSerialize( _out )
 	{
 		_out.writeI16(this.m.SpecialValue);
-		this.legend_named_armor_upgrade.onSerialize(_out);
+		this.nggh_mod_named_armor_upgrade.onSerialize(_out);
 	}
 
 	function onDeserialize( _in )
 	{
 		this.m.SpecialValue = _in.readI16();
-		this.legend_named_armor_upgrade.onDeserialize(_in);
+		this.nggh_mod_named_armor_upgrade.onDeserialize(_in);
 	}
 
 });

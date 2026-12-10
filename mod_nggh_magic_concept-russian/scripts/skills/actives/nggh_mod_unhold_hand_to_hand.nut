@@ -50,7 +50,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 	{
 		local ret = this.getDefaultTooltip();
 
-		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInFists)
+		if (this.getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist"))
 		{
 			ret.push({
 				id = 6,
@@ -80,7 +80,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 
 		_skill.resetField("HitChanceBonus");
 
-		if (this.getContainer().getActor().getCurrentProperties().IsSpecializedInFists)
+		if (this.getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist"))
 		{
 			_properties.FatigueDealtPerHitMult *= 2.5;
 			_properties.MeleeSkill += 5;
@@ -90,7 +90,7 @@ this.nggh_mod_unhold_hand_to_hand <- ::inherit("scripts/skills/skill", {
 
 	function onAfterUpdate( _properties )
 	{
-		if (!_properties.IsSpecializedInFists)
+		if (!getContainer().getActor().getSkills().hasSkill("perk.unhold_mastery_fist"))
 			return;
 
 		this.m.FatigueCostMult *= ::Const.Combat.WeaponSpecFatigueMult;

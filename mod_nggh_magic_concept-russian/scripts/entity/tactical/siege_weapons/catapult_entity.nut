@@ -45,6 +45,9 @@ this.catapult_entity <- this.inherit("scripts/entity/tactical/actor", {
 
 	function assignUser( _user , _manningSkill )
 	{
+		if (!("scripts/skills/actives/catapult_sling_stone_control" in ::Hooks.BBClass) || !("scripts/skills/actives/catapult_sling_stone_skill" in ::Hooks.BBClass))
+			return;
+
 		if (this.m.User != null)
 		{
 			local skill = this.m.User.getSkills().getSkillByID("actives.man_siege_weapon");
@@ -116,7 +119,8 @@ this.catapult_entity <- this.inherit("scripts/entity/tactical/actor", {
 		top.setBrush("greenskin_catapult_top");
 		this.setSpriteOcclusion("top", 1, 2, -3);
 		this.addDefaultStatusSprites();
-		this.getSkills().add(this.new("scripts/skills/actives/catapult_sling_stone_skill"));
+		if ("scripts/skills/actives/catapult_sling_stone_skill" in ::Hooks.BBClass)
+			this.getSkills().add(this.new("scripts/skills/actives/catapult_sling_stone_skill"));
 		this.m.Skills.update();
 	}
 

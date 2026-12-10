@@ -23,11 +23,11 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 		this.m.BeardChance = 0;
 		
 		this.m.Excluded = ::Const.Nggh_ExcludedTraits.SpiderEggs;
-		this.m.AlignmentMin = ::Const.LegendMod.Alignment.NeutralMin;
-		this.m.AlignmentMax = ::Const.LegendMod.Alignment.NeutralMax;
-		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[1];
-		this.m.Modifiers.Hunting = ::Const.LegendMod.ResourceModifiers.Hunting[0];
-		this.m.Modifiers.Scout = ::Const.LegendMod.ResourceModifiers.Scout[0];
+		this.m.AlignmentMin = ::Nggh_MagicConcept.Alignment.NeutralMin;
+		this.m.AlignmentMax = ::Nggh_MagicConcept.Alignment.NeutralMax;
+		this.m.Modifiers.Healing = ::Nggh_MagicConcept.ResourceModifiers.Healing[1];
+		this.m.Modifiers.Hunting = ::Nggh_MagicConcept.ResourceModifiers.Hunting[0];
+		this.m.Modifiers.Scout = ::Nggh_MagicConcept.ResourceModifiers.Scout[0];
 		
 		this.m.CustomPerkTree = [
 			[
@@ -73,7 +73,6 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 	function onAdded()
 	{
 		if (this.m.IsNew) {
-			this.getContainer().getActor().m.StarWeights = this.buildAttributes(null, null);
 			this.addBonusAttributes(this.buildPerkTree());
 		}
 		else if (m.StoredProperties.len() > 0) {
@@ -114,7 +113,6 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 			return ret;
 
 		ret.extend(::Const.CharmedUtilities.getTooltip(this.getContainer().getActor()));
-		ret.extend(this.getAttributesTooltip());
 		return ret;
 	}
 
@@ -137,17 +135,8 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 		local maxTraits = 2;
 		local traits = [this];
 
-		if (this.m.IsGuaranteed.len() > 0)
-		{
-			maxTraits = maxTraits - this.m.IsGuaranteed.len();
-			foreach(trait in this.m.IsGuaranteed)
-			{
-				traits.push(::new("scripts/skills/traits/" + trait));
-			}
-		}
-
 		this.m.Excluded.extend(this.getContainer().getActor().getExcludedTraits());
-		this.getContainer().getActor().pickTraits(traits, maxTraits);
+		::Nggh_MagicConcept.pickTraits(traits, maxTraits);
 
 		for( local i = 1; i < traits.len(); ++i )
 		{
@@ -175,16 +164,12 @@ this.nggh_mod_spider_eggs_background <- ::inherit("scripts/skills/backgrounds/ch
 		if (!this.m.IsOnDeserializing)
 			this.m.CustomPerkTree = ::Nggh_MagicConcept.PerkTreeBuilder.fillWithRandomPerk(this.m.CustomPerkTree, this.getContainer(), false, false, true);
 
-		local pT = ::Const.Perks.BuildCustomPerkTree(this.m.CustomPerkTree);
-		this.m.PerkTree = pT.Tree;
-		this.m.PerkTreeMap = pT.Map;
-		local origin = ::World.Assets.getOrigin();
-
-		if (origin != null)
-		{
-			origin.onBuildPerkTree(this);
+		this.m.PerkTree = ::Nggh_MagicConcept.buildExtendedPerkTree(this.m.CustomPerkTree);
+		this.m.PerkTreeMap = {};
+		foreach (row in this.m.PerkTree) {
+			foreach (perk in row)
+				this.m.PerkTreeMap[perk.ID] <- perk;
 		}
-
 		return ::Const.DefaultChangeAttributes;
 	}
 

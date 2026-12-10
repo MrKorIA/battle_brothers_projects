@@ -27,8 +27,8 @@ this.nggh_mod_luft_player <- ::inherit("scripts/entity/tactical/player_beast/ngg
 	{
 		this.nggh_mod_ghoul_player.onAfterInit();
 		this.m.Skills.add(::new("scripts/skills/actives/nggh_mod_patting_skill"));
-		this.m.Skills.add(::new("scripts/skills/actives/legend_skin_ghoul_claws"));
-		this.m.Skills.add(::new("scripts/skills/actives/legend_skin_ghoul_swallow_whole_skill"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/actives/legend_skin_ghoul_claws"));
+		this.m.Skills.add(::new("scripts/skills/nggh_legends/actives/legend_skin_ghoul_swallow_whole_skill"));
 		this.m.Skills.add(::new("scripts/skills/hexe/nggh_mod_charm_captive_spell"));
 		this.m.Skills.add(::new("scripts/skills/hexe/nggh_mod_charm_spell"));
 	}
@@ -98,7 +98,7 @@ this.nggh_mod_luft_player <- ::inherit("scripts/entity/tactical/player_beast/ngg
 		this.m.Hitpoints = b.Hitpoints;
 		this.m.CurrentProperties = clone b;
 
-		this.m.Items.equip(::Const.World.Common.pickHelmet([[1, "jesters_hat"]]));
+		this.m.Items.equip(::new(::MSU.Class.WeightedContainer([[1, "scripts/items/helmets/jesters_hat"]]).roll()));
 		this.m.Skills.add(::new("scripts/skills/traits/player_character_trait"));
 		this.getSprite("miniboss").setBrush("bust_miniboss_lone_wolf");
 		this.setTitle("Любитель крыс");
@@ -110,7 +110,9 @@ this.nggh_mod_luft_player <- ::inherit("scripts/entity/tactical/player_beast/ngg
 		local background = ::new("scripts/skills/backgrounds/nggh_mod_luft_background");
 		this.m.Skills.add(background);
 		background.buildDescription();
-		this.setVeteranPerks(2);
+		this.m.PerkPoints = 1;
+		this.m.LevelUps = 1;
+		this.m.Level = 2;
 	}
 
 	function onTurnStart()

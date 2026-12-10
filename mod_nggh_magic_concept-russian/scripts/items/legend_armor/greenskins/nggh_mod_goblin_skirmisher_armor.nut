@@ -1,8 +1,8 @@
-this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/legend_armor", {
+this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/armor/armor", {
 	m = {},
 	function create()
 	{
-		this.legend_armor.create();
+		this.armor.create();
 		this.m.Variants = [1, 2, 3];
 		this.m.Variant = ::MSU.Array.rand(this.m.Variants);
 		this.updateVariant();
@@ -19,8 +19,6 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 		this.m.StaminaModifier = 0;
 		this.m.Value = 40;
 
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Chain] = true;
-		this.m.Blocked[::Const.Items.ArmorUpgrades.Plate] = true;
 	}
 
 	function updateVariant()
@@ -33,7 +31,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 
 	function onEquip()
 	{
-		this.legend_armor.onEquip();
+		this.armor.onEquip();
 		this.m.IsDroppedAsLoot = ::Nggh_MagicConcept.isHexeOrigin();
 		local c = this.getContainer();
 
@@ -51,12 +49,12 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 			return;
 
 		c.getActor().getFlags().remove("skirmisher_armor");
-		this.legend_armor.onUnequip();
+		this.armor.onUnequip();
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_armor.getTooltip();
+		local result = this.armor.getTooltip();
 		result.push({
 			id = 6,
 			type = "text",
@@ -103,7 +101,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_armor.onUpdateProperties(_properties);
+		this.armor.onUpdateProperties(_properties);
 		_properties.RangedDefense += 5;
 		_properties.TargetAttractionMult *= 0.9;
 
@@ -130,7 +128,7 @@ this.nggh_mod_goblin_skirmisher_armor <- ::inherit("scripts/items/legend_armor/l
 
 	function onCombatStarted()
 	{
-		this.legend_armor.onCombatStarted();
+		this.armor.onCombatStarted();
 		local c = this.getContainer();
 
 		if (c == null || c.getActor() == null || c.getActor().isNull())

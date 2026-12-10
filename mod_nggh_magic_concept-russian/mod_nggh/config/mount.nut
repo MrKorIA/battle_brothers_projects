@@ -97,7 +97,7 @@
 	},
 
 	ID = [
-		"accessory.legend_white_warwolf",
+		"accessory.wolf",
 		"accessory.legend_wardog",
 		"accessory.legend_warhound",
 		"accessory.legend_warwolf",
@@ -166,7 +166,7 @@
 		case "accessory.heavily_armored_wolf":
 			return ::Const.GoblinRider.Mounts.Wolf;
 		
-		case "accessory.legend_white_warwolf":
+		case "accessory.wolf":
 			return ::Const.GoblinRider.Mounts.WhiteWolf;
 
 		case "accessory.direwolf":
@@ -286,12 +286,12 @@
 			_appearance.Corpse = "bust_direwolf_01_body_dead";
 			break;
 
-		case "accessory.legend_white_warwolf":
+		case "accessory.wolf":
 			_appearance.Flipping = true;
 			_appearance.Scale = 0.9;
-			_appearance.Body = "bust_direwolf_white_01_body";
-			_appearance.Head = "bust_direwolf_white_01_head";
-			_appearance.Injury = "bust_direwolf_white_injured";
+			_appearance.Body = ::Hooks.hasMod("mod_fantasybro") ? "bust_bigwolf_01" : "bust_direwolf_01";
+			_appearance.Head = "bust_direwolf_01_head";
+			_appearance.Injury = "bust_direwolf_injured";
 			_appearance.Restrain = "bust_wolf_02_armor_01";
 			break;
 
@@ -309,9 +309,9 @@
 		case "accessory.legend_warbear":
 			_appearance.Flipping = true;
 			_appearance.Scale = 0.7;
-			_appearance.Body = "bear_01";
-			_appearance.Head = "bear_head_01";
-			_appearance.Injury = "bear_01_injured";
+			_appearance.Body = ::Hooks.hasMod("mod_fantasybro") ? "bust_bear_01" : "bust_unhold_01_body";
+			_appearance.Head = "bust_unhold_01_head";
+			_appearance.Injury = "bust_unhold_injured";
 			break;
 
 		case "accessory.spider":
@@ -462,7 +462,7 @@
 
 	//3 - WhiteWolf
 	{
-		Attributes = "LegendWhiteWarwolf",
+		Attributes = "FrenziedDirewolf",
 		Skills = ["actives/werewolf_bite", "actives/rotation", /*"perks/perk_pathfinder"*/],
 		Strength = 1.5,
 		Flags = ["frenzy"],
@@ -694,7 +694,7 @@
 
 	//8 - Bear
 	{
-		Attributes = "LegendBear",
+		Attributes = "Unhold",
 		Skills = [/*"actives/werewolf_bite",*/ "actives/line_breaker", "perks/perk_battering_ram", "perks/perk_stalwart"],
 		Strength = 1.35,
 		Flags = ["ride_bear"],

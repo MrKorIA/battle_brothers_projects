@@ -315,13 +315,12 @@ this.nggh_mod_charm_spell <- ::inherit("scripts/skills/skill", {
             script = "wolf_item";
             break;
 
-        case ::Const.EntityType.LegendWhiteWarwolf:
-            script = "legend_white_wolf_item";
-            break;
-    
         default:
         	script = "wardog_item";
 	    }
+
+		if (("XXMobWhiteWolf" in ::Const.EntityType) && type == ::Const.EntityType.XXMobWhiteWolf)
+			script = "wolf_item";
 
 	    local self = this;
 	    local item = "scripts/items/accessory/" + script;

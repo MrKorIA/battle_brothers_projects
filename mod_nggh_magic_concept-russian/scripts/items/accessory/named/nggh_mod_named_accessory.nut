@@ -1,6 +1,6 @@
 this.nggh_mod_named_accessory <- ::inherit("scripts/items/accessory/accessory", {
 	m = {
-		PrefixList = ::Const.Strings.LegendCatNames,
+		PrefixList = ::Const.Strings.WardogNames,
 		SuffixList = [],
 		NameList = [],
 		DefaultName = "",

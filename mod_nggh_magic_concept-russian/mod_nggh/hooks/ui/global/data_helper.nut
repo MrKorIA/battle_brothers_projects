@@ -1,6 +1,16 @@
 // set up the magic points preview system 
 ::Nggh_MagicConcept.HooksMod.hook("scripts/ui/global/data_helper", function(q)
 {
+	q.convertEntityToUIData = @(__original) function (_entity, _activeEntity) {
+		local result = __original(_entity, _activeEntity);
+		if (_entity != null) {
+			local background = _entity.getBackground();
+			if (background != null && ("CustomPerkTree" in background.m) && background.m.CustomPerkTree != null)
+				result.nggh_perkTree <- ::Nggh_MagicConcept.buildExtendedPerkTree(background.m.CustomPerkTree);
+		}
+		return result;
+	};
+
 	q.addStatsToUIData = @(__original) function( _entity, _target )
 	{
 		__original(_entity, _target);

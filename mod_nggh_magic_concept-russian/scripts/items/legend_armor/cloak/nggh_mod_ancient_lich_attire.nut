@@ -1,11 +1,10 @@
-this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/legend_armor/legend_armor_upgrade", {
+this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/armor_upgrades/armor_upgrade", {
 	m = {
 		Bravery = 100
 	},
 	function create()
 	{
-		this.legend_armor_upgrade.create();
-		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
+		this.armor_upgrade.create();
 		this.m.ItemType = this.m.ItemType | ::Const.Items.ItemType.Legendary;
 		this.m.ID = "legend_armor.cloak.nggh_ancient_lich_attire";
 		this.m.Name = "Древняя накидка первосвященника";
@@ -19,14 +18,13 @@ this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/legend_armor/legen
 		this.m.OverlayIcon = this.m.Icon;
 		this.m.OverlayIconLarge = "legend_armor/inventory_ancient_lich_attire.png";
 		this.m.Value = 12000;
-		this.m.Condition = 25;
-		this.m.ConditionMax = 25;
+		this.m.ConditionModifier = 25;
 		this.m.StaminaModifier = 0;
 	}
 
 	function getTooltip()
 	{
-		local result = this.legend_armor_upgrade.getTooltip();
+		local result = this.armor_upgrade.getTooltip();
 		this.onArmorTooltip(result);
 		return result;
 	}
@@ -58,7 +56,7 @@ this.nggh_mod_ancient_lich_attire <- ::inherit("scripts/items/legend_armor/legen
 
 	function onUpdateProperties( _properties )
 	{
-		this.legend_armor_upgrade.onUpdateProperties(_properties);
+		this.armor_upgrade.onUpdateProperties(_properties);
 		_properties.IsImmuneToStun = true;
 		_properties.TargetAttractionMult *= 1.2;
 		_properties.MoraleCheckBraveryMult[::Const.MoraleCheckType.MentalAttack] *= 2.0;

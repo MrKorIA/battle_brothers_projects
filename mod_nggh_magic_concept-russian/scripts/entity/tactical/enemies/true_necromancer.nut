@@ -34,8 +34,8 @@ this.true_necromancer <- this.inherit("scripts/entity/tactical/human", {
 		{
 			if (!e.isAlliedWith(this))
 			{
-				e.getSkills().add(this.new("scripts/skills/effects/mummy_curse_effect"));
-				e.getSkills().add(this.new("scripts/skills/effects/mummy_curse_effect"));
+				e.getSkills().add(this.new("scripts/skills/nggh_legends/effects/legend_mummy_curse_effect"));
+				e.getSkills().add(this.new("scripts/skills/nggh_legends/effects/legend_mummy_curse_effect"));
 			}
 		}
 
@@ -62,7 +62,7 @@ this.true_necromancer <- this.inherit("scripts/entity/tactical/human", {
 				continue;
 			}
 
-			local script = n == 4 ? "scripts/entity/tactical/enemies/zombie_swordsaint" : "scripts/entity/tactical/enemies/zombie_betrayer";
+			local script = n == 4 ? "scripts/entity/tactical/enemies/zombie_knight" : "scripts/entity/tactical/enemies/zombie_betrayer";
 			local e = this.Tactical.spawnEntity(script, tile.Coords);
 			e.setFaction(this.getFaction());
 			e.riseFromGround(0.75);

@@ -8,7 +8,7 @@ this.perk_nggh_basilisk_aim_head <- ::inherit("scripts/skills/skill", {
 	},
 	function create()
 	{
-		::Const.Perks.setup(this.m, ::Legends.Perk.NggH_Basilisk_AimTheHead);
+		::Nggh_MagicConcept.setupPerk(this, ::Const.Perks.PerkDefs.NggH_Basilisk_AimTheHead);
 		m.Type = ::Const.SkillType.Perk | ::Const.SkillType.StatusEffect;
 		m.Order = ::Const.SkillOrder.Perk | ::Const.SkillOrder.Any;
 		m.IsActive = false;
@@ -28,7 +28,7 @@ this.perk_nggh_basilisk_aim_head <- ::inherit("scripts/skills/skill", {
 
 	function getBonusDamageToHead()
 	{
-		return getContainer().hasPerk(::Legends.Perk.HeadHunter) ? m.BonusPerStack * m.Stacks * m.HeadHunterMult : m.BonusPerStack * m.Stacks;
+		return getContainer().hasSkill("perk.head_hunter") ? m.BonusPerStack * m.Stacks * m.HeadHunterMult : m.BonusPerStack * m.Stacks;
 	}
 
 	function onUpdate( _properties )

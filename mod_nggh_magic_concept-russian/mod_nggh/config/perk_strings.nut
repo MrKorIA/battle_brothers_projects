@@ -105,7 +105,7 @@
 // mounting
 ::Const.Strings.PerkName.NggHGoblinMountTraining <- "Верховая езда";
 ::Const.Strings.PerkName.NggHGoblinMountedArchery <- "Верховая стрельба";
-::Const.Strings.PerkName.NggHGoblinMountedCharge <- ::Const.Strings.PerkName.LegendHorseCharge;
+::Const.Strings.PerkName.NggHGoblinMountedCharge <- "Верховой заряд";
 // ghost
 ::Const.Strings.PerkName.NggHGhostGhastlyTouch <- "Прикосновение смерти";
 ::Const.Strings.PerkName.NggHGhostSpectralBody <- "Бесформенный фантом";
@@ -670,7 +670,7 @@
 		+ "\n• Снижает штраф к навыку дальнего боя с [color=" + ::Const.UI.Color.NegativeValue + "]-35%[/color] до [color=" + ::Const.UI.Color.PositiveValue + "]-15%[/color]."
 		+ "\n• Метательное оружие получает дополнительный урон, если у персонажа есть эффект [color=" + ::Const.UI.Color.NegativeValue + "]Верховой натиск[/color].";
 
-::Const.Strings.PerkDescription.LegendHorseLiberty = "'Благодаря длительным тренировкам по круговой тренировке, скакун доверяет движениям всадника.'"
+::Const.Strings.PerkDescription.NggHGoblinMountedLiberty <- "'Благодаря длительным тренировкам по круговой тренировке, скакун доверяет движениям всадника.'"
 	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Пассивные эффекты:[/u][/color]"
 	+ "\nДаёт следующие эффекты, пока персонаж сидит верхом на скакуне:\n"
 		+ "\n• Увеличивает решимость на [color=" + ::Const.UI.Color.PositiveValue + "]25%[/color]."
@@ -767,7 +767,7 @@
 		+ "\n• При достижении шестого уровня или более, уровень будет сброшен до [color=" + ::Const.UI.Color.NegativeValue + "]1[/color]. [color=" + ::Const.UI.Color.NegativeValue + "]Попадание в тело[/color] сбросит уровень до [color=" + ::Const.UI.Color.NegativeValue + "]0[/color]";
 
 // add more 
-::Const.Strings.PerkDescription.LegendLithe = "'Средняя броня обеспечивает оптимальное сочетание подвижности и защиты.'"
+::Const.Strings.PerkDescription.LegendLithe <- "'Средняя броня обеспечивает оптимальное сочетание подвижности и защиты.'"
 	+ "\n\n[color=" + ::Const.UI.Color.Passive + "][u]Пассивные эффекты:[/u][/color]"
 	+ "\n\n[color=" + ::Const.UI.Color.NegativeValue + "][u]Люди и гуманоиды:[/u][/color]"
 		+ "\n• Требуется, чтобы у этого персонажа было снаряжение с общим весом брони головы и тела между [color=" + ::Const.UI.Color.NegativeValue + "]25[/color] и [color=" + ::Const.UI.Color.NegativeValue + "]35[/color]."
@@ -775,3 +775,150 @@
 		+ "\n• За пределами указанного выше диапазона веса бонус снижается экспоненциально. По мере того, как броня получает урон, бонус медленно снижается до половины своего максимального значения."
 	+ "\n\n[color=" + ::Const.UI.Color.NegativeValue + "][u]Другие персонажи:[/u][/color]"
 		+ "\n• Получают на [color=" + ::Const.UI.Color.PositiveValue + "]25%[/color] меньше урона от большинства источников.";
+
+::Const.Strings.PerkName.LegendAlert <- "Бдительность";
+::Const.Strings.PerkDescription.LegendAlert <- "Всегда сохраняйте внимательность, осматривайте окрестности и оценивайте каждую улику, чтобы получить преимущество."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт [color=%positive%]+20%[/color] к инициативе."
+	+ "\n";
+::Const.Strings.PerkName.LegendBackToBasics <- "Возвращение к основам";
+::Const.Strings.PerkDescription.LegendBackToBasics <- "Многолетняя практика позволяет этому персонажу в экстремальном стрессе возвращаться к инстинктам и основам подготовки."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• При получении урона этот персонаж получает суммирующиеся [color=%positive%]+5[/color] к защите в ближнем бою до начала своего следующего хода."
+	+ "\n"
+	+ "\n• Если персонаж получает урон в состоянии [color=%status%]Бегство[/color], у него есть шанс восстановить боевой дух. Шанс равен половине его решимости."
+	+ "\n"
+	+ "\n• Также даёт [color=%positive%]+10%[/color] к скорости тренировки в лагере."
+	+ "\n";
+::Const.Strings.PerkName.LegendBloodyHarvest <- "Кровавая жатва";
+::Const.Strings.PerkDescription.LegendBloodyHarvest <- "Есть волки, медведи, нахцереры — и ты. Все вы созданы для жестокой резни."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• [color=%positive%]50%[/color] затрат выносливости навыка преобразуются в урон и шанс попадания. Учитываются любые снижения или повышения затрат выносливости."
+	+ "\n";
+::Const.Strings.PerkName.LegendComposure <- "Самообладание";
+::Const.Strings.PerkDescription.LegendComposure <- "Тренируйтесь сохранять хладнокровие даже в самых сложных обстоятельствах."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт невосприимчивость к [color=%status%]оглушению[/color]."
+	+ "\n";
+::Const.Strings.PerkName.LegendForcefulSwing <- "Мощный взмах";
+::Const.Strings.PerkDescription.LegendForcefulSwing <- "Используйте силу бёдер и корпуса, чтобы вкладывать больше мощи в свои взмахи."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Навыки ближнего боя с поражением по площади наносят [color=%positive%]+10%[/color] урона."
+	+ "\n";
+::Const.Strings.PerkName.LegendHairSplitter <- "Расщепитель волос";
+::Const.Strings.PerkDescription.LegendHairSplitter <- "Годы метания разных предметов в яблоки на головах привили вам почти магнетическое тяготение к черепу противника."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт [color=%positive%]+30%[/color] к шансу попадания в голову."
+	+ "\n";
+::Const.Strings.PerkName.LegendLacerate <- "Глубокие раны";
+::Const.Strings.PerkDescription.LegendLacerate <- "Жажда крови течёт в ваших жилах, и каждый удар разрывает плоть с непревзойдённой яростью."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Вызывает небольшое, но долговременное [color=%status%]кровотечение[/color] у любой цели, которой вы наносите прямой урон здоровью любым оружием."
+	+ "\n"
+	+ "\n• [color=%status%]Кровотечение[/color] наносит [color=%damage%]2[/color] урона за ход и длится пять ходов."
+	+ "\n"
+	+ "\n• Этот эффект суммируется."
+	+ "\n";
+::Const.Strings.PerkName.LegendLastStand <- "Последний рубеж";
+::Const.Strings.PerkDescription.LegendLastStand <- "Оказавшись на краю гибели, проявите несравненную стойкость и решимость."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• За каждые [color=%negative%]2%[/color] недостающего здоровья ниже [color=%negative%]66%[/color] от максимума даёт дополнительно [color=%positive%]1[/color] к защите в ближнем и дальнем бою."
+	+ "\n"
+	+ "\n• При здоровье ниже [color=%negative%]33%[/color] от максимума этот персонаж становится невосприимчивым к эффектам свежих [color=%status%]травм[/color] и не теряет боевой дух при потере здоровья."
+	+ "\n";
+::Const.Strings.PerkName.LegendMindOverBody <- "Разум над телом";
+::Const.Strings.PerkDescription.LegendMindOverBody <- "Заставьте своё тело превзойти человеческие возможности одной лишь силой воли."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• За каждое очко решимости свыше 60 даёт нарастающее снижение затрат выносливости на навыки и усталости от получаемых ударов."
+	+ "\n"
+	+ "\n70 решимости: [color=%negative%]7%[/color] снижения затрат выносливости"
+	+ "\n80 решимости: [color=%negative%]10%[/color] снижения затрат выносливости"
+	+ "\n90 решимости: [color=%negative%]18%[/color] снижения затрат выносливости"
+	+ "\n100 решимости: [color=%negative%]22%[/color] снижения затрат выносливости"
+	+ "\n120 решимости: [color=%negative%]29%[/color] снижения затрат выносливости"
+	+ "\n140 решимости: [color=%negative%]34%[/color] снижения затрат выносливости"
+	+ "\n160 решимости: [color=%negative%]39%[/color] снижения затрат выносливости"
+	+ "\n";
+::Const.Strings.PerkName.LegendPoisonImmunity <- "Невосприимчивость к ядам";
+::Const.Strings.PerkDescription.LegendPoisonImmunity <- "Благодаря развитой иммунной системе и невероятной физической форме организм воина способен противостоять даже сильным токсинам."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Этот персонаж становится невосприимчивым ко всем ядам."
+	+ "\n";
+::Const.Strings.PerkName.LegendPotionBrewer <- "Зельевар";
+::Const.Strings.PerkDescription.LegendPotionBrewer <- "Знание зелий и настоек позволяет создавать зелья во время сбора припасов в лагере."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Открывает шанс создавать зелья львиного сердца, железной воли, восстановления и кошачьего зелья во время сбора припасов. Аптекарь, друид, алхимик или вала должны собирать ингредиенты для зельевара."
+	+ "\n"
+	+ "\n• Когда суммарный уровень всех зельеваров (перк [color=%perk%]Зельевар[/color]) выше [color=%positive%]35[/color], а уровень аптекарей (предыстории или перк [color=%perk%]Собирательство[/color]) выше [color=%positive%]45[/color], появляется шанс создавать зелья знаний при улучшении палатки для сбора."
+	+ "\n"
+	+ "\n• Открывает изготовление алкоголя в палатке для крафта."
+	+ "\n";
+::Const.Strings.PerkName.LegendPushTheAdvantage <- "Использование преимущества";
+::Const.Strings.PerkDescription.LegendPushTheAdvantage <- "Хватай противника за горло!"
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт дополнительные [color=%positive%]20%[/color] к урону в голову и шансу попадания в голову по целям в состоянии [color=%status%]Истощён[/color] или [color=%status%]Повален[/color], а также имеющим любые эффекты травм, например сломанную руку."
+	+ "\n"
+	+ "\n• Также даёт [color=%positive%]+10%[/color] к урону в голову и шансу попадания в голову по целям с любым из следующих эффектов: [color=%status%]Замешательство[/color], [color=%status%]Выбит дух[/color], [color=%status%]Отвлечён[/color], [color=%status%]Схвачен[/color], [color=%status%]Опутан сетью[/color], [color=%status%]Оплетён[/color], [color=%status%]Контужен[/color], [color=%status%]Сон[/color], [color=%status%]Ошеломлён[/color], [color=%status%]Оглушён[/color], [color=%status%]Уязвим[/color], [color=%status%]Опутан паутиной[/color] или [color=%status%]Иссушён[/color]."
+	+ "\n";
+::Const.Strings.PerkName.LegendSecondWind <- "Второе дыхание";
+::Const.Strings.PerkDescription.LegendSecondWind <- "Даже самый ожесточённый бой не сможет вас надолго вывести из строя."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• При первом снижении здоровья ниже [color=%negative%]50%[/color] в каждом бою полностью восстанавливает выносливость и даёт [color=%positive%]+5[/color] к восстановлению выносливости на 3 хода."
+	+ "\n"
+	+ "\n• Также снимает [color=%status%]оглушение[/color], [color=%status%]потерю духа[/color], [color=%status%]ошеломление[/color], [color=%status%]замешательство[/color], [color=%status%]очарование[/color] и [color=%status%]сон[/color]."
+	+ "\n"
+	+ "\n• Срабатывает только один раз за бой."
+	+ "\n"
+	+ "\n[color=%active%][u]Активно:[/u][/color]"
+	+ "\n• Открывает навык [color=%skill%]Второе дыхание[/color] с теми же эффектами, что и у пассивного."
+	+ "\n"
+	+ "\n• Стоит [color=%negative%]4[/color] ОД и [color=%negative%]0[/color] выносливости. Можно использовать только один раз за бой при накопленной усталости выше 50% от максимума. Если сработал пассивный эффект, активный навык использовать нельзя."
+	+ "\n";
+::Const.Strings.PerkName.LegendSmashingShields <- "Крушитель щитов";
+::Const.Strings.PerkDescription.LegendSmashingShields <- "Некоторые находят радость в простом удовольствии разрушать щиты."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт дополнительные [color=%positive%]+50%[/color] урона щитам при использовании [color=%skill%]Раскола щита[/color] или метательного копья."
+	+ "\n• Если щит уничтожен, даёт [color=%positive%]4[/color] дополнительных ОД, а весь урон сверх максимальной прочности щита цели попадает в саму цель."
+	+ "\n"
+	+ "\n• При [color=%status%]владении двумя топорами[/color] [color=%skill%]Раскол щита[/color] использует суммарный урон щитам от обоих оружий."
+	+ "\n";
+::Const.Strings.PerkName.LegendSpecialistShieldPush <- "Мощный толчок";
+::Const.Strings.PerkDescription.LegendSpecialistShieldPush <- "Научитесь пользоваться щитом без лишних движений."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Навык [color=%skill%]Отбрасывание[/color] требует на [color=%positive%]25%[/color] меньше выносливости и очков действия."
+	+ "\n";
+::Const.Strings.PerkName.LegendSpecialistShieldSkill <- "Рождённый со щитом";
+::Const.Strings.PerkDescription.LegendSpecialistShieldSkill <- "Научитесь держать щит поднятым."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• В первые два раза, когда вы завершаете ход без активированной [color=%skill%]Стены щитов[/color], вы получаете [color=%skill%]Стену щитов[/color]."
+	+ "\n"
+	+ "\n• Даёт [color=%positive%]10%[/color] снижения урона при использовании щита."
+	+ "\n";
+::Const.Strings.PerkName.LegendTerrifyingVisage <- "Ужасающий облик";
+::Const.Strings.PerkDescription.LegendTerrifyingVisage <- "Один вид этого персонажа заставляет врагов обращаться в бегство."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Снижает решимость соседних врагов на [color=%negative%]-15[/color]."
+	+ "\n";
+::Const.Strings.PerkName.LegendUberNimble <- "Нудист";
+::Const.Strings.PerkDescription.LegendUberNimble <- "Настоящим берсеркам штаны не нужны."
+	+ "\n"
+	+ "\n[color=%passive%][u]Пассивно:[/u][/color]"
+	+ "\n• Даёт ещё один уровень «Ловкости» при отсутствии доспеха и шлема."
+	+ "\n";

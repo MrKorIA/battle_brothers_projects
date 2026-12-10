@@ -10,7 +10,7 @@
 }
 
 ::Nggh_MagicConcept.findPerkDefByID <- function (_id) {
-	foreach (Def in ::Const.Perks.PerkDefObjects) {
+	foreach (Def in ::Const.Perks.LookupMap) {
 		if (Def.ID == _id) {
 			return Def;
 		}
@@ -62,12 +62,6 @@ if (!("Passive" in ::Const.UI.Color)) {
 	::Const.EntityType.ZombieBoss,
 	::Const.EntityType.SkeletonBoss,
 	::Const.EntityType.SkeletonLich,
-	::Const.EntityType.LegendOrcElite,
-	::Const.EntityType.LegendOrcBehemoth,
-	::Const.EntityType.LegendWhiteDirewolf,
-	::Const.EntityType.LegendStollwurm,
-	::Const.EntityType.LegendRockUnhold,
-	::Const.EntityType.LegendGreenwoodSchrat,
 ];
 
 ::Const.StatsToRandomized <- [
@@ -108,8 +102,6 @@ if (!("Orc" in ::Const)) {
 	::Const.EntityType.OrcBerserker,
 	::Const.EntityType.OrcWarrior,
 	::Const.EntityType.OrcWarlord,
-	::Const.EntityType.LegendOrcElite,
-	::Const.EntityType.LegendOrcBehemoth,
 ];
 
 ::Const.Orc.VariantRolls <- [
@@ -117,8 +109,6 @@ if (!("Orc" in ::Const)) {
 	[5, ::Const.EntityType.OrcBerserker], // 9%
 	[7, ::Const.EntityType.OrcWarrior], // 13%
 	[1, ::Const.EntityType.OrcWarlord], // 2%
-	[1, ::Const.EntityType.LegendOrcElite], // 2%
-	[1, ::Const.EntityType.LegendOrcBehemoth], // 2%
 ];
 
 ::Const.Orc.HelmetSpriteOffset <- [
@@ -284,7 +274,7 @@ if (!("Goblin" in ::Const)) {
 	//"perk_ptr_family_pride",
 ];
 
-foreach (def in ::Const.Perks.PerkDefObjects) {
+foreach (def in ::Const.Perks.LookupMap) {
 	if (def.ID.find("_favoured_") == null) {
 		continue;
 	}
@@ -293,58 +283,7 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-::Const.LuckyRuneChanceModifier <- 8;
-
 ::Const.Nggh_NamedStaff_MagicSkills <- [
-	{
-		Name = "Цепная молния",
-		Script = "actives/legend_chain_lightning_skill",
-		AdditionalFatigue = 0,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Вызов молнии",
-		Script = "actives/legend_call_lightning_skill",
-		AdditionalFatigue = 0,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Вызвать волка",
-		Script = "actives/legend_unleash_wolf_skill",
-		AdditionalFatigue = 3,
-		AdditionalAP = -2,
-		Count = 0
-	},
-	{
-		Name = "Волшебная ракета",
-		Script = "actives/legend_magic_missile_skill",
-		AdditionalFatigue = 2,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Святое пламя",
-		Script = "actives/legend_holyflame_skill",
-		AdditionalFatigue = 2,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Липкий снаряд",
-		Script = "actives/legend_magic_web_bolt_skill",
-		AdditionalFatigue = 5,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Тёмный полёт",
-		Script = "actives/legend_darkflight_skill",
-		AdditionalFatigue = 5,
-		AdditionalAP = 0,
-		Count = 0
-	},
 	{
 		Name = "Миазмы",
 		Script = "actives/miasma_skill",
@@ -353,31 +292,10 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 		Count = 0
 	},
 	{
-		Name = "Провести сеанс",
-		Script = "actives/legend_raise_undead_skill",
-		AdditionalFatigue = 5,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
-		Name = "Левитировать человека",
-		Script = "actives/legend_levitate_person_skill",
-		AdditionalFatigue = 0,
-		AdditionalAP = 0,
-		Count = 0
-	},
-	{
 		Name = "Ночное зрение",
 		Script = "actives/grant_night_vision_skill",
 		AdditionalFatigue = 0,
 		AdditionalAP = 4,
-		Count = 0
-	},
-	{
-		Name = "Вытягивание жизни",
-		Script = "actives/legend_siphon_skill",
-		AdditionalFatigue = 3,
-		AdditionalAP = 0,
 		Count = 0
 	},
 	{
@@ -415,7 +333,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 	if ([
 		::Const.EntityType.Alp,
 		::Const.EntityType.AlpShadow,
-		::Const.EntityType.LegendDemonAlp,
 	].find(_entity.getType()) != null) {
 		return;
 	}
@@ -955,163 +872,6 @@ foreach (def in ::Const.Perks.PerkDefObjects) {
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // for perk true builder
-::Const.AvailableFavourdPerks <- [
-	//low-tier
-	[
-		::Legends.Perk.LegendFavouredEnemyGhoul,
-		::Legends.Perk.LegendFavouredEnemyDirewolf,
-		::Legends.Perk.LegendFavouredEnemySpider,
-		::Legends.Perk.LegendFavouredEnemySkeleton,
-		::Legends.Perk.LegendFavouredEnemyZombie,
-		::Legends.Perk.LegendFavouredEnemyGoblin,
-		::Legends.Perk.LegendFavouredEnemyCaravan,
-		::Legends.Perk.LegendFavouredEnemyBandit,
-		::Legends.Perk.LegendFavouredEnemyNomad,
-		::Legends.Perk.LegendFavouredEnemyBarbarian,
-	],
-	//mid-tier
-	[
-		::Legends.Perk.LegendFavouredEnemyAlps,
-		::Legends.Perk.LegendFavouredEnemyOrk,
-		::Legends.Perk.LegendFavouredEnemyMercenary,
-		::Legends.Perk.LegendFavouredEnemyNoble,
-		::Legends.Perk.LegendFavouredEnemySoutherner,
-		::Legends.Perk.LegendFavouredEnemyArcher,
-	],
-	//high-tier
-	[
-		::Legends.Perk.LegendFavouredEnemySchrat,
-		::Legends.Perk.LegendFavouredEnemyHexen,
-		::Legends.Perk.LegendFavouredEnemyVampire,
-		::Legends.Perk.LegendFavouredEnemyUnhold,
-		::Legends.Perk.LegendFavouredEnemySwordmaster
-	],
-];
-
-::Const.AvailablePerksForBeast <- [
-	//low-tier
-	[
-		::Const.Perks.PerkDefs.LegendBackToBasics,
-		::Const.Perks.PerkDefs.Colossus,
-		::Const.Perks.PerkDefs.LegendAlert,
-		::Const.Perks.PerkDefs.CripplingStrikes,
-		::Const.Perks.PerkDefs.Pathfinder,
-		::Const.Perks.PerkDefs.SunderingStrikes,
-		::Const.Perks.PerkDefs.LegendBlendIn,
-		::Const.Perks.PerkDefs.NineLives,
-		::Const.Perks.PerkDefs.FastAdaption,
-		::Const.Perks.PerkDefs.Adrenaline,
-		::Const.Perks.PerkDefs.BagsAndBelts,
-		::Const.Perks.PerkDefs.Recover,
-		::Const.Perks.PerkDefs.Backstabber,
-		::Const.Perks.PerkDefs.SteelBrow,
-		::Const.Perks.PerkDefs.Dodge,
-		::Const.Perks.PerkDefs.LegendComposure,
-		::Const.Perks.PerkDefs.LegendTrueBeliever,
-		::Const.Perks.PerkDefs.LegendEvasion,
-		::Const.Perks.PerkDefs.FortifiedMind,
-		::Const.Perks.PerkDefs.Anticipation,
-		::Const.Perks.PerkDefs.Steadfast,
-		::Const.Perks.PerkDefs.LegendOnslaught,
-		::Const.Perks.PerkDefs.LegendFeint,
-		::Const.Perks.PerkDefs.CoupDeGrace,
-		::Const.Perks.PerkDefs.HoldOut,
-		::Const.Perks.PerkDefs.LegendSprint,
-		::Const.Perks.PerkDefs.Footwork,
-		::Const.Perks.PerkDefs.LegendLacerate,
-		::Const.Perks.PerkDefs.Relentless,
-		::Const.Perks.PerkDefs.Taunt,
-		::Const.Perks.PerkDefs.Rotation,
-		::Const.Perks.PerkDefs.LegendSmackdown,
-		::Const.Perks.PerkDefs.LegendDebilitate,
-		::Const.Perks.PerkDefs.LegendHidden,
-		::Const.Perks.PerkDefs.Gifted,
-	],
-	//mid-tier
-	[
-		::Const.Perks.PerkDefs.LegendComposure,
-		::Const.Perks.PerkDefs.LegendTrueBeliever,
-		::Const.Perks.PerkDefs.LegendHairSplitter,
-		::Const.Perks.PerkDefs.Underdog,
-		::Const.Perks.PerkDefs.LegendLithe,
-		::Const.Perks.PerkDefs.LegendBloodbath,
-		::Const.Perks.PerkDefs.LoneWolf,
-		::Const.Perks.PerkDefs.Stalwart,
-		::Const.Perks.PerkDefs.Overwhelm,
-		::Const.Perks.PerkDefs.LegendClarity,
-		::Const.Perks.PerkDefs.LegendEscapeArtist,
-		::Const.Perks.PerkDefs.LegendPushTheAdvantage,
-		::Const.Perks.PerkDefs.LegendGatherer,
-		::Const.Perks.PerkDefs.Nimble,
-		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-		::Const.Perks.PerkDefs.LegendAssuredConquest,
-		::Const.Perks.PerkDefs.LegendSecondWind,
-		::Const.Perks.PerkDefs.HeadHunter,
-		::Const.Perks.PerkDefs.LegendDoubleStrike,
-		::Const.Perks.PerkDefs.DevastatingStrikes,
-	],
-	//high-tier
-	[
-		::Const.Perks.PerkDefs.LegendTerrifyingVisage,
-		::Const.Perks.PerkDefs.InspiringPresence,
-		::Const.Perks.PerkDefs.Berserk,
-		::Const.Perks.PerkDefs.LegendTumble,
-		// Removed in 19.2
-		// ::Const.Perks.PerkDefs.LegendFullForce,
-		::Const.Perks.PerkDefs.LegendVengeance,
-		::Const.Perks.PerkDefs.LegendMindOverBody,
-		::Const.Perks.PerkDefs.LegendReturnFavor,
-		::Const.Perks.PerkDefs.KillingFrenzy,
-		::Const.Perks.PerkDefs.Fearsome,
-		::Const.Perks.PerkDefs.LegendForcefulSwing,
-		::Const.Perks.PerkDefs.LegendPerfectFocus,
-		::Const.Perks.PerkDefs.Indomitable,
-		::Const.Perks.PerkDefs.LegendSlaughterer,
-		::Const.Perks.PerkDefs.LegendFreedomOfMovement,
-		::Const.Perks.PerkDefs.LegendMuscularity,
-		::Const.Perks.PerkDefs.LegendLastStand,
-		::Const.Perks.PerkDefs.LegendRebound,
-		::Const.Perks.PerkDefs.BattleFlow,
-	],
-];
-
-::Const.HumanoidBeast <- [
-	::Const.EntityType.Alp,
-	::Const.EntityType.SchratSmall,
-	::Const.EntityType.LegendDemonAlp,
-	::Const.EntityType.LegendGreenwoodSchratSmall,
-];
-
-::Const.BeastHasAoE <- [
-	::Const.EntityType.Unhold,
-	::Const.EntityType.UnholdFrost,
-	::Const.EntityType.UnholdBog,
-	::Const.EntityType.BarbarianUnhold,
-	::Const.EntityType.BarbarianUnholdFrost,
-	::Const.EntityType.LegendRockUnhold,
-	::Const.EntityType.Lindwurm,
-	::Const.EntityType.LegendStollwurm,
-	::Const.EntityType.Schrat,
-	::Const.EntityType.LegendGreenwoodSchrat,
-	::Const.EntityType.LegendSkinGhoul,
-	::Const.EntityType.LegendBear,
-];
-
-::Const.BeastNeverHasNimble <- [
-	::Const.EntityType.Unhold,
-	::Const.EntityType.UnholdFrost,
-	::Const.EntityType.UnholdBog,
-	::Const.EntityType.BarbarianUnhold,
-	::Const.EntityType.BarbarianUnholdFrost,
-	::Const.EntityType.LegendRockUnhold,
-	::Const.EntityType.Lindwurm,
-	::Const.EntityType.LegendStollwurm,
-	::Const.EntityType.Schrat,
-	::Const.EntityType.LegendGreenwoodSchrat,
-	::Const.EntityType.LegendSkinGhoul,
-	::Const.EntityType.TricksterGod,
-];
-
 ::Const.PerkDefaultPerRow <- [
 	6,
 	6,

@@ -1,12 +1,11 @@
-this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/legend_armor/legend_named_armor_upgrade", {
+this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/armor_upgrades/named/nggh_mod_named_armor_upgrade", {
 	m = {
 		DefaultName = "Накидка из змеиной кожи"
 	},
 	function create()
 	{
-		this.legend_named_armor_upgrade.create();
+		this.nggh_mod_named_armor_upgrade.create();
 		this.m.ID = "legend_named_armor_upgrade.serpent_skin";
-		this.m.Type = ::Const.Items.ArmorUpgrades.Cloak;
 		this.m.Name = "Накидка из змеиной кожи";
 		this.m.Description = "Накидка, сделанная из тонкой и блестящей чешуи пустынных змей, особенно устойчива к жаре и пламени.";
 		this.m.ArmorDescription = "К этой броне была прикреплена накидка из змеиной кожи, что делает её более устойчивой к жаре и огню.";
@@ -22,8 +21,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 		this.m.SpriteCorpseBack = "upgrade_27_back_dead";
 		this.m.Value = 600;
 		this.m.ConditionModifier = 25;
-		this.m.Condition = 25;
-		this.m.ConditionMax = 25;
+		this.m.ConditionModifier = 25;
 		this.m.StaminaModifier = -1;
 		this.randomizeValues();
 	}
@@ -31,8 +29,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 	function randomizeValues()
 	{
 		this.m.StaminaModifier = ::Math.min(0, this.m.StaminaModifier + ::Math.rand(0, 2));
-		this.m.Condition = ::Math.floor(this.m.ConditionMax * ::Math.rand(115, 150) * 0.01) * 1.0;
-		this.m.ConditionMax = this.m.Condition;
+		this.m.ConditionModifier = this.m.Condition;
 	}
 
 	function setName( _prefix = "" )
@@ -54,7 +51,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 
 	function getTooltip()
 	{
-		local result = this.legend_named_armor_upgrade.getTooltip();
+		local result = this.nggh_mod_named_armor_upgrade.getTooltip();
 		result.push({
 			id = 15,
 			type = "text",
@@ -76,7 +73,7 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 
 	function onEquip()
 	{
-		this.legend_named_armor_upgrade.onEquip();
+		this.nggh_mod_named_armor_upgrade.onEquip();
 		local c = this.m.Armor.getContainer();
 
 		if (!::MSU.isNull(c) && !::MSU.isNull(c.getActor()))
@@ -90,6 +87,6 @@ this.nggh_mod_named_serpent_skin_legend_upgrade <- ::inherit("scripts/items/lege
 		if (!::MSU.isNull(c) && !::MSU.isNull(c.getActor()))
 			c.getActor().getSkills().removeByID("items.firearms_resistance");
 		
-		this.legend_named_armor_upgrade.onUnequip();
+		this.nggh_mod_named_armor_upgrade.onUnequip();
 	}
 });

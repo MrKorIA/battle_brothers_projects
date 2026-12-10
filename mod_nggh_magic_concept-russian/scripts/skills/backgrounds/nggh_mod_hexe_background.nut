@@ -34,15 +34,15 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 		this.m.Beards = null;
 		this.m.BeardChance = 0;
 		
-		this.addBackgroundType(::Const.BackgroundType.Educated);
-		this.addBackgroundType(::Const.BackgroundType.Female);
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Educated);
+		this.addBackgroundType(::Nggh_MagicConcept.BackgroundType.Female);
 
-		this.m.AlignmentMin = ::Const.LegendMod.Alignment.Dreaded;
-		this.m.AlignmentMax = ::Const.LegendMod.Alignment.Merciless;
-		this.m.Modifiers.Meds = ::Const.LegendMod.ResourceModifiers.Meds[2];
-		this.m.Modifiers.Stash = ::Const.LegendMod.ResourceModifiers.Stash[0];
-		this.m.Modifiers.Healing = ::Const.LegendMod.ResourceModifiers.Healing[3];
-		this.m.Modifiers.Barter = ::Const.LegendMod.ResourceModifiers.Barter[1];
+		this.m.AlignmentMin = ::Nggh_MagicConcept.Alignment.Dreaded;
+		this.m.AlignmentMax = ::Nggh_MagicConcept.Alignment.Merciless;
+		this.m.Modifiers.Meds = ::Nggh_MagicConcept.ResourceModifiers.Meds[2];
+		this.m.Modifiers.Stash = ::Nggh_MagicConcept.ResourceModifiers.Stash[0];
+		this.m.Modifiers.Healing = ::Nggh_MagicConcept.ResourceModifiers.Healing[3];
+		this.m.Modifiers.Barter = ::Nggh_MagicConcept.ResourceModifiers.Barter[1];
 	}
 
 	function addPerkTreesToCustomPerkTree(_customPerkTree, _treesToAdd)
@@ -321,7 +321,6 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 			return ret;
 		}
 
-		ret.extend(this.getAttributesTooltip());
 		return ret;
 	}
 
@@ -622,12 +621,16 @@ this.nggh_mod_hexe_background <- ::inherit("scripts/skills/backgrounds/character
 
 	function buildPerkTree()
 	{
-		local a = this.character_background.buildPerkTree();
-
 		if (!this.m.IsDeserializing)
 			this.onFinishingPerkTree();
 
-		return a;
+		this.m.PerkTree = ::Nggh_MagicConcept.buildExtendedPerkTree(this.m.CustomPerkTree);
+		this.m.PerkTreeMap = {};
+		foreach (row in this.m.PerkTree) {
+			foreach (perk in row)
+				this.m.PerkTreeMap[perk.ID] <- perk;
+		}
+		return ::Const.DefaultChangeAttributes;
 	}
 
 	function onDeserialize( _in )
