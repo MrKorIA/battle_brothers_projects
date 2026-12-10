@@ -27,10 +27,10 @@
 		return properties;
 	}}.RFL_getProjectionProperties;
 
-	q.RFL_getPotentialData <- { function RFL_getPotentialData()
+	q.RFL_getPotentialData <- { function RFL_getPotentialData( _includeCurrentModifiers = true )
 	{
-		local projection = this.getProjectedAttributes(true);
-		local properties = this.getCurrentProperties();
+		local projection = this.getProjectedAttributes(_includeCurrentModifiers);
+		local properties = _includeCurrentModifiers ? this.getCurrentProperties() : this.RFL_getProjectionProperties();
 		local ret = {
 			TargetLevel = this.RFL_getProjectionLevel(),
 			HasRemaining = this.RFL_getProjectionRemaining() > 0,

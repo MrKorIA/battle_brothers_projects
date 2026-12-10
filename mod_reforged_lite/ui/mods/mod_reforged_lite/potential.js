@@ -1,10 +1,12 @@
 ReforgedLite.Potential = {
-	getEntry: function(_stats, _key)
+	getEntry: function(_stats, _key, _useBase)
 	{
-		if (_stats === null || _stats === undefined || !('rflPotential' in _stats)) return null;
-		var potential = _stats.rflPotential;
-		if (!potential.HasRemaining || !(_key in potential.Attributes)) return null;
-		return potential.Attributes[_key];
+		var potentialKey = _useBase === true ? 'rflBasePotential' : 'rflPotential';
+		if (_stats === null || _stats === undefined || !(potentialKey in _stats)) return null;
+		var potential = _stats[potentialKey];
+		var attributeKey = _key === 'RangeSkill' ? 'RangedSkill' : _key === 'RangeDefense' ? 'RangedDefense' : _key;
+		if (!potential.HasRemaining || !(attributeKey in potential.Attributes)) return null;
+		return potential.Attributes[attributeKey];
 	},
 
 	formatValue: function(_value)
@@ -48,6 +50,10 @@ ReforgedLite.Potential = {
 		icon.css({'top': '-1.8rem', 'left': '3.5rem'});
 		icon.attr('src', Path.GFX + (isHigh ? Asset.ICON_LEVEL : Asset.ICON_CONTRACT_SCROLL));
 		icon.bindTooltip({ contentType: 'msu-generic', modId: ReforgedLite.ID, elementId: isHigh ? 'Potential.HighRoll' : 'Potential.LowRoll' });
+		icon.on('mouseover.rflRollIcon mouseout.rflRollIcon', function(_event)
+		{
+			_event.stopPropagation();
+		});
 		_button.append(icon);
 	},
 
@@ -55,7 +61,7 @@ ReforgedLite.Potential = {
 	{
 		$.each(_definitions, function(_key, _value)
 		{
-			var entry = ReforgedLite.Potential.getEntry(_stats, _key);
+			var entry = ReforgedLite.Potential.getEntry(_stats, _key, true);
 			ReforgedLite.Potential.setLabel(_value.Progressbar, entry, null);
 			ReforgedLite.Potential.addRollIcon(_value.Button, _data[_value.StatValueIdentifier], entry);
 		});
@@ -69,7 +75,7 @@ ReforgedLite.Potential = {
 		var levelUpData = character[CharacterScreenIdentifier.Entity.Character.LevelUp.Key];
 		var stats = data[CharacterScreenIdentifier.Entity.Stats];
 		var stat = _statName in _module.mLevelUpLeftStatsRows ? _module.mLevelUpLeftStatsRows[_statName] : _module.mLevelUpRightStatsRows[_statName];
-		var entry = this.getEntry(stats, _statName);
+		var entry = this.getEntry(stats, _statName, true);
 		this.setLabel(stat.Progressbar, entry, levelUpData[stat.StatValueIdentifier]);
 	}
 };

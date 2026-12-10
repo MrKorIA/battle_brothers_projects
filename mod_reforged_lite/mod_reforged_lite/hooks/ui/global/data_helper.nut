@@ -5,6 +5,7 @@
 		if (::MSU.isKindOf(_entity, "player"))
 		{
 			_target.rflPotential <- _entity.RFL_getPotentialData();
+			_target.rflBasePotential <- _entity.RFL_getPotentialData(false);
 		}
 	}}.addStatsToUIData;
 });
