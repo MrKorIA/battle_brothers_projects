@@ -53,7 +53,7 @@ this.lancer_gae_dearg_event <- this.inherit("scripts/events/event", {
 				_event.m.Camp.getLoot().add(item);
 				_event.m.Camp.setDiscovered(true);
 				this.World.uncoverFogOfWar(_event.m.Camp.getTile().Pos, 500.0);
-				this.World.getCamera().moveTo(_event.m.Camp.get());
+				this.World.getCamera().moveTo(_event.m.Camp);
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/special.png",
