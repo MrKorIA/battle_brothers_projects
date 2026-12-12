@@ -61,10 +61,6 @@ this.vp_medium_southern_village <- this.inherit("scripts/entity/world/settlement
 		{
 			this.m.UIBackgroundLeft = "ui/settlements/desert_bg_houses_02_left";
 			this.m.UIBackgroundRight = "ui/settlements/desert_bg_houses_02_right";
-			this.m.UIRampPathway = "ui/settlements/desert_ramp_01_cobblestone";
-			this.m.UISprite = "ui/settlement_sprites/southern_visuals_02.png";
-			this.m.Sprite = "world_south_visual_01";
-			this.m.Lighting = "world_south_visual_01_light";
 		}
 		this.m.Rumors = ::Const.Strings.RumorsDesertSettlement;
 		this.m.Culture = ::Const.World.Culture.Southern;
