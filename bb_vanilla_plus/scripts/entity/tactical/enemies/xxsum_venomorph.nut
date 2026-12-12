@@ -212,7 +212,7 @@ this.xxsum_venomorph <- this.inherit("scripts/entity/tactical/actor", {
 				];
 
 				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(0, 0), 0.0, "bust_snake_body_head_dead_bloodpool");
-				decap[0].Scale = this.Math.rand(1, 10) * 0.01 + 1.3;
+				decap[0].Scale = this.Math.rand(1, 10) * 0.01 + 0.85;
 			}
 			else
 			{
