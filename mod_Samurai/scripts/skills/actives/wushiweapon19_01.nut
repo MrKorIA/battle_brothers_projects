@@ -85,6 +85,11 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 
 		this.Time.scheduleEvent(this.TimeUnit.Virtual, _data.Delay + 200, function ( _data )
 		{
+			if (_data.Target == null || !_data.Target.isAlive() || _data.Target.isDying() || !_data.Target.isPlacedOnMap())
+			{
+				return;
+			}
+
 			local hitInfo = clone this.Const.Tactical.HitInfo;
 			hitInfo.DamageRegular = this.Math.rand(10, 20);
 			hitInfo.DamageDirect = 1.0;
