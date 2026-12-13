@@ -16,9 +16,9 @@ this.ai_boar_passive <- this.inherit("scripts/skills/skill", {
 		this.m.IsHidden = true;
 	}
 
-	function onDamageReceived( _attacker, _damageHitpoints, _damageArmor )
+	function onBeingAttacked( _attacker, _skill, _properties )
     {
-        if (this.m.Rage < 5 && _damageHitpoints > 4 && _attacker != null && this.getContainer().getActor() != null)
+        if (this.m.Rage < 50 && _attacker != null && this.getContainer().getActor() != null)
         {
             local at = _attacker;
             local ac = this.getContainer().getActor();
