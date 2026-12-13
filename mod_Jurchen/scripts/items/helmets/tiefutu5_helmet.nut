@@ -7,8 +7,6 @@ this.tiefutu5_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.Name = "Шлем \'Призрачное лицо\'";
 		this.m.Description = "Шлем, который носят иноземные мастера алебарды.";
 		this.m.ShowOnCharacter = true;
-		this.m.HideCharacterHead = false;
-		this.m.HideCorpseHead = false;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
 		this.m.IsDroppedAsLoot = true;
