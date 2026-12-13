@@ -1,7 +1,7 @@
 ::Stronghold.VisualsMap["Southern"] <- {
 	ID = "Southern",
-	Name = "Южное поселение",
-	Author = "Overhype / Vanilla Plus",
+	Name = "Southern visuals",
+	Author = "MrToxic",
 	WorldmapFigure = [
 		"southern_visuals_patrol",
 		"southern_visuals_patrol",
@@ -51,6 +51,8 @@
 	BuildingSprites = {
 		building_01 = "desert_building_01",
 		building_01_night = "desert_building_01_night",
+		building_02 = "desert_building_02",
+		building_02_night = "desert_building_02_night",
 		building_03 = "desert_building_03",
 		building_03_night = "desert_building_03_night",
 		building_04 = "desert_building_04",
