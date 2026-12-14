@@ -1,3 +1,15 @@
+.tooltip-module
+{
+	background-image: url("coui://gfx/mods/tooltip_extension/tooltip_255_bottom_900.png");
+	background-size: 25.5rem 90rem;
+}
+
+.tooltip-module.is-full-width
+{
+	background-image: url("coui://gfx/mods/tooltip_extension/tooltip_315_bottom_900.png");
+	background-size: 31.5rem 90rem;
+}
+
 /* Картинка сложности контракта в тултипе (rf_image, см. tooltips/contracts.nut).
    Контейнеру тултипа позволено выходить за свои границы, чтобы орнамент сложности
    лёг поверх рамки. */

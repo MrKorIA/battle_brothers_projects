@@ -244,6 +244,10 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   lite-настройки, а не полную тактическую систему Core. Рендер rawHTMLInText/rf_divider —
   tooltip_module.js; стили — css/generic.css. Страница MSU «Подсказки» —
   msu_systems/mod_settings.nut, динамические гварды ::ReforgedLite.getTooltipSetting.
+- Подложка длинных тултипов: текстуры Tooltip Extension высотой 900 px для обычной и full-width
+  разновидностей (`gfx/mods/tooltip_extension/tooltip_*_bottom_900.png`) подключены через
+  `css/tooltip_module.css`. Они заменяют ванильные текстуры высотой 553 px и устраняют видимый стык
+  при повторе фона на тултипах с большим объёмом текста.
 - Адаптивная тактическая панель: `tactical/stats.nut`, хуки `hooks/ui/screens/tactical/**` и
   `hooks/ui/screens/tooltip/tactical_stats_tooltips.nut`, JS/CSS `ui/mods/mod_reforged_lite/tactical_stats.js`
   и `css/tactical_stats.css`. Основная панель остаётся ванильной (41×15.1rem, 2 колонки по 3 бара,
