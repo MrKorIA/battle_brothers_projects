@@ -2,6 +2,7 @@ this.huge_quiver_of_bolts <- this.inherit("scripts/items/ammo/ammo", {
 	m = {},
 	function create()
 	{
+		this.ammo.create();
 		this.m.ID = "ammo.bolts";
 		this.m.Name = "Улучшенный большой колчан с болтами";
 		this.m.Description = "Большой колчан с болтами, улучшенный мастерством стрельника отряда. Необходим для использования арбалетов. Автоматически пополняется после каждого боя, если у вас достаточно боеприпасов.";

@@ -38,26 +38,7 @@ this.town_watchman_improves_scouting_event <- this.inherit("scripts/events/event
 					});
 				}
 
-				local gt = this.getroottable();
-				gt.Const.World.TerrainTypeVisionRadiusMult <- [
-					1.1,
-					1.1,
-					1.1,
-					1.1,
-					2.2,
-					1.1,
-					1.1,
-					1.1,
-					1.1,
-					6.5999999,
-					1.1,
-					1.1,
-					1.1,
-					1.1,
-					1.1,
-					1.1,
-					1.1
-				];
+				this.World.Flags.set("XBE_WatchmanScouting", true);
 				this.List.push({
 					id = 10,
 					icon = "ui/icons/special.png",

@@ -112,6 +112,7 @@ this.fearsome_foursome_scenario <- this.inherit("scripts/scenarios/world/startin
 
 	function onInit()
 	{
+		this.starting_scenario.onInit();
 		this.World.Assets.m.BusinessReputationRate = 1.25;
 	}
 

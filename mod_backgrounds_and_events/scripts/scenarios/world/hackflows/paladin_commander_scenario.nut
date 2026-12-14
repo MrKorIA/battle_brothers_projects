@@ -139,6 +139,7 @@ this.paladin_commander_scenario <- this.inherit("scripts/scenarios/world/startin
 
 	function onInit()
 	{
+		this.starting_scenario.onInit();
 		this.World.Assets.m.BrothersMax = 25;
 		this.World.Assets.m.BrothersMaxInCombat = 16;
 		this.World.Assets.m.BrothersScaleMax = 16;

@@ -105,6 +105,7 @@ this.random_four_scenario <- this.inherit("scripts/scenarios/world/starting_scen
 
 	function onInit()
 	{
+		this.starting_scenario.onInit();
 		this.World.Assets.m.BusinessReputationRate = 1.25;
 	}
 
