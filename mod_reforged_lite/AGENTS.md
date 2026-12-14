@@ -295,6 +295,8 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   tooltips/hooks/vanilla/actor.nut getTooltip (вынесен из hooks/entity/tactical/actor.nut
   при разделении тултип/функционал) — имена эффектов в тактическом тултипе стали
   вложенными ссылками (Skill+filename, entityId актора; работает для скиллов любых модов);
+  там же общий раздел «Навыки»: Perk + Racial (включая скрытые) любых модов через
+  EventActorTooltip.getPerks, настройка TacticalTooltip_ActorPerks;
   tooltips/hooks/vanilla/skill.nut (бывший hooks/skills/skill.nut) — late-хук
   защиты getTooltip скилла без контейнера (dummy-контейнер MSU); в concepts.nut добавлен
   Concept.MoraleCheck (в словаре Reforged ссылка на него была, а самого концепта — нет)

@@ -97,11 +97,13 @@
 		return ret;
 	}
 
-	function getPerks( _actor, _startID )
+	function getPerks( _actor, _startID, _includeRacial = false )
 	{
 		local currentID = _startID;
 		local perkList = [];
-		local perks = _actor.getSkills().query(::Const.SkillType.Perk, true, true);
+		local skillTypes = ::Const.SkillType.Perk;
+		if (_includeRacial) skillTypes = skillTypes | ::Const.SkillType.Racial;
+		local perks = _actor.getSkills().query(skillTypes, true, true);
 		if (perks.len() == 0) return perkList;
 		this.pushSectionName(perkList, "Навыки", currentID);
 		currentID++;

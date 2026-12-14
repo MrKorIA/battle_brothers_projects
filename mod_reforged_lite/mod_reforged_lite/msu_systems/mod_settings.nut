@@ -27,6 +27,7 @@ page.addEnumSetting("CharacterScreen_ShowBaseAttributeRangesRegular", "Only New 
 
 page.addDivider("Tooltips_Divider_Tactical");
 page.addTitle("Tooltips_Title_Tactical", "Бой");
+page.addBooleanSetting("TacticalTooltip_ActorPerks", true, "Навыки персонажа", "Показывать перки и расовые навыки в тактическом тултипе персонажа со вложенными ссылками.");
 page.addBooleanSetting("TacticalTooltip_HitFactorValues", true, "Числа в факторах попадания", "Показывать числовые бонусы умения, высоты и окружения в списке факторов попадания.");
 page.addBooleanSetting("TacticalTooltip_HeadshotInfo", true, "Информация о попадании в голову", "Показывать шанс попадания в голову и соответствующий множитель урона.");
 page.addBooleanSetting("TacticalTooltip_IgnoreShield", true, "Игнорирование щита", "Показывать величину защиты щита, игнорируемую атакой.");

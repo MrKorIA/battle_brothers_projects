@@ -1,6 +1,5 @@
-// Вложенные ссылки в тактическом тултипе: ваниль выводит эффекты (id >= 100) плоским текстом.
-// Превращаем имена в ссылки на месте (по совпадению имени с эффектом), не трогая чужие записи.
-// Работает для скиллов ЛЮБЫХ модов: сопоставление идёт по живым эффектам актора.
+// Вложенные ссылки на эффекты и общий список перков/расовых навыков в тактическом тултипе.
+// Работает для скиллов ЛЮБЫХ модов: записи собираются по живым скиллам актора.
 ::ReforgedLite.HooksMod.hook("scripts/entity/tactical/actor", function(q) {
 	q.getTooltip = @(__original) { function getTooltip( _targetedWithSkill = null )
 	{
@@ -9,21 +8,28 @@
 		if (!this.isPlacedOnMap() || !this.isAlive() || this.isDying()) return ret;
 		if (this.isDiscovered() == false) return ret;
 		if (this.isHiddenToPlayer()) return ret;
-		if (!::ReforgedLite.getTooltipSetting("TacticalTooltip_ActorEffectLinks")) return ret;
 
-		local extraData = "entityId:" + this.getID();
-		local statusEffects = this.getSkills().query(::Const.SkillType.StatusEffect | ::Const.SkillType.TemporaryInjury, false, true);
-		foreach (entry in ret)
+		if (::ReforgedLite.getTooltipSetting("TacticalTooltip_ActorEffectLinks"))
 		{
-			if (entry.id < 100 || entry.type != "text") continue;
-			foreach (statusEffect in statusEffects)
+			local extraData = "entityId:" + this.getID();
+			local statusEffects = this.getSkills().query(::Const.SkillType.StatusEffect | ::Const.SkillType.TemporaryInjury, false, true);
+			foreach (entry in ret)
 			{
-				if (entry.text == statusEffect.getName())
+				if (entry.id < 100 || entry.type != "text") continue;
+				foreach (statusEffect in statusEffects)
 				{
-					entry.text = ::ReforgedLite.Mod.Tooltips.parseString(::ReforgedLite.NestedTooltips.getNestedSkillName(statusEffect, extraData, true));
-					break;
+					if (entry.text == statusEffect.getName())
+					{
+						entry.text = ::ReforgedLite.Mod.Tooltips.parseString(::ReforgedLite.NestedTooltips.getNestedSkillName(statusEffect, extraData, true));
+						break;
+					}
 				}
 			}
+		}
+
+		if (::ReforgedLite.getTooltipSetting("TacticalTooltip_ActorPerks"))
+		{
+			ret.extend(::ReforgedLite.EventActorTooltip.getPerks(this, 200, true));
 		}
 
 		return ret;
