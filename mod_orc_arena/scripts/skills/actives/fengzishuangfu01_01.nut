@@ -40,6 +40,17 @@ this.fengzishuangfu01_01 <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceSmash = 0;
 	}
 
+	function getTooltip()
+	{
+		local ret = this.getDefaultTooltip();
+		ret.push({
+			id = 7,
+			type = "text",
+			icon = "ui/icons/special.png",
+			text = "Три отдельных удара, каждый из которых наносит треть от общего урона оружия."
+		});
+		return ret;
+	}
 
 	function onAfterUpdate( _properties )
 	{

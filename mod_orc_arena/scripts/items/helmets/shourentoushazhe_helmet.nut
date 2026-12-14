@@ -16,6 +16,7 @@ this.shourentoushazhe_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.updateVariant();
 		this.m.ImpactSound = this.Const.Sound.ArmorLeatherImpact;
 		this.m.InventorySound = this.Const.Sound.ClothEquip;
+		this.m.ItemType = this.m.ItemType | this.Const.Items.ItemType.Named;
 		this.m.Value = 2000;
 		this.m.Condition = 300;
 		this.m.ConditionMax = 300;

@@ -4,7 +4,7 @@ this.guerdanfazhang01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.guerdanfazhang01_01";
 		this.m.Name = "Жатва душ";
-		this.m.Description = "";
+		this.m.Description = "Атака, наносящая урон здоровью в обход брони.";
 		this.m.KilledString = "Насмерть перепуган";
 		this.m.Icon = "skills/active_101.png";
 		this.m.IconDisabled = "skills/active_101_sw.png";
@@ -24,6 +24,11 @@ this.guerdanfazhang01_01 <- this.inherit("scripts/skills/skill", {
 		this.m.FatigueCost = 20;
 		this.m.MinRange = 1;
 		this.m.MaxRange = 2;
+	}
+
+	function getTooltip()
+	{
+		return this.getDefaultTooltip();
 	}
 
 	function onUpdate( _properties )

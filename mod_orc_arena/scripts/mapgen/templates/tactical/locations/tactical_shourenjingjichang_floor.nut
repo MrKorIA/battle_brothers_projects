@@ -65,6 +65,8 @@ this.tactical_shourenjingjichang_floor <- this.inherit("scripts/mapgen/tactical_
 
 	function fill( _rect, _properties, _pass = 1 )
 	{
+		local centerTile = this.Tactical.getTileSquare(_rect.W / 2 + _properties.ShiftX, _rect.H / 2 + _properties.ShiftY);
+
 		for( local x = _rect.X; x < _rect.X + _rect.W; x = ++x )
 		{
 			for( local y = _rect.Y; y < _rect.Y + _rect.H; y = ++y )
@@ -82,15 +84,11 @@ this.tactical_shourenjingjichang_floor <- this.inherit("scripts/mapgen/tactical_
 					local tile = this.Tactical.getTileSquare(x, y);
 					local o = tile.spawnObject("entity/tactical/objects/shourenjingjichang_spectator");
 
-					if (tile.Coords.X > (_rect.X + _rect.W) / 2)
-					{
-						o.setFlipped(true);
-					}
+					o.setFlipped(tile.Pos.X < centerTile.Pos.X);
 				}
 			}
 		}
 		
-		local centerTile = this.Tactical.getTileSquare(_rect.W / 2 + _properties.ShiftX, _rect.H / 2 + _properties.ShiftY);
 		local minDist = 0;
 		local isOnHill = centerTile.Level == 3;
 		local hasPalisade = _properties.Fortification != 0;

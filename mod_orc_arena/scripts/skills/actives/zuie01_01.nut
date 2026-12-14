@@ -4,7 +4,7 @@ this.zuie01_01 <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.zuie01_01";
 		this.m.Name = "Укус";
-		this.m.Description = "";
+		this.m.Description = "Мощный укус по цели на расстоянии до двух клеток.";
 		this.m.KilledString = "Растерзан";
 		this.m.Icon = "skills/active_217.png";
 		this.m.Overlay = "active_146";
@@ -35,6 +35,11 @@ this.zuie01_01 <- this.inherit("scripts/skills/skill", {
 		this.m.ChanceDecapitate = 0;
 		this.m.ChanceDisembowel = 33;
 		this.m.ChanceSmash = 0;
+	}
+
+	function getTooltip()
+	{
+		return this.getDefaultTooltip();
 	}
 
 	function onUpdate( _properties )

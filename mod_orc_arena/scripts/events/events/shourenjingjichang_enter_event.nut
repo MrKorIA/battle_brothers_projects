@@ -37,6 +37,30 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
+				local location = this.World.State.getLastLocation();
+
+				if (location != null && location.getFlags().has("OrcArenaClosed"))
+				{
+					this.Text = "[img]gfx/ui/events/event_74.png[/img]{Арена затихла. Наставник орков мёртв, и без владельца некому проводить бои. Пустые трибуны больше не зовут вас на песок.}";
+					this.Options = [
+						{
+							Text = "Покинуть безмолвную арену.",
+							function getResult( _event )
+							{
+								return 0;
+							}
+
+						}
+					];
+				}
+				else if (location != null && location.getFlags().has("OrcArenaVisited"))
+				{
+					this.Text = "[img]gfx/ui/events/event_74.png[/img]{Вы снова подходите к арене. Наставник орков узнаёт вас и приветственно поднимает руку. «Рад видеть вас снова, воины. Вы уже знаете, что здесь всегда найдётся достойный противник. Проходите, трибуны вас ждут. Кого выберете на этот раз?»}";
+				}
+				else if (location != null)
+				{
+					location.getFlags().set("OrcArenaVisited", true);
+				}
 			}
 
 		});
@@ -104,6 +128,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
+				_event.removeDefeatedOptions(this);
 			}
 
 		});
@@ -165,6 +190,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -239,6 +268,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -304,6 +337,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -370,6 +407,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -441,6 +482,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -510,6 +555,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			],
 			function start( _event )
 			{
+				_event.removeDefeatedOptions(this);
 			}
 
 		});
@@ -522,7 +568,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			Characters = [],
 			Options = [
 				{
-					Text = "Среди орков есть фехтовальщики?.",
+					Text = "Среди орков есть фехтовальщики?",
 					function getResult( _event )
 					{
 						if (this.World.State.getLastLocation() != null)
@@ -587,6 +633,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 
 		this.m.Screens.push({
@@ -667,6 +717,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -748,6 +802,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		
@@ -803,6 +861,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 		
 		this.m.Screens.push({
@@ -869,6 +931,10 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				}
 			],
+		function start( _event )
+		{
+		}
+
 		});
 
 		this.m.Screens.push({
@@ -890,7 +956,21 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 			function start( _event )
 			{
 				_event.m.Title = "После битвы";
+				local location = this.World.State.getLastLocation();
 
+				if (location != null && location.getFlags().has("OrcArenaCurrentFight"))
+				{
+					local currentFight = location.getFlags().get("OrcArenaCurrentFight");
+					location.getFlags().set("OrcArenaWon" + currentFight, true);
+					location.getFlags().remove("OrcArenaCurrentFight");
+
+					if (currentFight == "J")
+					{
+						location.getFlags().set("OrcArenaClosed", true);
+						location.setVisited(true);
+						this.Text = "[img]gfx/ui/events/event_65.png[/img]{Наставник орков падает на окровавленный песок, и трибуны стихают. Владелец арены мёртв. Без него некому проводить бои — с этого дня арена закрыта.}";
+					}
+				}
 
 				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/loot/ancient_gold_coins_item");
@@ -927,11 +1007,44 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 
 				if (this.World.State.getLastLocation() != null)
 				{
+					this.World.State.getLastLocation().getFlags().remove("OrcArenaCurrentFight");
 					this.World.State.getLastLocation().setVisited(false);
 				}
 			}
 
 		});
+	}
+
+	function removeDefeatedOptions( _screen )
+	{
+		local location = this.World.State.getLastLocation();
+
+		if (location == null)
+		{
+			return;
+		}
+
+		for( local i = _screen.Options.len() - 1; i >= 0; i = --i )
+		{
+			local result = _screen.Options[i].getResult(this);
+
+			if (typeof result == "string" && location.getFlags().has("OrcArenaWon" + result))
+			{
+				_screen.Options.remove(i);
+			}
+		}
+	}
+
+	function registerToShowAfterCombat( _victoryScreen, _defeatScreen )
+	{
+		local location = this.World.State.getLastLocation();
+
+		if (location != null)
+		{
+			location.getFlags().set("OrcArenaCurrentFight", this.m.ActiveScreen.ID);
+		}
+
+		this.World.Events.registerToShowAfterCombat(_victoryScreen, _defeatScreen);
 	}
 
 	function onUpdateScore()
