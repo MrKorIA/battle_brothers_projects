@@ -16,16 +16,25 @@ ReforgedLite.Potential = {
 
 	setLabel: function(_progressbar, _entry, _roll)
 	{
-		_progressbar.find('.label:first > .rfl-potential').remove();
-		if (_entry === null || !MSU.getSettingValue(ReforgedLite.ID, 'CharacterScreen_ShowPotentialOnBars')) return;
+		var span = _progressbar.find('.label:first > .rfl-potential');
+		if (_entry === null || !MSU.getSettingValue(ReforgedLite.ID, 'CharacterScreen_ShowPotentialOnBars'))
+		{
+			span.remove();
+			return;
+		}
 
 		var expected = _entry.Expected;
 		if (_roll !== null && _roll !== undefined)
 			expected += (_roll - _entry.RollAverage) * _entry.RollMult;
 
-		var span = $('<span class="rfl-potential"/>');
-		span.text(this.formatValue(expected));
-		_progressbar.find('.label:first').append(span);
+		var text = this.formatValue(expected);
+		if (span.length > 0 && span.text() === text) return;
+		if (span.length === 0)
+		{
+			span = $('<span class="rfl-potential"/>');
+			_progressbar.find('.label:first').append(span);
+		}
+		span.text(text);
 	},
 
 	updateStats: function(_module, _stats)

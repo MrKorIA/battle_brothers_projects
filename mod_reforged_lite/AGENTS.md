@@ -244,6 +244,44 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   lite-настройки, а не полную тактическую систему Core. Рендер rawHTMLInText/rf_divider —
   tooltip_module.js; стили — css/generic.css. Страница MSU «Подсказки» —
   msu_systems/mod_settings.nut, динамические гварды ::ReforgedLite.getTooltipSetting.
+- Адаптивная тактическая панель: `tactical/stats.nut`, хуки `hooks/ui/screens/tactical/**` и
+  `hooks/ui/screens/tooltip/tactical_stats_tooltips.nut`, JS/CSS `ui/mods/mod_reforged_lite/tactical_stats.js`
+  и `css/tactical_stats.css`. Основная панель остаётся ванильной (41×15.1rem, 2 колонки по 3 бара,
+  исходные `mLeftStatsRows`/`mRightStatsRows` не перестраиваются). Кнопка в заголовке открывает карточку
+  слева; Escape закрывает её через `helper_handleContextualKeyInput`, раскрытие сохраняется при смене
+  бойцов и сбрасывается на `clear`/`removeEntities`. В карточке: база/сейчас/изм. для обеих атак, обеих
+  защит и урона; выбранная атака учитывается в основной строке своего типа (отдельной «Меткости атаки» нет).
+  Для диапазонов в «изм.» выводится среднее, минимум/максимум — в тултипе. Ниже — урон по броне и вычиты
+  урона по ОЗ/броне. Полоса над иконками состояний показывает до 3 плашек включая `+N`, без таймеров/анимаций. Пороги: атака/защита —
+  потеря >=5 ИЛИ >=15%, урон — >=15% среднего; баффы не попадают в полосу.
+- Стартовая база создаётся `prepare` для своих бойцов при построении полосы хода и включает состояние
+  на старте (в том числе начальную инициативу/«Уклонение»). Снимаются ВСЕ доступные атаки, поэтому выбор
+  другой атаки не делает новый снимок после траты выносливости. Значения по unitId + Attack.Key стабильны
+  весь бой и НЕ перезаписываются текущим кадром. Успешные `item_container.equip/unequip` предметов
+  основной/дополнительной руки запрашивают пересчёт; он использует клон actor/skills/items из `tactical/defense_tooltips.nut`,
+  replay onUpdate/onAfterUpdate и buildPropertiesForUse без неактивных `IsRemovedAfterBattle`/`Terrain`.
+  `shield.applyShieldDamage` помечает разрушение, чтобы не сбросить базу при потере щита. Ошибка даёт
+  базу/дельты `—`, старую базу другой экипировки не подставляем. Вычиты НЕ собираются через
+  `buildPropertiesForBeingHit`: чужие callback'и могут менять состояние/делать проверки морали; используются
+  CurrentProperties + безопасные расчёты nimble, battle_forged, hackflows.stabilized и vampire_ancient_wisdom.
+  Clone/replay источников работает для защиты и обеих атак (включая morale_check);
+  модификаторы выбранной атаки показаны отдельной агрегированной строкой.
+- Обновления — существующие `convertEntityToUIData`/`updateStatsPanel`, `RFL_updateDynamicStats` при выборе/
+  выполнении/отмене атаки и dirty после `onSkillsUpdated`; отдельного setInterval нет, DOM карточки/полосы
+  создаётся один раз. Карточка bottom-aligned слева, max-height 40vh, при нехватке места открывается выше;
+  подложка собирается из `rfl_combat_stats_frame_top/middle/bottom.png` (верх/низ с серой рамкой, середина
+  repeat-y), растяжение целой ванильной текстуры запрещено. Сумка при раскрытии сдвигается левее карточки.
+  Слева — иконки 4 ячеек сумки, клик и MSU-клавиши F1–F4
+  (`tactical/keybinds.nut`, русские названия), владелец тултипа `ReforgedLiteBag`. `mod_extra_keybinds`
+  объявлен конфликтом: его дублирующие бинды/панель несовместимы с этой интеграцией.
+- Кэш экрана отряда по мотивам Streamlined UI: `ui/mods/mod_reforged_lite/character_screen_cache.js`
+  (LateJS). Только узлы внутри `.character-screen`: кэш аргументов item/paperdoll/brother-контролов и
+  bindTooltip (unbind сбрасывает именно его запись); кэш value/max/label у баров CharacterScreenStatsModule.
+  InventoryList больше не уничтожает все ячейки в assignItems: лишние detach'атся в `mRFLSpareItemSlots`,
+  при росте переиспользуются с обновлением index/owner; пул удаляется в destroyDIV. При отсутствии
+  showAmount количество явно сбрасывается. Существующий character_screen_stats_module.js перепривязывает
+  entityId-тултипы только при смене брата; Potential.setLabel обновляет существующий span лишь при смене
+  округлённого текста. Это важно для пролагов открытия/обновления экрана отряда.
 - НЕ переносится: система Reach (досягаемость), rf-перки без ванильных аналогов
   (menacing/wear_them_down у zombie_orc, sweeping_strikes у vampire_lord — завязаны на Reach),
   addPerkGroupOfEquippedWeapon, anatomist-зелья, легендарные сущности кроме перечисленных кризисных
@@ -445,6 +483,9 @@ __finalizeHooks (листовые классы получают накоплен
   и порядок регистрации хуков по коду загрузчика. Урок: целая сессия ушла в ложный путь
   «у вас старая сборка», пока причиной оказался собственный гард isClassRegistered.
 - После правок .nut — `python ../tools/nut_check.py <файлы>`.
+- Для временных стендов в автономном `bbros/bin/sq.exe`: там нет ванильного `::Math` и корневого `round`.
+  Перед созданием заглушки сохранять `local floorFn = ::floor`, затем `Math.floor = @(v) floorFn(v)` и
+  `Math.round = @(v) floorFn(v + 0.5)`; лямбда `Math.floor = @(v) floor(v)` без алиаса рекурсивно виснет.
 - ПОСЛЕ переноса скиллов/перков с наследованием — обязательная сверка ВСЕХ inherit/new-цепочек
   (`::inherit("scripts/...")`, `::new("scripts/...")`) по lite + data_014: рефордже перки-наследники
   тянут абстрактных родителей (perk_rf_swordmaster_abstract, rf_swordmaster_active_abstract,

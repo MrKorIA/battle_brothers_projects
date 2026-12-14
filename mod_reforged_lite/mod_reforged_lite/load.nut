@@ -1,7 +1,10 @@
 ::include("mod_reforged_lite/msu_systems/mod_settings");
+::include("mod_reforged_lite/tactical/defense_tooltips");
+::include("mod_reforged_lite/tactical/stats");
 
 // Хуки конфигов и игровых систем (функциональные — не про тултипы скиллов)
 ::includeFiles(::IO.enumerateFiles("mod_reforged_lite/hooks"));
+::include("mod_reforged_lite/tactical/keybinds");
 
 // Хелперы вложенных тултипов и словарь концепций мода (зависимость: mod_nested_tooltips)
 ::include("mod_reforged_lite/tooltips/nested_helpers");
@@ -97,6 +100,9 @@ local function calculateCosts( _p )
 // JS: неймспейс мода
 ::Hooks.registerJS("ui/mods/mod_reforged_lite/setup.js");
 ::Hooks.registerJS("ui/mods/mod_reforged_lite/potential.js");
+::Hooks.registerLateJS("ui/mods/mod_reforged_lite/tactical_stats.js");
+::Hooks.registerLateJS("ui/mods/mod_reforged_lite/character_screen_cache.js");
+::Hooks.registerCSS("ui/mods/mod_reforged_lite/css/tactical_stats.css");
 
 // JS-фикс: «залипание» тултипа тайла в mod_nested_tooltips 0.5.5–0.5.6 (подавленный залоченным
 // тултипом показ восстанавливается после его закрытия без движения мыши)

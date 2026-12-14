@@ -1,0 +1,410 @@
+.turnsequencebar-module.rfl-adaptive-stats .stats-panel .header .l-character-name
+{
+	width: 28.6rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .stats-panel .header .character-name
+{
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .stats-panel .header .l-combat-stats-button
+{
+	width: 3.4rem;
+	height: 4.1rem;
+	position: relative;
+	float: left;
+	top: 0.4rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .l-combat-stats-button .button-6
+{
+	width: 3.4rem;
+	height: 4.1rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .l-combat-stats-button .button-6 > img:first-child
+{
+	width: 1.9rem;
+	height: 1.9rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .l-combat-stats-button .rfl-toggle-chevron
+{
+	right: 0.2rem;
+	bottom: 0.5rem;
+	left: auto;
+	top: auto;
+	width: 0.9rem;
+	height: 0.9rem;
+	position: absolute;
+	margin: 0;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-combat-stats-badge
+{
+	top: -0.2rem;
+	right: -0.1rem;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	position: absolute;
+	z-index: 2;
+	border: 0.1rem solid #9b7440;
+	background-color: #2b2119;
+	color: #f0c27a;
+	line-height: 1.3rem;
+	text-align: center;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-strip
+{
+	width: 41.0rem;
+	height: 3.6rem;
+	margin-bottom: 0.6rem;
+	position: relative;
+	float: left;
+	clear: both;
+	z-index: 6;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+	border: 0.1rem solid #6c573c;
+	background-color: rgba(27, 22, 17, 0.97);
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-strip.display-none,
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-chip.display-none,
+.turnsequencebar-module.rfl-adaptive-stats .rfl-combat-stats-drawer.display-none
+{
+	display: none;
+	pointer-events: none;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-chips
+{
+	min-width: 0;
+	height: 100%;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-chip
+{
+	min-width: 0;
+	height: 3.0rem;
+	margin-left: 0.25rem;
+	position: relative;
+	display: flex;
+	flex: 1 1 0;
+	align-items: center;
+	white-space: nowrap;
+	background-image: url("coui://gfx/ui/skin/tactical_skill_bg.png");
+	background-size: 100% 100%;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-icon
+{
+	width: 2.2rem;
+	height: 2.2rem;
+	margin-left: 0.4rem;
+	flex: 0 0 auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-value
+{
+	margin-left: 0.4rem;
+	color: #e5dcc9;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-delta
+{
+	margin-left: 0.5rem;
+	margin-right: 0.4rem;
+	color: #e08a63;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-chip.is-overflow
+{
+	flex: 0 0 4.5rem;
+	justify-content: center;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-debuff-chip.is-overflow .rfl-debuff-value
+{
+	margin-left: 0;
+	color: #d8c7a6;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-strip-open
+{
+	width: 10.0rem;
+	height: 100%;
+	position: relative;
+	flex: 0 0 10.0rem;
+	line-height: 3.4rem;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-strip-open img
+{
+	width: 1.1rem;
+	height: 1.1rem;
+	margin-left: 0.4rem;
+	vertical-align: middle;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-combat-stats-drawer
+{
+	right: 100%;
+	bottom: 0;
+	width: 35.0rem;
+	max-height: 40vh;
+	padding: 1.0rem 1.1rem 0.8rem 1.1rem;
+	position: absolute;
+	z-index: 8;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	margin-right: 0.6rem;
+	color: #ded5c3;
+	background-color: #1b1712;
+	background-image: url("coui://gfx/ui/skin/rfl_combat_stats_frame_top.png"), url("coui://gfx/ui/skin/rfl_combat_stats_frame_bottom.png"), url("coui://gfx/ui/skin/rfl_combat_stats_frame_middle.png");
+	background-repeat: no-repeat, no-repeat, repeat-y;
+	background-position: left top, left bottom, left top;
+	background-size: 35.0rem 2.4rem, 35.0rem 2.4rem, 35.0rem 6.4rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats.rfl-drawer-above .rfl-combat-stats-drawer
+{
+	right: auto;
+	bottom: 100%;
+	left: 0;
+	margin-right: 0;
+	margin-bottom: 0.6rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-drawer-header
+{
+	min-height: 3.0rem;
+	position: relative;
+	flex: 0 0 auto;
+	border-bottom: 0.1rem solid #655239;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-drawer-title
+{
+	line-height: 2.4rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-drawer-close
+{
+	top: 0;
+	right: 0;
+	position: absolute;
+	cursor: pointer;
+	line-height: 2.4rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-stats-headings,
+.turnsequencebar-module.rfl-adaptive-stats .rfl-combat-stat-row
+{
+	width: 100%;
+	position: relative;
+	display: flex;
+	align-items: center;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-stats-headings
+{
+	height: 2.2rem;
+	flex: 0 0 auto;
+	color: #a99e8d;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-heading-spacer
+{
+	min-width: 0;
+	flex: 1 1 auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-primary-stats
+{
+	flex: 0 0 auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-combat-stat-row
+{
+	min-height: 3.0rem;
+	border-bottom: 0.1rem solid rgba(111, 89, 57, 0.35);
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-icon
+{
+	width: 2.2rem;
+	height: 2.2rem;
+	margin-right: 0.5rem;
+	flex: 0 0 auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-label
+{
+	min-width: 0;
+	padding-right: 0.4rem;
+	flex: 1 1 auto;
+	color: #ded5c3;
+	line-height: 1.3rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-cell
+{
+	width: 5.0rem;
+	flex: 0 0 5.0rem;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-baseline
+{
+	color: #aaa092;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-current
+{
+	color: #f0e8d7;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-delta
+{
+	width: 6.4rem;
+	flex-basis: 6.4rem;
+	color: #aaa092;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-kind-damage .rfl-row-cell
+{
+	font-size: 1.1rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-delta.is-negative
+{
+	color: #e08a63;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-row-delta.is-positive
+{
+	color: #8da86b;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-other-stats
+{
+	min-height: 0;
+	overflow-y: auto;
+	flex: 0 1 auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-other-title
+{
+	height: 2.8rem;
+	line-height: 2.8rem;
+	border-bottom: 0.1rem solid #655239;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-drawer-footer
+{
+	min-height: 1.8rem;
+	padding-top: 0.5rem;
+	flex: 0 0 auto;
+	color: #aaa092;
+	line-height: 1.3rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-items-container
+{
+	position: absolute;
+	right: 100%;
+	bottom: -0.5rem;
+	width: 4.2rem;
+	max-height: 18.8rem;
+	margin-right: 0.4rem;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats.rfl-drawer-open:not(.rfl-drawer-above) .rfl-bag-items-container
+{
+	right: calc(100% + 35.6rem);
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-items-container .rfl-bag-item
+{
+	width: 4.2rem;
+	height: 4.7rem;
+	position: relative;
+	float: left;
+	background-image: url("coui://gfx/ui/skin/tactical_skill_bg.png");
+	background-size: 4.2rem 4.7rem;
+	background-repeat: no-repeat;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item.is-selected .selected-outline
+{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	background-image: url("coui://gfx/mods/mod_reforged_lite/item_swap_selected_outline.png");
+	background-size: 4.2rem 4.7rem;
+	background-repeat: no-repeat;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item[disabled]
+{
+	-webkit-filter: grayscale(100%);
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item
+{
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 3.8rem;
+	height: 3.8rem;
+	position: absolute;
+	margin: auto;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item .image-layer,
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item .text-layer
+{
+	width: 100%;
+	height: 100%;
+	position: absolute;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item .image-layer
+{
+	z-index: 1;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item .image-layer img
+{
+	width: 100%;
+	height: 100%;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .bag-item .text-layer
+{
+	z-index: 2;
+}
+
+.turnsequencebar-module.rfl-adaptive-stats .rfl-bag-item .numeration-label
+{
+	left: 0.4rem;
+	bottom: 0.2rem;
+	width: 3.4rem;
+	height: 1.4rem;
+	position: absolute;
+}

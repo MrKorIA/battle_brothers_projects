@@ -31,6 +31,7 @@ foreach (requirement in requiredMods)
 
 ::ReforgedLite.HooksMod <- ::Hooks.register(::ReforgedLite.ID, ::ReforgedLite.Version, ::ReforgedLite.Name);
 ::ReforgedLite.HooksMod.require(["mod_msu", "mod_modern_hooks", "mod_nested_tooltips"]);
+::ReforgedLite.HooksMod.conflictWith("mod_extra_keybinds");
 
 ::ReforgedLite.HooksMod.queue(">mod_msu", ">mod_modern_hooks", ">mod_nested_tooltips", function() {
 	::ReforgedLite.Mod <- ::MSU.Class.Mod(::ReforgedLite.ID, ::ReforgedLite.Version, ::ReforgedLite.Name);
