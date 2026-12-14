@@ -112,7 +112,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 		local success = this.attackEntity(_user, _targetTile.getEntity());
 		local myTile = _user.getTile();
 
-		if (success && _user.isAlive() && this.Tactical.TurnSequenceBar.getActiveEntity().getID() == _user.getID())
+		if (success && _user.isAlive() && (this.Tactical.TurnSequenceBar.getActiveEntity() == null || this.Tactical.TurnSequenceBar.getActiveEntity().getID() == _user.getID()))
 		{
 			local selectedTargets = [];
 			local potentialTargets = [];
