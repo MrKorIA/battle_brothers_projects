@@ -217,9 +217,8 @@ this.guerdan <- this.inherit("scripts/entity/tactical/actor", {
 						if (r <= 95)
 						{
 							loot = this.new("scripts/items/weapons/niutouguaikandao");
+						    loot.drop(_tile);
 						}
-
-						loot.drop(_tile);
 					}
 					
 				}
