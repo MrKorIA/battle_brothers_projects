@@ -6,7 +6,7 @@ this.wushiweapon07 <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.ID = "weapon.wushiweapon07";
 		this.m.Name = "Сай";
 		this.m.Description = "Тяжёлый гранёный стилет с характерным массивным трезубцем у рукояти. Его лезвия лишены заточки, а кованое остриё создано для точечных колющих ударов в сочленения доспехов. Боковые зубцы позволяют мастерски перехватывать и блокировать удары вражеских клинков.";
-		this.m.Categories = "Меч, одноручный";
+		this.m.Categories = "Кинжал, одноручный";
 		this.m.IconLarge = "weapons/melee/wushi_weapon_07.png";
 		this.m.Icon = "weapons/melee/wushi_weapon_07_70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
@@ -28,8 +28,8 @@ this.wushiweapon07 <- this.inherit("scripts/items/weapons/weapon", {
 	function onEquip()
 	{
 		this.weapon.onEquip();
-		this.addSkill(this.new("scripts/skills/actives/slash"));
-		this.addSkill(this.new("scripts/skills/actives/lunge_skill"));
+		this.addSkill(this.new("scripts/skills/actives/stab"));
+		this.addSkill(this.new("scripts/skills/actives/wushiweapon07"));
 	}
 
 	function onUpdateProperties( _properties )
