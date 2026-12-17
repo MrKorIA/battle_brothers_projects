@@ -35,22 +35,7 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(2, 4);
 		this.m.IsCombatBackground = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -147,32 +132,97 @@ this.pirate_background <- this.inherit("scripts/skills/backgrounds/character_bac
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/padded_leather"));
+			items.equip(::XBE.armor("padded_leather"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/patched_mail_shirt"));
+			items.equip(::XBE.armor("patched_mail_shirt"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/worn_mail_shirt"));
+			items.equip(::XBE.armor("worn_mail_shirt"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/dented_nasal_helmet"));
+			items.equip(::XBE.helmet("dented_nasal_helmet"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet_with_rusty_mail"));
+			items.equip(::XBE.helmet("nasal_helmet_with_rusty_mail"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Outlaw;
+		::XBE.legendsModifiers(this, {Stash = 1, Hunting = 1, Training = 1, Terrain = "caravan_hand"});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "AxeTree", "DaggerTree", "SpearTree", "ThrowingTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["AgileTree", "FastTree", "FitTree", "ViciousTree", "DeviousTree"],
+			Enemy = ["CivilizationTree"],
+			Class = ["BeastClassTree"],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_raider"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() + 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_agile":
+				return 2;
+
+			case "pg.rf_fast":
+				return 2.5;
+
+			case "pg.rf_vigorous":
+				return 1.75;
+
+			case "pg.special.rf_back_to_basics":
+				return 2;
+
+			case "pg.special.rf_leadership":
+				return 0.75;
+
+			case "pg.rf_trained":
+				return 1.5;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

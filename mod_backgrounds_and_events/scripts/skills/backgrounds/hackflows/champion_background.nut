@@ -56,22 +56,7 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsCombatBackground = true;
 		this.m.Level = 6;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -177,48 +162,134 @@ this.champion_background <- this.inherit("scripts/skills/backgrounds/character_b
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/mail_hauberk"));
+			items.equip(::XBE.armor("mail_hauberk"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/basic_mail_shirt"));
+			items.equip(::XBE.armor("basic_mail_shirt"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/scale_armor"));
+			items.equip(::XBE.armor("scale_armor"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/reinforced_mail_hauberk"));
+			items.equip(::XBE.armor("reinforced_mail_hauberk"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/armor/worn_mail_shirt"));
+			items.equip(::XBE.armor("worn_mail_shirt"));
 		}
 
 		r = this.Math.rand(0, 4);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet"));
+			items.equip(::XBE.helmet("nasal_helmet"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/nasal_helmet_with_mail"));
+			items.equip(::XBE.helmet("nasal_helmet_with_mail"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/mail_coif"));
+			items.equip(::XBE.helmet("mail_coif"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/helmets/bascinet_with_mail"));
+			items.equip(::XBE.helmet("bascinet_with_mail"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_flat_top_helmet"));
+			items.equip(::XBE.helmet("closed_flat_top_helmet"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat | ::Const.BackgroundType.Crusader;
+		::XBE.legendsModifiers(this, {ArmorParts = 2, Repair = 1, Training = 3});
+		this.m.PerkTreeDynamicMins.Weapon = 11;
+		this.m.PerkTreeDynamicMins.Traits = 9;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SwordTree", "MaceTree", "HammerTree", "AxeTree", "PolearmTree"],
+			Defense = ["HeavyArmorTree"],
+			Traits = ["TrainedTree", "LargeTree", "IndestructibleTree", "InspirationalTree", "FitTree"],
+			Enemy = ["SwordmastersTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [
+					"pg.rf_tactician",
+					"pg.rf_trained"
+				],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_shared_1":
+				return _collection.getMin() + 2;
+
+			case "pgc.rf_weapon":
+				return _collection.getMin() + 3;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() + 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.special.rf_professional":
+				return -1;
+
+			case "pg.rf_fast":
+			case "pg.rf_vicious":
+				return 2.5;
+			case "pg.rf_dagger":
+				return 0;
+
+			case "pg.rf_agile":
+				return 1.5;
+
+			case "pg.rf_vigorous":
+				return 2;
+
+			case "pg.rf_unstoppable":
+				return 2.5;
+
+			case "pg.rf_tough":
+				return 3;
+
+			case "pg.special.rf_leadership":
+				return 10;
+
+			case "pg.special.rf_back_to_basics":
+				return 12;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

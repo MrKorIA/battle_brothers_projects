@@ -226,8 +226,7 @@ this.arbalester_vs_hunter_event <- this.inherit("scripts/events/event", {
 
 		this.m.Hunter = candidates_hunter[this.Math.rand(0, candidates_hunter.len() - 1)];
 		this.m.Arbalester = candidates_arbalester[this.Math.rand(0, candidates_arbalester.len() - 1)];
-		// looks too low, will never fire unless it gets to 500, i.e. 10 of them
-		this.m.Score = candidates_hunter.len() * 50 + candidates_arbalester.len() * 50;
+		this.m.Score = candidates_hunter.len() * 15 + candidates_arbalester.len() * 15;
 	}
 
 	function onPrepare()

@@ -52,12 +52,12 @@ this.paladin_commander_scenario <- this.inherit("scripts/scenarios/world/startin
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Head));
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Mainhand));
 		items.unequip(items.getItemAtSlot(this.Const.ItemSlot.Offhand));
-		items.equip(this.new("scripts/items/armor/hackflows/paladin_chestplate"));
-		items.equip(this.new("scripts/items/helmets/hackflows/paladin_helmet"));
+		items.equip(::XBE.armor("hackflows/paladin_chestplate"));
+		items.equip(::XBE.helmet("hackflows/paladin_helmet"));
 		items.equip(this.new("scripts/items/weapons/hackflows/excalibur"));
 
 		this.World.Assets.m.BusinessReputation = 200;
-		this.World.Assets.getStash().resize(this.World.Assets.getStash().getCapacity() - 9);
+		::XBE.shrinkStash(this, 9);
 		this.World.Assets.getStash().add(this.new("scripts/items/supplies/smoked_ham_item"));
 		this.World.Assets.m.Money = this.World.Assets.m.Money - (this.World.Assets.getEconomicDifficulty() == 0 ? 0 : 100);
 		this.World.Assets.m.ArmorParts = this.World.Assets.m.ArmorParts / 2;
@@ -140,9 +140,7 @@ this.paladin_commander_scenario <- this.inherit("scripts/scenarios/world/startin
 	function onInit()
 	{
 		this.starting_scenario.onInit();
-		this.World.Assets.m.BrothersMax = 25;
-		this.World.Assets.m.BrothersMaxInCombat = 16;
-		this.World.Assets.m.BrothersScaleMax = 16;
+		::XBE.setRosterSize(this, 25, 16);
 	}
 
 	function onUpdateHiringRoster( _roster )

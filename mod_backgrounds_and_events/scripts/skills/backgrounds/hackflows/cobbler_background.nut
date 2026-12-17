@@ -35,22 +35,7 @@ this.cobbler_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -83,8 +68,61 @@ this.cobbler_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function onAddEquipment()
 	{
 		local items = this.getContainer().getActor().getItems();
-		items.equip(this.new("scripts/items/armor/linen_tunic"));
+		items.equip(::XBE.armor("linen_tunic"));
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {ArmorParts = 1, Repair = 1, Crafting = 1, Barter = 1, ToolConsumption = 1});
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "HammerTree", "CleaverTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["CalmTree", "OrganisedTree", "FitTree", "ViciousTree"],
+			Enemy = [],
+			Class = ["TailorClassTree"],
+			Profession = ["RepairProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return 0;
+
+			case "pg.rf_vicious":
+			case "pg.rf_unstoppable":
+				return 1.25;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

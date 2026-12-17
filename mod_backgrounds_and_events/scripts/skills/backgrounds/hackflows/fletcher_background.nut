@@ -35,22 +35,7 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -77,14 +62,66 @@ this.fletcher_background <- this.inherit("scripts/skills/backgrounds/character_b
 	{
 		local items = this.getContainer().getActor().getItems();
 		local r;
-		items.equip(this.new("scripts/items/armor/apron"));
+		items.equip(::XBE.armor("apron"));
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["BowTree", "CrossbowTree", "ThrowingTree", "DaggerTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["CalmTree", "OrganisedTree", "FastTree", "AgileTree"],
+			Enemy = [],
+			Class = [],
+			Profession = ["WoodworkingProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_tough":
+			case "pg.special.rf_leadership":	// was "pg.rf_leadership", which does not exist
+				return 0.75;
+
+			case "pg.rf_fast":
+				return 3;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

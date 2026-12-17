@@ -44,22 +44,7 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.BeardChance = 100;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(1, 2);
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -118,12 +103,12 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/tattered_sackcloth"));
+			items.equip(::XBE.armor("tattered_sackcloth"));
 		}
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_wraps"));
+			items.equip(::XBE.armor("leather_wraps"));
 		}
 	}
 
@@ -139,5 +124,67 @@ this.druid_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Tattoo = _in.readU8();
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Druid | ::Const.BackgroundType.Ranger;
+		::XBE.legendsModifiers(this, {Stash = 2, Hunting = 2, Scout = 3, Gathering = 3, Cooking = 1, Terrain = "legend_druid"});
+		this.m.PerkTreeDynamicMins.Traits = 8;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["PolearmTree", "FistsTree", "SlingTree", "ThrowingTree"],
+			Defense = ["LightArmorTree", "ClothArmorTree"],
+			Traits = ["IntelligentTree", "InspirationalTree", "SturdyTree", "CalmTree"],
+			Enemy = ["BeastTree"],
+			Class = ["HealerClassTree"],
+			Profession = ["HerbalistProfessionTree"],
+			Magic = ["DruidMagicTree", "StavesMagicTree"]
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_shared_1":
+				return _collection.getMin() + 1;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_gifted":
+				return -1;
+
+			case "pg.rf_vigorous":
+				return 1.5;
+
+			case "pg.rf_tough":
+				return 2;
+
+			case "pg.special.rf_leadership":
+			case "pg.special.rf_student":
+				return 4;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

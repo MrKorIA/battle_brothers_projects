@@ -78,7 +78,7 @@ this.painter_and_herbalist_make_dyes_event <- this.inherit("scripts/events/event
 				candidates_painter.push(b);
 			}
 
-			if (b.getBackground().getID() == "background.hackflows_herbalist")
+			if (::XBE.isBackground(b, "herbalist"))
 			{
 				candidates_herbalist.push(b);
 			}

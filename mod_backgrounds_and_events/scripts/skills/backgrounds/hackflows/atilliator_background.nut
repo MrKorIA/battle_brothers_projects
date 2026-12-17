@@ -29,22 +29,7 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.Tidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -83,14 +68,58 @@ this.atilliator_background <- this.inherit("scripts/skills/backgrounds/character
 		}
 
 		items.equip(this.new("scripts/items/ammo/quiver_of_bolts"));
-		items.equip(this.new("scripts/items/armor/apron"));
+		items.equip(::XBE.armor("apron"));
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Ranger;
+		::XBE.legendsModifiers(this, {Ammo = 2, Repair = 1, Barter = 1, ToolConsumption = 1, Fletching = 2});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CrossbowTree", "BowTree", "DaggerTree", "HammerTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["CalmTree", "OrganisedTree", "IntelligentTree", "FastTree"],
+			Enemy = [],
+			Class = [],
+			Profession = ["RepairProfessionTree", "WoodworkingProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [
+					"pg.rf_crossbow"
+				],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_ranged"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_vigorous":
+			case "pg.special.rf_leadership":
+				return 0.5;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

@@ -5,16 +5,20 @@ local mod = ::XBE <- {
     Data = {}
 };
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);
+// The Reforged patch for our backgrounds is built in now
+if ("Hooks" in getroottable())
+    ::Hooks.getMod(mod.ID).conflictWith("mod_backgrounds_and_events_reforged_patch");
 
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/const/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/hooks/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/world/")) ::include(file);
 
-::mods_queue(mod.ID, ">mod_background_perks", function () {
+::mods_queue(mod.ID, ">mod_background_perks", >mod_legends", function () {
     ::include("mod_backgrounds_and_events/background_perks");
     ::logInfo("xbe: LOADED");
 
-//    ::include("mod_backgrounds_and_events/rosetta_ru");
+    //::include("hackflows/rosetta_ru");
+    if ("Legends" in getroottable()) ::include("mod_backgrounds_and_events/legends");
 
     // // Debug draft lists
     // ::mods_hookChildren("scenarios/world/starting_scenario", function (cls) {

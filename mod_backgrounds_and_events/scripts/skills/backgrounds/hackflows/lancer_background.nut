@@ -47,22 +47,21 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsCombatBackground = true;
 		this.m.Level = this.Math.rand(2, 4);
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function getTooltip()
 	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		local ret = this.character_background.getTooltip();
+		if ("Reforged" in getroottable()) {
+			ret.push({
+				id = 10,
+				type = "text",
+				icon = "ui/icons/special.png",
+				text = ::Reforged.Mod.Tooltips.parseString(_("Has the [Polearm Mastery|Perk+perk_mastery_polearm] [perk|Concept.Perk] permanently for free"))
+			});
+		}
+		return ret;
 	}
 
 	function onBuildDescription()
@@ -95,32 +94,135 @@ this.lancer_background <- this.inherit("scripts/skills/backgrounds/character_bac
 
 		if (r > 95)
 		{
-			items.equip(this.new("scripts/items/helmets/sallet_helmet"));
+			items.equip(::XBE.helmet("sallet_helmet"));
 		}
 		else if (r > 70)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_mail_coif"));
+			items.equip(::XBE.helmet("closed_mail_coif"));
 		}
 		else if (r > 30)
 		{
-			items.equip(this.new("scripts/items/helmets/rusty_mail_coif"));
+			items.equip(::XBE.helmet("rusty_mail_coif"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_scale_armor"));
+			items.equip(::XBE.armor("leather_scale_armor"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		local levels = {ArmorParts = 1, Stash = 1, Training = 2};
+		if ("BackgroundModifiers" in ::Legends) levels.Terrain <- "legend_horserider";
+		::XBE.legendsModifiers(this, levels);
+		// Legends 19's horserider script lacks the _background suffix ::XBE.legendsModifiers() looks for
+		if (!("BackgroundModifiers" in ::Legends))
+			this.m.Modifiers.Terrain = ::new("scripts/skills/backgrounds/legend_horserider").m.Modifiers.Terrain;
+		this.m.PerkTreeDynamicMins.Weapon = 10;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["PolearmTree", "SpearTree", "ShieldTree", "MaceTree"],
+			Defense = ["HeavyArmorTree", "MediumArmorTree"],
+			Traits = ["TrainedTree", "InspirationalTree", "IntelligentTree", "FitTree"],
+			Enemy = ["SwordmastersTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_soldier"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [
+					"pg.rf_polearm",
+					"pg.rf_spear"
+				],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() + 2;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.rf_cleaver":
+			case "pg.rf_dagger":
+			case "pg.rf_sword":
+				return 0;
+			case "pg.rf_throwing":
+				return 0;
+
+			case "pg.rf_agile":
+				return 1.5;
+
+			case "pg.rf_fast":
+			case "pg.rf_unstoppable":
+			case "pg.rf_vicious":
+				return 2;
+
+			case "pg.rf_vigorous":
+				return 2.5;
+
+			case "pg.special.rf_leadership":
+				return 4;
+
+			case "pg.rf_tactician":
+				return 7.5;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
+
+	function onBuildPerkTree()
+	{
+		local perkTree = this.getContainer().getActor().getPerkTree();
+		if (perkTree.hasPerk("perk.rf_professional"))
+		{
+			perkTree.removePerk("perk.rf_professional");
+		}
+	}
+
+	function onAdded()
+	{
+		if (this.m.IsNew && ("Reforged" in getroottable()))
+		{
+			this.getContainer().add(::Reforged.new("scripts/skills/perks/perk_mastery_polearm", function(o) {
+				o.m.IsRefundable = false;
+			}));
+		}
+		return this.character_background.onAdded();
+	}
 });
 

@@ -51,7 +51,7 @@ this.fletcher_recovers_arrows_event <- this.inherit("scripts/events/event", {
 			return;
 		}
 
-		if (this.Time.getVirtualTimeF() - this.World.Events.getLastBattleTime() > 6.0)
+		if (this.Time.getVirtualTimeF() - this.World.Events.getLastBattleTime() > 20.0)
 		{
 			return;
 		}
@@ -72,7 +72,7 @@ this.fletcher_recovers_arrows_event <- this.inherit("scripts/events/event", {
 				continue;
 			}
 
-			if (b.getBackground().getID() == "background.hackflows_fletcher" || b.getBackground().getID() == "background.bowyer" || b.getBackground().getID() == "background.hackflows_atilliator")
+			if (::XBE.isBackground(b, "fletcher") || b.getBackground().getID() == "background.bowyer" || b.getBackground().getID() == "background.hackflows_atilliator")
 			{
 				candidates_fletcher.push(b);
 			}
@@ -84,7 +84,7 @@ this.fletcher_recovers_arrows_event <- this.inherit("scripts/events/event", {
 		}
 
 		this.m.Fletcher = candidates_fletcher[this.Math.rand(0, candidates_fletcher.len() - 1)];
-		this.m.Score = candidates_fletcher.len() * 10;
+		this.m.Score = candidates_fletcher.len() * 50;
 	}
 
 	function onPrepare()

@@ -83,7 +83,7 @@ this.herbalist_cures_ailing_event <- this.inherit("scripts/events/event", {
 			{
 				candidates_ailingBro.push(b);
 			}
-			else if (b.getBackground().getID() == "background.hackflows_herbalist" && b.getLevel() >= 4)
+			else if (::XBE.isBackground(b, "herbalist") && b.getLevel() >= 4)
 			{
 				candidates_herbalist.push(b);
 			}

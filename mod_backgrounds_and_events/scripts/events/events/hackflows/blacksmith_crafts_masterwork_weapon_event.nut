@@ -136,7 +136,7 @@ this.blacksmith_crafts_masterwork_weapon_event <- this.inherit("scripts/events/e
 
 		foreach( bro in brothers )
 		{
-			if (bro.getLevel() >= 8 && bro.getBackground().getID() == "background.hackflows_blacksmith")
+			if (bro.getLevel() >= 8 && ::XBE.isBackground(bro, "blacksmith"))
 			{
 				candidates.push(bro);
 			}
@@ -149,7 +149,7 @@ this.blacksmith_crafts_masterwork_weapon_event <- this.inherit("scripts/events/e
 
 		this.m.Blacksmith = candidates[this.Math.rand(0, candidates.len() - 1)];
 		this.m.Town = town;
-		this.m.Score = candidates.len() * 2000;
+		this.m.Score = candidates.len() * 250;
 	}
 
 	function onPrepare()

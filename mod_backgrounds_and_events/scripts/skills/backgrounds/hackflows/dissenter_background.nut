@@ -32,22 +32,7 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsOffendedByViolence = true;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -78,14 +63,70 @@ this.dissenter_background <- this.inherit("scripts/skills/backgrounds/character_
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/tattered_sackcloth"));
+			items.equip(::XBE.armor("tattered_sackcloth"));
 		}
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_wraps"));
+			items.equip(::XBE.armor("leather_wraps"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.OffendedByViolence | ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {Barter = 1, Scout = 1});
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "PolearmTree", "SlingTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["MartyrTree", "SturdyTree", "IntelligentTree", "DeviousTree"],
+			Enemy = ["CivilizationTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() - 1;
+
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return -1;
+
+			case "pg.rf_unstoppable":
+				return 0.75;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

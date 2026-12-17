@@ -35,6 +35,7 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -97,48 +98,106 @@ this.hangman_background <- this.inherit("scripts/skills/backgrounds/character_ba
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/armor/linen_tunic"));
+			items.equip(::XBE.armor("linen_tunic"));
 		}
 
 		r = this.Math.rand(0, 6);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/aketon_cap"));
+			items.equip(::XBE.helmet("aketon_cap"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/full_aketon_cap"));
+			items.equip(::XBE.helmet("full_aketon_cap"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/open_leather_cap"));
+			items.equip(::XBE.helmet("open_leather_cap"));
 		}
 		else if (r == 3)
 		{
-			items.equip(this.new("scripts/items/helmets/full_leather_cap"));
+			items.equip(::XBE.helmet("full_leather_cap"));
 		}
 		else if (r == 4)
 		{
-			items.equip(this.new("scripts/items/helmets/straw_hat"));
+			items.equip(::XBE.helmet("straw_hat"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {Injury = 1});
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["AxeTree", "PolearmTree", "CleaverTree", "MaceTree"],
+			Defense = ["LightArmorTree"],
+			Traits = ["CalmTree", "LargeTree", "ViciousTree", "SturdyTree"],
+			Enemy = ["OutlawTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() + 1;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_fast":
+				return 0.8;
+
+			case "pg.rf_tough":
+				return 1.5;
+
+			case "pg.special.rf_leadership":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

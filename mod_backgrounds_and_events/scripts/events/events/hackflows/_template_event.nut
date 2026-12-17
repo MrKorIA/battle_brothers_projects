@@ -1,3 +1,4 @@
+// A template to copy new events from, never fires: onUpdateScore() returns at once
 this._template_event <- this.inherit("scripts/events/event", {
 	m = {},
 	function create()

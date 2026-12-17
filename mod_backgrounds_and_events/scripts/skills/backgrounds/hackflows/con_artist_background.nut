@@ -38,22 +38,7 @@ this.con_artist_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -84,20 +69,81 @@ this.con_artist_background <- this.inherit("scripts/skills/backgrounds/character
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/noble_tunic"));
+			items.equip(::XBE.armor("noble_tunic"));
 		}
 		else
 		{
-			items.equip(this.new("scripts/items/armor/linen_tunic"));
+			items.equip(::XBE.armor("linen_tunic"));
 		}
 
 		r = this.Math.rand(0, 3);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn | ::Const.BackgroundType.Outlaw | ::Const.BackgroundType.Performing;
+		::XBE.legendsModifiers(this, {Barter = 2, Scout = 1});
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "SwordTree", "ThrowingTree", "CrossbowTree"],
+			Defense = ["ClothArmorTree", "LightArmorTree"],
+			Traits = ["DeviousTree", "FastTree", "AgileTree", "IntelligentTree"],
+			Enemy = ["CivilizationTree"],
+			Class = ["ConArtistTree"],
+			Profession = ["BarterProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_knave"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return 0;
+
+			case "pg.rf_agile":
+				return 1.33;
+
+			case "pg.rf_vicious":
+				return 1.5;
+
+			case "pg.rf_fast":
+			case "pg.rf_tactician":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

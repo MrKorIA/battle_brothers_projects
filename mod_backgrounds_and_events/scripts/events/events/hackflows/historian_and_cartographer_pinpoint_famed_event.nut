@@ -7,7 +7,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 	{
 		this.m.ID = "event.hackflows_historian_and_cartographer_pinpoint_famed";
 		this.m.Title = "В лагере...";
-		this.m.Cooldown = 12.0 * this.World.getTime().SecondsPerDay;
+		this.m.Cooldown = 10.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
 			Text = "[img]gfx/ui/events/event_45.png[/img][M] Занявшись рутинной инвентаризацией припасов, вы внезапно вздрагиваете от шума: в палатку одновременно влетают %cartographer% и %historian%, наперебой выдавая поток возбуждённого бормотания. Вы свирепо рычите, приказывая им взять себя в руки. Учёные мужи мгновенно умолкают и озадаченно переглядываются. Недолго помедлив, %historian% делает шаг вперёд и говорит первым.%SPEECH_ON%Сэр, нам необходимо сообщить вам нечто чрезвычайной важности! Видите ли, долгое время я тщательно отслеживал трактирные слухи о знаменитом оружии и древних реликвиях, сопоставляя услышанное со своими личными знаниями и архивными свитками. По правде говоря, поначалу это было лишь ради праздного любопытства... К тому же, это всяко лучше, чем общаться с большинством неотёсанных грубиянов из нашего отряда %companyname%. Я и сам не ожидал, что из моих изысканий выйдет какой-то толк, пока своими мыслями со мной не поделился %cartographer%...%SPEECH_OFF%",
@@ -51,40 +51,8 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 			{
 				this.Characters.push(_event.m.Cartographer.getImagePath());
 				this.Characters.push(_event.m.Historian.getImagePath());
-				local goblinSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Goblins).getSettlements();
-				local orcSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Orcs).getSettlements();
-				local zombieSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Undead).getSettlements();
-				local undeadSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Zombies).getSettlements();
-				local banditSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Bandits).getSettlements();
-				local barbarianSettlements = this.World.FactionManager.getFactionOfType(this.Const.FactionType.Barbarians).getSettlements();
-				local selector = this.Math.rand(0, 5);
-				local settlementPool;
-
-				if (selector == 0)
-				{
-					settlementPool = goblinSettlements;
-				}
-				else if (selector == 1)
-				{
-					settlementPool = orcSettlements;
-				}
-				else if (selector == 2)
-				{
-					settlementPool = zombieSettlements;
-				}
-				else if (selector == 3)
-				{
-					settlementPool = undeadSettlements;
-				}
-				else if (selector == 4)
-				{
-					settlementPool = banditSettlements;
-				}
-				else
-				{
-					settlementPool = barbarianSettlements;
-				}
-
+				local pools = _event.getLairPools();
+				local settlementPool = pools[this.Math.rand(0, pools.len() - 1)];
 				local settlement = settlementPool[this.Math.rand(0, settlementPool.len() - 1)];
 				local destination = this.WeakTableRef(settlement);
 				local destinationName = settlement.getName();
@@ -132,7 +100,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 						helmets.extend(settlement.m.NamedHelmetsList);
 					}
 
-					settlement.m.Loot.add(this.new("scripts/items/" + helmets[this.Math.rand(0, helmets.len() - 1)]));
+					settlement.m.Loot.add(::XBE.namedHelmet(helmets));
 				}
 				else if (type <= 100)
 				{
@@ -144,7 +112,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 						armor.extend(settlement.m.NamedArmorsList);
 					}
 
-					settlement.m.Loot.add(this.new("scripts/items/" + armor[this.Math.rand(0, armor.len() - 1)]));
+					settlement.m.Loot.add(::XBE.namedArmor(armor));
 				}
 
 				this.List.push({
@@ -157,23 +125,43 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 		});
 	}
 
+	// Lairs of each faction having some; a faction is missing without its DLC
+	function getLairPools()
+	{
+		local pools = [];
+
+		foreach( type in ["Goblins", "Orcs", "Undead", "Zombies", "Bandits", "Barbarians"] )
+		{
+			local faction = this.World.FactionManager.getFactionOfType(this.Const.FactionType[type]);
+
+			if (faction != null && faction.getSettlements().len() != 0)
+			{
+				pools.push(faction.getSettlements());
+			}
+		}
+
+		return pools;
+	}
+
 	function onUpdateScore()
 	{
+		if (this.getLairPools().len() == 0)
+		{
+			return;
+		}
+
 		local brothers = this.World.getPlayerRoster().getAll();
 		local candidates_cartographer = [];
 		local candidates_historian = [];
-		local scoreMultiplier = 1;
 
 		foreach( b in brothers )
 		{
 			if (b.getBackground().getID() == "background.historian")
 			{
-				scoreMultiplier = scoreMultiplier + b.getLevel();
 				candidates_historian.push(b);
 			}
 			else if (b.getBackground().getID() == "background.hackflows_cartographer")
 			{
-				scoreMultiplier = scoreMultiplier + b.getLevel();
 				candidates_cartographer.push(b);
 			}
 		}
@@ -185,7 +173,7 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 
 		this.m.Cartographer = candidates_cartographer[this.Math.rand(0, candidates_cartographer.len() - 1)];
 		this.m.Historian = candidates_historian[this.Math.rand(0, candidates_historian.len() - 1)];
-		this.m.Score = 20 * scoreMultiplier * (candidates_cartographer.len() + candidates_historian.len());
+		this.m.Score = 15 * (candidates_cartographer.len() + candidates_historian.len());
 
 		if (this.World.Assets.getOrigin().getID() == "scenario.hackflows_treasure_hunters")
 		{
@@ -193,8 +181,12 @@ this.historian_and_cartographer_pinpoint_famed_event <- this.inherit("scripts/ev
 		}
 	}
 
+	// Famed items come often at first, then rarer
 	function onPrepare()
 	{
+		local times = this.World.Flags.getAsInt("XBE_FamedPinpointed");
+		this.m.Cooldown = this.Math.min(40, 10 + 5 * times) * this.World.getTime().SecondsPerDay;
+		this.World.Flags.increment("XBE_FamedPinpointed");
 	}
 
 	function onPrepareVariables( _vars )

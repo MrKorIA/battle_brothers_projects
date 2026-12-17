@@ -49,22 +49,7 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsCombatBackground = true;
 		this.m.Level = this.Math.rand(2, 5);
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -115,30 +100,104 @@ this.bodyguard_background <- this.inherit("scripts/skills/backgrounds/character_
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/heraldic_mail"));
+			items.equip(::XBE.armor("heraldic_mail"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/reinforced_mail_hauberk"));
+			items.equip(::XBE.armor("reinforced_mail_hauberk"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/flat_top_with_mail"));
+			items.equip(::XBE.helmet("flat_top_with_mail"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat_with_mail"));
+			items.equip(::XBE.helmet("kettle_hat_with_mail"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat"));
+			items.equip(::XBE.helmet("kettle_hat"));
 		}
 
 		items.equip(this.new("scripts/items/weapons/winged_mace"));
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		::XBE.legendsModifiers(this, {ArmorParts = 1, Training = 2});
+		this.m.PerkTreeDynamicMins.Weapon = 9;
+		this.m.PerkTreeDynamicMins.Defense = 3;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["ShieldTree", "MaceTree", "SwordTree", "SpearTree"],
+			Defense = ["HeavyArmorTree", "MediumArmorTree"],
+			Traits = ["SturdyTree", "IndestructibleTree", "LargeTree", "TrainedTree", "CalmTree"],
+			Enemy = ["CivilizationTree", "OutlawTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [
+					"pg.rf_trained"
+				],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_shield"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() + 1;
+
+			case "pgc.rf_armor":
+				return _collection.getMin() + 1;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() + 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.special.rf_professional":
+				return -1;
+
+			case "pg.rf_fast":
+			case "pg.rf_vicious":
+				return 0;
+
+			case "pg.rf_agile":
+			case "pg.rf_tactician":
+				return 2;
+
+			case "pg.rf_tough":
+				return 3;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

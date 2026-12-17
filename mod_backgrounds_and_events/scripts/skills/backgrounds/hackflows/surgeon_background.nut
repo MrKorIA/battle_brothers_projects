@@ -28,22 +28,7 @@ this.surgeon_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.HairColors = this.Const.HairColors.Young;
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -69,8 +54,81 @@ this.surgeon_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	function onAddEquipment()
 	{
 		local items = this.getContainer().getActor().getItems();
-		items.equip(this.new("scripts/items/armor/butcher_apron"));
+		items.equip(::XBE.armor("butcher_apron"));
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Educated;
+		::XBE.legendsModifiers(this, {Meds = 3, Healing = 3, Injury = 3, MedConsumption = 2, Terrain = "legend_legion_auxiliary"});
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamicMins.Traits = 9;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CleaverTree", "SwordTree", "DaggerTree", "CrossbowTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["IntelligentTree", "CalmTree", "OrganisedTree", "TrainedTree"],
+			Enemy = [],
+			Class = ["HealerClassTree"],
+			Profession = ["HealerProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_knave"
+				],
+				"pgc.rf_shared_1": [
+					"pg.rf_trained"
+				],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_shared_1":
+				return _collection.getMin() + 2;
+
+			case "pgc.rf_weapon":
+				return _collection.getMin() - 1;
+
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+
+			case "pgc.rf_fighting_style":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_student":
+				return -1;
+
+			case "pg.special.rf_leadership":
+				return 1.5;
+
+			case "pg.rf_cleaver":
+				return 1.75;
+
+			case "pg.rf_sword":
+				return 3;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

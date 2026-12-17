@@ -33,22 +33,7 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsCombatBackground = true;
 		this.m.Level = this.Math.rand(1, 3);
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -81,32 +66,81 @@ this.arbalester_background <- this.inherit("scripts/skills/backgrounds/character
 
 		if (r > 90)
 		{
-			items.equip(this.new("scripts/items/armor/leather_lamellar"));
+			items.equip(::XBE.armor("leather_lamellar"));
 		}
 		else if (r > 70)
 		{
-			items.equip(this.new("scripts/items/armor/gambeson"));
+			items.equip(::XBE.armor("gambeson"));
 		}
 		else if (r > 40)
 		{
-			items.equip(this.new("scripts/items/armor/ragged_surcoat"));
+			items.equip(::XBE.armor("ragged_surcoat"));
 		}
 		else
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 
 		r = this.Math.rand(1, 100);
 
 		if (r > 75)
 		{
-			items.equip(this.new("scripts/items/helmets/feathered_hat"));
+			items.equip(::XBE.helmet("feathered_hat"));
 		}
 		else if (r > 50)
 		{
-			items.equip(this.new("scripts/items/helmets/aketon_cap"));
+			items.equip(::XBE.helmet("aketon_cap"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+		::XBE.legendsModifiers(this, {Ammo = 1, Fletching = 1, Training = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["CrossbowTree", "PolearmTree", "DaggerTree", "ThrowingTree"],
+			Defense = ["MediumArmorTree"],
+			Traits = ["CalmTree", "FitTree", "AgileTree", "TrainedTree"],
+			Enemy = ["OutlawTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [
+					"pg.rf_crossbow"
+				],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_ranged"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_agile":
+				return 1.25;
+
+			case "pg.rf_vigorous":
+				return 1.5;
+
+			case "pg.rf_polearm":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

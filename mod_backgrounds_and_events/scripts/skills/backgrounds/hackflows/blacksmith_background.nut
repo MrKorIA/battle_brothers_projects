@@ -37,22 +37,7 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 		this.m.HairColors = this.Const.HairColors.All;
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Muscular;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -115,28 +100,58 @@ this.blacksmith_background <- this.inherit("scripts/skills/backgrounds/character
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/mail_hauberk"));
+			items.equip(::XBE.armor("mail_hauberk"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/mail_shirt"));
+			items.equip(::XBE.armor("mail_shirt"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/kettle_hat"));
+			items.equip(::XBE.helmet("kettle_hat"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/closed_flat_top_helmet"));
+			items.equip(::XBE.helmet("closed_flat_top_helmet"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/padded_kettle_hat"));
+			items.equip(::XBE.helmet("padded_kettle_hat"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.PerkTreeDynamicMins.Traits = 8;
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_laborer"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [
+					"pg.rf_hammer"
+				],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_shared_1":
+				return _collection.getMin() + 1;
+		}
+	}
 });
 

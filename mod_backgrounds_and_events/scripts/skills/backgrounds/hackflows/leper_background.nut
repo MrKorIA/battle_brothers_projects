@@ -39,22 +39,7 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 		this.m.Beards = this.Const.Beards.Untidy;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -103,23 +88,91 @@ this.leper_background <- this.inherit("scripts/skills/backgrounds/character_back
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/tattered_sackcloth"));
+			items.equip(::XBE.armor("tattered_sackcloth"));
 		}
 
 		if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/leather_wraps"));
+			items.equip(::XBE.armor("leather_wraps"));
 		}
 
 		r = this.Math.rand(0, 4);
 
 		if (r == 0)
 		{
-			local item = this.new("scripts/items/helmets/hood");
-			item.setVariant(38);
+			// Legends' patched hood of variant 1 is vanilla's hood of 38
+			local legends = "Legends" in getroottable();
+			local item = this.new(legends ? "scripts/items/legend_helmets/hood/legend_helmet_patched_hood" : "scripts/items/helmets/hood");
+			item.setVariant(legends ? 1 : 38);
+			if (legends) item.updateVariant();
 			items.equip(item);
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {Injury = 2, Gathering = 1});
+		this.m.PerkTreeDynamicMins.Weapon = 7;
+		this.m.PerkTreeDynamicMins.Defense = 1;
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["DaggerTree", "MaceTree", "SlingTree", "PolearmTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["MartyrTree", "IndestructibleTree", "CalmTree", "DeviousTree"],
+			Enemy = [],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_pauper"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupCollectionMin( _collection )
+	{
+		switch (_collection.getID())
+		{
+			case "pgc.rf_weapon":
+				return _collection.getMin() - 1;
+
+			case "pgc.rf_armor":
+				return _collection.getMin() - 1;
+		}
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.rf_tough":
+				return 0;
+
+			case "pg.rf_fast":
+			case "pg.rf_vigorous":
+				return 0.25;
+
+			case "pg.special.rf_leadership":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

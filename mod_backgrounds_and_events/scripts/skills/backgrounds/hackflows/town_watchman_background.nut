@@ -36,6 +36,7 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 		this.m.Beards = this.Const.Beards.All;
 		this.m.Bodies = this.Const.Bodies.Skinny;
 		this.m.IsLowborn = true;
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -78,32 +79,80 @@ this.town_watchman_background <- this.inherit("scripts/skills/backgrounds/charac
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/armor/leather_tunic"));
+			items.equip(::XBE.armor("leather_tunic"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/armor/thick_tunic"));
+			items.equip(::XBE.armor("thick_tunic"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/armor/padded_surcoat"));
+			items.equip(::XBE.armor("padded_surcoat"));
 		}
 
 		r = this.Math.rand(0, 2);
 
 		if (r == 0)
 		{
-			items.equip(this.new("scripts/items/helmets/hood"));
+			items.equip(::XBE.helmet("hood"));
 		}
 		else if (r == 1)
 		{
-			items.equip(this.new("scripts/items/helmets/straw_hat"));
+			items.equip(::XBE.helmet("straw_hat"));
 		}
 		else if (r == 2)
 		{
-			items.equip(this.new("scripts/items/helmets/open_leather_cap"));
+			items.equip(::XBE.helmet("open_leather_cap"));
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {Scout = 2, Training = 1, Terrain = "legend_nightwatch"});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["SpearTree", "MaceTree", "CrossbowTree", "ShieldTree", "PolearmTree"],
+			Defense = ["MediumArmorTree"],
+			Traits = ["FitTree", "SturdyTree", "TrainedTree", "CalmTree"],
+			Enemy = ["OutlawTree"],
+			Class = [],
+			Profession = [],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_militia"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.special.rf_leadership":
+				return 0.225;
+
+			case "pg.rf_fast":
+			case "pg.rf_tough":
+				return 1.25;
+
+			case "pg.rf_vigorous":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

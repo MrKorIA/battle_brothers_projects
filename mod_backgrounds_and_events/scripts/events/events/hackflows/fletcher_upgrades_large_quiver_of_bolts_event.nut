@@ -61,7 +61,7 @@ this.fletcher_upgrades_large_quiver_of_bolts_event <- this.inherit("scripts/even
 
 		foreach( bro in brothers )
 		{
-			if (bro.getLevel() >= 4 && bro.getBackground().getID() == "background.hackflows_fletcher")
+			if (bro.getLevel() >= 4 && ::XBE.isBackground(bro, "fletcher"))
 			{
 				candidates.push(bro);
 			}

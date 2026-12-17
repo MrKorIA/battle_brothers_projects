@@ -48,22 +48,7 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.Level = this.Math.rand(3, 5);
 		this.m.IsCombatBackground = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -193,19 +178,19 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 
 			if (r == 0)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/thick_furs_armor"));
+				items.equip(::XBE.armor("barbarians/thick_furs_armor"));
 			}
 			else if (r == 1)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/reinforced_animal_hide_armor"));
+				items.equip(::XBE.armor("barbarians/reinforced_animal_hide_armor"));
 			}
 			else if (r == 2)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/hide_and_bone_armor"));
+				items.equip(::XBE.armor("barbarians/hide_and_bone_armor"));
 			}
 			else if (r == 3)
 			{
-				items.equip(this.new("scripts/items/armor/barbarians/scrap_metal_armor"));
+				items.equip(::XBE.armor("barbarians/scrap_metal_armor"));
 			}
 		}
 		else
@@ -214,7 +199,7 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 
 			if (r == 0)
 			{
-				items.equip(this.new("scripts/items/armor/leather_wraps"));
+				items.equip(::XBE.armor("leather_wraps"));
 			}
 		}
 	}
@@ -236,5 +221,51 @@ this.berserker_background <- this.inherit("scripts/skills/backgrounds/character_
 		this.m.Tattoo = _in.readU8();
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Combat;
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_wildling"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": [
+					"pg.rf_power"
+				]
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		if (::Reforged.Skills.getPerkGroupMultiplier_MeleeOnly(_groupID, _perkTree) == 0)
+			return 0;
+
+		switch(_groupID)
+		{
+			case "pg.rf_agile":
+			case "pg.rf_fast":
+			case "pg.rf_tactician":
+			case "pg.rf_trained":
+			case "pg.rf_dagger":
+			case "pg.rf_spear":
+			case "pg.rf_polearm":
+			case "pg.special.rf_leadership":
+				return 0;
+
+			case "pg.rf_sword":
+				return 0;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 

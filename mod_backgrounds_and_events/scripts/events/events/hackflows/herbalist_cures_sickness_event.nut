@@ -79,7 +79,7 @@ this.herbalist_cures_sickness_event <- this.inherit("scripts/events/event", {
 			{
 				candidates_sickbro.push(b);
 			}
-			else if (b.getBackground().getID() == "background.hackflows_herbalist" && b.getLevel() >= 4)
+			else if (::XBE.isBackground(b, "herbalist") && b.getLevel() >= 4)
 			{
 				candidates_herbalist.push(b);
 			}
@@ -92,7 +92,7 @@ this.herbalist_cures_sickness_event <- this.inherit("scripts/events/event", {
 
 		this.m.Herbalist = candidates_herbalist[this.Math.rand(0, candidates_herbalist.len() - 1)];
 		this.m.SickBro = candidates_sickbro[this.Math.rand(0, candidates_sickbro.len() - 1)];
-		this.m.Score = 250 * candidates_herbalist.len();
+		this.m.Score = 40 * candidates_herbalist.len();
 	}
 
 	function onPrepare()

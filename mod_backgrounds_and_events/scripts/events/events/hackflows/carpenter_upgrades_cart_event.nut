@@ -51,7 +51,8 @@ this.carpenter_upgrades_cart_event <- this.inherit("scripts/events/event", {
 	{
 		local brothers = this.World.getPlayerRoster().getAll();
 
-		if (!this.World.Ambitions.getAmbition("ambition.cart").isDone())
+		// With Blazing Deserts the cart is bought at the campfire, the cart ambition never comes up
+		if (!this.World.Ambitions.getAmbition("ambition.cart").isDone() && this.World.Retinue.getInventoryUpgrades() == 0)
 		{
 			return;
 		}

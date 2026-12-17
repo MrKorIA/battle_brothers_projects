@@ -76,7 +76,7 @@ this.blacksmith_repairs_armor_event <- this.inherit("scripts/events/event", {
 				continue;
 			}
 
-			if (b.getBackground().getID() == "background.hackflows_blacksmith")
+			if (::XBE.isBackground(b, "blacksmith"))
 			{
 				candidates_blacksmith.push(b);
 			}

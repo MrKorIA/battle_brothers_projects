@@ -1,3 +1,4 @@
+// A test event putting new items into the stash, never fires: onUpdateScore() returns at once
 this._add_item3_event <- this.inherit("scripts/events/event", {
 	m = {},
 	function create()

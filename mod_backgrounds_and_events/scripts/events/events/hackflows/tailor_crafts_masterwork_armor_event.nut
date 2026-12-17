@@ -85,13 +85,12 @@ this.tailor_crafts_masterwork_armor_event <- this.inherit("scripts/events/event"
 					icon = "ui/icons/asset_money.png",
 					text = "Вы тратите [color=" + this.Const.UI.Color.NegativeEventValue + "]500[/color] крон"
 				});
-				local item = this.new("scripts/items/armor/named/black_leather_armor");
-				item.m.Name = "Доспех высшего качества: мастер " + _event.m.Tailor.getNameOnly();
+				local item = ::XBE.masterwork("named/black_leather_armor", "Доспех высшего качества: мастер " + _event.m.Tailor.getNameOnly());
 				this.World.Assets.getStash().add(item);
 				this.List.push({
 					id = 10,
 					icon = "ui/items/" + item.getIcon(),
-					text = "Вы получаете " + item.getName()
+					text = "You gain " + ::XBE.itemName(item)
 				});
 				_event.m.Tailor.improveMood(2.0, "Создал лёгкий доспех исключительного качества");
 

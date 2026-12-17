@@ -39,22 +39,7 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		this.m.Beards = this.Const.Beards.Untidy;
 		this.m.Bodies = this.Const.Bodies.Muscular;
 		this.m.IsLowborn = true;
-	}
-
-	function getTooltip()
-	{
-		return [
-			{
-				id = 1,
-				type = "title",
-				text = this.getName()
-			},
-			{
-				id = 2,
-				type = "description",
-				text = this.getDescription()
-			}
-		];
+		if ("Legends" in getroottable()) this.setupLegends();
 	}
 
 	function onBuildDescription()
@@ -81,7 +66,7 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 	{
 		local items = this.getContainer().getActor().getItems();
 		local r;
-		items.equip(this.new("scripts/items/armor/apron"));
+		items.equip(::XBE.armor("apron"));
 		r = this.Math.rand(1, 100);
 
 		if (r > 80)
@@ -102,5 +87,53 @@ this.barkeep_background <- this.inherit("scripts/skills/backgrounds/character_ba
 		}
 	}
 
+	function setupLegends()
+	{
+		this.m.BackgroundType = ::Const.BackgroundType.Lowborn;
+		::XBE.legendsModifiers(this, {Stash = 1, Barter = 1, Training = 1, Cooking = 1});
+		this.m.PerkTreeDynamic = ::XBE.perkTrees({
+			Weapon = ["FistsTree", "MaceTree", "CleaverTree", "ThrowingTree"],
+			Defense = ["ClothArmorTree"],
+			Traits = ["LargeTree", "SturdyTree", "IndestructibleTree", "OrganisedTree"],
+			Enemy = [],
+			Class = [],
+			Profession = ["ChefProfessionTree", "BarterProfessionTree"],
+			Magic = []
+		});
+	}
+
+	function createPerkTreeBlueprint()
+	{
+		return ::new(::DynamicPerks.Class.PerkTree).init({
+			DynamicMap = {
+				"pgc.rf_exclusive_1": [
+					"pg.rf_laborer"
+				],
+				"pgc.rf_shared_1": [],
+				"pgc.rf_weapon": [],
+				"pgc.rf_armor": [],
+				"pgc.rf_fighting_style": []
+			}
+		});
+	}
+
+	function getPerkGroupMultiplier( _groupID, _perkTree )
+	{
+		switch(_groupID)
+		{
+			case "pg.rf_fast":
+			case "pg.rf_swift":	// "Swift Strikes" (was "pg.rf_swift_strikes", which does not exist)
+				return 0.5;
+
+			case "pg.rf_trained":
+				return 1.5;
+
+			case "pg.rf_tough":
+				return 2;
+
+			default:
+				return this.character_background.getPerkGroupMultiplier(_groupID, _perkTree);
+		}
+	}
 });
 
