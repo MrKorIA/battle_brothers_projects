@@ -8,7 +8,7 @@ this.niutouguaikandao <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Description = "Зубья этого клинка входят в рану её, причиняет противнику невыносимую боль.";
 		this.m.Categories = "Тесак, двуручный";
 		this.m.IconLarge = "weapons/melee/niutoukuangzhanshikandao.png";
-		this.m.Icon = "weapons/melee/niutoukuangzhanshikandao_sw.png";
+		this.m.Icon = "weapons/melee/niutoukuangzhanshikandao_70.png";
 		this.m.SlotType = this.Const.ItemSlot.Mainhand;
 		this.m.BlockedSlotType = this.Const.ItemSlot.Offhand;
 		this.m.ItemType = this.Const.Items.ItemType.Weapon | this.Const.Items.ItemType.MeleeWeapon | this.Const.Items.ItemType.TwoHanded | this.Const.Items.ItemType.Named;
