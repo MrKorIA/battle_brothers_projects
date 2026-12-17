@@ -16,7 +16,7 @@ this.ai_boar_passive <- this.inherit("scripts/skills/skill", {
 		this.m.IsHidden = true;
 	}
 
-	function onBeingAttacked( _attacker, _skill, _properties )
+	function applySpikes( _attacker )
     {
         if (this.m.Rage < 50 && _attacker != null && this.getContainer().getActor() != null)
         {
@@ -62,6 +62,16 @@ this.ai_boar_passive <- this.inherit("scripts/skills/skill", {
             }
         }
     }
+
+	function onDamageReceived( _attacker, _damageHitpoints, _damageArmor )
+	{
+		this.applySpikes(_attacker);
+	}
+
+	function onMissed( _attacker, _skill )
+	{
+		this.applySpikes(_attacker);
+	}
 
 	function onNewRound()
 	{

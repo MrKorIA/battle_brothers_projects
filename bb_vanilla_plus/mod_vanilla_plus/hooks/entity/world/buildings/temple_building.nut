@@ -4,6 +4,7 @@
 	{
         _list.push("vp_vestal_background");
         _list.push("vp_vestal_background");
+        _list.push("vp_vestal_background");
         this.logInfo("!!!spawn vp_vestal_background!!!");
 		__original(_list);
 	}
