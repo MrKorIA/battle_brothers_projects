@@ -35,7 +35,8 @@ gt.Const.Companions.TypeList <- {
 	XXMobBoar = 23,
 	XXMobWhiteWolf = 24,
 	XXMobToad = 25,
-	XXMobBloodsucker = 26
+	XXMobBloodsucker = 26,
+	XXMobAnkheg = 27
 };
 local tl = Const.Companions.TypeList;
 gt.Const.Companions.ClassToType <- {
@@ -69,6 +70,7 @@ gt.Const.Companions.ClassToType <- {
 	xxmob_whitewolf = tl.XXMobWhiteWolf // "Снежный Лютоволк",
 	xxmob_toad = tl.XXMobToad // "Гигантская Жаба",
 	xxmob_bloodsucker = tl.XXMobBloodsucker // "Кровосос",
+	xxsum_venomorph = tl.XXMobAnkheg // "Анхег",
 }
 gt.Const.Companions.getType <- function (_target) {
 	if (!(_target.ClassName in gt.Const.Companions.ClassToType)) return null;
@@ -776,7 +778,7 @@ gt.Const.Companions.Library <- [
 		IconUnleashed = "tools/xxmob_boar_01_ac.png",
 		Value = 1200,
 		PartyStrength = 22,
-		MaxPerCompany = 4,
+		MaxPerCompany = 3,
 		Variant = function() { return this.Math.rand(1, 2); },
 		BasicQuirks = ["scripts/skills/perks/perk_fast_adaption", "scripts/skills/perks/perk_crippling_strikes", "scripts/skills/perks/perk_pathfinder"],
 		BasicAttributes = { Hitpoints = 270, Stamina = 160, Bravery = 90, Initiative = 100, MeleeSkill = 60, RangedSkill = 0, MeleeDefense = 15, RangedDefense = 10 },
@@ -865,7 +867,7 @@ gt.Const.Companions.Library <- [
 		IconLeashed = function(variant) { return "tools/xxmob_bloodsucker_0" + variant + "_ac.png"; },
 		IconUnleashed = "tools/xxmob_bloodsucker_01_ac.png",
 		Value = 2400,
-		PartyStrength = 36,
+		PartyStrength = 33,
 		MaxPerCompany = 2,
 		Variant = function() { return 1; },
 		BasicQuirks = ["scripts/skills/perks/perk_pathfinder", "scripts/skills/perks/perk_crippling_strikes"],
@@ -883,6 +885,36 @@ gt.Const.Companions.Library <- [
 		Leash = {	Script = "scripts/companions/onequip/companions_leash",
 					Icon = function(variant) { return "skills/xxmob_bloodsucker_0" + variant + "_ac.png"; },
 					IconDisabled = function(variant) { return "skills/xxmob_bloodsucker_0" + variant + "_sw_ac.png"; },
+					Overlay = ""	}
+	},
+	{
+		ID = "accessory.xxsum_venomorph",
+		Type = this.Const.Companions.TypeList.XXMobAnkheg,
+		Name = function() { return this.Const.Companions.SlitherachnoNames[this.Math.rand(0, this.Const.Companions.SlitherachnoNames.len() - 1)]; },
+		NameUnleashed = "Поводок анхега",
+		Description = "Анхег — ядовитый охотник, способный поражать врагов на средней дистанции. Может быть спущен с поводка в разгар битвы, чтобы обстреливать врагов и ослаблять их ядом.",
+		DescriptionUnleashed = "Поводок анхега, выпущенного на поле боя.",
+		IconLeashed = function(variant) { return "tools/xxmob_longbug_0" + variant + "_ac.png"; },
+		IconUnleashed = "tools/xxmob_longbug_01_ac.png",
+		Value = 2200,
+		PartyStrength = 34,
+		MaxPerCompany = 2,
+		Variant = function() { return this.Math.rand(1, 3); },
+		BasicQuirks = ["scripts/skills/perks/perk_pathfinder", "scripts/skills/perks/perk_fast_adaption"],
+		BasicAttributes = { Hitpoints = 140, Stamina = 150, Bravery = 80, Initiative = 100, MeleeSkill = 50, RangedSkill = 60, MeleeDefense = 10, RangedDefense = 10 },
+		PreferredAttribute = this.Const.Attributes.RangedSkill,
+		Script = "scripts/companions/types/companions_xxsum_venomorph",
+		ArmorScript = null,
+		UnleashSounds = ["sounds/enemies/ghoul_idle_02.wav", "sounds/enemies/ghoul_idle_07.wav", "sounds/enemies/ghoul_idle_10.wav", "sounds/enemies/ghoul_idle_16.wav", "sounds/enemies/ghoul_idle_20.wav", "sounds/enemies/ghoul_idle_26.wav"],
+		InventorySounds = ["sounds/enemies/ghoul_idle_02.wav", "sounds/enemies/ghoul_idle_10.wav"],
+		Unleash = {	Script = "scripts/companions/onequip/companions_unleash",
+					Icon = function(variant) { return "skills/xxmob_longbug_0" + variant + "_ac.png"; },
+					IconDisabled = function(variant) { return "skills/xxmob_longbug_0" + variant + "_sw_ac.png"; },
+					Overlay = "",
+					onActorDied = true	},
+		Leash = {	Script = "scripts/companions/onequip/companions_leash",
+					Icon = function(variant) { return "skills/xxmob_longbug_0" + variant + "_ac.png"; },
+					IconDisabled = function(variant) { return "skills/xxmob_longbug_0" + variant + "_sw_ac.png"; },
 					Overlay = ""	}
 	}
 ];

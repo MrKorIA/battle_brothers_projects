@@ -124,6 +124,10 @@ this.companions_xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 	{
 		if (_tile != null)
 		{
+			for( local i = 0; i < this.Const.Tactical.KrakenDevourVictimParticles.len(); i = ++i )
+			{
+				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.KrakenDevourVictimParticles[i].Brushes, _tile, this.Const.Tactical.KrakenDevourVictimParticles[i].Delay, this.Const.Tactical.KrakenDevourVictimParticles[i].Quantity, this.Const.Tactical.KrakenDevourVictimParticles[i].LifeTimeQuantity, this.Const.Tactical.KrakenDevourVictimParticles[i].SpawnRate, this.Const.Tactical.KrakenDevourVictimParticles[i].Stages);
+			}
 			for( local i = 0; i < this.Const.Tactical.GruesomeFeastParticles.len(); i = ++i )
 			{
 				this.Tactical.spawnParticleEffect(false, this.Const.Tactical.GruesomeFeastParticles[i].Brushes, _tile, this.Const.Tactical.GruesomeFeastParticles[i].Delay, this.Const.Tactical.GruesomeFeastParticles[i].Quantity, this.Const.Tactical.GruesomeFeastParticles[i].LifeTimeQuantity, this.Const.Tactical.GruesomeFeastParticles[i].SpawnRate, this.Const.Tactical.GruesomeFeastParticles[i].Stages);
@@ -131,11 +135,8 @@ this.companions_xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 			local flip = this.Math.rand(0, 100) < 50;
 			this.m.IsCorpseFlipped = flip;
 			this.spawnBloodPool(_tile, 1);
-			local decal = _tile.spawnDetail("bust_xxcorpse_03", this.Const.Tactical.DetailFlag.Corpse, flip, false);
-			decal.Scale = this.Math.rand(1, 10) * 0.01 + 1.1;
-			decal.varySaturation(0.2);
-			decal.varyColor(0.2, 0.2, 0.2);
-			this.spawnTerrainDropdownEffect(_tile);
+			local body = this.getSprite("body");
+			local spriteName = body.getBrush().Name;
 			local corpse = clone this.Const.Corpse;
 			corpse.Faction = this.getFaction();
 			corpse.CorpseName = this.getName();
@@ -143,6 +144,40 @@ this.companions_xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 			corpse.IsHeadAttached = true;
 			corpse.IsConsumable = true;
 			corpse.IsResurrectable = false;
+			local decal = _tile.spawnDetail(spriteName + "_body_dead", this.Const.Tactical.DetailFlag.Corpse, flip, false);
+			decal.Scale = this.Math.rand(1, 10) * 0.01 + 0.95;
+			decal.Color = body.Color;
+			decal.Saturation = body.Saturation;
+			decal.setBrightness(0.9);
+			this.spawnTerrainDropdownEffect(_tile);
+
+			if (_fatalityType == this.Const.FatalityType.Decapitated)
+			{
+				local layers = [
+					spriteName + "_head_dead"
+				];
+
+				local decap = this.Tactical.spawnHeadEffect(this.getTile(), layers, this.createVec(0, 0), 0.0, "bust_direwolf_head_bloodpool");
+				decap[0].Scale = this.Math.rand(1, 10) * 0.01 + 0.85;
+			}
+			else
+			{
+				decal = _tile.spawnDetail(spriteName + "_head_dead", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Color = body.Color;
+				decal.Saturation = body.Saturation;
+				decal.Scale = 0.9;
+			}
+
+			if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Arrow)
+			{
+				decal = _tile.spawnDetail("bust_direwolf_01_body_dead_arrows", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Scale = 0.95;
+			}
+			else if (_skill && _skill.getProjectileType() == this.Const.ProjectileType.Javelin)
+			{
+				decal = _tile.spawnDetail("bust_direwolf_01_body_dead_javelin", this.Const.Tactical.DetailFlag.Corpse, flip);
+				decal.Scale = 0.95;
+			}
 			_tile.Properties.set("Corpse", corpse);
 			this.Tactical.Entities.addCorpse(_tile);
 		}
@@ -167,6 +202,21 @@ this.companions_xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 		}
 
 		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+	}
+
+	function onAfterDeath( _tile )
+	{
+		local skill = this.getSkills().getSkillByID("actives.ai_punch");
+		if (skill.getSwallowedEntity() == null)
+		{
+			return;
+		}
+		local e = skill.getSwallowedEntity();
+		this.Tactical.addEntityToMap(e, _tile.Coords.X, _tile.Coords.Y);
+		e.getFlags().set("Devoured", false);
+		local slime = e.getSprite("dirt");
+		slime.setBrush("bust_slime");
+		slime.Visible = true;
 	}
 
 	function onFactionChanged()
@@ -250,8 +300,8 @@ this.companions_xxmob_toad <- this.inherit("scripts/entity/tactical/actor", {
 		local wtt = this.new("scripts/items/weapons/named/xx_mob_fakeweapon15");
 		wtt.m.RangeMax = 3;
 		wtt.m.RangeIdeal = 3;
-		wtt.m.RegularDamage = 40;
-		wtt.m.RegularDamageMax = 80;
+		wtt.m.RegularDamage = 30;
+		wtt.m.RegularDamageMax = 60;
 		wtt.m.ArmorDamageMult = 0.8;
 		wtt.m.DirectDamageMult = 0.2;
 		this.m.Items.equip(wtt);
