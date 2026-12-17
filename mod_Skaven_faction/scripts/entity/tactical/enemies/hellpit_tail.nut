@@ -461,7 +461,7 @@ this.hellpit_tail <- this.inherit("scripts/entity/tactical/actor", {
 	{
 		if (this.m.ParentID != 0)
 		{
-			this.m.Body = this.Tactical.getEntityByID(this.m.ParentID);
+			this.m.Body = this.WeakTableRef(this.Tactical.getEntityByID(this.m.ParentID));
 			this.m.Items = this.m.Body.m.Items;
 		}
 

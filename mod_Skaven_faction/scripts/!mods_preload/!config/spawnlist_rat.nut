@@ -422,7 +422,7 @@ this.Const.World.Spawn.RatRoamers <- buildSpawnArray({
                 { Type = this.Const.World.Spawn.Troops.RatClanrat,   Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatMonk,      Weight = 40 },
                 { Type = this.Const.World.Spawn.Troops.RatBannerMen, Weight = 15, MinR = 115, MaxCount = 1 },
-                { Type = this.Const.World.Spawn.Troops.RatPackmaster, Weight = 15, MinR = 185, MaxCount = 1, BodyOverride = "figure_tiefutu_04" }
+                { Type = this.Const.World.Spawn.Troops.RatPackmaster, Weight = 15, MinR = 185, MaxCount = 1, BodyOverride = "figure_rat_04" }
             ]
         },
         {
@@ -432,9 +432,9 @@ this.Const.World.Spawn.RatRoamers <- buildSpawnArray({
             Units = [
                 { Type = this.Const.World.Spawn.Troops.RatClanrat,    Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatMonk,       Weight = 85 },
-                { Type = this.Const.World.Spawn.Troops.RatWarrior,    Weight = 85, BodyOverride = "figure_tiefutu_02", BodyPriority = 50 },
+                { Type = this.Const.World.Spawn.Troops.RatWarrior,    Weight = 85, BodyOverride = "figure_rat_02", BodyPriority = 50 },
                 { Type = this.Const.World.Spawn.Troops.RatBannerMen,  Weight = 15, MinR = 145, MaxCount = 1 },
-                { Type = this.Const.World.Spawn.Troops.RatPackmaster, Weight = 15, MinR = 190, MaxCount = 1, BodyOverride = "figure_tiefutu_04", BodyPriority = 100 }
+                { Type = this.Const.World.Spawn.Troops.RatPackmaster, Weight = 15, MinR = 190, MaxCount = 1, BodyOverride = "figure_rat_04", BodyPriority = 100 }
             ]
         }
     ]
