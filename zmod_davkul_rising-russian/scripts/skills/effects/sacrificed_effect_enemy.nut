@@ -45,13 +45,13 @@ this.sacrificed_effect_enemy <- this.inherit("scripts/skills/skill", {
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_skill.png",
-				text = "[color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] к урону от ударов в ближнем бою"
+				text = "[color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] к навыку ближнего боя"
 			},	
 			{
 				id = 10,
 				type = "text",
 				icon = "ui/icons/melee_defense.png",
-				text = "[color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] к защите в ближнем бою"
+				text = "[color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] к защите ближнего боя"
 			}
 		];
 	}

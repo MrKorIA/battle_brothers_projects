@@ -38,13 +38,13 @@ this.sacrificed_effect <- this.inherit("scripts/skills/skill", {
 				id = 12,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]10[/color] к урону от ударов в ближнем бою"
+				text = "[color=" + this.Const.UI.Color.PositiveValue + "]10[/color] к навыку ближнего боя"
 			},
 			{
 				id = 12,
 				type = "text",
 				icon = "ui/icons/initiative.png",
-				text = "[color=" + this.Const.UI.Color.PositiveValue + "]10[/color] к защите в ближнем бою"
+				text = "[color=" + this.Const.UI.Color.PositiveValue + "]10[/color] к защите ближнего боя"
 			},
 			{
 				id = 12,
