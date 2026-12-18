@@ -13,8 +13,10 @@ foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/const/")) ::inc
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/hooks/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/world/")) ::include(file);
 
-::mods_queue(mod.ID, ">mod_background_perks", >mod_legends", function () {
+::mods_queue(mod.ID, ">mod_background_perks, >mod_legends", function () {
     ::include("mod_backgrounds_and_events/background_perks");
+    ::include("mod_backgrounds_and_events/helpers");
+    ::include("mod_backgrounds_and_events/outfit");
     ::logInfo("xbe: LOADED");
 
     //::include("hackflows/rosetta_ru");
