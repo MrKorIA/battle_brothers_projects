@@ -484,7 +484,8 @@ this.rat_warlord_contract <- this.inherit("scripts/contracts/contract", {
 		});
 		this.m.Screens.push({
 			ID = "AGreaterThreat3",
-			Title = "[img]gfx/ui/events/rat_event_14.png[/img]{Вы смотрите на провидца и медленно киваете.%SPEECH_ON%Хорошо. Мы идём с вами против орков. Но если вы предадите нас — я лично отделю голову вашего вождя от тела.%SPEECH_OFF%Провидец переводит. Повелитель молчит, потом протягивает вам один из своих клинков рукоятью вперёд — жест, который у людей означает доверие. Вы берёте его за рукоять и возвращаете. Повелитель коротко кивает. Так начинается странный союз, от которого у вас мурашки бегут по спине.}",
+			Title = "По мере приближения...",
+			Text = "[img]gfx/ui/events/rat_event_14.png[/img]{Вы смотрите на провидца и медленно киваете.%SPEECH_ON%Хорошо. Мы идём с вами против орков. Но если вы предадите нас — я лично отделю голову вашего вождя от тела.%SPEECH_OFF%Провидец переводит. Повелитель молчит, потом протягивает вам один из своих клинков рукоятью вперёд — жест, который у людей означает доверие. Вы берёте его за рукоять и возвращаете. Повелитель коротко кивает. Так начинается странный союз, от которого у вас мурашки бегут по спине.}",
 			Image = "",
 			List = [],
 			Options = [
@@ -575,6 +576,7 @@ this.rat_warlord_contract <- this.inherit("scripts/contracts/contract", {
 					this.Contract.m.Destination = null;
 				}
 
+				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/armor/warp_shard_armor_05");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
@@ -615,6 +617,7 @@ this.rat_warlord_contract <- this.inherit("scripts/contracts/contract", {
 					text = "Вы получаете [color=" + this.Const.UI.Color.PositiveEventValue + "]" + money + "[/color] крон"
 				});
 
+				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/helmets/warp_shard_helmet");
 				this.World.Assets.getStash().add(item);
 				this.List.push({

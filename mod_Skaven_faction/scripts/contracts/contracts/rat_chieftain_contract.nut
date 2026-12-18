@@ -576,6 +576,7 @@ this.rat_chieftain_contract <- this.inherit("scripts/contracts/contract", {
 					this.Contract.m.Destination = null;
 				}
 
+				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/armor/human_tretch_armor");
 				local u = this.new("scripts/items/armor_upgrades/tretch_padding_upgrade");
 				item.setUpgrade(u);
@@ -618,6 +619,7 @@ this.rat_chieftain_contract <- this.inherit("scripts/contracts/contract", {
 					text = "Вы получаете [color=" + this.Const.UI.Color.PositiveEventValue + "]" + money + "[/color] крон"
 				});
 
+				this.World.Assets.getStash().makeEmptySlots(1);
 				local item = this.new("scripts/items/helmets/human_tretch_helmet");
 				this.World.Assets.getStash().add(item);
 				this.List.push({
