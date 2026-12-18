@@ -150,7 +150,7 @@ mod.queue(">mod_msu", ">mod_reforged", ">mod_background_perks",
         q.onDeath = @(__original) function( _killer, _skill, _tile, _fatalityType ) {
             __original(_killer, _skill, _tile, _fatalityType);
             if (!isAlliedWithPlayer() || !::Const.Druid.isAnimal(this)) return;
-            if (!("State" in ::Tactical) || ::Tactical.State.isBattleEnded()) return;
+            if (::Tactical.State == null || ::Tactical.State.isBattleEnded()) return;
             local master = this.druid_master();
             foreach (bro in ::Tactical.Entities.getInstancesOfFaction(::Const.Faction.Player)) {
                 if (!::std.Actor.isAlive(bro)) continue;

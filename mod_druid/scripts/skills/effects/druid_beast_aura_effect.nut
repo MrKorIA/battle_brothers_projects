@@ -58,7 +58,7 @@ this.druid_beast_aura_effect <- this.inherit("scripts/skills/skill", {
     {
         local actor = this.getContainer().getActor();
         if (!actor.isPlacedOnMap() || !actor.isAlliedWithPlayer()) return false;
-        if (("State" in this.Tactical) && this.Tactical.State.isBattleEnded()) return false;
+        if (this.Tactical.State == null || this.Tactical.State.isBattleEnded()) return false;
 
         local myTile = actor.getTile();
         foreach (druid in this.Tactical.Entities.getInstancesOfFaction(this.Const.Faction.Player))
