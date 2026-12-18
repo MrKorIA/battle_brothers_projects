@@ -51,10 +51,10 @@ this.rf_draugr_restless_effect <- ::inherit("scripts/skills/skill", {
 
 	function onAdded()
 	{
-		this.getContainer().add(this.new("scripts/skills/perks/perk_overwhelm", function(o) {
-			o.m.IsSerialized = false;
-			o.m.IsRefundable = false;
-		}));
+		local overwhelm = this.new("scripts/skills/perks/perk_overwhelm");
+		overwhelm.m.IsSerialized = false;
+		overwhelm.m.IsRefundable = false;
+		this.getContainer().add(overwhelm);
 	}
 
 	function onRemoved()

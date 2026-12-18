@@ -1,6 +1,7 @@
 this.rf_barrow_chant_debuff_effect <- ::inherit("scripts/skills/skill", {
 	m = {
-		DamageMultPerMoraleStateAdd = -0.15
+		DamageMultPerMoraleStateAdd = -0.15,
+		PreviousMaxMoraleState = null
 	},
 	function create()
 	{
@@ -28,71 +29,69 @@ this.rf_barrow_chant_debuff_effect <- ::inherit("scripts/skills/skill", {
 			id = 10,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Не может иметь уверенный боевой дух"
+			text = ::ReforgedLite.Mod.Tooltips.parseString("Не может иметь уверенный [боевой дух|Concept.Morale]")
 		});
 
-//		if (this.m.DamageMultPerMoraleStateAdd != 0.0)
-//		{
-//			if (::MSU.isEqual(this.getContainer().getActor(), ::MSU.getDummyPlayer()))
-//			{
-//				ret.push({
-//					id = 11,
-//					type = "text",
-//					icon = "ui/icons/regular_damage.png",
-//					text = "Наносит на " + ::MSU.Text.colorizeMultWithText(1.0 + this.m.DamageMultPerMoraleStateAdd) + " урона за каждое состояние боевого духа ниже уверенного"
-//				});
-//			}
-//			else
-//			{
-//				local damageMult = this.getDamageMult();
-//				if (damageMult != 1.0)
-//				{
-//					ret.push({
-//						id = 11,
-//						type = "text",
-//						icon = "ui/icons/regular_damage.png",
-//						text = "Наносит на " + ::MSU.Text.colorizeMultWithText(damageMult) + " урона"
-//					});
-//				}
-//			}
-//		}
+		if (this.m.DamageMultPerMoraleStateAdd != 0.0)
+		{
+			if (::MSU.isEqual(this.getContainer().getActor(), ::MSU.getDummyPlayer()))
+			{
+				ret.push({
+					id = 11,
+					type = "text",
+					icon = "ui/icons/regular_damage.png",
+					text = ::ReforgedLite.Mod.Tooltips.parseString("Наносит на " + ::MSU.Text.colorizeMultWithText(1.0 + this.m.DamageMultPerMoraleStateAdd) + " урона за каждое состояние [боевого духа|Concept.Morale] ниже уверенного")
+				});
+			}
+			else
+			{
+				local damageMult = this.getDamageMult();
+				if (damageMult != 1.0)
+				{
+					ret.push({
+						id = 11,
+						type = "text",
+						icon = "ui/icons/regular_damage.png",
+						text = "Наносит на " + ::MSU.Text.colorizeMultWithText(damageMult) + " урона"
+					});
+				}
+			}
+		}
 
 		return ret;
 	}
 
 	function onAdded()
 	{
-		// `mood_check` can set players at Confident during onCombatStart.
-		// This happens before this skill can push Confident as a forbidden morale state (as this skill
-		// is added via onActorSpawned).
-		// So we manually remove Confident after this effect has been added to the actor.
 		local actor = this.getContainer().getActor();
-		if (actor.getMoraleState() == ::Const.MoraleState.Confident)
+		this.m.PreviousMaxMoraleState = actor.m.MaxMoraleState;
+		this.onUpdate(actor.getCurrentProperties());
+	}
+
+	function onUpdate( _properties )
+	{
+		local actor = this.getContainer().getActor();
+		if (actor.getMoraleState() == ::Const.MoraleState.Ignore)
 		{
-//			// Set the actor to the first non-forbidden morale state below Confident.
-//			local newState = ::Const.MoraleState.Confident - 1;
-//			while (actor.getCurrentProperties().MV_ForbiddenMoraleStates.find(newState) != null)
-//			{
-//				// We don't want to make the character Flee, so the
-//				// maximum we go down is to 1 state above Fleeing.
-//				if (--newState == ::Const.MoraleState.Fleeing + 1)
-//				{
-//					break;
-//				}
-//			}
-//
-//			actor.setMoraleState(newState);
-			actor.setMoraleState(::Const.Const.MoraleState.Steady);
+			return;
+		}
+
+		actor.setMaxMoraleState(::Math.min(actor.m.MaxMoraleState, ::Const.MoraleState.Steady));
+		if (actor.getMoraleState() > ::Const.MoraleState.Steady)
+		{
+			actor.setMoraleState(::Const.MoraleState.Steady);
+			actor.setDirty(true);
 		}
 	}
 
-//	function onUpdate( _properties )
-//	{
-//		if (this.getContainer().getActor().getMoraleState() != ::Const.MoraleState.Ignore)
-//		{
-//			_properties.MV_ForbiddenMoraleStates.push(::Const.MoraleState.Confident);
-//		}
-//	}
+	function onRemoved()
+	{
+		local actor = this.getContainer().getActor();
+		if (this.m.PreviousMaxMoraleState != null && actor.m.MaxMoraleState == ::Math.min(this.m.PreviousMaxMoraleState, ::Const.MoraleState.Steady))
+		{
+			actor.setMaxMoraleState(this.m.PreviousMaxMoraleState);
+		}
+	}
 
 	function onAnySkillUsed( _skill, _targetEntity, _properties )
 	{

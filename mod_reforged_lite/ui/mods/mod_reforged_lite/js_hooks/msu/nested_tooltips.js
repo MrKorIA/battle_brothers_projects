@@ -21,6 +21,24 @@
 		return;
 
 	var NT = MSU.NestedTooltip;
+	// Coherent может записать addClass вторым атрибутом class и потерять исходные ванильные классы.
+	// Возвращаем одну объединённую строку классов, сохраняя исходные классы каждого элемента.
+	ReforgedLite.Hooks.NestedTooltip_bindTooltip = $.fn.bindTooltip;
+	$.fn.bindTooltip = function(_data) {
+		var originalClasses = [];
+		this.each(function() {
+			originalClasses.push(this.className);
+		});
+		var result = ReforgedLite.Hooks.NestedTooltip_bindTooltip.call(this, _data);
+		this.each(function(_index) {
+			if (typeof originalClasses[_index] !== "string") return;
+			var className = originalClasses[_index].replace(/^\s+|\s+$/g, "");
+			if ((" " + className + " ").indexOf(" msu-tooltip-source ") === -1)
+				className += (className ? " " : "") + "msu-tooltip-source";
+			this.className = className;
+		});
+		return result;
+	};
 
 	// ES3-safe аналог Date.now() (в ванильном UI-окружении используется new Date().getTime())
 	var nowMs = function() { return new Date().getTime(); };
