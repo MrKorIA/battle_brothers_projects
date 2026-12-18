@@ -104,6 +104,10 @@
 		local skillTypes = ::Const.SkillType.Perk;
 		if (_includeRacial) skillTypes = skillTypes | ::Const.SkillType.Racial;
 		local perks = _actor.getSkills().query(skillTypes, true, true);
+		perks = perks.filter(function( _idx, _perk ) {
+			local perkDef = ::Const.Perks.findById(_perk.getID());
+			return (perkDef != null ? perkDef.Icon : _perk.getIcon()).len() != 0;
+		});
 		if (perks.len() == 0) return perkList;
 		this.pushSectionName(perkList, "Навыки", currentID);
 		currentID++;

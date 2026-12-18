@@ -3,9 +3,8 @@
 
 	var tooltipPrefix = 'reforged-lite.tactical-stats.';
 	var config = {
-		AbsoluteLoss: 5,
-		RelativeLoss: 0.15,
-		DamageRelativeLoss: 0.15,
+		AbsoluteLoss: 10,
+		PercentagePointLoss: 20,
 		MaxVisibleAlerts: 3
 	};
 	var definitions = [
@@ -14,9 +13,9 @@
 		{ Key: 'MeleeDefense', Label: 'Защита в ближнем бою', Icon: 'ui/icons/melee_defense.png', Group: 'primary', Kind: 'number', Alert: true },
 		{ Key: 'RangedDefense', Label: 'Защита в дальнем бою', Icon: 'ui/icons/ranged_defense.png', Group: 'primary', Kind: 'number', Alert: true },
 		{ Key: 'Damage', Label: 'Урон', Icon: 'ui/icons/regular_damage.png', Group: 'primary', Kind: 'damage', Alert: true, Source: 'Attack', Min: 'DamageMin', Max: 'DamageMax' },
-		{ Key: 'ArmorDamage', Label: 'Урон по броне', Icon: 'ui/icons/armor_damage.png', Group: 'other', Kind: 'damage', Alert: false, Source: 'Attack', Min: 'ArmorDamageMin', Max: 'ArmorDamageMax' },
-		{ Key: 'HitpointReduction', Label: 'Вычит урона по ОЗ', Icon: 'ui/icons/direct_damage.png', Group: 'other', Kind: 'percent', Alert: false, Source: 'Reductions', Field: 'Hitpoints' },
-		{ Key: 'ArmorReduction', Label: 'Вычит урона по броне', Icon: 'ui/icons/armor_damage.png', Group: 'other', Kind: 'percent', Alert: false, Source: 'Reductions', Field: 'Armor' }
+		{ Key: 'ArmorDamage', Label: 'Урон по броне', Icon: 'ui/icons/armor_damage.png', Group: 'other', Kind: 'damage', Alert: true, Source: 'Attack', Min: 'ArmorDamageMin', Max: 'ArmorDamageMax' },
+		{ Key: 'HitpointReduction', Label: 'Вычит урона по ОЗ', Icon: 'ui/icons/direct_damage.png', Group: 'other', Kind: 'percent', Alert: true, Source: 'Reductions', Field: 'Hitpoints' },
+		{ Key: 'ArmorReduction', Label: 'Вычит урона по броне', Icon: 'ui/icons/armor_damage.png', Group: 'other', Kind: 'percent', Alert: true, Source: 'Reductions', Field: 'Armor' }
 	];
 
 	function isNumber(_value) {
@@ -65,14 +64,14 @@
 			result.Changed = result.Delta.min !== 0 || result.Delta.max !== 0;
 			loss = baselineAverage - currentAverage;
 			lossPct = baselineAverage > 0 ? loss / baselineAverage : 0;
-			result.Alert = _definition.Alert && loss > 0 && lossPct >= config.DamageRelativeLoss;
+			result.Alert = _definition.Alert && loss >= config.AbsoluteLoss;
 			result.Severity = baselineAverage > 0 ? lossPct : loss;
 		} else {
 			result.Delta = current - baseline;
 			result.Changed = result.Delta !== 0;
 			loss = baseline - current;
 			lossPct = baseline > 0 ? loss / baseline : 0;
-			result.Alert = _definition.Alert && loss > 0 && (loss >= config.AbsoluteLoss || lossPct >= config.RelativeLoss);
+			result.Alert = _definition.Alert && loss >= (_definition.Kind === 'percent' ? config.PercentagePointLoss : config.AbsoluteLoss);
 			result.Severity = baseline > 0 ? lossPct : loss;
 		}
 		return result;
@@ -106,8 +105,7 @@
 
 	function formatNumber(_value) {
 		if (!isNumber(_value)) return '—';
-		var rounded = Math.round(_value * 10) / 10;
-		return String(rounded).replace('.', ',').replace('-', '−');
+		return String(Math.round(_value)).replace('-', '−');
 	}
 
 	function formatSigned(_value, _suffix) {
@@ -129,7 +127,7 @@
 
 	function formatStripDelta(_change) {
 		if (_change.Definition.Kind === 'damage') return formatSigned(_change.Delta.average);
-		return formatSigned(_change.Delta);
+		return formatSigned(_change.Delta, _change.Definition.Kind === 'percent' ? '%' : '');
 	}
 
 	function deltaClass(_change) {
@@ -433,6 +431,7 @@
 			this.mRFLAlertStats = [];
 			this.mRFLStatsEntityID = null;
 			this.mRFLBagSignature = null;
+			this.mRFLSelectionGeneration = (this.mRFLSelectionGeneration || 0) + 1;
 
 			var header = this.mStatsContainer.children('.header');
 			var toggleLayout = $('<div class="l-combat-stats-button"/>');
@@ -482,8 +481,20 @@
 		return unbindTooltips.apply(this, arguments);
 	};
 
+	var notifyBackendEntityEntersFirstSlot = proto.notifyBackendEntityEntersFirstSlot;
+	proto.notifyBackendEntityEntersFirstSlot = function (_entityId, _callback) {
+		if (typeof _callback !== 'function') return notifyBackendEntityEntersFirstSlot.apply(this, arguments);
+		var generation = this.mRFLSelectionGeneration;
+		var self = this;
+		return notifyBackendEntityEntersFirstSlot.call(this, _entityId, function (_entityData) {
+			if (generation !== self.mRFLSelectionGeneration) return;
+			_callback(_entityData);
+		});
+	};
+
 	var destroyDIV = proto.destroyDIV;
 	proto.destroyDIV = function () {
+		this.mRFLSelectionGeneration = (this.mRFLSelectionGeneration || 0) + 1;
 		try {
 			unbindBagItems(this);
 			if (this.mRFLBagItemsContainer) this.mRFLBagItemsContainer.remove();
@@ -548,6 +559,7 @@
 
 	var removeEntity = proto.removeEntity;
 	proto.removeEntity = function (_entityId) {
+		this.mRFLSelectionGeneration = (this.mRFLSelectionGeneration || 0) + 1;
 		try {
 			var entity = this.mRFLDrawer ? this.findEntityDIV(_entityId) : null;
 			if (entity && entity.index === 0) {
@@ -562,6 +574,7 @@
 
 	var clear = proto.clear;
 	proto.clear = function () {
+		this.mRFLSelectionGeneration = (this.mRFLSelectionGeneration || 0) + 1;
 		this.mRFLStatsEntityID = null;
 		this.mRFLChangedStats = [];
 		this.mRFLAlertStats = [];
@@ -571,4 +584,19 @@
 		if (this.mContainer) setExpanded(this, false, false);
 		return clear.apply(this, arguments);
 	};
+
+	if (typeof TacticalScreenTopbarEventLogModule !== 'undefined') {
+		var eventLogProto = TacticalScreenTopbarEventLogModule.prototype;
+		var createEventLogDIV = eventLogProto.createDIV;
+		eventLogProto.createDIV = function () {
+			var result = createEventLogDIV.apply(this, arguments);
+			if (this.mEventsListContainer && this.mEventsListScrollContainer) {
+				var scrollContainer = this.mEventsListScrollContainer;
+				this.mEventsListContainer.findListScrollContainer = function () {
+					return scrollContainer;
+				};
+			}
+			return result;
+		};
+	}
 }());

@@ -31,6 +31,7 @@
 
 	q.RFL_updateDynamicStats <- function()
 	{
+		if (this.m.JSHandle == null) return;
 		local actor = ::ReforgedLite.TacticalStats.activeEntity();
 		if (actor == null || !actor.isPlayerControlled()) return;
 		this.m.JSHandle.asyncCall("updateDynamicStats", {
@@ -100,6 +101,6 @@
 	{
 		__original();
 		local actor = ::ReforgedLite.TacticalStats.activeEntity();
-		if (actor != null && actor.getID() == this.getID()) this.m.IsDirty = true;
+		if (actor != null && actor.getID() == this.getID()) ::Tactical.TurnSequenceBar.RFL_updateDynamicStats();
 	};
 });
