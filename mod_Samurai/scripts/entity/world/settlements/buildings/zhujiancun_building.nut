@@ -14,15 +14,15 @@ this.zhujiancun_building <- this.inherit("scripts/entity/world/settlements/build
 
 			if (roster.getSize() <= 3)
 			{
-				img = "ui/settlements/zhujiancun02";
+				img = "ui/settlements/zhujiancun02_crowd_01";
 			}
 			else if (roster.getSize() <= 6)
 			{
-				img = "ui/settlements/zhujiancun02";
+				img = "ui/settlements/zhujiancun02_crowd_02";
 			}
 			else
 			{
-				img = "ui/settlements/zhujiancun02";
+				img = "ui/settlements/zhujiancun02_crowd_03";
 			}
 
 			return img;
