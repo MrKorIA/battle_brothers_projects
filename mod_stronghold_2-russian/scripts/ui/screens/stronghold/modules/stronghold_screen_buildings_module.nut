@@ -35,14 +35,12 @@ this.stronghold_screen_buildings_module <-  this.inherit("scripts/ui/screens/str
 		::Stronghold.addRoundedMoney(-buildingDef.Price * ::Stronghold.GeneralSettings.PriceMult);
 		local building = this.new("scripts/entity/world/settlements/buildings/" + buildingDef.Path);
 		this.getTown().addBuilding(building);
-		building.onUpdateShopList();
 
 		if (building.getStash() != null)
 		{
-			foreach( s in this.getTown().m.Situations )
-			{
-				s.onUpdateShop(building.getStash());
-			}
+			local newShopList = building.onUpdateShopList();
+			this.getTown().onUpdateShopList(building.getID(), newShopList);
+			building.fillStash(newShopList, building.getStash(), building.getPriceMult(), building.getAllowDamaged());
 		}
 		this.updateData(["TownAssets", "Assets", "BuildingsModule"]);
 	}
