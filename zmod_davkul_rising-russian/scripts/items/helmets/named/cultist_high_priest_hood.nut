@@ -4,7 +4,7 @@ this.cultist_high_priest_hood <- this.inherit("scripts/items/helmets/named/culti
 	{
 		this.cultist_flesh_named.create();
 		this.m.ID = "armor.head.cultist_high_priest_hood";
-		#this.m.Name = "Капюшон верховного жреца";
+		this.m.Name = "Капюшон верховного жреца";
 		this.m.Description = "Сверкающий капюшон верховного жреца культистов.";
 		this.m.VariantString = ""
 		this.m.Sprite = "high_priest_hood";

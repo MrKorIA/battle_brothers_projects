@@ -16,17 +16,18 @@ this.cultist_flesh_named <- this.inherit("scripts/items/helmets/named/named_helm
 
 	function updateVariant()
 	{
-		local getVariant = function(){
-			local variant = this.Math.rand(1, this.m.MaxVariant)
-			return variant < 10 ? "0" + variant : variant
-		}
-		local variant = this.m.Variant = getVariant()
+        if (this.m.Variant == 0)
+        {
+            this.m.Variant = this.Math.rand(1, this.m.MaxVariant);
+        }
+		local variant = this.m.Variant < 10 ? "0" + this.m.Variant : this.m.Variant.tostring();
 		this.m.Sprite = this.m.VariantString + variant;
-		this.m.SpriteDamaged = this.m.Sprite + "_damaged"
-		this.m.SpriteCorpse = this.m.Sprite + "_dead"
+		this.m.SpriteDamaged = this.m.Sprite + "_damaged";
+		this.m.SpriteCorpse = this.m.Sprite + "_dead";
 		this.m.IconLarge = "";
 		this.m.Icon = "helmets/named/" + this.m.VariantString + variant + "_icon.png";
 	}
+
 	function getTooltip()
 	{
 		local result = this.helmet.getTooltip();
@@ -38,6 +39,7 @@ this.cultist_flesh_named <- this.inherit("scripts/items/helmets/named/named_helm
 		});
 		return result;
 	}
+
 	function onUpdateProperties( _properties )
 	{
 		this.helmet.onUpdateProperties(_properties);
