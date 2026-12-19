@@ -83,7 +83,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 			return;
 		}
 
-		this.Time.scheduleEvent(this.TimeUnit.Virtual, _data.Delay + 200, function ( _data )
+		this.Time.scheduleEvent(this.TimeUnit.Virtual, 200, function ( _data )
 		{
 			if (_data.Target == null || !_data.Target.isAlive() || _data.Target.isDying() || !_data.Target.isPlacedOnMap())
 			{
@@ -138,7 +138,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Target = target,
 				Delay = 100
 			};
-            this.Time.scheduleEvent(this.TimeUnit.Real, 100, this.onApply.bindenv(this), data);
+            this.Time.scheduleEvent(this.TimeUnit.Virtual, 100, this.onApply.bindenv(this), data);
 			potentialTargets = [];
 			potentialTiles = [];
 
@@ -185,7 +185,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Target = target,
                 Delay = 350
 			};
-			this.Time.scheduleEvent(this.TimeUnit.Real, 350, this.onApply.bindenv(this), data);
+			this.Time.scheduleEvent(this.TimeUnit.Virtual, 350, this.onApply.bindenv(this), data);
 			potentialTargets = [];
 			potentialTiles = [];
 
@@ -232,7 +232,7 @@ this.wushiweapon19_01 <- this.inherit("scripts/skills/skill", {
 				Target = target,
                 Delay = 550
 			};
-			this.Time.scheduleEvent(this.TimeUnit.Real, 550, this.onApply.bindenv(this), data);
+			this.Time.scheduleEvent(this.TimeUnit.Virtual, 550, this.onApply.bindenv(this), data);
 		}
 
 		return success;
