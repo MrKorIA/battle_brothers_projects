@@ -473,7 +473,7 @@ function buildDraugrSpawnArray( _cfg )
 		}
 
 		result.push({
-			Body = "figure_bandit_01",
+			Body = "figure_wildman_03",
 			Troops = troops
 		});
 	}

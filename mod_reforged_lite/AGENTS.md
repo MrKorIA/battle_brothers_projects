@@ -521,6 +521,10 @@ __finalizeHooks (листовые классы получают накоплен
   (`::inherit("scripts/...")`, `::new("scripts/...")`) по lite + data_014: рефордже перки-наследники
   тянут абстрактных родителей (perk_rf_swordmaster_abstract, rf_swordmaster_active_abstract,
   rf_heavy_cleave_skill), которые легко пропустить. Урок первого запуска: 2 «безродных» родителя.
+- ВМЕСТЕ с переносом активного/AI-скилла переносить его регистрацию в `PossibleSkills` соответствующего
+  поведения из `mod_reforged/hooks/ai/tactical/behaviors`; для собственного `AIBehaviorID` также нужны
+  `MSU.AI.addBehavior` и файл `scripts/ai/tactical/behaviors/ai_rf_*.nut`. MSU добавляет поведение агенту
+  по `AIBehaviorID`, но без ID скилла в `PossibleSkills` выбирать его не сможет.
 - Ключи ванильных enum НЕ угадывать: `FactionTrait.Bandit` (не Bandits) — сверять grep'ом по data_014.
 - Минимальные изменения; стиль — как в референсе (reforged/vanilla_plus).
 - Порядок записей в реестрах-конфигах не менять; новое — в конец.
