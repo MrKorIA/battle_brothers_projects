@@ -51,12 +51,24 @@ this.sb_puri_skill <- this.inherit("scripts/skills/skill", {
 			icon = "ui/icons/regular_damage.png",
 			text = "20-60 урона (шанс 65%)"
 		});
-		ret.push({
-			id = 6,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Перезарядка: 5 ходов \nПерезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход"
-		});
+		if (this.Tactical.isActive())
+		{
+            ret.push({
+                id = 6,
+                type = "text",
+                icon = "ui/icons/special.png",
+                text = "Перезарядка: [color=#8f1e1e]" + this.Math.max(0, (this.m.Cooldown - this.m.Skillcool)) + "[/color] ход(а)"
+            });
+		}
+		else
+		{
+            ret.push({
+                id = 6,
+                type = "text",
+                icon = "ui/icons/special.png",
+                text = "Перезарядка навыка 5 ходов"
+            });
+		}
 		return ret;
 	}
 

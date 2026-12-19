@@ -44,7 +44,7 @@ addPerk({
     ID = "perk.vp.blessing"
     Script = "scripts/skills/perks/perk_vp_blessing"
     Name = "Благословение"
-    Tooltip = "Даёт различные полезные эффекты цели."
+    Tooltip = "Благославляет цель даруя ей: +2 к ОД, на 30% меньше получаемого урона, +30% урона к следующей атаки. (Если поражено несколько целей, увеличенный урон получит только первая. Если атака промахивается, эффект пропадает.."
     Icon = "perks/perk_vp_blessing.png"
     IconDisabled = "perks/perk_vp_blessing_sw.png"
     Row = 6
