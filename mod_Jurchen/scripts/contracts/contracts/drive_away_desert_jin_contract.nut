@@ -157,6 +157,7 @@ this.drive_away_desert_jin_contract <- this.inherit("scripts/contracts/contract"
 						properties.Music = this.Const.Music.JinTracks;
 						properties.Entities.push({
 							ID = this.Const.EntityType.NomadCenturion,
+							Name = this.Flags.get("RobberBaronName"),
 							Variant = 200,
 							Row = 2,
 							Script = "scripts/entity/tactical/humans/nomad_centurion",

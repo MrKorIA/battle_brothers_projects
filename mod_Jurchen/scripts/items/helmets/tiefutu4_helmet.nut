@@ -7,8 +7,6 @@ this.tiefutu4_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.Name = "Шлем иноземного воеводы";
 		this.m.Description = "Шлем, подобный железной башне, плотно облегает голову. На востоке его называют \'тефуту\'.";
 		this.m.ShowOnCharacter = true;
-		this.m.HideCharacterHead = true;
-		this.m.HideCorpseHead = true;
 		this.m.HideHair = true;
 		this.m.HideBeard = true;
 		this.m.IsDroppedAsLoot = true;

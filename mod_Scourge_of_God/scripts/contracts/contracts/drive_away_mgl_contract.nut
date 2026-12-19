@@ -157,6 +157,7 @@ this.drive_away_mgl_contract <- this.inherit("scripts/contracts/contract", {
 						properties.Music = this.Const.Music.MglTracks;
 						properties.Entities.push({
 							ID = this.Const.EntityType.Baihuzhang,
+							Name = this.Flags.get("RobberBaronName"),
 							Variant = 200,
 							Row = 2,
 							Script = "scripts/entity/tactical/humans/mgl_baihuzhang",
