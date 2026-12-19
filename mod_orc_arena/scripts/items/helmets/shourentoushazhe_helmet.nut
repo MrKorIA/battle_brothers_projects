@@ -9,8 +9,8 @@ this.shourentoushazhe_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;
 		this.m.HideCorpseHead = false;
-		this.m.HideHair = true;
-		this.m.HideBeard = true;
+		this.m.HideHair = false;
+		this.m.HideBeard = false;
 		this.m.IsDroppedAsLoot = true;
 		this.m.Variant = 1;
 		this.updateVariant();

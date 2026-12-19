@@ -9,6 +9,10 @@
 ::OrcArena.HooksMod.queue(">mod_msu", function() {
 	::OrcArena.Mod <- ::MSU.Class.Mod(::OrcArena.ID, ::OrcArena.Version, ::OrcArena.Name);
 
+	::MSU.Table.merge(::Const.AI.Agent.ID, {
+    	Fengzi_agent = "agent.fengzi_agent"
+    });
+
     ::OrcArena.HooksMod.hook("scripts/ai/tactical/behaviors/ai_defend_shieldwall", function(q) {
     	q.m.PossibleSkills.push("actives.indomitable");
     });
@@ -26,8 +30,6 @@
 
     ::OrcArena.HooksMod.hook("scripts/states/world/asset_manager", function (q)
     {
-//        local update = o.update;
-//        q.update = function(_worldState)
         q.update = @(__original) function(_worldState)
         {
             __original(_worldState)

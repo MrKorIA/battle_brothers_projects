@@ -968,6 +968,7 @@ this.shourenjingjichang_enter_event <- this.inherit("scripts/events/event", {
 					{
 						location.getFlags().set("OrcArenaClosed", true);
 						location.setVisited(true);
+						location.die();
 						this.Text = "[img]gfx/ui/events/event_65.png[/img]{Наставник орков падает на окровавленный песок, и трибуны стихают. Владелец арены мёртв. Без него некому проводить бои — с этого дня арена закрыта.}";
 					}
 				}
