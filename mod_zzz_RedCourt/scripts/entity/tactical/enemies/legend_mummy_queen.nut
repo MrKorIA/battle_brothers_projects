@@ -13,7 +13,7 @@ this.legend_mummy_queen <- this.inherit("scripts/entity/tactical/legend_mummy", 
 
 	function onDeath( _killer, _skill, _tile, _fatalityType )
 	{
-		this.actor.onDeath(_killer, _skill, _tile, _fatalityType);
+		this.legend_mummy.onDeath(_killer, _skill, _tile, _fatalityType);
 		if (_killer == null || _killer.getFaction() == this.Const.Faction.Player || _killer.getFaction() == this.Const.Faction.PlayerAnimals)
 		{
             local loot = this.new("scripts/items/loot/ancient_gold_coins_item");

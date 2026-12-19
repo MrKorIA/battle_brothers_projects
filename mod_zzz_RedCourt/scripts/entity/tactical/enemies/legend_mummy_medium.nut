@@ -69,7 +69,7 @@ this.legend_mummy_medium <- this.inherit("scripts/entity/tactical/legend_mummy",
                 [1, "scripts/items/weapons/ancient/khopesh"]
             ]).roll();
 
-            this.m.Items.equip(this.new(weapon));
+            this.m.Items.addToBag(this.new(weapon));
 		}
 
         local shield = ::MSU.Class.WeightedContainer([

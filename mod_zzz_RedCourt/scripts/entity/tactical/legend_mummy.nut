@@ -303,9 +303,6 @@ this.legend_mummy <- this.inherit("scripts/entity/tactical/actor", {
 			{
 				corpse.IsResurrectable = true;
 			}
-
-			_tile.Properties.set("Corpse", corpse);
-			this.Tactical.Entities.addCorpse(_tile);
 		}
 
 		local deathLoot = this.getItems().getDroppableLoot(_killer);
