@@ -180,8 +180,8 @@ this.wushidajiang <- this.inherit("scripts/entity/tactical/human", {
 		{
 			this.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]));
 		}
-		this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, weapons.len() - 1)]));
-		this.m.Items.equip(this.new("scripts/items/" + helmet[this.Math.rand(0, weapons.len() - 1)]));
+		this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, armor.len() - 1)]));
+		this.m.Items.equip(this.new("scripts/items/" + helmet[this.Math.rand(0, helmet.len() - 1)]));
 		
 		this.m.BaseProperties.DamageDirectMult *= 1.25;
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_relentless"));

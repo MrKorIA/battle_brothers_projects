@@ -38,7 +38,7 @@ this.named_wushiweapon01 <- this.inherit("scripts/items/weapons/named/named_weap
 			id = 6,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Воскрешает любого убитого им человека как Ведергангера, сражающегося за вас"
+			text = "Воскрешает любого убитого им человека в виде воскресшего мертвеца, сражающегося на вашей стороне"
 		});
 		return result;
 	}

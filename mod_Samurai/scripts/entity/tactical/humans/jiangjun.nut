@@ -184,11 +184,11 @@ this.jiangjun <- this.inherit("scripts/entity/tactical/human", {
 		}
 		if (this.Math.rand(1, 100) <= 60)
 		{
-			this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, weapons.len() - 1)]));
+			this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, armor.len() - 1)]));
 		}
 		if (this.Math.rand(1, 100) <= 80)
 		{
-			this.m.Items.equip(this.new("scripts/items/" + helmet[this.Math.rand(0, weapons.len() - 1)]));
+			this.m.Items.equip(this.new("scripts/items/" + helmet[this.Math.rand(0, helmet.len() - 1)]));
 		}
 		
 		this.m.BaseProperties.DamageDirectMult *= 1.25;

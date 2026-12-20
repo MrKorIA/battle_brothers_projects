@@ -147,6 +147,10 @@
     	q.m.PossibleSkills.push("actives.wushiweapon39_02");
     });
 
+    ::Wushi.HooksMod.hook("scripts/ai/tactical/behaviors/ai_attack_special", function(q) {
+    	q.m.PossibleSkills.push("actives.wushiweapon07");
+    });
+
 	::Wushi.HooksMod.hookTree("scripts/entity/world/settlement", function (q) {
         local numRonin = 0;
         local numNindja = 0;
