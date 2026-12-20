@@ -42,14 +42,22 @@
 		}
 	}
 
+});
+
+::StrongholdSouthernVisuals.HooksMod.hook("scripts/states/world_state", function(q) {
 	q.onDeserialize = @(__original) function( _in )
 	{
 		__original(_in);
 
-		local parent = this.getParent();
-		if (parent)
-			this.m.Spriteset = parent.m.Spriteset;
-		this.updateTown();
-		this.updateLook();
+		foreach (hamlet in ::Stronghold.getPlayerFaction().getHamlets())
+		{
+			local parent = hamlet.getParent();
+			if (!parent)
+				continue;
+
+			hamlet.m.Spriteset = parent.m.Spriteset;
+			hamlet.updateTown();
+			hamlet.updateLook();
+		}
 	}
 });
