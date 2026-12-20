@@ -16,21 +16,22 @@ this.vp_piro_background <- this.inherit("scripts/skills/backgrounds/character_ba
             ::Const.Attributes.Hitpoints
         ];
         this.m.Excluded = [
-            "trait.impatient"
-            "trait.iron_jaw"
-            "trait.clubfooted"
-            "trait.dumb"
-            "trait.insecure"
-            "trait.loyal"
-            "trait.fainthearted"
-            "trait.brute"
-            "trait.superstitious"
+            "trait.impatient",
+            "trait.iron_jaw",
+            "trait.clubfooted",
+            "trait.dumb",
+            "trait.insecure",
+            "trait.loyal",
+            "trait.fainthearted",
+            "trait.brute",
+            "trait.superstitious",
+            "trait.drunkard"
         ];
         this.m.Titles = [
             "Пламенный",
             "Разрушающий",
             "Горячий",
-            "Огненный",
+            "Огненный"
         ];
 		this.m.Bodies = ::Const.Bodies.SouthernMale;
 		this.m.Faces = ::Const.Faces.SouthernMale;

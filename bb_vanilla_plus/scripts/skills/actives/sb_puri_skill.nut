@@ -7,7 +7,7 @@ this.sb_puri_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sb_puri_skill";
 		this.m.Name = "Очищающее пламя";
-		this.m.Description = "Накладывает заклинание, которое истребляет нежить в большой области перед вами. Влияет только на вражеских нежить.";
+		this.m.Description = "Накладывает заклинание, которое истребляет нежить в большой области перед вами. Влияет только на вражескую нежить.";
 		this.m.Icon = "ui/xx47.png";
 		this.m.IconDisabled = "ui/xx47_sw.png";
 		this.m.SoundOnUse = [

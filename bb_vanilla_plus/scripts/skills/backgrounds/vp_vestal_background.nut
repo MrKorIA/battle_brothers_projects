@@ -16,10 +16,20 @@ this.vp_vestal_background <- this.inherit("scripts/skills/backgrounds/character_
             ::Const.Attributes.RangedDefense
         ];
         this.m.Excluded = [
-            "trait.dumb"
-            "trait.craven"
-            "trait.fainthearted"
-            "trait.insecure"
+            "trait.dumb",
+            "trait.craven",
+            "trait.fainthearted",
+            "trait.insecure",
+            "trait.ailing",
+            "trait.asthmatic",
+            "trait.bloodthirsty",
+            "trait.brute",
+            "trait.clubfooted",
+            "trait.dastard",
+            "trait.disloyal",
+            "trait.fear_undead",
+            "trait.weasel",
+            "trait.drunkard"
         ];
         this.m.Titles = [
             "Светлая",
