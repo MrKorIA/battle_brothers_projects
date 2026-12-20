@@ -6,7 +6,7 @@ this.sbq6_bigfire_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sbq6_bigfire_skill";
 		this.m.Name = "Армагеддон";
-		this.m.Description = "Наносит урон всем союзникам и врагам, включая читателя заклинания. После применения этого навыка заклинатель не сможете действовать 4 хода. Этот навык можно использовать только во время ближнего боя.";
+		this.m.Description = "Может нанести урон всем союзникам и врагам, включая заклинателя. Чем ближе к заклинателю, тем больше вероятность. После применения этого навыка заклинатель не сможете действовать 2 хода. Этот навык можно использовать только во время ближнего боя.";
 		this.m.Icon = "ui/xx80.png";
 		this.m.IconDisabled = "ui/xx80_sw.png";
 		this.m.Overlay = "status_effect_116";
@@ -38,22 +38,16 @@ this.sbq6_bigfire_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Цель с навыком \'Держи себя в руках!\': имеет 70% шанс не получить урон от этого навыка"
-		});
-		ret.push({
-			id = 5,
-			type = "text",
-			icon = "ui/icons/special.png",
-			text = "Может быть использованно [color=#8f1e1e]" + this.m.Skillcharge + "[/color] раз в этой битве"
+			text = "Персонаж с навыком \'Выдержка\' не получает урона от взрыва армагеддона, а так же увеличивает урон по окружающим на 50%"
 		});
 		if (this.Tactical.isActive())
 		{
-			ret.push({
-				id = 9,
-				type = "text",
-				icon = "ui/icons/asset_money.png",
-				text = "Own [color=#e6b71e]" + this.World.Assets.getMoney() + "[/color] crowns"
-			});
+            ret.push({
+                id = 5,
+                type = "text",
+                icon = "ui/icons/special.png",
+                text = "Может быть использовано [color=#8f1e1e]" + this.m.Skillcharge + "[/color] раз в этой битве"
+            });
 		}
 		if (this.Tactical.isActive() && !this.getContainer().getActor().getTile().hasZoneOfControlOtherThan(this.getContainer().getActor().getAlliedFactions()))
 		{
