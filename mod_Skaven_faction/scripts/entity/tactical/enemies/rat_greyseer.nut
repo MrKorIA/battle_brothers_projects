@@ -179,6 +179,7 @@ this.rat_greyseer <- this.inherit("scripts/entity/tactical/actor", {
 		this.actor.onInit();
 		local b = this.m.BaseProperties;
 		b.setValues(this.Const.Tactical.Actor.RatGreyseer);
+		b.TargetAttractionMult = 3.0;
 
 		this.m.ActionPoints = b.ActionPoints;
 		this.m.Hitpoints = b.Hitpoints;
@@ -209,6 +210,8 @@ this.rat_greyseer <- this.inherit("scripts/entity/tactical/actor", {
 		this.addDefaultStatusSprites();
 		this.getSprite("status_rooted").Scale = 0.55;
 		this.m.Skills.add(this.new("scripts/skills/actives/summon_rat_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/rat_paralysis_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/rat_plague_cloud_skill"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_underdog"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_anticipation"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_hold_out"));

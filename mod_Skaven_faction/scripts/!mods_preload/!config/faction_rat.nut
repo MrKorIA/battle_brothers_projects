@@ -115,9 +115,9 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	XP = 250,
 	ActionPoints = 9,
 	Hitpoints = 55,
-	Bravery = 70,
+	Bravery = 75,
 	Stamina = 125,
-	MeleeSkill = 80,
+	MeleeSkill = 85,
 	RangedSkill = 55,
 	MeleeDefense = 10,
 	RangedDefense = 20,
@@ -154,13 +154,13 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 ::Const.Tactical.Actor.RatWarrior <- {
 	XP = 250,
 	ActionPoints = 9,
-	Hitpoints = 70,
-	Bravery = 55,
+	Hitpoints = 75,
+	Bravery = 65,
 	Stamina = 125,
-	MeleeSkill = 60,
+	MeleeSkill = 70,
 	RangedSkill = 55,
-	MeleeDefense = 10,
-	RangedDefense = 5,
+	MeleeDefense = 15,
+	RangedDefense = 10,
 	Initiative = 115,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
@@ -195,12 +195,12 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	XP = 250,
 	ActionPoints = 9,
 	Hitpoints = 90,
-	Bravery = 80,
+	Bravery = 90,
 	Stamina = 150,
-	MeleeSkill = 65,
+	MeleeSkill = 75,
 	RangedSkill = 40,
 	MeleeDefense = 15,
-	RangedDefense = 5,
+	RangedDefense = 15,
 	Initiative = 90,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
@@ -214,13 +214,13 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 ::Const.Tactical.Actor.RatWarlord <- {
 	XP = 400,
 	ActionPoints = 9,
-	Hitpoints = 110,
-	Bravery = 70,
+	Hitpoints = 150,
+	Bravery = 90,
 	Stamina = 130,
-	MeleeSkill = 75,
+	MeleeSkill = 85,
 	RangedSkill = 65,
-	MeleeDefense = 15,
-	RangedDefense = 10,
+	MeleeDefense = 20,
+	RangedDefense = 15,
 	Initiative = 125,
 	FatigueEffectMult = 1.0,
 	MoraleEffectMult = 1.0,
@@ -506,8 +506,8 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	{
 		ID = this.Const.EntityType.RatAssassin,
 		Variant = 0,
-		Strength = 20,
-		Cost = 20,
+		Strength = 25,
+		Cost = 25,
 		Row = 1,
 		Script = "scripts/entity/tactical/enemies/rat_assassin",
 		TitleList = null
@@ -528,8 +528,8 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	{
 		ID = this.Const.EntityType.RatWarrior,
 		Variant = 0,
-		Strength = 20,
-		Cost = 20,
+		Strength = 25,
+		Cost = 25,
 		Row = 0,
 		Script = "scripts/entity/tactical/enemies/rat_warrior",
 		TitleList = null
@@ -561,8 +561,8 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	{
 		ID = this.Const.EntityType.RatWarlord,
 		Variant = 10,
-		Strength = 25,
-		Cost = 25,
+		Strength = 40,
+		Cost = 40,
 		Row = 2,
 		Script = "scripts/entity/tactical/enemies/rat_warlord",
 		NameList = this.Const.Strings.RatWarlordNames,
@@ -573,8 +573,8 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 	{
 		ID = this.Const.EntityType.RatGreyseer,
 		Variant = 10,
-		Strength = 30,
-		Cost = 30,
+		Strength = 35,
+		Cost = 35,
 		Row = 3,
 		Script = "scripts/entity/tactical/enemies/rat_greyseer",
 		NameList = this.Const.Strings.RatGreyseerNames,
@@ -721,4 +721,15 @@ addEntityType("RatTretch", "Треч Трусливый Хвост", "Треч �
 		TitleList = [
 			"Великий Вождь Глубинных Нор"
 		]
+	}
+
+::Const.World.Spawn.Troops.RatWarriorBodyguard <-
+	{
+		ID = this.Const.EntityType.RatWarrior,
+		Variant = 0,
+		Strength = 25,
+		Cost = 25,
+		Row = 2,
+		Script = "scripts/entity/tactical/enemies/rat_warrior_bodyguard",
+		TitleList = null
 	}

@@ -15,8 +15,8 @@ this.rat_warlord_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.m.IconLarge = "";
 		this.m.Icon = "";
 		this.m.ImpactSound = this.Const.Sound.ArmorHalfplateImpact;
-		this.m.Condition = 180;
-		this.m.ConditionMax = 180;
+		this.m.Condition = 200;
+		this.m.ConditionMax = 200;
 		this.m.StaminaModifier = -8;
 	}
 

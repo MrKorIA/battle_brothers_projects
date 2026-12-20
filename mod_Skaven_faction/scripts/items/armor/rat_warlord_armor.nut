@@ -12,8 +12,8 @@ this.rat_warlord_armor <- this.inherit("scripts/items/armor/armor", {
 		this.m.SlotType = this.Const.ItemSlot.Body;
 		this.m.ShowOnCharacter = true;
 		this.m.ImpactSound = this.Const.Sound.ArmorHalfplateImpact;
-		this.m.Condition = 170;
-		this.m.ConditionMax = 170;
+		this.m.Condition = 200;
+		this.m.ConditionMax = 200;
 		this.m.StaminaModifier = -8;
 	}
 

@@ -50,13 +50,11 @@ this.rat_attack_warpfire <- this.inherit("scripts/ai/tactical/behavior", {
 			return this.Const.AI.Behavior.Score.Zero;
 		}
 
-		// Перегрев огнемёта снижает желание стрелять: чем выше Heat,
-		// тем меньше скор и тем охотнее скавен займётся чем-то другим
 		local item = this.m.Skill.getItem();
 
 		if (item != null)
 		{
-			score = score * (100 - item.getHeat()) / 100.0;
+			score = score * (100.0 - item.getHeat() * 0.75) / 100.0;
 		}
 
 		if (this.getAgent().getIntentions().IsChangingWeapons)
@@ -182,7 +180,7 @@ this.rat_attack_warpfire <- this.inherit("scripts/ai/tactical/behavior", {
 
 			if (alliesHit > 0)
 			{
-				score = score * this.Math.pow(this.Const.AI.Behavior.AttackHandgoneAlliesHitMult, alliesHit);
+				score = score * this.Math.pow(0.95, alliesHit);
 			}
 
 			if (score > bestScore)

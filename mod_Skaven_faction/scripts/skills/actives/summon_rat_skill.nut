@@ -3,7 +3,7 @@ this.summon_rat_skill <- this.inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.summon_rat";
-		this.m.Name = "Призыв крысы";
+		this.m.Name = "Призыв крыс";
 		this.m.Description = "Слыша призыв к битве, крысиные стаи кишат из каждой трещины и расщелины, чтобы пожирать своих врагов.";
 		this.m.Icon = "skills/summon_rat_active.png";
 		this.m.IconDisabled = "skills/summon_rat_active_sw.png";
@@ -27,7 +27,23 @@ this.summon_rat_skill <- this.inherit("scripts/skills/skill", {
 
 	function isUsable()
 	{
-		return this.skill.isUsable() && !this.getContainer().hasSkill("effects.summon_rat");
+		if (!this.skill.isUsable() || this.getContainer().hasSkill("effects.summon_rat"))
+		{
+			return false;
+		}
+
+		local actor = this.getContainer().getActor();
+		local numSummons = 0;
+
+		foreach (a in this.Tactical.Entities.getInstancesOfFaction(actor.getFaction()))
+		{
+			if (a.isAlive() && a.getFlags().has("RatSummoned"))
+			{
+				numSummons = ++numSummons;
+			}
+		}
+
+		return numSummons < 6;
 	}
 
 	function onUse( _user, _targetTile )

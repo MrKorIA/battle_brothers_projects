@@ -202,7 +202,7 @@ this.ratorge <- this.inherit("scripts/entity/tactical/actor", {
 	{
 		this.actor.onInit();
 		local b = this.m.BaseProperties;
-		b.setValues(this.Const.Tactical.Actor.RatOrge);
+		b.setValues(this.m.Type == this.Const.EntityType.RatOrgeArmored ? this.Const.Tactical.Actor.RatOrgeArmored : this.Const.Tactical.Actor.RatOrge);
 		b.IsImmuneToDisarm = true;
 		b.IsImmuneToRotation = true;
 

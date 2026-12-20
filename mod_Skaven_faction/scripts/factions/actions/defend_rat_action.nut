@@ -86,7 +86,7 @@ this.defend_rat_action <- this.inherit("scripts/factions/faction_action", {
 
 			local mult = 0.66;
 			local distanceToNextSettlement = this.getDistanceToSettlements(this.m.Settlement.getTile());
-			local party = this.getFaction().spawnEntity(spawnpoints[i], "Клановая Армия скавенов", false, this.Const.World.Spawn.RatDefenders, this.m.Settlement.getResources() * 0.66);
+			local party = this.getFaction().spawnEntity(spawnpoints[i], "Клановая Армия скавенов", false, this.Const.World.Spawn.RatDefenders, this.m.Settlement.getResources() * 0.75 * this.getReputationToDifficultyLightMult());
 			party.getSprite("banner").setBrush(this.m.Settlement.getBanner());
 			party.setDescription("Грубая и жестокая стая крыс, охотящаяся на слабых.");
 			party.setFootprintType(this.Const.World.FootprintsType.Skavens);

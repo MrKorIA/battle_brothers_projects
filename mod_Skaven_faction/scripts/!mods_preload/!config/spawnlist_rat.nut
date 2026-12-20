@@ -373,9 +373,9 @@ local function buildSpawnArray( _cfg )
 // ==========================================================
 //
 // Ценовые бэнды и пропорции повторяют исходные ручные спавн-листы.
-// Стоимости юнитов: RatSwarm 7, RatClanrat 8, RatMonk 12, RatWarrior 20,
-// RatAssassin 20, RatPackmaster 20, RatBannerMen 15, RatWarlord 25,
-// RatGreyseer 30, RatOrge 45, RatOrgeArmored 55, RatEngineer 25.
+// Стоимости юнитов: RatSwarm 7, RatClanrat 5, RatMonk 12, RatWarrior 25,
+// RatWarriorBodyguard 25, RatAssassin 25, RatPackmaster 20, RatBannerMen 15,
+// RatWarlord 40, RatGreyseer 35, RatOrge 45, RatOrgeArmored 55, RatEngineer 25.
 //
 // Варп-инженер присутствует в двух ролях:
 //  - редкий маловесный юнит в пачках с ассасинами (Raiders C2, вес 10)
@@ -476,14 +476,14 @@ this.Const.World.Spawn.RatScouts <- buildSpawnArray({
 });
 
 // ----------------------------------------------------------
-// RatRaiders (MinR 55 — MaxR 960)
+// RatRaiders (MinR 55 — MaxR 760)
 //   A:  ранние пачки стай + клановых крыс со знаменосцем (55-115)
 //   B1: стаи + клановые крысы + воины (85-210)
 //   B2: то же + хозяин стаи (110-335)
 //   C1: пачки ассасинов (64-250)
 //   C2: пачки ассасинов + хозяин стаи + редкий инженер (150-620)
-//   D-eng: отряды вождя с варп-инженерами вместо ассасинов (320+)
-//   D-ass: отряды вождя с ассасинами (340+)
+//   D-eng: отряды вождя с варп-инженерами вместо ассасинов (240+)
+//   D-ass: отряды вождя с ассасинами (260+)
 //   D-eng и D-ass чередуются в ротации
 // ----------------------------------------------------------
 this.Const.World.Spawn.RatRaiders <- buildSpawnArray({
@@ -558,7 +558,7 @@ this.Const.World.Spawn.RatRaiders <- buildSpawnArray({
         {
             Body = "figure_rat_05",
             MovementSpeedMult = 1.1,
-            MinR = 320,
+            MinR = 240,
             Units = [
                 { Type = this.Const.World.Spawn.Troops.RatClanrat,    Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatWarrior,    Weight = 100 },
@@ -571,7 +571,7 @@ this.Const.World.Spawn.RatRaiders <- buildSpawnArray({
         {
             Body = "figure_rat_05",
             MovementSpeedMult = 1.1,
-            MinR = 340,
+            MinR = 260,
             Units = [
                 { Type = this.Const.World.Spawn.Troops.RatClanrat,    Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatWarrior,    Weight = 100 },
@@ -586,12 +586,12 @@ this.Const.World.Spawn.RatRaiders <- buildSpawnArray({
 });
 
 // ----------------------------------------------------------
-// RatDefenders (MinR 35 — MaxR 1160)
+// RatDefenders (MinR 35 — MaxR 960)
 //   E1: гарнизоны монахов + воинов (35-195)
 //   E2: то же + знаменосец, хозяин стаи и ассасины (95-380)
-//   F:  отряд вождя + серого провидца вместе (280-860)
+//   F:  отряд вождя + серого провидца + защитник провидца (280-860)
 //   G:  пачки крысоогров + хозяин стаи + редкий инженер (289-706)
-//   H:  огры + бронированный огра + серый провидец + редкий инженер (350+)
+//   H:  огры + бронированный огра + серый провидец + защитник + редкий инженер (350+)
 //   I:  бронированный огра + вождь + огры + редкий инженер (380+)
 // ----------------------------------------------------------
 this.Const.World.Spawn.RatDefenders <- buildSpawnArray({
@@ -639,6 +639,7 @@ this.Const.World.Spawn.RatDefenders <- buildSpawnArray({
                 { Type = this.Const.World.Spawn.Troops.RatWarrior,    Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatWarlord,    Weight = 200, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatGreyseer,   Weight = 200, MaxCount = 1 },
+                { Type = this.Const.World.Spawn.Troops.RatWarriorBodyguard, Weight = 200, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatBannerMen,  Weight = 15, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatPackmaster, Weight = 15, MaxCount = 1 }
             ]
@@ -667,6 +668,7 @@ this.Const.World.Spawn.RatDefenders <- buildSpawnArray({
                 { Type = this.Const.World.Spawn.Troops.RatOrgeArmored, Weight = 150, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatWarrior,     Weight = 100 },
                 { Type = this.Const.World.Spawn.Troops.RatGreyseer,    Weight = 200, MaxCount = 1 },
+                { Type = this.Const.World.Spawn.Troops.RatWarriorBodyguard, Weight = 200, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatPackmaster,  Weight = 100, MaxCount = 1 },
                 { Type = this.Const.World.Spawn.Troops.RatEngineer,    Weight = 15, MaxCount = 2 }
             ]

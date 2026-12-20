@@ -12,14 +12,14 @@ this.rat_engineer_agent <- this.inherit("scripts/ai/tactical/agent", {
 		this.m.Properties.TargetPriorityRandomMult = 0.0;
 		this.m.Properties.TargetPriorityDamageMult = 0.5;
 		this.m.Properties.TargetPriorityFleeingMult = 0.5;
-		this.m.Properties.TargetPriorityHittingAlliesMult = 0.1;
+		this.m.Properties.TargetPriorityHittingAlliesMult = 1.0;
 		this.m.Properties.TargetPriorityFinishOpponentMult = 3.0;
 		this.m.Properties.TargetPriorityCounterSkillsMult = 1.0;
 		this.m.Properties.TargetPriorityArmorMult = 1.0;
-		this.m.Properties.OverallDefensivenessMult = 1.0;
+		this.m.Properties.OverallDefensivenessMult = 0.25;
 		this.m.Properties.OverallFormationMult = 1.0;
 		this.m.Properties.EngageTargetMultipleOpponentsMult = 1.35;
-		this.m.Properties.EngageDangerTolerance = 0;
+		this.m.Properties.EngageDangerTolerance = 3;
 	}
 
 	function onAddBehaviors()

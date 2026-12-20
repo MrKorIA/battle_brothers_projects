@@ -19,10 +19,10 @@ this.rat_assassin_claws <- this.inherit("scripts/items/weapons/weapon", {
 		this.m.Condition = 45.0;
 		this.m.ConditionMax = 45.0;
 		this.m.Value = 400;
-		this.m.RegularDamage = 20;
-		this.m.RegularDamageMax = 35;
-		this.m.ArmorDamageMult = 0.7;
-		this.m.DirectDamageMult = 0.2;
+		this.m.RegularDamage = 25;
+		this.m.RegularDamageMax = 40;
+		this.m.ArmorDamageMult = 0.75;
+		this.m.DirectDamageMult = 0.25;
 	}
 
 	function onEquip()
