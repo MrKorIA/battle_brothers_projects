@@ -10,8 +10,14 @@ local function rollRFItem( _items, _slot, _scripts, _chance )
 		return;
 
 	local script = _scripts[::Math.rand(0, _scripts.len() - 1)];
+	local item = ::new("scripts/items/" + script);
+	local blockedSlot = item.getBlockedSlotType();
+	if (blockedSlot != null && _items.getItemAtSlot(blockedSlot) != null)
+		return;
+
 	_items.unequip(current);
-	_items.equip(::new("scripts/items/" + script));
+	if (!_items.equip(item))
+		_items.equip(current);
 }
 
 // Главарь бандитов: тяжёлое оружие/броня/шлемы
