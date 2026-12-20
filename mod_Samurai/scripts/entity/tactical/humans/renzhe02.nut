@@ -16,6 +16,9 @@ this.renzhe02 <- this.inherit("scripts/entity/tactical/human", {
 		this.m.SoundPitch = 0.95;
 		this.m.AIAgent = this.new("scripts/ai/tactical/agents/bandit_melee_agent");
 		this.m.AIAgent.setActor(this);
+		local attackSpecial = this.new("scripts/ai/tactical/behaviors/ai_attack_special");
+		attackSpecial.m.PossibleSkills.push("actives.wushiweapon07");
+		this.m.AIAgent.addBehavior(attackSpecial);
 	}
 
 	function onInit()

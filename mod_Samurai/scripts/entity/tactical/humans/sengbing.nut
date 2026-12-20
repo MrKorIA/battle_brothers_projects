@@ -147,7 +147,7 @@ this.sengbing <- this.inherit("scripts/entity/tactical/human", {
         if (this.Math.rand(0, 1) == 1)
 		    this.m.Items.equip(this.new("scripts/items/" + weapons[this.Math.rand(0, weapons.len() - 1)]));
         else
-		    this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, weapons.len() - 1)]));
+		    this.m.Items.equip(this.new("scripts/items/" + armor[this.Math.rand(0, armor.len() - 1)]));
 		return true;
 	}
 });
