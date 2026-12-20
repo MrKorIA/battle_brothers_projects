@@ -24,7 +24,7 @@ this.jurchen_tiger_upgrade2 <- this.inherit("scripts/items/armor_upgrades/armor_
 		this.m.SpriteBack = null;
 		this.m.SpriteDamagedFront = "jurchen_tiger_upgrade_front_damaged";
 		this.m.SpriteDamagedBack = null;
-		this.m.SpriteCorpseFront = null;
+		this.m.SpriteCorpseFront = "jurchen_tiger_upgrade_front_dead";
 		this.m.SpriteCorpseBack = null;
 	}
 

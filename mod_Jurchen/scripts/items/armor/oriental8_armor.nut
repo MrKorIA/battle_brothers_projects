@@ -21,11 +21,11 @@ this.oriental8_armor <- this.inherit("scripts/items/armor/armor", {
 	function updateVariant()
 	{
 		local variant = this.m.Variant > 9 ? this.m.Variant : "0" + this.m.Variant;
-		this.m.Sprite = "bust_jin_ armor8_body_" + variant;
-		this.m.SpriteDamaged = "bust_jin_ armor8_body_" + variant + "_damaged";
-		this.m.SpriteCorpse = "bust_jin_ armor8_body_" + variant + "_dead";
-		this.m.IconLarge = "armor/inventory_jin_armor8_body_" + variant + ".png";
-		this.m.Icon = "armor/icon_jin_armor8_body_" + variant + ".png";
+		this.m.Sprite = "bust_jin_ armor7_body_" + variant;
+		this.m.SpriteDamaged = "bust_jin_ armor7_body_" + variant + "_damaged";
+		this.m.SpriteCorpse = "bust_jin_ armor7_body_" + variant + "_dead";
+		this.m.IconLarge = "armor/inventory_jin_armor7_body_" + variant + ".png";
+		this.m.Icon = "armor/icon_jin_armor7_body_" + variant + ".png";
 	}
 
 	function onEquip()

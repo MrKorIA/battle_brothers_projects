@@ -24,8 +24,8 @@ this.jurchen_tiger_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_u
 		this.m.SpriteBack = "jurchen_tiger_upgrade_back";
 		this.m.SpriteDamagedFront = "jurchen_tiger_upgrade_front_damaged";
 		this.m.SpriteDamagedBack = "jurchen_tiger_upgrade_back_damaged";
-		this.m.SpriteCorpseFront = null;
-		this.m.SpriteCorpseBack = null;
+		this.m.SpriteCorpseFront = "jurchen_tiger_upgrade_front_dead";
+		this.m.SpriteCorpseBack = "jurchen_tiger_upgrade_back_dead";
 	}
 
 	function getTooltip()
