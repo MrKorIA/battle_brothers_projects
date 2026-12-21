@@ -47,6 +47,7 @@ this.rat_god_reincarnation_effect <- this.inherit("scripts/skills/skill", {
 				"scripts/entity/tactical/enemies/rat_warrior",
 				"scripts/entity/tactical/enemies/rat_clanrat",
 				"scripts/entity/tactical/enemies/rat_clanrat",
+				"scripts/entity/tactical/enemies/rat_assassin",
 				"scripts/entity/tactical/enemies/rat_banner_men"
 			];
 		}
@@ -57,8 +58,10 @@ this.rat_god_reincarnation_effect <- this.inherit("scripts/skills/skill", {
 				"scripts/entity/tactical/enemies/rat_warrior",
 				"scripts/entity/tactical/enemies/rat_warrior",
 				"scripts/entity/tactical/enemies/rat_warrior",
-				"scripts/entity/tactical/enemies/rat_warrior",
-				"scripts/entity/tactical/enemies/rat_assassin",
+				"scripts/entity/tactical/enemies/rat_engineer",
+				"scripts/entity/tactical/enemies/rat_clanrat",
+				"scripts/entity/tactical/enemies/rat_clanrat",
+				"scripts/entity/tactical/enemies/ratorge_armored",
 				"scripts/entity/tactical/enemies/rat_monk",
 				"scripts/entity/tactical/enemies/rat_banner_men"
 			];
@@ -111,6 +114,12 @@ this.rat_god_reincarnation_effect <- this.inherit("scripts/skills/skill", {
 			local spawn = this.Tactical.spawnEntity(script, t.Coords);
 			spawn.setFaction(faction);
 			spawn.assignRandomEquipment();
+			local agent = spawn.getAIAgent();
+
+			if (agent != null)
+			{
+				agent.getProperties().BehaviorMult[this.Const.AI.Behavior.ID.Retreat] = 0.0;
+			}
 
 			// следующая стадия несёт в себе тот же зов — кроме финального бога
 			if (script == god && this.m.Stage == 1)

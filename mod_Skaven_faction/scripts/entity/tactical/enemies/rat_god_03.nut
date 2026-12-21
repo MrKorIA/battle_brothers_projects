@@ -182,7 +182,8 @@ this.rat_god_03 <- this.inherit("scripts/entity/tactical/actor", {
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_stalwart"));
 		this.m.Skills.add(this.new("scripts/skills/perks/perk_hold_out"));
 		this.m.Skills.add(this.new("scripts/skills/racial/trickster_god_racial"));
-		this.m.Skills.add(this.new("scripts/skills/actives/teleport_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/rally_rat_troops_skill"));
+		this.m.Skills.add(this.new("scripts/skills/actives/rat_teleport_skill"));
 		this.m.Skills.add(this.new("scripts/skills/actives/rat_gore_skill"));
 	}
 

@@ -39,6 +39,7 @@ this.ai_rat_boost_morale <- this.inherit("scripts/ai/tactical/behavior", {
 		score = score * this.getFatigueScoreMult(this.m.Skill);
 		local actors = this.Tactical.Entities.getInstancesOfFaction(_entity.getFaction());
 		local myTile = _entity.getTile();
+		local isGod = _entity.getType() == this.Const.EntityType.RatGod01 || _entity.getType() == this.Const.EntityType.RatGod02 || _entity.getType() == this.Const.EntityType.RatGod03;
 		local useScore = 0.0;
 		local numTargets = 0;
 
@@ -52,7 +53,7 @@ this.ai_rat_boost_morale <- this.inherit("scripts/ai/tactical/behavior", {
 			local thisScore = 0;
 			local distance = a.getTile().getDistanceTo(myTile);
 
-			if (distance > 8)
+			if (!isGod && distance > 8)
 			{
 				continue;
 			}

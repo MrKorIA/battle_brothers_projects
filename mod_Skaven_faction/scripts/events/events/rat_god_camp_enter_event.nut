@@ -10,8 +10,7 @@ this.rat_god_camp_enter_event <- this.inherit("scripts/events/event", {
 
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/rat_event_10.png[/img]{Лагерь открывается вашему взору целиком, едва отряд поднимается на гребень последнего холма. Это не просто стоянка, а два огромных стана, разбитых вплотную друг к другу. Северную сторону занимают варвары — грубые шатры из невыделанных шкур, тотемы из выбеленных костей, густой дым множества костров и рослые фигуры дикарей в рогатых шлемах. Восточную же часть захватили скавены: горы вонючего хлама, тошнотворный смрад гнили, непрерывный лязг железа и пронзительный писк, доносящийся даже сюда, а также юркие сгорбленные тени, снующие меж нагромождений краденых тюков и разбитых повозок.\n\nВаш взгляд невольно цепляется за две зловещие фигуры. В варварском стане, у самого главного костра, возвышается исполин — на голову выше любого из соплеменников. Он закован в шипастый доспех, отливающий болезненным зеленоватым свечением — диковинный металл инородной, явно не человеческой ковки. В лагере скавенов, на грубом алтаре из черепов, замерла другая тварь — рогатая, сутулая, с вытянутой крысиной мордой. Варвары и крысолюди по очереди склоняются перед ней, принося кровавые дары. Вожди обоих племён переговариваются через пламя костров, сбивают дикарей и крыс в единые боевые отряды и сверяют планы по расстеленной на земле медвежьей шкуре. Это не обычный привал — здесь собирается великий поход. Пока орда не набрала полную силу, пока её основные полчища ещё не выползли из подземных нор, у вас есть шанс нанести стремительный удар и разом обезглавить это нечестивое сборище.}",
-
+			Text = "[img]gfx/ui/events/rat_event_10.png[/img]{Лагерь открывается вашему взору целиком, едва отряд поднимается на гребень холма. Это не просто стоянка, а два огромных лагеря, разбитых вплотную друг к другу. Западную сторону занимают варвары — грубые шатры из невыделанных шкур, тотемы из выбеленных костей, густой дым множества костров и рослые фигуры дикарей в рогатых шлемах. Восточную же часть захватили скавены: горы вонючего хлама, тошнотворный смрад гнили, непрерывный лязг железа и пронзительный писк, доносящийся даже сюда, а также юркие сгорбленные тени, снующие меж нагромождений краденых тюков и разбитых повозок.\n\nВаш взгляд невольно цепляется за две зловещие фигуры. В варварском стане, у самого главного костра, возвышается исполин — на голову выше любого из соплеменников. Он закован в шипастый доспех, отливающий болезненным зеленоватым свечением — диковинный металл инородной, явно не человеческой ковки. В лагере скавенов, на грубом алтаре из черепов, замерла другая тварь — рогатая, сутулая, с вытянутой крысиной мордой. Варвары и крысолюди по очереди склоняются перед ней, принося кровавые дары. Вожди обоих племён переговариваются через пламя костров, сбивают дикарей и крыс в единые боевые отряды и сверяют планы по расстеленной на земле медвежьей шкуре. Из чего вы делаете вывод, что это не обычный привал — здесь собирается войско в поход. Пока орда не набрала полную силу, пока её основные полчища ещё не выползли из подземных нор, у вас есть шанс нанести стремительный удар и разом обезглавить это нечестивое сборище.}",
 			Image = "",
 			List = [],
 			Characters = [],
@@ -119,10 +118,7 @@ this.rat_god_camp_enter_event <- this.inherit("scripts/events/event", {
 		p.TerrainTemplate = "tactical.plains";
 		p.LocationTemplate.Template[0] = "tactical.rat_camp";
 		p.Music = this.Const.Music.RatTracks;
-		// НЕ Auto: событийный бой без мировой клетки (Tile == null) падает в
-		// entity_manager на Tile.Type при авто-выборе развёртывания; Custom без
-		// PlayerDeploymentCallback никого не расставляет. Line — стандартная
-		// формация движка: центр карты, ближе к западу (x 12..13, y 11..19)
+
 		p.PlayerDeploymentType = this.Const.Tactical.DeploymentType.Line;
 		p.EnemyDeploymentType = this.Const.Tactical.DeploymentType.Center;
 		p.IsWithoutAmbience = true;
@@ -240,15 +236,21 @@ this.rat_god_camp_enter_event <- this.inherit("scripts/events/event", {
 			spawnAt("scripts/entity/tactical/humans/barbarian_champion", 6, 25, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_champion", 12, 25, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_champion", 7, 28, 4, 13, 23, 29);
-			spawnAt("scripts/entity/tactical/humans/barbarian_champion", 11, 28, 4, 13, 23, 29);
-			spawnAt("scripts/entity/tactical/humans/barbarian_drummer", 9, 29, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 11, 28, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 9, 29, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_marauder", 5, 25, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_marauder", 5, 28, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_marauder", 13, 25, 4, 13, 23, 29);
 			spawnAt("scripts/entity/tactical/humans/barbarian_marauder", 13, 28, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_madman", 6, 23, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_madman", 8, 23, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 10, 23, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 12, 23, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 7, 26, 4, 13, 23, 29);
+			spawnAt("scripts/entity/tactical/humans/barbarian_thrall", 11, 26, 4, 13, 23, 29);
 
-			// ---- скавены, восток (x 23..30, y 6..22) ----
-			local god = spawnAt("scripts/entity/tactical/enemies/rat_god_01", 27, 13, 23, 30, 6, 22);
+			// ---- скавены, восток (x 21..28, y 6..22) ----
+			local god = spawnAt("scripts/entity/tactical/enemies/rat_god_01", 25, 13, 21, 28, 6, 22);
 
 			if (god != null)
 			{
@@ -256,25 +258,51 @@ this.rat_god_camp_enter_event <- this.inherit("scripts/events/event", {
 				god.getSkills().add(godEffect);
 			}
 
-			spawnAt("scripts/entity/tactical/enemies/rat_warlord", 24, 9, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_greyseer", 24, 17, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_banner_men", 25, 13, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 26, 8, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 26, 10, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 26, 16, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 26, 18, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 25, 11, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_engineer", 25, 15, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_engineer", 28, 11, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/ratorge_armored", 28, 15, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_monk", 24, 13, 23, 30, 6, 22);
-			spawnAt("scripts/entity/tactical/enemies/rat_packmaster", 29, 13, 23, 30, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_warlord", 22, 9, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_greyseer", 22, 17, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_warrior_bodyguard", 23, 17, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_banner_men", 23, 13, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 24, 8, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 24, 10, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_warrior", 24, 16, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 24, 18, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 23, 11, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 8, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 10, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 12, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 14, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 16, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_clanrat", 22, 18, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_assassin", 23, 7, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_assassin", 23, 19, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/ratswarm", 21, 10, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/ratswarm", 21, 12, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/ratswarm", 21, 14, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/ratswarm", 21, 16, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_engineer", 23, 15, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_engineer", 26, 11, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/ratorge_armored", 26, 15, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_monk", 22, 13, 21, 28, 6, 22);
+			spawnAt("scripts/entity/tactical/enemies/rat_packmaster", 27, 13, 21, 28, 6, 22);
 		};
 
 		p.AfterDeploymentCallback = function ()
 		{
-			// высадкой отряда управляет движок (стандартное развёртывание — центр,
-			// ближе к западу); здесь только погода
+			foreach( e in this.Tactical.Entities.getAllInstancesAsArray() )
+			{
+				if (!e.isActor() || e.isPlayerControlled())
+				{
+					continue;
+				}
+
+				local agent = e.getAIAgent();
+
+				if (agent != null)
+				{
+					agent.getProperties().BehaviorMult[this.Const.AI.Behavior.ID.Retreat] = 0.0;
+				}
+			}
+
 			local clouds = this.Tactical.getWeather().createCloudSettings();
 			clouds.Type = this.getconsttable().CloudType.Fog;
 			clouds.MinClouds = 15;

@@ -29,6 +29,8 @@ this.rat_god_agent <- this.inherit("scripts/ai/tactical/agent", {
 		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_rat_engage_melee"));
 		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_charge"));
 		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_teleport"));
+		this.getBehavior(this.Const.AI.Behavior.ID.Teleport).m.PossibleFollowupSkills.push("actives.rat_gore");
+		this.addBehavior(this.new("scripts/ai/tactical/behaviors/ai_rat_boost_morale"));
 	}
 
 	function onUpdate()

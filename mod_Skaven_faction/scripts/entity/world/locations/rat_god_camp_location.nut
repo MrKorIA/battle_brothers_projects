@@ -48,7 +48,7 @@ this.rat_god_camp_location <- this.inherit("scripts/entity/world/location", {
 		this.dropMedicine(this.Math.rand(0, 8), _lootTable);
 		this.dropTreasure(this.Math.rand(3, 5), [
 			"trade/furs_item",
-			"trade/rat_crystal_item",
+			"loot/rat_fragment_item",
 			"loot/rat_crystal_item",
 			"loot/silver_bowl_item",
 			"loot/silverware_item"
