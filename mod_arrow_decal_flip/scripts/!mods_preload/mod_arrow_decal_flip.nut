@@ -1,13 +1,19 @@
 ::ArrowDecalFlip <- {
 	ID = "mod_arrow_decal_flip",
 	Name = "Arrow Decal Flip",
-	Version = "1.0.0"
+	Version = "1.0.1",
+	NexusURL = "https://www.nexusmods.com/battlebrothers/mods/1318"
 }
 
 ::ArrowDecalFlip.HooksMod <- ::Hooks.register(::ArrowDecalFlip.ID, ::ArrowDecalFlip.Version, ::ArrowDecalFlip.Name);
 ::ArrowDecalFlip.HooksMod.require(["mod_modern_hooks"]);
 
-::ArrowDecalFlip.HooksMod.queue(">mod_modern_hooks", function() {
+::ArrowDecalFlip.HooksMod.queue(">mod_modern_hooks", ">mod_msu", function() {
+	if (::Hooks.hasMod("mod_msu"))
+	{
+		local msuMod = ::MSU.Class.Mod(::ArrowDecalFlip.ID, ::ArrowDecalFlip.Version, ::ArrowDecalFlip.Name);
+		msuMod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods, ::ArrowDecalFlip.NexusURL);
+	}
 
 	::ArrowDecalFlip.HooksMod.hook("scripts/skills/skill", function(q) {
 		q.onScheduledProjectileSpawned = @(__original) { function onScheduledProjectileSpawned( _info )
