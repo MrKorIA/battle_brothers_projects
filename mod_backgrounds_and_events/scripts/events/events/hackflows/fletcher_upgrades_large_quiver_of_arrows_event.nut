@@ -30,7 +30,7 @@ this.fletcher_upgrades_large_quiver_of_arrows_event <- this.inherit("scripts/eve
 
 				foreach( i, item in stash )
 				{
-					if (item != null && item.getID() == "ammo.arrows" && item.getAmmoMax() == 14)
+					if (item != null && item.getID().find("ammo.arrows") == 0 && item.getAmmoMax() == 14)
 					{
 						stash[i] = null;
 						this.List.push({
@@ -77,7 +77,7 @@ this.fletcher_upgrades_large_quiver_of_arrows_event <- this.inherit("scripts/eve
 
 		foreach( item in stash )
 		{
-			if (item != null && item.getID() == "ammo.arrows" && item.getAmmoMax() == 14)
+			if (item != null && item.getID().find("ammo.arrows") == 0 && item.getAmmoMax() == 14)
 			{
 				largeQuiverInInventory = true;
 				break;

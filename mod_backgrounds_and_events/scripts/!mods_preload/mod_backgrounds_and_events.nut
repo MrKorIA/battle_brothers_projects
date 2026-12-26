@@ -1,7 +1,7 @@
 local mod = ::XBE <- {
     ID = "mod_backgrounds_and_events"
     Name = "More Backgrounds and Events"
-    Version = 1.0
+    Version = 1.1
     Data = {}
 };
 ::mods_registerMod(mod.ID, mod.Version, mod.Name);
@@ -13,7 +13,7 @@ foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/const/")) ::inc
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/hooks/")) ::include(file);
 foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/world/")) ::include(file);
 
-::mods_queue(mod.ID, ">mod_background_perks, >mod_legends", function () {
+::mods_queue(mod.ID, ">mod_background_perks, >mod_legends, >mod_sellswords", function () {
     ::include("mod_backgrounds_and_events/background_perks");
     ::include("mod_backgrounds_and_events/helpers");
     ::include("mod_backgrounds_and_events/outfit");
@@ -21,6 +21,7 @@ foreach (file in ::IO.enumerateFiles("mod_backgrounds_and_events/world/")) ::inc
 
     //::include("hackflows/rosetta_ru");
     if ("Legends" in getroottable()) ::include("mod_backgrounds_and_events/legends");
+    if ("Mod_Sellswords" in getroottable() && "setupBackground" in ::Mod_Sellswords) ::include("mod_backgrounds_and_events/ssu");
 
     // // Debug draft lists
     // ::mods_hookChildren("scenarios/world/starting_scenario", function (cls) {

@@ -30,7 +30,7 @@ this.fletcher_upgrades_large_quiver_of_bolts_event <- this.inherit("scripts/even
 
 				foreach( i, item in stash )
 				{
-					if (item != null && item.getID() == "ammo.bolts" && item.getAmmoMax() == 14)
+					if (item != null && item.getID().find("ammo.bolts") == 0 && item.getAmmoMax() == 14)
 					{
 						stash[i] = null;
 						this.List.push({
@@ -78,7 +78,7 @@ this.fletcher_upgrades_large_quiver_of_bolts_event <- this.inherit("scripts/even
 		foreach( item in stash )
 		{
 			// NOTE: won't work with stupid_game as it modifies Ammo count
-			if (item != null && item.getID() == "ammo.bolts" && item.getAmmoMax() == 14)
+			if (item != null && item.getID().find("ammo.bolts") == 0 && item.getAmmoMax() == 14)
 			{
 				largeQuiverInInventory = true;
 				break;

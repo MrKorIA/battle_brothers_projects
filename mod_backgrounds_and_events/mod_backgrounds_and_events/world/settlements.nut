@@ -576,12 +576,13 @@ local function legendsLists(_name) {
         local create = cls.create;
         cls.create = function () {
             create();
+            local lists = legends == null ? [this.m.DraftList] : this.m.DraftLists;
+            foreach (i, list in lists) list.extend(legends == null ? backgrounds : legends[i]);
             local change = function () {
-                local lists = legends == null ? [this.m.DraftList] : this.m.DraftLists;
-                foreach (i, list in lists) list.extend(legends == null ? backgrounds : legends[i]);
-                // This means smaller villages with shorter lists will have higher chance
-                if (Math.rand(1, 100) <= 35) foreach (list in lists) list.push("hackflows/folk_hero_background");
-            }.bindenv(this);
+                // This means smaller villages with smaller lists will have higher chance
+                if (Math.rand(1, 100) <= 35)
+                    foreach (list in lists) list.push("hackflows/folk_hero_background");
+            }
             if (::World.State.m.CampaignSettings != null) pending.push(change);
             else change();
         }
