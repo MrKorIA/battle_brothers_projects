@@ -1,13 +1,15 @@
 ::RotationAndFuryCrashFix <- {
 	ID = "mod_rotation_and_fury_crash_fix",
 	Name = "Rotation and Fury Crash Fix",
-	Version = "1.0.0"
+	Version = "1.0.1",
+    NexusURL = "https://www.nexusmods.com/battlebrothers/mods/1167"
 }
 ::RotationAndFuryCrashFix.HooksMod <- ::Hooks.register(::RotationAndFuryCrashFix.ID, ::RotationAndFuryCrashFix.Version, ::RotationAndFuryCrashFix.Name);
 ::RotationAndFuryCrashFix.HooksMod.require(["mod_msu"]);
 
 ::RotationAndFuryCrashFix.HooksMod.queue(">mod_msu", function() {
 	::RotationAndFuryCrashFix.Mod <- ::MSU.Class.Mod(::RotationAndFuryCrashFix.ID, ::RotationAndFuryCrashFix.Version, ::RotationAndFuryCrashFix.Name);
+    ::RotationAndFuryCrashFix.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods, ::RotationAndFuryCrashFix.NexusURL);
 
 	local isRussianLanguage = false;
 
