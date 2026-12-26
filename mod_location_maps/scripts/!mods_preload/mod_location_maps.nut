@@ -1,7 +1,8 @@
 ::LocationMaps <- {
 	ID = "mod_location_maps",
 	Name = "Location maps",
-	Version = "1.0.0",
+	Version = "1.1.0",
+	NexusURL = "https://www.nexusmods.com/battlebrothers/mods/1335",
 	// Rarity-поле записи магазина: больше = реже (шанс ~ (100-R)% при RarityMult 1.0)
 	LegendaryShopRarity = 92,
 	CampShopRarity = 85,
@@ -19,6 +20,26 @@
 			Name = "Map of a Legendary Location",
 			Description = "A faded map with notes about a distant, legendary place. The cartographer is unknown, but the route is marked with great care — as if someone had searched for the place and found it themselves.\nRight-click to study it."
 		},
+		CampChoose = {
+			Title = "Map of a Large Camp",
+			Text = "[img]gfx/ui/events/event_58.png[/img]Studying the tracker's notes, you can follow the trail of a specific enemy faction. Whose lair should you seek out?",
+			Cancel = "Close the map."
+		},
+		CampFactions = {
+			Goblins = "Goblins",
+			Orcs = "Orcs",
+			Bandits = "Bandits",
+			Undead = "Ancient Dead",
+			Zombies = "Necromancers",
+			Barbarians = "Barbarians",
+			OrientalBandits = "Nomads",
+			Cultists = "Cultists",
+			Rat = "Skaven",
+			Jurchen = "Jurchen",
+			Mgl = "Iron Horde",
+			Wushi = "Samurai",
+			RF_Draugr = "Draugr"
+		},
 		FakeEvent = {
 			Title = "Old Map",
 			Text = "[img]gfx/ui/events/event_58.png[/img]You unfold the map and study it carefully. The markings are vague, the names mean nothing, and the marked trail ends in the middle of the wilderness. It would seem the map is a fake, crudely drawn to make an easy profit off gullible mercenaries. Having cost no small amount of crowns, it is now not worth even the scrap of cloth it is drawn on.",
@@ -33,6 +54,26 @@
 		Legendary = {
 			Name = "Карта легендарной локации",
 			Description = "Выцветшая карта с пометками о далёком, легендарном месте. Картограф неизвестен, а путь обозначен тщательно — словно кто-то искал его сам и нашёл.\nЩёлкните правой кнопкой мыши, чтобы изучить её."
+		},
+		CampChoose = {
+			Title = "Карта большого лагеря",
+			Text = "[img]gfx/ui/events/event_58.png[/img]Изучая примечания следопыта, вы можете выбрать, чей след искать на карте. Логово какой фракции врагов разыскать?",
+			Cancel = "Свернуть карту."
+		},
+		CampFactions = {
+			Goblins = "Гоблины",
+			Orcs = "Орки",
+			Bandits = "Разбойники",
+			Undead = "Древняя нежить",
+			Zombies = "Некроманты",
+			Barbarians = "Варвары",
+			OrientalBandits = "Кочевники",
+			Cultists = "Культисты",
+			Rat = "Скавены",
+			Jurchen = "Чжурчжэни",
+			Mgl = "Железная Орда",
+			Wushi = "Самураи",
+			RF_Draugr = "Драугры"
 		},
 		FakeEvent = {
 			Title = "Старая карта",
@@ -96,6 +137,73 @@
 	return ret;
 }
 
+::LocationMaps.CampChoiceOptions <- [];
+::LocationMaps.CampChoiceMapItem <- null;
+
+::LocationMaps.getCampFactionTypes <- function()
+{
+	local ret = [
+		{ Key = "Goblins", Type = ::Const.FactionType.Goblins },
+		{ Key = "Orcs", Type = ::Const.FactionType.Orcs },
+		{ Key = "Bandits", Type = ::Const.FactionType.Bandits },
+		{ Key = "Undead", Type = ::Const.FactionType.Undead },
+		{ Key = "Zombies", Type = ::Const.FactionType.Zombies }
+	];
+
+	if (::Const.DLC.Wildmen)
+		ret.push({ Key = "Barbarians", Type = ::Const.FactionType.Barbarians });
+	if (::Const.DLC.Desert)
+		ret.push({ Key = "OrientalBandits", Type = ::Const.FactionType.OrientalBandits });
+	if (::mods_getRegisteredMod("mod_cultists") != null)
+		ret.push({ Key = "Cultists", Type = ::Const.FactionType.Cultists });
+	if (::mods_getRegisteredMod("mod_warhammer") != null)
+		ret.push({ Key = "Rat", Type = ::Const.FactionType.Rat });
+	if (::mods_getRegisteredMod("mod_jin") != null)
+		ret.push({ Key = "Jurchen", Type = ::Const.FactionType.Jurchen });
+	if (::mods_getRegisteredMod("mod_mgl") != null)
+		ret.push({ Key = "Mgl", Type = ::Const.FactionType.Mgl });
+	if (::mods_getRegisteredMod("mod_wushi") != null)
+		ret.push({ Key = "Wushi", Type = ::Const.FactionType.Wushi });
+	if (::mods_getRegisteredMod("mod_reforged_lite") != null || ::mods_getRegisteredMod("mod_reforged") != null)
+		ret.push({ Key = "RF_Draugr", Type = ::Const.FactionType.RF_Draugr });
+
+	return ret;
+}
+
+// Доступные для открытия фракции с непустым списком больших лагерей на карте.
+::LocationMaps.getCampFactionChoices <- function()
+{
+	local ret = [];
+	local candidates = ::LocationMaps.getCampCandidates();
+
+	if (candidates.len() == 0)
+		return ret;
+
+	foreach (def in ::LocationMaps.getCampFactionTypes())
+	{
+		local factionCamps = [];
+
+		foreach (location in candidates)
+		{
+			local faction = ::World.FactionManager.getFaction(location.getFaction());
+			if (faction != null && faction.getType() == def.Type)
+				factionCamps.push(location);
+		}
+
+		if (factionCamps.len() > 0)
+		{
+			ret.push({
+				Key = def.Key,
+				Type = def.Type,
+				Label = ::LocationMaps.Text.CampFactions[def.Key],
+				Candidates = factionCamps
+			});
+		}
+	}
+
+	return ret;
+}
+
 ::LocationMaps.rollLocation <- function( _candidates )
 {
 	if (_candidates.len() == 0)
@@ -115,7 +223,12 @@
 	::World.getCamera().setPos(_location.getPos());
 }
 
-::LocationMaps.HooksMod.queue(">mod_modern_hooks", function() {
+::LocationMaps.HooksMod.queue(">mod_modern_hooks", ">mod_msu", function() {
+	if (::Hooks.hasMod("mod_msu"))
+	{
+		local msuMod = ::MSU.Class.Mod(::LocationMaps.ID, ::LocationMaps.Version, ::LocationMaps.Name);
+		msuMod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods, ::LocationMaps.NexusURL);
+	}
 	local isRussianLanguage = false;
 	if ("Const" in ::getroottable() && "Credits" in ::Const)
 	{

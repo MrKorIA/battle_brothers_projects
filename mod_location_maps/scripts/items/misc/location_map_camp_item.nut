@@ -15,17 +15,24 @@ this.location_map_camp_item <- this.inherit("scripts/items/item", {
 
 	function onUse( _actor, _item = null )
 	{
-		local location = ::LocationMaps.rollLocation(::LocationMaps.getCampCandidates());
+		::LocationMaps.CampChoiceOptions = ::LocationMaps.getCampFactionChoices();
+		::LocationMaps.CampChoiceMapItem = this;
 
-		if (location == null)
+		::World.State.getMenuStack().popAll(true);
+
+		if (::LocationMaps.CampChoiceOptions.len() == 0)
 		{
-			::World.State.getMenuStack().popAll(true);
+			::LocationMaps.CampChoiceMapItem = null;
 			::World.Events.fire("event.location_map_fake");
 			return true;
 		}
 
-		::LocationMaps.revealLocation(location);
-		this.Sound.play("sounds/scribble.wav", this.Const.Sound.Volume.Inventory);
+		if (!::World.Events.fire("event.location_map_camp_choose") && ::LocationMaps.CampChoiceMapItem != null)
+		{
+			::World.Assets.getStash().add(::LocationMaps.CampChoiceMapItem);
+			::LocationMaps.CampChoiceMapItem = null;
+		}
+
 		return true;
 	}
 });

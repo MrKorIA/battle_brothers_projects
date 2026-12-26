@@ -9,6 +9,7 @@ this.location_map_fake_event <- this.inherit("scripts/events/event", {
 			Text = ::LocationMaps.Text.FakeEvent.Text,
 			Image = "",
 			List = [],
+			Characters = [],
 			Options = [
 				{
 					Text = ::LocationMaps.Text.FakeEvent.Option,
@@ -17,7 +18,10 @@ this.location_map_fake_event <- this.inherit("scripts/events/event", {
 						return 0;
 					}
 				}
-			]
+			],
+			function start( _event )
+			{
+			}
 		});
 	}
 });
