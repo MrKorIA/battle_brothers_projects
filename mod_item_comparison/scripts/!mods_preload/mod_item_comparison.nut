@@ -1,7 +1,8 @@
 ::ItemComparison <- {
 	ID = "mod_item_comparison",
 	Name = "Item Comparison",
-	Version = "1.0.0",
+	Version = "1.0.1",
+    NexusURL = "https://www.nexusmods.com/battlebrothers/mods/1336",
 	DummyPlayer = null,
 	DummyRosterID = "mod_item_comparison_dummy"
 }
@@ -352,6 +353,7 @@
 
 ::ItemComparison.HooksMod.queue(">mod_msu", ">mod_modern_hooks", function() {
 	::ItemComparison.Mod <- ::MSU.Class.Mod(::ItemComparison.ID, ::ItemComparison.Version, ::ItemComparison.Name);
+    ::ItemComparison.Mod.Registry.addModSource(::MSU.System.Registry.ModSourceDomain.NexusMods, ::ItemComparison.NexusURL);
 
 	local isRussianLanguage = false;
 	if ("Const" in ::getroottable() && "Credits" in ::Const)
