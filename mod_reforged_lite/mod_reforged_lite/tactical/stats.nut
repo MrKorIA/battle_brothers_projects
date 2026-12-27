@@ -585,4 +585,36 @@
 		if (ret != null) this.addBaselineNotice(ret, baseline);
 		return ret;
 	}
+
+	function getCharacterReductionTooltip( _elementId, _entityId )
+	{
+		local prefix = "reforged-lite.character-stats.";
+		if (typeof _elementId != "string" || _elementId.find(prefix) != 0) return null;
+		local key = _elementId.slice(prefix.len());
+		if (key != "HitpointReduction" && key != "ArmorReduction") return null;
+
+		local isHitpoints = key == "HitpointReduction";
+		local ret = [
+			{ id = 1, type = "title", text = isHitpoints ? "Вычит урона по ОЗ" : "Вычит урона по броне" },
+			{ id = 2, type = "description", text = isHitpoints ? "Снижение входящего урона по очкам здоровья от атак с проверкой попадания." : "Снижение входящего урона по броне." }
+		];
+
+		local entity = _entityId == null ? null : ::Tactical.getEntityByID(_entityId);
+		if (entity != null)
+		{
+			local r = this.collectReductions(entity, entity.getCurrentProperties());
+			local value = isHitpoints ? r.Hitpoints : r.Armor;
+			local melee = isHitpoints ? r.HitpointsMelee : r.ArmorMelee;
+			local ranged = isHitpoints ? r.HitpointsRanged : r.ArmorRanged;
+			local flat = isHitpoints ? r.FlatHitpoints : r.FlatArmor;
+			ret.push(this.tooltipText(3, isHitpoints ? "ui/icons/direct_damage.png" : "ui/icons/armor_damage.png", "Вычит урона: " + value + "%"));
+			ret.push(this.tooltipText(6, "ui/icons/melee_skill.png", "Против атаки ближнего боя: " + melee + "%"));
+			ret.push(this.tooltipText(7, "ui/icons/ranged_skill.png", "Против атаки дальнего боя: " + ranged + "%"));
+			if (isHitpoints && r.Direct != value) ret.push(this.tooltipText(8, "ui/icons/special.png", "Снижение прямого урона сквозь броню: " + r.Direct + "%"));
+			if (flat != 0) ret.push(this.tooltipText(9, "ui/icons/armor_body.png", "Дополнительно вычитается до применения множителей: " + flat));
+		}
+
+		ret.push({ id = 10, type = "hint", icon = "ui/icons/warning.png", text = "Сопротивления конкретным умениям и типам урона, а также одноразовые эффекты в общий процент не входят." });
+		return ret;
+	}
 };

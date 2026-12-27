@@ -1,6 +1,8 @@
 ::ReforgedLite.HooksMod.hook("scripts/ui/screens/tooltip/tooltip_events", function(q) {
 	q.general_queryUIElementTooltipData = @(__original) function( _entityId, _elementId, _elementOwner )
 	{
+		local characterReductionTooltip = ::ReforgedLite.TacticalStats.getCharacterReductionTooltip(_elementId, _entityId);
+		if (characterReductionTooltip != null) return characterReductionTooltip;
 		local ret = ::ReforgedLite.TacticalStats.getTooltip(_elementId);
 		return ret != null ? ret : __original(_entityId, _elementId, _elementOwner);
 	};

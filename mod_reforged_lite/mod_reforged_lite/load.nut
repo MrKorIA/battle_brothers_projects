@@ -108,7 +108,7 @@ local function calculateCosts( _p )
 // тултипом показ восстанавливается после его закрытия без движения мыши)
 ::Hooks.registerJS("ui/mods/mod_reforged_lite/js_hooks/msu/nested_tooltips.js");
 
-// JS-хук: проброс entityId в тултипы характеров (character screen)
+// JS-хук: столбец характеристик (вычиты урона вместо ОД/морали) + проброс entityId в тултипы (character screen)
 ::Hooks.registerJS("ui/mods/mod_reforged_lite/js_hooks/screens/character/modules/character_screen_left_panel/character_screen_stats_module.js");
 ::Hooks.registerJS("ui/mods/mod_reforged_lite/js_hooks/screens/character/modules/character_screen_left_panel/character_screen_left_panel_header_module.js");
 

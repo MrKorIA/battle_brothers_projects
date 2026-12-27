@@ -308,6 +308,22 @@ Lite-версия мод-комплекса Reforged для Battle Brothers (Squ
   showAmount количество явно сбрасывается. Существующий character_screen_stats_module.js перепривязывает
   entityId-тултипы только при смене брата; Potential.setLabel обновляет существующий span лишь при смене
   округлённого текста. Это важно для пролагов открытия/обновления экрана отряда.
+- Левый столбец характеристик на экране персонажа (`character_screen_stats_module.js`): убраны бары
+  `ActionPoints` (ОД, песочные часы) и `Morale` (боевой дух); `Hitpoints` оставлен. В освободившиеся 2
+  нижние слота до вызова ванильного `createDIV` в конец `mLeftStatsRows` добавляются `HitpointReduction`
+  («Вычит урона по ОЗ», стиль `hitpoints` — красный бар, иконка `ui/icons/direct_damage.png`) и
+  `ArmorReduction` («Вычит урона по броне», стиль `armor-body` — серый бар, иконка
+  `ui/icons/armor_damage.png`): ванильный `createRowsDIV` строит их с той же рамкой/подложкой/подписью,
+  а 8 строк × 12.2% заполняют столбец без пробелов (CSS не правится). Ванильный `setProgressbarValues`
+  обращается к удалённым ключам, поэтому переопределён в нашем хуке целиком (явные вызовы
+  `this.setProgressbarValue`/`setTalentValue` для 8 левых и 8 средних строк — работает кэш из
+  `character_screen_cache.js` и `Potential.updateStats`). Значения передаются через хук
+  `addStatsToUIData` (`hooks/ui/global/data_helper.nut`) из `TacticalStats.collectReductions` в поля
+  `rflHitpointReduction(Max/Label)` и `rflArmorReduction(Max/Label)` (шкала 0–100, подпись `N%`).
+  Тултипы новых баров: `contentType: 'ui-element'` + `elementId` `reforged-lite.character-stats.HitpointReduction` /
+  `reforged-lite.character-stats.ArmorReduction` (с пробросом `entityId` выбранного брата); обрабатываются
+  в `hooks/ui/screens/tooltip/tactical_stats_tooltips.nut` через `TacticalStats.getCharacterReductionTooltip`
+  (без боевого baseline, работают и вне боя; при недоступном entity возвращают статичное описание).
 - НЕ переносится: система Reach (досягаемость), rf-перки без ванильных аналогов
   (menacing/wear_them_down у zombie_orc, sweeping_strikes у vampire_lord — завязаны на Reach),
   addPerkGroupOfEquippedWeapon, anatomist-зелья, легендарные сущности кроме перечисленных кризисных
