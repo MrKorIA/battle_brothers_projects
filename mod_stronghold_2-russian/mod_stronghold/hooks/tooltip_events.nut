@@ -5,6 +5,10 @@
 	o.tactical_helper_addHintsToTooltip = function ( _activeEntity, _entity, _item, _itemOwner, _ignoreStashLocked = false )
 	{
 		local result = tactical_helper_addHintsToTooltip( _activeEntity, _entity, _item, _itemOwner, _ignoreStashLocked);
+		if (!("State" in this.World) || this.World.State == null)
+		{
+			return result;
+		}
 		local town = this.World.State.getCurrentTown();
 		if (_itemOwner != "world-town-screen-shop-dialog-module.stash" || town == null || !town.getFlags().get("IsMainBase") || !::Stronghold.StrongholdScreen.isVisible())
 		{

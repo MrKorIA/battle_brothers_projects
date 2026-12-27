@@ -130,15 +130,17 @@
     ::LuftRetiredGladiatorOrigin.HooksMod.hook("scripts/entity/tactical/player", function (q) {
         q.getHiringCost = q.getTryoutCost = @(__original) function () {
             local cost = __original();
+            if (!("Assets" in ::World) || ::World.Assets == null) return cost;
             local origin = ::World.Assets.getOrigin();
-            return "getBroRetCostMult" in origin
+            return origin != null && "getBroRetCostMult" in origin
                 ? ::Math.floor(cost * origin.getBroRetCostMult(this)) : cost;
         }
 
         q.getDailyCost = @(__original) function () {
             local wage = __original();
+            if (!("Assets" in ::World) || ::World.Assets == null) return wage;
             local origin = ::World.Assets.getOrigin();
-            return "getBroRetWageMult" in origin
+            return origin != null && "getBroRetWageMult" in origin
                 ? ::Math.floor(wage * origin.getBroRetWageMult(this)) : wage;
         }
     });

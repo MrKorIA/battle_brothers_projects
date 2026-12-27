@@ -27,6 +27,10 @@ local gt = this.getroottable();
 ::Const.FactionType.COUNT++
 ::Const.Faction.Cultists <- ::Const.Faction.COUNT;
 ::Const.Faction.COUNT++
+::Const.FactionColor.push(::createColor("#b75a00"))
+::Const.FactionAlliance.push([
+	::Const.Faction.Cultists
+])
 ::Const.FactionBase.push("bust_base_mod_cultist")
 ::Const.Music.CultistTracks <- ["music/bensound-instinct.ogg", "music/band_of_drums.ogg"]
 ::Const.FactionTrait.Actions[this.Const.FactionTrait.Settlement].push("scripts/factions/actions/drive_away_cultists_action");

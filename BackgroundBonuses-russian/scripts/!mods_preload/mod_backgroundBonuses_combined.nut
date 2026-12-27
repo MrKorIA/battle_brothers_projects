@@ -1001,7 +1001,7 @@
 		{
 			local ret = __original();
 			local tooltipText = "";
-			if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+			if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 			{
 				tooltipText = "Эффект положительного состояния боевого духа в два раза сильнее. Эффект отрицательного состояния боевого духа на 50% сильнее.";
 			}
@@ -1022,7 +1022,7 @@
 		{
 			local ret = __original();
 			local tooltipText = "";
-			if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+			if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 			{
 				tooltipText = "Эффект положительного состояния боевого духа в два раза сильнее. Эффект отрицательного состояния боевого духа на 50% сильнее.";
 			}
@@ -1044,7 +1044,7 @@
 			if(this.getContainer().getActor().isPlacedOnMap())
 			{
 				local actor = this.getContainer().getActor();
-				if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+				if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 				{
 					if (actor.getMoraleState() == this.Const.MoraleState.Confident) 
 					{
@@ -1116,7 +1116,7 @@
 		{
 			local ret = __original();
 			local tooltipText = "";
-			if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+			if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 			{
 				tooltipText = "Всегда будет поддерживать уверенный боевой дух.";
 			}
@@ -1137,7 +1137,7 @@
 		{
 			local ret = __original();
 			local tooltipText = "";
-			if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+			if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 			{
 				tooltipText = "Всегда будет поддерживать уверенный боевой дух.";
 			}
@@ -1161,7 +1161,7 @@
 			if(this.getContainer().getActor().isPlacedOnMap())
 			{
 				local actor = this.getContainer().getActor();
-				if (this.World.Assets.getOrigin().getID() != "scenario.anatomists")
+				if (!("Assets" in this.World) || this.World.Assets == null || this.World.Assets.getOrigin() == null || this.World.Assets.getOrigin().getID() != "scenario.anatomists")
 				{
 					actor.setMoraleState(this.Const.MoraleState.Confident);
 				}
@@ -2621,7 +2621,7 @@
 
 		q.onUpdate = @(__original) function( _properties )
 		{
-			local currentBoost = Math.floor( this.World.Assets.getMoney() / 1000 );
+			local currentBoost = ("Assets" in this.World) && this.World.Assets != null ? Math.floor( this.World.Assets.getMoney() / 1000 ) : 0;
 			if(currentBoost > 200)
 			{
 				currentBoost = 200;
@@ -2636,7 +2636,7 @@
 
 		q.onBeforeDamageReceived = @(__original) function( _attacker, _skill, _hitInfo, _properties )
 		{
-			local currentBoost = Math.floor( this.World.Assets.getMoney() / 1000 );
+			local currentBoost = ("Assets" in this.World) && this.World.Assets != null ? Math.floor( this.World.Assets.getMoney() / 1000 ) : 0;
 			if(currentBoost > 200)
 			{
 				currentBoost = 200;

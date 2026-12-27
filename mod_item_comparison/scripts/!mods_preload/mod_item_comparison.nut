@@ -106,7 +106,14 @@
 	this.DummyPlayer = roster.create("scripts/entity/tactical/player");
 	this.DummyPlayer.m.Talents.resize(::Const.Attributes.COUNT, 0);
 	this.DummyPlayer.fillAttributeLevelUpValues(::Const.XP.MaxLevelWithPerkpoints - 1);
-	this.DummyPlayer.setStartValuesEx(["brawler_background"], false);
+
+	local background = this.new("scripts/skills/backgrounds/brawler_background");
+	background.setScenarioOnly(true);
+	this.DummyPlayer.m.Skills.add(background);
+	this.DummyPlayer.m.Background = background;
+	background.buildAttributes();
+	this.DummyPlayer.m.Skills.update();
+	this.DummyPlayer.m.Hitpoints = this.DummyPlayer.m.CurrentProperties.Hitpoints;
 	this.DummyPlayer.m.Name = "Item Comparison Dummy";
 	this.DummyPlayer.getSkills().removeByID("special.double_grip");
 

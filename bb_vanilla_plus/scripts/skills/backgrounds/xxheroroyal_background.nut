@@ -201,7 +201,7 @@ this.xxheroroyal_background <- this.inherit("scripts/skills/backgrounds/characte
 				}
 			}
 		}
-		if (gg == 0)
+		if (gg == 0 && ("Assets" in this.World) && this.World.Assets != null)
 		{
 			this.World.Assets.addMoney(300 / 2);
 		}
@@ -209,7 +209,7 @@ this.xxheroroyal_background <- this.inherit("scripts/skills/backgrounds/characte
 
 	function onTargetKilled( _targetEntity, _skill )
 	{
-		if (_targetEntity.getFlags().has("human"))
+		if (_targetEntity.getFlags().has("human") && ("Assets" in this.World) && this.World.Assets != null)
 		{
 			this.World.Assets.addMoney(20);
 		}
@@ -219,19 +219,22 @@ this.xxheroroyal_background <- this.inherit("scripts/skills/backgrounds/characte
 	{
 		this.getContainer().getActor().setFaction(this.Const.Faction.Player);
 		this.getContainer().getActor().getSprite("surcoat").setBrush("");
-		local nobles = this.World.FactionManager.getFactionsOfType(this.Const.FactionType.NobleHouse);
-		local noblehouse = nobles[this.Math.rand(0, nobles.len() - 1)];
-		if (noblehouse != null)
+		if (("Assets" in this.World) && this.World.Assets != null)
 		{
-			noblehouse.addPlayerRelation(-100.0, "Вас считают предателями");
-		}
-		if (this.World.Assets.getMoney() >= 10000)
-		{
-			this.World.Assets.addMoney(-10000);
-		}
-		else
-		{
-			this.World.Assets.addMoney(-this.World.Assets.getMoney());
+			local nobles = this.World.FactionManager.getFactionsOfType(this.Const.FactionType.NobleHouse);
+			local noblehouse = nobles[this.Math.rand(0, nobles.len() - 1)];
+			if (noblehouse != null)
+			{
+				noblehouse.addPlayerRelation(-100.0, "Вас считают предателями");
+			}
+			if (this.World.Assets.getMoney() >= 10000)
+			{
+				this.World.Assets.addMoney(-10000);
+			}
+			else
+			{
+				this.World.Assets.addMoney(-this.World.Assets.getMoney());
+			}
 		}
 		this.skill.onDeath( _fatalityType );
 	}

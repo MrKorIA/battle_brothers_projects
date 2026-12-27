@@ -48,15 +48,17 @@ mod.queue(">mod_reforged", ">mod_msu", function () {
         // player.onDeserialize by m.Background.adjustHiringCostBasedOnEquipment() call.
         q.getHiringCost = q.getTryoutCost = @(__original) function () {
             local cost = __original();
+            if (!("Assets" in ::World) || ::World.Assets == null) return cost;
             local origin = ::World.Assets.getOrigin();
-            return "getBroCostMult" in origin
+            return origin != null && "getBroCostMult" in origin
                 ? ::Math.floor(cost * origin.getBroCostMult(this)) : cost;
         }
         // There is a DailyWageMult but that is not serialized
         q.getDailyCost = @(__original) function () {
             local wage = __original();
+            if (!("Assets" in ::World) || ::World.Assets == null) return wage;
             local origin = ::World.Assets.getOrigin();
-            return "getBroWageMult" in origin
+            return origin != null && "getBroWageMult" in origin
                 ? ::Math.floor(wage * origin.getBroWageMult(this)) : wage;
         }
     })
