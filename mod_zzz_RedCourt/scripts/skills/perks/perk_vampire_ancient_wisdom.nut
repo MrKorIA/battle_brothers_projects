@@ -31,7 +31,7 @@ this.perk_vampire_ancient_wisdom <- this.inherit("scripts/skills/skill", {
 				id = 7,
 				type = "text",
 				icon = "ui/icons/days_wounded.png",
-				text = "Получает только [color=" + this.Const.UI.Color.PositiveValue + "]" + chance + "%[/color] от любого урона по ОЗ от атак"
+				text = "Снижает получаемый урон по ОЗ от атак с проверкой попадания на [color=" + this.Const.UI.Color.PositiveValue + "]" + this.Math.round(chance * 100) + "%[/color]"
 			},
 			{
 				id = 7,
@@ -49,7 +49,7 @@ this.perk_vampire_ancient_wisdom <- this.inherit("scripts/skills/skill", {
 
 	function getChance()
 	{
-		return 0.05 * this.Math.max(this.getContainer().getActor().getLevel(), 12); // TO DO: bro gets +5% DR and 5% DR per level up to 12 (total 60%)
+		return 0.05 * this.Math.min(this.getContainer().getActor().getLevel(), 12);
 	}
 
 	function onBeforeDamageReceived( _attacker, _skill, _hitInfo, _properties )

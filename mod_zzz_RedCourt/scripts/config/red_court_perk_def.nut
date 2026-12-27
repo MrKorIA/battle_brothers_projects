@@ -15,7 +15,7 @@ local function addPerk(perk) {
 ::Const.Strings.PerkName.VampireDemoralise <- "Моральное разложение";
 
 // new perk descriptions
-::Const.Strings.PerkDescription.VampireAncientWisdom <- "Получает [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] снижения получаемого урона от всех атак за каждый уровень, [color=" + this.Const.UI.Color.NegativeValue + "]вплоть до максимума на 12-ом уровне[/color], в дополнение к текущему снижению урону. Также получает [color=" + this.Const.UI.Color.PositiveValue + "]+30%[/color] к максимальным ОЗ.";
+::Const.Strings.PerkDescription.VampireAncientWisdom <- "Получает [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] снижения получаемого урона от атак с проверкой попадания за каждый уровень, [color=" + this.Const.UI.Color.NegativeValue + "]вплоть до максимума на 12-ом уровне[/color], в дополнение к текущему снижению урону. Также получает [color=" + this.Const.UI.Color.PositiveValue + "]+30%[/color] к максимальным ОЗ.";
 
 ::Const.Strings.PerkDescription.VampireMaintenance <- "Урон от \'древнего оружия\', такого как Хопеш, Бронзовый тесак, Ромфея и прочие, увеличивается на [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color].\n Кроме того, \'именные\' и \'уникальные\' разновидности данного оружия тратят на [color=" + this.Const.UI.Color.PositiveValue + "]-5[/color] меньше выносливости на атаки.\n Всё экипированное древнее оружие восстанавливает свою прочность на [color=" + this.Const.UI.Color.PositiveValue + "]+3-5[/color] за каждый смертельный удар.";
 
