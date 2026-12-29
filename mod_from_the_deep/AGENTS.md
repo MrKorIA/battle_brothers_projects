@@ -75,7 +75,7 @@
 | **00A** | Корпус автоматона и особая усталость → `docs/recon_mechanics.md` | P/Max | [x] |
 | **00B** | Двухтайловая мантикора → `docs/recon_manticore.md` | P/Max | [x] |
 | **00C** | Кризис, поселения и дороги → `docs/recon_world.md` | P/Max | [x] |
-| **00D** | Контракты, ремонт и гильдия → `docs/recon_contracts_guild.md` | P/H | [ ] |
+| **00D** | Контракты, ремонт и гильдия → `docs/recon_contracts_guild.md` | P/H | [x] |
 | **00E** | AC и остальные интеграции → `docs/recon_integrations.md` | P/H | [ ] |
 | **00F** | Полный аудит ассетов → `docs/recon_assets.md` | P/H | [ ] |
 
