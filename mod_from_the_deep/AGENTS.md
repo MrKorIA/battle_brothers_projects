@@ -76,7 +76,7 @@
 | **00B** | Двухтайловая мантикора → `docs/recon_manticore.md` | P/Max | [x] |
 | **00C** | Кризис, поселения и дороги → `docs/recon_world.md` | P/Max | [x] |
 | **00D** | Контракты, ремонт и гильдия → `docs/recon_contracts_guild.md` | P/H | [x] |
-| **00E** | AC и остальные интеграции → `docs/recon_integrations.md` | P/H | [ ] |
+| **00E** | AC и остальные интеграции → `docs/recon_integrations.md` | P/H | [x] |
 | **00F** | Полный аудит ассетов → `docs/recon_assets.md` | P/H | [ ] |
 
 #### Фаза 00A — корпус автоматона и особая усталость
