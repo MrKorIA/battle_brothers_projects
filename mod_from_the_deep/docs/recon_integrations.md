@@ -17,7 +17,7 @@
 ## 1. Итоговое решение
 
 1. Все три интеграции включаются через `::Hooks.hasMod("<ID>")`; обязательными остаются только уже заявленные `mod_msu` и `mod_modern_hooks`. `Hooks.hasMod` — прямое членство в реестре модов (`modern_hooks/modern_hooks/public_globals.nut:hasMod:13-16`). В `require` необязательные ID не добавляются.
-2. Основная очередь From the Deep содержит `">mod_AC"`, `">backgroundBonuses"`, `">mod_reforged_lite"` только как порядок загрузки. `queue` сохраняет LoadAfter, а `require` — отдельный CompatibilityType.Requirement; наличие `>ID` само по себе не объявляет зависимость (`modern_hooks/modern_hooks/queue/mod.nut:require/queue:128-149,176-186`; `queued_function.nut:setLoadOrderData:27-45`). Каждый include интеграции дополнительно защищён `hasMod`.
+2. Основная очередь From the Deep содержит только `">mod_msu"`, `">mod_modern_hooks"`. Интеграционные моды (`mod_AC`, `backgroundBonuses`, `mod_reforged_lite`) загружаются после From the Deep и сами хуками меняют нашу реализацию (уточнение пользователя при фазе 01, заменяет ранее предложенные мягкие `>ID`). Их ID не добавляются в `require` и `queue` From the Deep. Флаги наличия проверяются через `hasMod` (регистрация ID происходит в `!mods_preload` до очередей), а собственные интеграционные данные/точки расширения From the Deep готовятся без расчёта на уже применённые хуки этих модов.
 3. AC-регистрация добавляет один новый числовой тип **28** в конец `TypeList` и одну запись в конец `Library`. В `ClassToType` механопаук не добавляется: общий навык приручения выдан всем управляемым людям и использует именно эту таблицу (`AC/scripts/!mods_preload/mod_AC.nut:541-552`; `AC/scripts/companions/player/companions_tame.nut:onVerifyTarget:178-223`). Поэтому вражеский механопаук нельзя приручить любым братом.
 4. Базовый предмет и выпуск паука работают без AC. Фабрика `FromTheDeep.createSpiderItem()` возвращает базовый `fd_mechanical_spider_item`, а при AC — его AC-вариант с Level/XP/Quirks. Скрипты From the Deep не наследуют классы из `scripts/companions/**`: при отсутствии AC такие родители не загружаются.
 5. Выпуск выполняется собственным active skill с проверкой `background.fd_engineer`, включая автоматический выпуск при смерти владельца. Общий `companions_unleash` сам такой проверки не имеет (`AC/scripts/companions/onequip/companions_unleash.nut:isUsable/onUse:81-89,144-179`).
@@ -46,7 +46,7 @@
 ```text
 !mods_preload From the Deep
   → register + require только mod_msu/mod_modern_hooks
-  → Normal queue после обязательных и, если существуют, трёх optional ID
+  → Normal queue только после mod_msu / mod_modern_hooks (три optional мода грузятся позже и хукают нас сами)
        базовый load.nut
        if hasMod("backgroundBonuses")  → включить FD BackgroundBonus helper
        if hasMod("mod_AC")            → AC registry + AC item support + wound guard
@@ -57,7 +57,7 @@
 
 RFL подключает свой движок до реестров в `RFL/mod_reforged_lite/load.nut:16-25`; его `ModSkillTooltips.addSkill` регистрирует хук без проверки Prototype, поскольку очередь выполняется до загрузки `scripts/**` (`mod_skill_tooltips.nut:20-26,150-173`). From the Deep соблюдает то же правило: не проверять `Hooks.BBClass[src].Prototype` и не откладывать регистрацию в `MSU.QueueBucket.AfterHooks`.
 
-Для RFL важен порядок: его `load` выполняется из Normal queue (`RFL/scripts/!mods_preload/mod_reforged_lite.nut:36-39`), поэтому `>mod_reforged_lite` гарантирует наличие `ReforgedLite.ModSkillTooltips` к моменту FD-регистрации. Хук на уже обработанный класс из AfterHooks не используется.
+Для RFL важен порядок: по уточнению пользователя RFL загружается после From the Deep и хукает нашу реализацию, поэтому `>mod_reforged_lite` в очереди FD не используется. В фазе 54 предпочтителен вариант, при котором RFL читает/оборачивает экспортированный в `::FromTheDeep` реестр ссылочных тултипов FD сам; если FD сам вызывает `ModSkillTooltips.addSkills`, вызов ставится в бакет Modern Hooks после Normal queue RFL, но до загрузки классов `scripts/**` (не `MSU.QueueBucket.AfterHooks`). Проверку Prototype до загрузки классов не делать.
 
 ## 3. Сводная таблица «функция → API → guard → save → тест»
 
@@ -370,7 +370,7 @@ FD integration wrapper на `attached_location.createDefenders/onDeserialize`:
 5. **Прямые Wounds AC.** Их нельзя отменить override предмета, поскольку AC пишет `acc.m.Wounds` напрямую; нужен один ограниченный asset_manager wrapper.
 6. **Серийные индексы.** Любое добавление quirk только в Serialize или в середину массива ломает старые сейвы. Обе записи добавляются одной правкой в конец.
 7. **BackgroundBonuses enum.** `WeaponType.Firearm` не считается ванильным; используется ammo.powder/FD flag. Граната явно Tool.
-8. **RFL timeline.** Нет Prototype-guard и AfterHooks-хуков; реестр выполняется после RFL Normal queue.
+8. **RFL timeline.** RFL грузится после FD и хукает его; FD не ставит `>mod_reforged_lite` в очередь. Реестр экспортируется в `::FromTheDeep` для RFL либо регистрируется FD до загрузки классов `scripts/**` (без Prototype-guard и без `MSU.QueueBucket.AfterHooks`).
 9. **RFL attached onDeserialize.** Повторный RFL setup может вернуть Noble/Southern list; FD guard повторно назначает список после родителя, не пересоздавая Troops.
 10. **Дубли гарнизонов.** Очистка разрешена только при фактическом захвате; hover/load не должен добавлять второй набор.
 11. **Optional сочетания.** BB aura-effect включается только при BB, но при одновременном RFL добавляется в FD tooltip registry. AC quirk существует только при AC, поэтому RFL-реестр формирует список динамически и не регистрирует отсутствующий AC-only класс.
