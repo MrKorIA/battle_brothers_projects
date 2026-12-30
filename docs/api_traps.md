@@ -44,7 +44,19 @@
 - **Squirrel BB не поддерживает битовые составные присваивания** (`|=`, `&=`, `^=`, `<<=`, `>>=`) —
   ваниль пишет `a = a | b`, иначе парсер падает с «expression expected».
 - `clone` — зарезервированное слово Squirrel, его нельзя использовать именем переменной
-  (парсер сообщает «expected 'IDENTIFIER'»); для копий объектов — `cloneItem` и т.п.
+  (парсер сообщает «expression expected» в позиции выражения; проверено `bbros/bin/sq.exe`); для копий объектов —
+  `cloneItem` и т.п. Сам оператор `clone t` делает ПОВЕРХОСТНУЮ копию таблицы: вложенные массивы и таблицы
+  остаются общими по ссылке (`c.arr.push(2)` меняет и `t.arr`, проверено `sq.exe`). Не использовать `clone`
+  для «безопасного» превью сущности/предмета с последующей мутацией вложенных массивов/таблиц без их явной копии.
+- **`<-` и `=` для слотов таблиц:** `t.key <- value` создаёт НОВЫЙ слот, но при существующем ключе просто
+  перезаписывает его БЕЗ ошибки (проверено `sq.exe`). А `t.missing = value` по отсутствующему слоту падает
+  `the index 'missing' does not exist`. Поэтому новые члены хука (`q.X <- ...`), новые ключи `this.m` (`this.m.MyField <- ...`,
+  если их нет в литерале `m` в `create`) объявляются через `<-`; `=` годится для слотов, которые гарантированно уже есть.
+  После загрузки старого сейва (где `create` не вызывался) модового ключа в `m` может не быть — читать через
+  `"MyField" in this.m` и инициализировать дефолтом, иначе падение `the index ... does not exist`.
+- Сырой перенос строки внутри строкового литерала `"..."` запрещён парсером (`Error [newline in a constant]`,
+  проверено `sq.exe`) — переносы только через экранированное `\n`. Теги и плейсхолдеры переводов — в
+  `docs/texts/glossary_ru.md`.
 
 ## Const.AI.Behavior.ID: только динамическая выдача ID
 
@@ -108,6 +120,41 @@
   `top=10`, тултип смещается в сторону от источника, затем обе координаты ограничиваются экраном.
   Такой clamp есть в `mod_item_comparison`; в Reforged Lite он применяется ко всем тултипам
   с `.hint-child-text-container` (в том числе к спискам рецептов в `children`).
+
+## Сериализация (`onSerialize` / `onDeserialize`) и сейвы
+
+- Ваниль пишет и читает поля **явно и строго в одном порядке** — пример `scripts/items/item.nut:704-732`:
+  `onSerialize(_out)` пишет `_out.writeBool`, `writeU16`, `writeF32`, `writeF32`, `writeU8`, `m.Flags.onSerialize`,
+  а `onDeserialize(_in)` читает `readBool`, `readU16`, `readF32`, ... в том же порядке. Модовые поля `this.m.*`
+  сами в сейв не попадают. Если дописывать поля руками в конец `onSerialize` — читать их в конце `onDeserialize`
+  строго в том же порядке; новые поля на старых сейвах читать только с проверкой версии
+  `_in.getMetaData().getVersion() >= N` (или версии сейва мода), иначе старый сейв ломает смещение потока чтения.
+- **Ваниль НЕ вызывает `create()` при загрузке сейва.** То, что `create()` создаёт/настраивает (модовые поля `m`,
+  кэши, автодетект режимов, связи), нужно восстанавливать в `onDeserialize` (у пристроек/предметов смотреть, какие
+  хуки ванильного `onDeserialize` или сеттеров срабатывают повторно — `setSettlement` в `onDeserialize` вызывал
+  `onSpawned` и накапливал лут в сейве каждый лоад: нужны гард `MSU.Serialization.isLoading` или проверка на уже
+  накопленные данные; у Reforged Lite пример `Loot.len() > 2` в пристройках).
+- В `world_state.onSerialize` порядок блоков ванили (`world_state.nut:3779-3781`): **`World.Flags` →
+  `FactionManager` → `EntityManager`** (затем `Assets` и др.). Если при записи нужно заранее положить список ID
+  в `World.Flags`, чтобы он попал в сейв ДО записи менеджеров, ставить запись до `__original` в хуке
+  `world_state.onSerialize` (проверенный пример — `HD_BountyHunterIDs` в Reforged Lite).
+- **Безопасная альтернатива ручным сдвигам бинарного потока для модов на MSU (есть и в MSU 1.8.0 из референсов, сигнатуры сверены по MSU 1.8.0 и 1.9.0):**
+  у экземпляра мода MSU (`this.Mod` у классов/модулей MSU, `::MSU.Mod` у самого MSU, у модов `::<NS>.Mod`) есть аддон
+  `.Serialization` (`msu/systems/serialization/serialization_mod_addon.nut`):
+  - `<Mod>.Serialization.flagSerialize(_id, _tableOrArrayOrPrimitive, _flags = null)` — сериализует таблицу/массив/
+    примитив через `::MSU.Serialization.serialize` и складывает кусками в контейнер флагов (по умолчанию `World.Flags`)
+    под своими ключами от `_id` (`FlagSerializationEmulator` — `storeDataInFlagContainer`). Бинарный порядок полей
+    ванильного потока при этом НЕ сдвигается!
+  - `<Mod>.Serialization.flagDeserialize(_id, _defaultValue, _object = null, _flags = null)` — читает обратно
+    (при отсутствии флага возвращает `_defaultValue`).
+  - Для штатного `onSerialize` BB-объекта (предмет/скилл/юнит) MSU прямо предписывает: передавать в него эмуляторы
+    `<Mod>.Serialization.getSerializationEmulator(_id)` и `getDeserializationEmulator(_id, ...)` (для BB-объектов
+    `flagSerialize` бросает `InvalidType` — сообщение в `serialization_system.nut`).
+  - `::MSU.Serialization.isLoading()` и `isSaving()` (`msu/utils/serialization.nut`) — проверки фазы сейв/лоад.
+  - `Mod.Serialization.isSavedVersionAtLeast(_versionStr, _metaData)` — сравнение версии сейва с версией мода
+    (используется самим MSU: `::MSU.Mod.Serialization.isSavedVersionAtLeast("1.1.0", _in.getMetaData())`).
+- Интерфейс/JS ↔ SQ и тултипы при сейвах: кастомные `elementId`/`itemOwner`/ссылки держать ASCII и версионируемыми —
+  ссылки/ключи в сохранённых сценах событий и предметах переживают ребаланс только если идентификаторы стабильны.
 
 ## Спавн, экипировка, контрактные бои
 
