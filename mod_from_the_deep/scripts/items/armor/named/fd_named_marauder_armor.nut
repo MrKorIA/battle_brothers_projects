@@ -4,7 +4,7 @@ this.fd_named_marauder_armor <- this.inherit("scripts/items/armor/named/named_ar
 	{
 		this.named_armor.create();
 		this.m.ID = "armor.body.fd_named_marauder_armor";
-		this.m.Description = "Тяжёлый панцирь из мастерской отступников, украшенный гравировкой и скреплённый особо прочными заклёпками. Такую броню носят только лучшие бойцы вождей.";
+		this.m.Description = "Тяжёлый панцирь из мастерской отступников, покрытый гравировкой и скреплённый особо прочными заклёпками. Такую броню носят вожаки мародёров и их лучшие бойцы.";
 		this.m.NameList = [
 			"Панцирь",
 			"Заслон",

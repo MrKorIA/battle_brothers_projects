@@ -5,7 +5,7 @@ this.fd_leather_vest <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_leather_vest";
 		this.m.Name = "Кожаный жилет";
-		this.m.Description = "Толстая обработанная кожа поверх плотной стёганой подкладки. Крепкие ремни удерживают жилет на широком корпусе цверга.";
+		this.m.Description = "Толстая дублёная кожа поверх плотной подкладки. Перекрёстные ремни крепко удерживают её на широком корпусе цверга.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 13;

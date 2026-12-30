@@ -5,7 +5,7 @@ this.fd_masked_rune_smith_helmet <- this.inherit("scripts/items/helmets/helmet",
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_masked_rune_smith_helmet";
 		this.m.Name = "Шлем рунного кузнеца с маской";
-		this.m.Description = "Тяжёлый кузнечный шлем с гребнем, нащёчниками и защитной маской. Лучшая защита среди обычных кузнечных шлемов, но требует немалой силы шеи.";
+		this.m.Description = "Тяжёлый кузнечный шлем с нащёчниками и кованой маской, закрывающей лицо. Лучшая защита среди обычных кузнечных шлемов, но требует немалой силы шеи.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = true;

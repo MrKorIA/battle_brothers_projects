@@ -5,7 +5,7 @@ this.fd_leather_armor_2 <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_leather_armor_2";
 		this.m.Name = "Кожаный доспех";
-		this.m.Description = "Жёсткий кожаный доспех на тканевом подбое с перекрёстными ремнями и стальными пряжками. Популярен среди молодых воинов кланов.";
+		this.m.Description = "Жёсткий кожаный доспех из полос толстой кожи, нашитых внахлёст, с многослойными наплечниками. Его чаще других выбирают молодые воины кланов.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 15;

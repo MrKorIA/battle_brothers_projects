@@ -5,7 +5,7 @@ this.fd_metal_shield <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.fd_metal_shield";
 		this.m.Name = "Металлический щит";
-		this.m.Description = "Кованый металлический щит с гранёной поверхностью и железным умбоном. Тяжёлый для носителя, но прочно защищает и в стене щитов, и в дуэли.";
+		this.m.Description = "Кованый металлический щит с рёбрами жёсткости вокруг железного умбона. Тяжёлый, но хорошо держит удар.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.SoundOnHit = this.Const.Sound.ShieldHitMetal;

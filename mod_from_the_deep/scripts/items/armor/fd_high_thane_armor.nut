@@ -5,7 +5,7 @@ this.fd_high_thane_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_high_thane_armor";
 		this.m.Name = "Доспех Верховного Тана";
-		this.m.Description = "Парадно-боевой панцирь Верховного Тана, украшенный знаками кланов и позолотой. Лучшая сталь глубоких горных мастерских.";
+		this.m.Description = "Панцирь Верховного Тана из лучшей стали горных мастерских, украшенный знаками кланов и позолотой. Под богатой отделкой скрываются тяжёлые стальные пластины — этот доспех сделан для боя, а не только для парада.";
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 29;

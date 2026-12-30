@@ -5,7 +5,7 @@ this.fd_tunic <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_tunic";
 		this.m.Name = "Туника";
-		this.m.Description = "Плотная тканая туника с кожаными накладками на плечах. Лёгкая повседневная одежда цвергов, дающая небольшую защиту.";
+		this.m.Description = "Плотная тканевая туника с кантом по вороту и рукавам, подпоясанная кожаным ремнём. Повседневная одежда цвергов: от сильного удара не спасёт, но и движения почти не стесняет.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [5, 6, 7, 8, 9, 10];

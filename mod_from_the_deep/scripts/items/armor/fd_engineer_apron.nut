@@ -5,7 +5,7 @@ this.fd_engineer_apron <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_engineer_apron";
 		this.m.Name = "Фартук инженера";
-		this.m.Description = "Тяжёлый кожаный фартук инженера с металлическими заклёпками и крепкими ремнями. Защищает от искр, стружки и ударов в мастерской.";
+		this.m.Description = "Тяжёлый кожаный фартук инженера на клёпаных ремнях, с карманами для инструментов. Защищает от искр, острой стружки и случайных ударов — и у верстака, и в бою.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [19, 20];

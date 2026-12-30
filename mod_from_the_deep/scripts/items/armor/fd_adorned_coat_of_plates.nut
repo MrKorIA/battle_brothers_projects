@@ -5,7 +5,7 @@ this.fd_adorned_coat_of_plates <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_adorned_coat_of_plates";
 		this.m.Name = "Украшенный панцирь";
-		this.m.Description = "Богато украшенный панцирь из отборной стали. Искусная ковка позволила сделать его одновременно легче и прочнее боевого панциря.";
+		this.m.Description = "Панцирь из отборной стали с гравированным узором и синим подбоем. Редкий случай, когда красота не обернулась лишним весом: он и легче, и прочнее боевого панциря.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [25, 26];

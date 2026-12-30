@@ -5,7 +5,7 @@ this.fd_leather_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_leather_armor";
 		this.m.Name = "Кожаный доспех";
-		this.m.Description = "Плотный кожаный доспех с усиленными плечами и множеством ремней, скроенный под широкий корпус цверга.";
+		this.m.Description = "Плотный кожаный доспех с усиленными наплечниками и множеством ремней, скроенный под широкий корпус цверга.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 14;

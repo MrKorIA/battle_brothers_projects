@@ -5,7 +5,7 @@ this.fd_adorned_rune_smith_helmet <- this.inherit("scripts/items/helmets/helmet"
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_adorned_rune_smith_helmet";
 		this.m.Name = "Украшенный шлем рунного кузнеца";
-		this.m.Description = "Шлем рунного кузнеца с гравированными узорами и дополнительными креплениями. Прочнее простого кузнечного шлема, но и ощутимо тяжелее.";
+		this.m.Description = "Шлем рунного кузнеца с гравированными узорами и дополнительными стальными накладками. Прочнее простого кузнечного шлема, но и ощутимо тяжелее.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = true;

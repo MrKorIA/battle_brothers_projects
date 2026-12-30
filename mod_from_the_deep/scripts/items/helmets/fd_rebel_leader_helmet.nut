@@ -5,7 +5,7 @@ this.fd_rebel_leader_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_rebel_leader_helmet";
 		this.m.Name = "Шлем главаря";
-		this.m.Description = "Латный шлем с алой птицей гребня и широкой смотровой полосой, открывающей глаза носителя. Носится в комплекте с доспехом главаря мятежников.";
+		this.m.Description = "Латный шлем с алым плюмажем на гребне и широкой смотровой полосой, в которой видны глаза носителя. Носится вместе с доспехом главаря мятежников.";
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;

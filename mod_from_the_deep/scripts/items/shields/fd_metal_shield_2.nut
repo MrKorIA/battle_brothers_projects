@@ -5,7 +5,7 @@ this.fd_metal_shield_2 <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.fd_metal_shield_2";
 		this.m.Name = "Металлический щит";
-		this.m.Description = "Металлический щит с синей эмалью и золотым кантом из мастерских регуляров. Немного прочнее базовой модели за счёт более толстого листа.";
+		this.m.Description = "Металлический щит с синим полем и золотым узором, выкованный в мастерских клановой гвардии. Толстый стальной лист делает его чуть прочнее обычного металлического щита — и немного тяжелее.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.SoundOnHit = this.Const.Sound.ShieldHitMetal;

@@ -5,7 +5,7 @@ this.fd_leather_helmet_2 <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_leather_helmet_2";
 		this.m.Name = "Кожаный шлем";
-		this.m.Description = "Кожаный шлем с утолщённым подбоем и металлической пластиной по лбу. Отдельная кузнечная модель с чуть большей прочностью.";
+		this.m.Description = "Кожаный шлем с толстым подбоем и стальной полосой по лбу. Чуть прочнее и чуть тяжелее обычного кожаного шлема.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = true;

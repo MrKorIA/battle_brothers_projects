@@ -4,7 +4,7 @@ this.fd_named_regular_helmet <- this.inherit("scripts/items/helmets/named/named_
 	{
 		this.named_helmet.create();
 		this.m.ID = "armor.head.fd_named_regular_helmet";
-		this.m.Description = "Парадный закрытый шлем высшего командного состава регулярной армии. Отличается безупречной подгонкой листов и прочностью сварных швов.";
+		this.m.Description = "Закрытый шлем полководцев регулярной армии с синим плюмажем и красными стёклами смотровых щелей. Каждая пластина подогнана и скреплена на совесть — сработан для тех, кому отвечать за строй.";
 		this.m.NameList = [
 			"Шлем",
 			"Топфхельм",

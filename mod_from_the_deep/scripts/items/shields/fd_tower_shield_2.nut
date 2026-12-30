@@ -5,7 +5,7 @@ this.fd_tower_shield_2 <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.fd_tower_shield_2";
 		this.m.Name = "Башенный щит";
-		this.m.Description = "Башенный щит с синей полосой и золотой геометрической росписью для щитоносцев клановой гвардии. Чуть тяжелее и прочнее стандартного башенного щита.";
+		this.m.Description = "Башенный щит с синим полем и золотым геометрическим узором для гвардейцев кланов. Чуть тяжелее и прочнее обычного башенного щита.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 9;

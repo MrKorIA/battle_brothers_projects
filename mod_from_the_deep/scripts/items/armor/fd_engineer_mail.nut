@@ -5,7 +5,7 @@ this.fd_engineer_mail <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_engineer_mail";
 		this.m.Name = "Кольчуга инженера";
-		this.m.Description = "Кольчуга, усиленная кожаными пластинами и стальными накладками на груди и плечах. Носится инженерами, работающими в опасной близости к механизмам.";
+		this.m.Description = "Кольчуга, усиленная стальными наплечниками и толстой кожаной накладкой на груди. Её носят инженеры, которым приходится работать рядом с механизмами — а порой и отбиваться от них.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 21;

@@ -4,7 +4,7 @@ this.fd_named_marauder_helmet <- this.inherit("scripts/items/helmets/named/named
 	{
 		this.named_helmet.create();
 		this.m.ID = "armor.head.fd_named_marauder_helmet";
-		this.m.Description = "Закрытый шлем с красными стёклами смотровых щелей и плюмажем из мастерской вождей отступников. Комплектен к орнаментированным доспехам боссов мародёров.";
+		this.m.Description = "Закрытый шлем вожаков отступников с красными стёклами смотровых щелей и красным плюмажем. Составляет пару к их орнаментированному панцирю.";
 		this.m.NameList = [
 			"Шлем",
 			"Топфхельм",

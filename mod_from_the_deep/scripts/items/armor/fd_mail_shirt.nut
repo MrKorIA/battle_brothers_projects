@@ -5,7 +5,7 @@ this.fd_mail_shirt <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_mail_shirt";
 		this.m.Name = "Кольчужная рубаха";
-		this.m.Description = "Кольчужная рубаха ковки кузнецов цвергов с густым плетением колец и кожаным подбоем. Надёжно защищает от порезов.";
+		this.m.Description = "Кольчужная рубаха цверговой ковки из плотно сцепленных колец, с ремнём на талии. Ничего лишнего, только крепкая защита от порезов.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 16;

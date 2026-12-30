@@ -5,7 +5,7 @@ this.fd_mail_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_mail_armor";
 		this.m.Name = "Кольчуга";
-		this.m.Description = "Крепкая кольчуга с наплечниками и длинными рукавами, подбитая плотной тканью. Стандартная защита воинов цвергов.";
+		this.m.Description = "Крепкая кольчуга на плотной подкладке, с кожаными накладками на плечах. Основная броня воинов цвергов — в ней выходят в поход и встают в строй.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [17, 18];

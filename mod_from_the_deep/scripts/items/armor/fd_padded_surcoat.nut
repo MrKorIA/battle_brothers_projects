@@ -4,8 +4,8 @@ this.fd_padded_surcoat <- this.inherit("scripts/items/armor/armor", {
 	{
 		this.armor.create();
 		this.m.ID = "armor.body.fd_padded_surcoat";
-		this.m.Name = "Стеганка";
-		this.m.Description = "Многослойная стёганая накидка с густой набивкой, сшитая для цвергов невысокого роста и широких плеч.";
+		this.m.Name = "Стёганка";
+		this.m.Description = "Многослойная стёганая накидка на густой набивке, сшитая под широкие цверговые плечи. Мягкая ткань смягчает лёгкие удары, почти не стесняя движений.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [11, 12];

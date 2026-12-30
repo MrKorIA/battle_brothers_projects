@@ -5,7 +5,7 @@ this.fd_crested_full_helm_2 <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_crested_full_helm_2";
 		this.m.Name = "Закрытый шлем с гребнем";
-		this.m.Description = "Закрытый латный шлем с высоким гребнем и утолщёнными пластинами затылка. Собран по отдельному чертежу для особых рядов тяжёлой пехоты.";
+		this.m.Description = "Закрытый латный шлем с высоким гребнем, бордовым плюмажем и утолщёнными пластинами на затылке. Чуть прочнее обычного закрытого шлема с гребнем — и так же тяжёлый.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;

@@ -5,7 +5,7 @@ this.fd_tower_shield <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.fd_tower_shield";
 		this.m.Name = "Башенный щит";
-		this.m.Description = "Длинный башенный щит на железных обручах, закрывающий бойца от плеча до колена. Особенно хорош против стрел и болтов, но громоздок в ближней схватке.";
+		this.m.Description = "Длинный башенный щит в железной окантовке, закрывающий бойца от плеча до колена. Особенно хорош против стрел и болтов, но громоздок в ближней схватке.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 8;

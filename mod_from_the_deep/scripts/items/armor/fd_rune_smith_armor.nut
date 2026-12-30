@@ -5,7 +5,7 @@ this.fd_rune_smith_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_rune_smith_armor";
 		this.m.Name = "Панцирь рунного кузнеца";
-		this.m.Description = "Панцирь рунного кузнеца, изготовленный с умелой экономией металла: легче боевого панциря, но сохраняет крепкую защиту корпуса.";
+		this.m.Description = "Панцирь работы рунного кузнеца с рунным знаком на груди. Пластины у него тоньше, чем у боевого панциря, поэтому он легче — но и прочностью немного уступает.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 23;

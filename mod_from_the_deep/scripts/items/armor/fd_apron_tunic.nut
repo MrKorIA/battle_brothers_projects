@@ -5,7 +5,7 @@ this.fd_apron_tunic <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_apron_tunic";
 		this.m.Name = "Туника с фартуком";
-		this.m.Description = "Плотная туника с рабочим кожаным фартуком поверх неё. Защищает от случайных порезов и лёгких ударов.";
+		this.m.Description = "Плотная туника с кожаным рабочим фартуком поверх и ремнями у пояса. Защищает от случайных порезов и лёгких ударов.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [1, 2, 3, 4];

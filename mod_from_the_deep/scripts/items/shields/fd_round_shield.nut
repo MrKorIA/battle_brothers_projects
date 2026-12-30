@@ -5,7 +5,7 @@ this.fd_round_shield <- this.inherit("scripts/items/shields/shield", {
 		this.shield.create();
 		this.m.ID = "shield.fd_round_shield";
 		this.m.Name = "Круглый щит";
-		this.m.Description = "Крепкий круглый щит из дубовых дощечек с толстой железной окантовкой и умбоном. Чуть тяжелее обычного, но лучше держит удар.";
+		this.m.Description = "Крепкий круглый щит из дубовых досок с толстой железной окантовкой и умбоном. Чуть тяжелее обычного деревянного щита, но лучше держит удар.";
 		this.m.AddGenericSkill = true;
 		this.m.ShowOnCharacter = true;
 		local variants = [1, 2, 3, 4];

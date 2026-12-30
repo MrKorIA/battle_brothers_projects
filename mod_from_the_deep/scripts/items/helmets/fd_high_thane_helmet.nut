@@ -5,7 +5,7 @@ this.fd_high_thane_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_high_thane_helmet";
 		this.m.Name = "Шлем Верховного Тана";
-		this.m.Description = "Венценосный латный шлем Верховного Тана с сине-стальным гребнем, золотой гравировкой и защитным воротником. Комплектен к доспеху Верховного Тана.";
+		this.m.Description = "Латный шлем Верховного Тана с синим плюмажем, золотой гравировкой и массивным защитным воротником. Составляет пару к его панцирю.";
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = false;

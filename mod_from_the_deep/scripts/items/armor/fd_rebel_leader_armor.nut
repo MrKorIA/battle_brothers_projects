@@ -5,7 +5,7 @@ this.fd_rebel_leader_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_rebel_leader_armor";
 		this.m.Name = "Доспех главаря";
-		this.m.Description = "Роскошный орнаментированный доспех главаря, бросившего вызов королю. Массивные пластины обработаны с необыкновенным тщанием.";
+		this.m.Description = "Позолоченный панцирь с гравировкой, сработанный для главаря, бросившего вызов королю. Массивные пластины выкованы и подогнаны на совесть — за позолотой здесь не прячут дешёвую сталь.";
 		this.m.IsDroppedAsLoot = false;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 28;

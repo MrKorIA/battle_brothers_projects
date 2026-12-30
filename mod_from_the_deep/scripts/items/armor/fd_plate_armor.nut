@@ -5,7 +5,7 @@ this.fd_plate_armor <- this.inherit("scripts/items/armor/armor", {
 		this.armor.create();
 		this.m.ID = "armor.body.fd_plate_armor";
 		this.m.Name = "Пластинчатая броня";
-		this.m.Description = "Доспех из кованых стальных пластин, собранных на кольчужной основе. Тяжёлая и надёжная защита воинов цвергов.";
+		this.m.Description = "Доспех из кованых стальных пластин, нашитых поверх кольчуги. Тяжёлая и надёжная защита воинов цвергов.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.Variant = 22;

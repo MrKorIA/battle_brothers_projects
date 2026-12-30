@@ -5,7 +5,7 @@ this.fd_cheek_guard_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_cheek_guard_helmet";
 		this.m.Name = "Шлем с нащёчниками";
-		this.m.Description = "Кованый шлем с опущенными нащёчниками, защищающими скулы и висок. Хорошо сочетается с плотной кольчужной рубахой.";
+		this.m.Description = "Шлем с широкими нащёчниками, закрывающими щёки, скулы и висок. Хорошо сочетается с плотной кольчужной рубахой и оставляет лицо открытым.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = true;

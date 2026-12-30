@@ -5,7 +5,7 @@ this.fd_rune_smith_helmet <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_rune_smith_helmet";
 		this.m.Name = "Шлем рунного кузнеца";
-		this.m.Description = "Металлический шлем с широкими нащёчниками, сделанный в кузнечной мастерской цвергов. Устойчив к ударам и жару расплавленного металла.";
+		this.m.Description = "Металлический шлем с широкими гравированными нащёчниками и узорным ободом. Его ковали в мастерских рунных кузнецов — для горна и для боя.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideHair = true;

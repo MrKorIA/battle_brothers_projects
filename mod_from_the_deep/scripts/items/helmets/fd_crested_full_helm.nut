@@ -5,7 +5,7 @@ this.fd_crested_full_helm <- this.inherit("scripts/items/helmets/helmet", {
 		this.helmet.create();
 		this.m.ID = "armor.head.fd_crested_full_helm";
 		this.m.Name = "Закрытый шлем с гребнем";
-		this.m.Description = "Тяжёлый закрытый шлем с металлическим гребнем, показывающим принадлежность носителя к военной верхушке клана. Отлично держит удар, но сильно снижает обзор воина.";
+		this.m.Description = "Тяжёлый закрытый шлем с гребнем и синим плюмажем — знак старших воинов клана. Отлично держит удар, но сильно снижает обзор.";
 		this.m.IsDroppedAsLoot = true;
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;
