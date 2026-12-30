@@ -5,7 +5,6 @@ this.fd_hate_mechanisms_trait <- this.inherit("scripts/skills/traits/character_t
 		this.character_trait.create();
 		this.m.ID = "trait.fd_hate_mechanisms";
 		this.m.Name = "Ненавидит механизмы";
-		// \\TODO [DONE] Заменить временную ванильную иконку на иконку черты «Ненавидит механизмы» (фаза 56A).
 		this.m.Icon = "ui/traits/trait_icon_002.png";
 		this.m.Description = "Встреча с холодными стальными машинами вызывает у этого бойца не страх, а яростную ненависть, которую он обращает в боевой дух.";
 		this.m.Excluded = [

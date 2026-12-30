@@ -5,7 +5,6 @@ this.fd_fear_mechanisms_trait <- this.inherit("scripts/skills/traits/character_t
 		this.character_trait.create();
 		this.m.ID = "trait.fd_fear_mechanisms";
 		this.m.Name = "Боится механизмов";
-		// \\TODO [DONE] Заменить временную ванильную иконку на иконку черты «Боится механизмов» (фаза 56A).
 		this.m.Icon = "ui/traits/trait_icon_001.png";
 		this.m.Description = "Шум шестерён, паровые клапаны и бездушный лязг стальных конструкций ослабляют волю этого персонажа при встрече с ними на поле боя.";
 		this.m.Excluded = [

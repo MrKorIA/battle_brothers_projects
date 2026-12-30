@@ -30,18 +30,18 @@ this.scenario_fd_debug <- this.inherit("scripts/scenarios/tactical/scenario_temp
 	function getDwarfLoadouts()
 	{
 		return [
-			{ Armor = "scripts/items/armor/mail_shirt", Helmet = null, Weapon = "scripts/items/weapons/arming_sword", Offhand = "scripts/items/shields/wooden_shield" },
-			{ Armor = "scripts/items/armor/padded_surcoat", Helmet = "scripts/items/helmets/kettle_hat", Weapon = "scripts/items/weapons/boar_spear", Offhand = "scripts/items/shields/wooden_shield" },
-			{ Armor = "scripts/items/armor/leather_tunic", Helmet = null, Weapon = "scripts/items/weapons/greatsword" },
-			{ Armor = "scripts/items/armor/mail_hauberk", Helmet = "scripts/items/helmets/nasal_helmet", Weapon = "scripts/items/weapons/hand_axe", Offhand = "scripts/items/shields/kite_shield" },
-			{ Armor = "scripts/items/armor/leather_lamellar", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/crossbow", Ammo = "scripts/items/ammo/quiver_of_bolts", Bag = ["scripts/items/weapons/dagger"] },
-			{ Armor = "scripts/items/armor/padded_leather", Helmet = "scripts/items/helmets/open_leather_cap", Weapon = "scripts/items/weapons/short_bow", Ammo = "scripts/items/ammo/quiver_of_arrows", Bag = ["scripts/items/weapons/dagger"] },
-			{ Armor = "scripts/items/armor/scale_armor", Helmet = null, Weapon = "scripts/items/weapons/two_handed_hammer" },
-			{ Armor = "scripts/items/armor/basic_mail_shirt", Helmet = null, Weapon = "scripts/items/weapons/winged_mace", Offhand = "scripts/items/shields/heater_shield", Bag = ["scripts/items/weapons/dagger"] },
-			{ Armor = "scripts/items/armor/mail_shirt", Helmet = "scripts/items/helmets/aketon_cap", Weapon = "scripts/items/weapons/military_pick", Offhand = "scripts/items/shields/wooden_shield" },
-			{ Armor = "scripts/items/armor/noble_tunic", Helmet = null, Weapon = "scripts/items/weapons/three_headed_flail" },
-			{ Armor = "scripts/items/armor/ragged_surcoat", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/billhook" },
-			{ Armor = "scripts/items/armor/gambeson", Helmet = null, Weapon = "scripts/items/weapons/greataxe", Bag = ["scripts/items/weapons/hand_axe"] }
+			{ Armor = "scripts/items/armor/fd_apron_tunic", Helmet = null, Weapon = "scripts/items/weapons/arming_sword", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/fd_tunic", Helmet = "scripts/items/helmets/kettle_hat", Weapon = "scripts/items/weapons/boar_spear", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/fd_padded_surcoat", Helmet = null, Weapon = "scripts/items/weapons/greatsword" },
+			{ Armor = "scripts/items/armor/fd_leather_vest", Helmet = "scripts/items/helmets/nasal_helmet", Weapon = "scripts/items/weapons/hand_axe", Offhand = "scripts/items/shields/kite_shield" },
+			{ Armor = "scripts/items/armor/fd_leather_armor", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/crossbow", Ammo = "scripts/items/ammo/quiver_of_bolts", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/fd_leather_armor_2", Helmet = "scripts/items/helmets/open_leather_cap", Weapon = "scripts/items/weapons/short_bow", Ammo = "scripts/items/ammo/quiver_of_arrows", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/fd_mail_shirt", Helmet = null, Weapon = "scripts/items/weapons/two_handed_hammer" },
+			{ Armor = "scripts/items/armor/fd_mail_armor", Helmet = null, Weapon = "scripts/items/weapons/winged_mace", Offhand = "scripts/items/shields/heater_shield", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/fd_engineer_apron", Helmet = "scripts/items/helmets/aketon_cap", Weapon = "scripts/items/weapons/military_pick", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/fd_engineer_mail", Helmet = null, Weapon = "scripts/items/weapons/three_headed_flail" },
+			{ Armor = "scripts/items/armor/fd_plate_armor", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/billhook" },
+			{ Armor = "scripts/items/armor/fd_coat_of_plates", Helmet = null, Weapon = "scripts/items/weapons/greataxe", Bag = ["scripts/items/weapons/hand_axe"] }
 		];
 	},
 
@@ -115,6 +115,14 @@ this.scenario_fd_debug <- this.inherit("scripts/scenarios/tactical/scenario_temp
 
 			entity.setFaction(this.Const.Faction.Bandits);
 			entity.assignRandomEquipment();
+
+			local armorItems = ::FromTheDeep.Config.Armor.Items;
+			local items = entity.getItems();
+			local oldArmor = items.getItemAtSlot(this.Const.ItemSlot.Body);
+			if (oldArmor != null)
+				items.unequip(oldArmor);
+			items.equip(this.new(armorItems[(i + 12) % armorItems.len()].Script));
+
 			::FromTheDeep.Zwerg.applyZwergAppearance(entity, pools[i % pools.len()], { BeardChance = (i % 4 == 3 ? 0 : 100) });
 			::FromTheDeep.Zwerg.removeForbiddenTraits(entity);
 			entity.setName(i % 6 == 0 ? ::FromTheDeep.Zwerg.getNobleName() : ::FromTheDeep.Zwerg.getCommonName());
@@ -179,5 +187,16 @@ this.scenario_fd_debug <- this.inherit("scripts/scenarios/tactical/scenario_temp
 		this.Stash.add(this.new("scripts/items/weapons/hand_axe"));
 		this.Stash.add(this.new("scripts/items/weapons/arming_sword"));
 		this.Stash.add(this.new("scripts/items/shields/wooden_shield"));
+
+		// Все 30 вариантов dp_body_001–030 для проверки иконок, вариантов и куклы прямо в отладочном бою.
+		foreach (entry in ::FromTheDeep.Config.Armor.Items)
+		{
+			foreach (variant in entry.Variants)
+			{
+				local armor = this.new(entry.Script);
+				armor.setVariant(variant);
+				this.Stash.add(armor);
+			}
+		}
 	}
 });

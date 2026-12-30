@@ -144,6 +144,24 @@
   а не с телом; `HideCorpseHead = true` — не исправление слоя, а удаление головы целиком, поэтому
   для открытых шлемов/капюшонов оно не подходит.
 
+## Смерть юнита: оверлеи стрел/дротиков на броне и пересборка кисти
+
+- `human.nut:onDeath` (`data_014/scripts/entity/tactical/human.nut:178-202`) при попадании стрелы или дротика
+  безусловно вызывает `_tile.spawnDetail(appearance.CorpseArmor + "_arrows" / "_javelin")` (если `CorpseArmor`
+  пуст — `appearance.Corpse + "_arrows" / "_javelin"`) БЕЗ проверки `doesBrushExist`. Если такого sprite ID
+  нет в brush, в логе `Unknown Brush requested: ...`, `spawnDetail` возвращает `null`, и `decal.Scale = 0.9`
+  падает с `trying to set 'null'` (обрыв `onDeath`, в т.ч. через хуки `mod_AC`/`mod_msu`).
+- Вывод: для каждой кастомной брони с непустым `SpriteCorpse` в её brush обязаны существовать
+  `<SpriteCorpse>_arrows` и `<SpriteCorpse>_javelin`. PNG может быть общим: в ванили и в
+  `from_the_deep_entity` `bust_*_dead_arrows.png` / `bust_*_dead_javelin.png` — отдельные маленькие оверлеи
+  стрел/дротика, а не полный труп. Голые тела цвергов (`bust_naked_body_001–003`) такие варианты уже имеют.
+- Шлемы такого не требуют: `HelmetCorpse = m.SpriteCorpse` (`helmet.nut:239,255`) и спавнится напрямую без
+  суффиксов (`human.nut:259,292`). В ветке обезглавливания `human.nut:284-296` без `doesBrushExist` кладутся
+  `_dead` волос и `beard_top` — скрытый `beard_top` должен иметь `HasBrush == false`, а не пустую кисть.
+- Записи в `metadata.xml` исходного каталога кисти не попадают в игру от обычного `build.bat` (он упаковывает
+  старый бинарный `brushes/<name>.brush`). После правки `metadata.xml` нужен `build_brushes.bat` (или явный
+  `bbrusher pack` + перепаковка zip) при закрытой игре и по разрешению пользователя.
+
 ## Эффекты на предметах (onEquip/onUnequip)
 
 - Эффект на броне/предмете (тултип + механика, живущие пока предмет надет) вешается override
