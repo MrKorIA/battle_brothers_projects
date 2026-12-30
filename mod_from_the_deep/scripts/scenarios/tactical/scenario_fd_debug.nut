@@ -26,20 +26,60 @@ this.scenario_fd_debug <- this.inherit("scripts/scenarios/tactical/scenario_temp
 		}, null);
 	},
 
+	// Сюда по мере реализации добавляются комплекты с бронёй/шлемами/оружием мода (фазы 03–07 и далее).
+	function getDwarfLoadouts()
+	{
+		return [
+			{ Armor = "scripts/items/armor/mail_shirt", Helmet = null, Weapon = "scripts/items/weapons/arming_sword", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/padded_surcoat", Helmet = "scripts/items/helmets/kettle_hat", Weapon = "scripts/items/weapons/boar_spear", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/leather_tunic", Helmet = null, Weapon = "scripts/items/weapons/greatsword" },
+			{ Armor = "scripts/items/armor/mail_hauberk", Helmet = "scripts/items/helmets/nasal_helmet", Weapon = "scripts/items/weapons/hand_axe", Offhand = "scripts/items/shields/kite_shield" },
+			{ Armor = "scripts/items/armor/leather_lamellar", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/crossbow", Ammo = "scripts/items/ammo/quiver_of_bolts", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/padded_leather", Helmet = "scripts/items/helmets/open_leather_cap", Weapon = "scripts/items/weapons/short_bow", Ammo = "scripts/items/ammo/quiver_of_arrows", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/scale_armor", Helmet = null, Weapon = "scripts/items/weapons/two_handed_hammer" },
+			{ Armor = "scripts/items/armor/basic_mail_shirt", Helmet = null, Weapon = "scripts/items/weapons/winged_mace", Offhand = "scripts/items/shields/heater_shield", Bag = ["scripts/items/weapons/dagger"] },
+			{ Armor = "scripts/items/armor/mail_shirt", Helmet = "scripts/items/helmets/aketon_cap", Weapon = "scripts/items/weapons/military_pick", Offhand = "scripts/items/shields/wooden_shield" },
+			{ Armor = "scripts/items/armor/noble_tunic", Helmet = null, Weapon = "scripts/items/weapons/three_headed_flail" },
+			{ Armor = "scripts/items/armor/ragged_surcoat", Helmet = "scripts/items/helmets/hood", Weapon = "scripts/items/weapons/billhook" },
+			{ Armor = "scripts/items/armor/gambeson", Helmet = null, Weapon = "scripts/items/weapons/greataxe", Bag = ["scripts/items/weapons/hand_axe"] }
+		];
+	},
+
+	// Временные ванильные шаблоны для внешности цвергов у противника; по мере фаз 10–26 заменяются/дополняются типами мода.
+	function getEnemyScripts()
+	{
+		return [
+			"scripts/entity/tactical/enemies/bandit_thug",
+			"scripts/entity/tactical/enemies/bandit_raider",
+			"scripts/entity/tactical/enemies/bandit_marauder",
+			"scripts/entity/tactical/enemies/bandit_marksman"
+		];
+	},
+
+	function applyGear(_actor, _gear)
+	{
+		local items = _actor.getItems();
+		if (_gear.Armor != null)
+			items.equip(this.new(_gear.Armor));
+		if (_gear.Helmet != null)
+			items.equip(this.new(_gear.Helmet));
+		items.equip(this.new(_gear.Weapon));
+		if ("Offhand" in _gear && _gear.Offhand != null)
+			items.equip(this.new(_gear.Offhand));
+		if ("Ammo" in _gear && _gear.Ammo != null)
+			items.equip(this.new(_gear.Ammo));
+		if ("Bag" in _gear)
+			foreach (bagItem in _gear.Bag)
+				items.addToBag(this.new(bagItem));
+	},
+
 	function initEntities()
 	{
-		local loadouts = [
-			["scripts/items/helmets/kettle_hat", "scripts/items/armor/mail_shirt", "scripts/items/weapons/arming_sword", "scripts/items/shields/wooden_shield"],
-			["scripts/items/helmets/nasal_helmet", "scripts/items/armor/padded_leather", "scripts/items/weapons/hand_axe", "scripts/items/shields/wooden_shield"],
-			["scripts/items/helmets/full_helm", "scripts/items/armor/coat_of_plates", "scripts/items/weapons/greatsword", null],
-			["scripts/items/helmets/kettle_hat", "scripts/items/armor/mail_shirt", "scripts/items/weapons/boar_spear", "scripts/items/shields/wooden_shield"],
-			["scripts/items/helmets/nasal_helmet", "scripts/items/armor/padded_leather", "scripts/items/weapons/crossbow", null],
-			["scripts/items/helmets/kettle_hat", "scripts/items/armor/mail_shirt", "scripts/items/weapons/winged_mace", "scripts/items/shields/wooden_shield"]
-		];
+		local loadouts = this.getDwarfLoadouts();
+		local pools = ["Common", "Elite", "All"];
 
 		for (local i = 0; i < 12; i++)
 		{
-			local gear = loadouts[i % loadouts.len()];
 			local sx = 10 + (i % 2);
 			local sy = 11 + (i / 2);
 			local entity = this.spawnAt("scripts/entity/tactical/player", sx, sy);
@@ -47,47 +87,47 @@ this.scenario_fd_debug <- this.inherit("scripts/scenarios/tactical/scenario_temp
 				continue;
 
 			entity.setFaction(this.Const.Faction.Player);
-			entity.setName(this.getRandomPlayerName());
 			entity.setScenarioValues();
-			local items = entity.getItems();
-			items.equip(this.new(gear[0]));
-			items.equip(this.new(gear[1]));
-			items.equip(this.new(gear[2]));
-			if (gear[3] != null)
-				items.equip(this.new(gear[3]));
-			if (gear[2] == "scripts/items/weapons/crossbow")
-				items.equip(this.new("scripts/items/ammo/quiver_of_bolts"));
-			items.addToBag(this.new("scripts/items/weapons/dagger"));
+			::FromTheDeep.Zwerg.applyZwergAppearance(entity, pools[i % pools.len()], { BeardChance = (i % 4 == 3 ? 0 : 100) });
+			::FromTheDeep.Zwerg.removeForbiddenTraits(entity);
+			entity.setName(i % 6 == 0 ? ::FromTheDeep.Zwerg.getNobleName() : ::FromTheDeep.Zwerg.getCommonName());
+			this.applyGear(entity, loadouts[i % loadouts.len()]);
+			this.World.getPlayerRoster().add(entity);
 
-			// Проверка кисти from_the_deep_entity на кукле после экипировки
 			if (i == 0)
-			{
-				entity.getSprite("head").setBrush("bust_head_001");
-				entity.getSprite("armor").setBrush("dp_body_001");
-			}
+				::FromTheDeep.Zwerg.addZwergTrait(entity, "trait.fd_hate_mechanisms");
+			else if (i == 1)
+				::FromTheDeep.Zwerg.addZwergTrait(entity, "trait.fd_fear_mechanisms");
+			else if (i == 2)
+				::FromTheDeep.Zwerg.addZwergTrait(entity, "trait.swift", ["trait.athletic", "trait.quick"]);
+
+			entity.getSkills().update();
 		}
 
-		for (local i = 0; i < 11; i++)
+		local enemyScripts = this.getEnemyScripts();
+		for (local i = 0; i < 12; i++)
 		{
 			local sx = 20 + (i % 2);
 			local sy = 11 + (i / 2);
-			local entity = this.spawnAt("scripts/entity/tactical/enemies/bandit_raider", sx, sy);
+			local entity = this.spawnAt(enemyScripts[i % enemyScripts.len()], sx, sy);
 			if (entity == null)
 				continue;
 
 			entity.setFaction(this.Const.Faction.Bandits);
 			entity.assignRandomEquipment();
+			::FromTheDeep.Zwerg.applyZwergAppearance(entity, pools[i % pools.len()], { BeardChance = (i % 4 == 3 ? 0 : 100) });
+			::FromTheDeep.Zwerg.removeForbiddenTraits(entity);
+			entity.setName(i % 6 == 0 ? ::FromTheDeep.Zwerg.getNobleName() : ::FromTheDeep.Zwerg.getCommonName());
+
+			if (i == 0)
+				::FromTheDeep.Zwerg.addZwergTrait(entity, "trait.fd_hate_mechanisms");
+			else if (i == 1)
+				::FromTheDeep.Zwerg.addZwergTrait(entity, "trait.fd_fear_mechanisms");
+
+			entity.getSkills().update();
 		}
 
-		// Проверка кисти from_the_deep_object: боевая особь со спрайтом механопаука
-		local spider = this.spawnAt("scripts/entity/tactical/enemies/spider", 21, 17);
-		if (spider != null)
-		{
-			spider.setFaction(this.Const.Faction.Beasts);
-			spider.getSprite("body").setBrush("bust_spidermeh_body_01");
-		}
-
-		// Проверка кисти from_the_deep_world: мировой спрайт поселения как декаль на краю сцены
+		// Декоративная метка на краю сцены — проверка мировой кисти from_the_deep_world.
 		this.spawnWorldMarker();
 	},
 

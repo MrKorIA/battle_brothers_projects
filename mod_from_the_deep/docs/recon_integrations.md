@@ -108,7 +108,7 @@ RFL подключает свой движок до реестров в `RFL/mod
 
 `setType` читает именно эти поля, заполняет Name/Variant/Attributes/Quirks и вызывает `updateCompanion` (`mod_AC.nut:setType:1077-1100`). `updateCompanion` затем берёт ID/Description/Value/Script/ArmorScript/sounds (`1106-1116`). Пустых Script или звуковых массивов быть не должно: выпуск и inventory sound индексируют их напрямую (`companions_unleash.nut:144-158`; `mod_AC.nut:1177-1180`).
 
-`Name()` выбирает из собственного `Const.Strings.DwarfSpiderNames`; он не смешивается со `SlitherachnoNames`. Базовые характеристики, PartyStrength, MaxPerCompany и стоимость остаются предметом балансировки фазы 55/61, а не исследовательским фактом.
+`Name()` выбирает из собственного `Const.Strings.ZwergSpiderNames`; он не смешивается со `SlitherachnoNames`. Базовые характеристики, PartyStrength, MaxPerCompany и стоимость остаются предметом балансировки фазы 55/61, а не исследовательским фактом.
 
 ### 4.3. Один тактический класс, два предметных режима
 
@@ -395,7 +395,7 @@ FD integration wrapper на `attached_location.createDefenders/onDeserialize`:
 
 ### 10.2. AC: предмет и бой
 
-1. Создать паука Инженером, проверить DwarfSpiderName, icon, Value, Attributes и непустой BasicQuirks.
+1. Создать паука Инженером, проверить ZwergSpiderName, icon, Value, Attributes и непустой BasicQuirks.
 2. Выпустить на пустой соседний тайл; повторный выпуск запрещён. Попытка Звероловом/Houndmaster/другим братом запрещена, включая смерть владельца.
 3. Вернуть на поводок: Wounds соответствуют HP, Entity очищен, аксессуар остаётся у владельца.
 4. Завершить бой без leash: те же фактические Wounds сохранены; следующий бой разрешает выпуск один раз.

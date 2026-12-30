@@ -31,6 +31,13 @@
 - `Tactical.getEntityByID()` возвращает обычную таблицу сущности, у неё нет `isNull()`. Если поле
   позже заменяется на `WeakTableRef` (например, `hellpit_tail.m.Body`), начальное присваивание тоже
   оборачивать в `this.WeakTableRef(...)`: иначе проверка `isNull()` падает уже во время `onInit`.
+- `createColor` и `doesBrushExist` — нативные функции корня (`::createColor(...)`, `::doesBrushExist(...)`),
+  а не методы таблицы сущности. Внутри методов класса сущности `this.createColor`/`this.doesBrushExist`
+  находятся через метатаблицу класса, но вызов `actorTable.createColor(...)` из внешнего хелпера падает
+  с `the index 'createColor' does not exist` (проверено игровым запуском в фазе 02 From the Deep).
+  Аналогично передача сущности/навыка в `typeof x == "instance"` не гарантирована: у сущностей `typeof`
+  бывает `"table"` (`docs/api_traps.md` выше). Методы спрайтов (`setBrush`, `varyColor`, `varySaturation`,
+  `varyBrightness`, `resetBrush`) вызываются прямо на объекте из `getSprite(...)` — они на спрайте.
 
 ## Squirrel-синтаксис
 
