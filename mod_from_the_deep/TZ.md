@@ -252,6 +252,12 @@ AvailableStamina = MaxStamina − DamageFatigue
 
 По `docs/recon_assets.md` §4.1 в фазе 04 дополнительно создаются четыре боссовых шлема: `026` (пара к доспеху `027`), `027` (пара к доспеху `030`), `028` (пара к доспеху `028`), `029` (пара к доспеху `029`). Итого 17 типов шлемов и все 29 номеров `dp_helmet_001–029`; в игровых названиях «Кожаный шлем 2» и «Закрытый шлем с гребнем 2» получают `m.Name` без суффикса «2», сохраняя отдельные ID.
 
+Решения и контракты фазы 04 (реализовано, статус фазы `[~]` до игровой проверки после разрешённой сборки):
+
+- 15 шлемов в `scripts/items/helmets/fd_*.nut` и 2 именных в `scripts/items/helmets/named/`, `m.ID = "armor.head.fd_<имя>"`. 13 базовых наследуются от `scripts/items/helmets/helmet` (флаги `HideHair`/`HideBeard`/`HideCharacterHead`/`HideCorpseHead`, `Vision` и звуки — от указанной в таблице ванильной основы), 2 именных — от `scripts/items/helmets/named/named_helmet` (`NameList` существительных мужского рода под `RandomArmorPrefix`, `randomizeValues()` в конце `create()`, пара к именным доспехам: шлем `026` к `fd_named_marauder_armor`, шлем `027` к `fd_named_regular_armor`). Фиксированные боссовые шлемы: `fd_rebel_leader_helmet` (`028`, «Шлем главаря») и `fd_high_thane_helmet` (`029`, «Шлем Верховного Тана»), фиксированное имя и характеристики, `IsDroppedAsLoot = false`, вне `NamedHelmets`. У них и у `026`/`027` открытая смотровая щель (`HideCharacterHead = false` у `028`/`029`, чтобы глаза цверга были видны в прорези; у `026`/`027` закрытая личина с красными стёклами — `HideCharacterHead = true`).
+- У всех 17 шлемов `ReplaceSprite = true`: `dp_helmet_*_damaged` — полноразмерные спрайты шлема с тем же `bbox` в `metadata.xml`, что и alive, а не прозрачные оверлеи трещин (иначе ванильный `helmet.nut` наложил бы их поверх целого). `m.Icon = "helmets/dp_inventory_helmet_XXX.png"`, `m.IconLarge = ""` (для куклы/инвентаря и тултипа используется один PNG). Все 29 `dp_inventory_helmet_*.png` (70×70) скопированы в `gfx/ui/items/helmets/`; боевые brush ID `dp_helmet_001–029` + `_damaged` + `_dead` уже в кисти (у `_dead` слой `f = 64F0` — менять `metadata.xml` для шлемов не требуется).
+- Реестры в `mod_from_the_deep/config/items.nut`: `::FromTheDeep.Config.Helmets` с `Items` (`Script`, `Variants`, `Kind`), производными `AllScripts`/`RegularScripts`/`NamedScripts`/`BossScripts`, `ScriptByVariant` (номер `dp_helmet_NNN` integer → путь скрипта шлема) и **`BossHelmetScripts`** (полный путь скрипта брони → полный путь скрипта шлема его строгой пары). Два именных шлема дописаны в конец `::Const.Items.NamedHelmets` (пути `"helmets/named/fd_named_marauder_helmet"` и `"helmets/named/fd_named_regular_helmet"`, проверка `find == null`, старый порядок не меняется). Побочный эффект так же, как у `NamedArmors` в фазе 03: именные шлемы попадают в общие ванильные пулы именных шлемов (лут легендарных локаций, оружейник, `bandit_leader`). Поэтому юниты фаз 25/26/52A–52B обязаны экипировать боссов строго парами через прямой `equip` по `Config.Helmets.BossHelmetScripts` (или `BossHelmetVariants`) и НЕ выбирать шлем случайно из `Const.Items.NamedHelmets` — это закрывает требование `recon_assets.md` «named-регистрация не выдаёт несовместимый шлем».
+
 ### 6.4. Щиты
 
 Правильный префикс — **`dp_shield_`**, а не `dp_body_`.
@@ -264,6 +270,13 @@ AvailableStamina = MaxStamina − DamageFatigue
 | Металлический щит 2 | `oriental/metal_round_shield.nut` | `007` |
 | Башенный щит | `kite_shield.nut` | `008` |
 | Башенный щит 2 | `kite_shield.nut` | `009` |
+
+Решения и контракты фазы 04 по щитам:
+
+- 6 скриптов `scripts/items/shields/fd_round_shield.nut`, `fd_round_shield_2.nut`, `fd_metal_shield.nut`, `fd_metal_shield_2.nut`, `fd_tower_shield.nut`, `fd_tower_shield_2.nut`; все наследуются напрямую от `scripts/items/shields/shield`, `m.ID = "shield.fd_<имя>"`. Суффикс «2» только в имени скрипта и `m.ID`, игровой `m.Name` — «Круглый щит», «Металлический щит», «Башенный щит» без «2» (правило «2» из общей строки фазы 04 применено и к щитам).
+- Варианты покрывают `dp_shield_001–009` (щиты `010` и `011` остаются на фазу 22 — ржавые щиты троглодитов). `updateVariant` задаёт `Sprite = "dp_shield_XXX"`, `SpriteDamaged = "dp_shield_XXX_damaged"`, `ShieldDecal = "dp_shield_XXX_destroyed"` (brush sprite ID, не путь к PNG), `Icon = "shields/dp_icon_shield_XXX.png"` (70×70) и `IconLarge = "shields/dp_inventory_shield_XXX.png"` (70×140). В `gfx/ui/items/shields/` скопированы все 11 пар `icon`/`inventory` PNG (11 штук каждого вида); в скриптах фазы 04 используются только варианты `1–9`.
+- В `onEquip` каждого щита вызывается `this.shield.onEquip()` и добавляются `scripts/skills/actives/shieldwall` и `scripts/skills/actives/knock_back` (как у ванильных щитов). У металлических щитов `SoundOnHit = Const.Sound.ShieldHitMetal`, у круглых и башенных — ванильный `ShieldHitWood` из `shield.nut`. Базовые `MeleeDefense`/`RangedDefense`/`Condition` выше основы, `StaminaModifier` чуть тяжелее, `FatigueOnSkillUse = 0` (по ванильной основе); точные числа помечены `\\TODO [BALANCE]` до фазы 61.
+- Все 6 скриптов и варианты перечислены в `::FromTheDeep.Config.Shields` в `config/items.nut` (`Items` с `Script`, `Variants`, `Kind = "regular"`, производные массивы `AllScripts`, `RegularScripts` и пустые `NamedScripts`, `BossScripts`). Именных и боссовых щитов в фазе 04 нет.
 
 ### 6.5. Оружие и гранаты
 
@@ -948,6 +961,7 @@ NobleNames используются Танами, Рунными кузнеца�
 - `\\TODO [ASSET]` Иллюстрации событий по §19.
 - `\\TODO [BALANCE]` Все числа, явно отмеченные в §4–18: характеристики предметов и юнитов, стоимость спавнов, цены ремонта, вероятности найма, параметры контрактов и боевых навыков.
 - `\\TODO [BALANCE]` Характеристики (`Value`, `Condition`/`ConditionMax`, `StaminaModifier`) 18 классов брони фазы 03: стартовые значения заданы от указанных ванильных аналогов с модификатором §6.1 и помечены `\\TODO [BALANCE]` в скриптах; финальная настройка — фаза 61.
+- `\\TODO [BALANCE]` Характеристики (`Value`, `Condition`/`ConditionMax`, `StaminaModifier`, `Vision`, у щитов `MeleeDefense`/`RangedDefense`) 17 шлемов и 6 щитов фазы 04: стартовые значения заданы от указанных ванильных основ с модификатором §6.1 (у именных шлемов — до `randomizeValues`) и помечены `\\TODO [BALANCE]` в скриптах; финальная настройка — фаза 61.
 - `\\TODO [RECON]` До кодирования проверить фактические API дорог, двухэтапных боёв, модулей корпуса, особой усталости, гильдии, AC и UI тултипов. Найденные ограничения выносятся пользователю до изменения игрового дизайна.
 
 ## 23. Основные референсы

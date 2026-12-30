@@ -23,7 +23,7 @@
 	RegularScripts = [],
 	NamedScripts = [],
 	BossScripts = [],
-	// Номер спрайта шлема dp_helmet_NNN для каждого боссового доспеха (скрипт шлема подключается в фазе 04).
+	// Номер спрайта шлема dp_helmet_NNN для каждого боссового доспеха (полные пути шлемов — в Config.Helmets.BossHelmetScripts).
 	BossHelmetVariants = {
 		"scripts/items/armor/named/fd_named_marauder_armor": 26,
 		"scripts/items/armor/fd_rebel_leader_armor": 28,
@@ -57,5 +57,106 @@ foreach (entry in armorConfig.Items)
 	else if (entry.Kind == "boss")
 	{
 		armorConfig.BossScripts.push(entry.Script);
+	}
+}
+
+::FromTheDeep.Config.Helmets <- {
+	Items = [
+		{ Script = "scripts/items/helmets/fd_engineer_helmet", Variants = [1, 2, 3], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_hood", Variants = [24, 25], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_helmet", Variants = [4], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_rune_smith_helmet", Variants = [5], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_adorned_rune_smith_helmet", Variants = [6], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_masked_rune_smith_helmet", Variants = [7], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_leather_helmet", Variants = [8], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_leather_helmet_2", Variants = [9], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_cheek_guard_helmet", Variants = [12, 13], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_cheek_guard_nasal_helmet", Variants = [10, 11], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_full_helm", Variants = [14, 15, 17, 18, 20, 21], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_crested_full_helm", Variants = [16, 19, 22], Kind = "regular" },
+		{ Script = "scripts/items/helmets/fd_crested_full_helm_2", Variants = [23], Kind = "regular" },
+		{ Script = "scripts/items/helmets/named/fd_named_marauder_helmet", Variants = [26], Kind = "named" },
+		{ Script = "scripts/items/helmets/fd_rebel_leader_helmet", Variants = [28], Kind = "boss" },
+		{ Script = "scripts/items/helmets/fd_high_thane_helmet", Variants = [29], Kind = "boss" },
+		{ Script = "scripts/items/helmets/named/fd_named_regular_helmet", Variants = [27], Kind = "named" }
+	],
+	AllScripts = [],
+	RegularScripts = [],
+	NamedScripts = [],
+	BossScripts = [],
+	// Полный путь скрипта шлема для каждого боссового доспеха: строгие пары комплектов (не случайный выбор из NamedHelmets).
+	BossHelmetScripts = {
+		"scripts/items/armor/named/fd_named_marauder_armor": "scripts/items/helmets/named/fd_named_marauder_helmet",
+		"scripts/items/armor/fd_rebel_leader_armor": "scripts/items/helmets/fd_rebel_leader_helmet",
+		"scripts/items/armor/fd_high_thane_armor": "scripts/items/helmets/fd_high_thane_helmet",
+		"scripts/items/armor/named/fd_named_regular_armor": "scripts/items/helmets/named/fd_named_regular_helmet"
+	},
+	// Номер спрайта dp_helmet_NNN (integer) -> полный путь скрипта шлема этого варианта.
+	ScriptByVariant = {}
+};
+
+::FromTheDeep.Config.Shields <- {
+	Items = [
+		{ Script = "scripts/items/shields/fd_round_shield", Variants = [1, 2, 3, 4], Kind = "regular" },
+		{ Script = "scripts/items/shields/fd_round_shield_2", Variants = [5], Kind = "regular" },
+		{ Script = "scripts/items/shields/fd_metal_shield", Variants = [6], Kind = "regular" },
+		{ Script = "scripts/items/shields/fd_metal_shield_2", Variants = [7], Kind = "regular" },
+		{ Script = "scripts/items/shields/fd_tower_shield", Variants = [8], Kind = "regular" },
+		{ Script = "scripts/items/shields/fd_tower_shield_2", Variants = [9], Kind = "regular" }
+	],
+	AllScripts = [],
+	RegularScripts = [],
+	NamedScripts = [],
+	BossScripts = []
+};
+
+local helmetConfig = ::FromTheDeep.Config.Helmets;
+
+foreach (entry in helmetConfig.Items)
+{
+	helmetConfig.AllScripts.push(entry.Script);
+	foreach (variant in entry.Variants)
+	{
+		helmetConfig.ScriptByVariant[variant] <- entry.Script;
+	}
+
+	if (entry.Kind == "regular")
+	{
+		helmetConfig.RegularScripts.push(entry.Script);
+	}
+	else if (entry.Kind == "named")
+	{
+		helmetConfig.NamedScripts.push(entry.Script);
+
+		if ("Items" in ::Const && "NamedHelmets" in ::Const.Items)
+		{
+			local relativePath = entry.Script.slice(itemsPrefix.len());
+			if (::Const.Items.NamedHelmets.find(relativePath) == null)
+				::Const.Items.NamedHelmets.push(relativePath);
+		}
+	}
+	else if (entry.Kind == "boss")
+	{
+		helmetConfig.BossScripts.push(entry.Script);
+	}
+}
+
+local shieldConfig = ::FromTheDeep.Config.Shields;
+
+foreach (entry in shieldConfig.Items)
+{
+	shieldConfig.AllScripts.push(entry.Script);
+
+	if (entry.Kind == "regular")
+	{
+		shieldConfig.RegularScripts.push(entry.Script);
+	}
+	else if (entry.Kind == "named")
+	{
+		shieldConfig.NamedScripts.push(entry.Script);
+	}
+	else if (entry.Kind == "boss")
+	{
+		shieldConfig.BossScripts.push(entry.Script);
 	}
 }

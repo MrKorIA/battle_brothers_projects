@@ -162,6 +162,30 @@
   старый бинарный `brushes/<name>.brush`). После правки `metadata.xml` нужен `build_brushes.bat` (или явный
   `bbrusher pack` + перепаковка zip) при закрытой игре и по разрешению пользователя.
 
+## Шлемы и щиты: `ReplaceSprite`, `IconLarge` и варианты
+
+- `helmet.nut:updateAppearance` при `ReplaceSprite == false` (дефолт ванильных шлемов) рисует `SpriteDamaged`
+  в `app.HelmetDamage` ПОВЕРХ `app.Helmet` (`helmet.nut:231-235`), а `armor.nut:updateAppearance` всегда
+  заменяет `app.Armor = m.SpriteDamaged` (`armor.nut:239-241`). Ванильные `*_damaged` у части шлемов —
+  прозрачные оверлеи трещин, а кастомные полноразмерные спрайты с bbox, равным alive — нет. Для полных
+  кастомных `*_damaged` обязательно ставить `m.ReplaceSprite = true` (тогда `Helmet = SpriteDamaged`,
+  `HelmetDamage = ""`), иначе шлем на кукле задваивается при износе.
+- `helmet.nut:updateVariant` склеивает 2-значный `bust_<VariantString>_XX` и кладёт инвентарный PNG в `m.Icon`,
+  обнуляя `m.IconLarge` (`""` → `item.getIconLarge()` возвращает `null`, `item.nut:76-79`). Для 3-значных
+  номеров (`001`) всегда переопределять `updateVariant` и вызывать его в `create()`. `item.onDeserialize`
+  сам вызывает `this.updateVariant()` (`item.nut:731`), поэтому кастомный `updateVariant` без побочных
+  эффектов корректно восстанавливает и `Variant`, и пути иконок/спрайтов.
+- У щитов (`shield.nut`) нет `SpriteCorpse`: разбитый щит снимается, а на землю падает декаль
+  `this.m.ShieldDecal` через `tile.spawnDetail(m.ShieldDecal)` (`shield.nut:245,251`) — это brush sprite ID
+  (например `dp_shield_001_destroyed`), а не путь к PNG. Базовый `shield.nut:onEquip` добавляет только
+  `generic_item`; наследование напрямую от `scripts/items/shields/shield` требует своего `onEquip` с
+  добавлением `scripts/skills/actives/shieldwall` и `scripts/skills/actives/knock_back` (иначе у щита нет
+  штатных умений).
+- Наследование от конкретных ванильных шлемов/щитов (`full_helm`, `padded_nasal_helmet`, `wooden_shield` и т.п.)
+  приносит чужие `onPaint`/`setPlainVariant`/`onPaintInCompanyColors`, которые сбрасывают `m.Variant` на
+  ванильные номера (2, 95, 148, bannerID+10) и ломают кастомную нумерацию. Наследоваться от базового
+  `helmet`/`shield`/`armor` и брать от ванильной основы характеристики, звуки и флаги `Hide*`/`Vision`.
+
 ## Эффекты на предметах (onEquip/onUnequip)
 
 - Эффект на броне/предмете (тултип + механика, живущие пока предмет надет) вешается override
