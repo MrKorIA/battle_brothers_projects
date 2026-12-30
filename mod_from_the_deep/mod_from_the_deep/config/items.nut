@@ -160,3 +160,51 @@ foreach (entry in shieldConfig.Items)
 		shieldConfig.BossScripts.push(entry.Script);
 	}
 }
+
+::FromTheDeep.Config.Weapons <- {
+	Items = [
+		{ Script = "scripts/items/weapons/fd_dagger", Variants = [1], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_sword", Variants = [2], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_greatsword", Variants = [4], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_spear", Variants = [5], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_billhook", Variants = [6], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_two_handed_hammer", Variants = [7], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_military_pick", Variants = [8], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_hand_axe", Variants = [9, 10], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_hammer", Variants = [13], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_flail", Variants = [15], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_greataxe", Variants = [19], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_longaxe", Variants = [25, 26], Kind = "regular" },
+		{ Script = "scripts/items/weapons/fd_polehammer", Variants = [27], Kind = "regular" }
+	],
+	AllScripts = [],
+	RegularScripts = [],
+	NamedScripts = [],
+	BossScripts = [],
+	// Номер спрайта dp_weapon_NNN (integer) -> полный путь скрипта оружия этого варианта.
+	ScriptByVariant = {}
+};
+
+local weaponConfig = ::FromTheDeep.Config.Weapons;
+
+foreach (entry in weaponConfig.Items)
+{
+	weaponConfig.AllScripts.push(entry.Script);
+	foreach (variant in entry.Variants)
+	{
+		weaponConfig.ScriptByVariant[variant] <- entry.Script;
+	}
+
+	if (entry.Kind == "regular")
+	{
+		weaponConfig.RegularScripts.push(entry.Script);
+	}
+	else if (entry.Kind == "named")
+	{
+		weaponConfig.NamedScripts.push(entry.Script);
+	}
+	else if (entry.Kind == "boss")
+	{
+		weaponConfig.BossScripts.push(entry.Script);
+	}
+}

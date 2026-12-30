@@ -138,8 +138,36 @@
 	return this.DummyPlayer;
 }
 
+// mod_nested_tooltips (0.5.x) экипирует клон предмета на MSU.getDummyPlayer().getItems(), но вне кампании
+// (World.State == null) MSU.getDummyPlayer() возвращает null и падает с "the index 'getItems' does not exist".
+// Отдаём ему наш scenario-safe DummyPlayer (тот же что используется для извлечения скиллов).
+::ItemComparison.ensureNestedTooltipsDummyBridge <- function()
+{
+	if (!("MSU" in ::getroottable()) || ::MSU == null)
+		return;
+	if (::MSU.rawin("__ItemComparisonDummyBridge") || !("getDummyPlayer" in ::MSU))
+		return;
+
+	local originalGetDummyPlayer = ::MSU.getDummyPlayer;
+	if (typeof originalGetDummyPlayer != "function")
+		return;
+
+	::MSU.getDummyPlayer = function()
+	{
+		local dummy = null;
+		try { dummy = originalGetDummyPlayer.call(this); } catch (_error) { dummy = null; }
+		if (dummy != null)
+			return dummy;
+
+		return ::ItemComparison.getDummyPlayer();
+	};
+	::MSU.__ItemComparisonDummyBridge <- true;
+}
+
 ::ItemComparison.getSkillText <- function( _skill, _itemId = null, _itemOwner = null, _entityId = null )
 {
+	::ItemComparison.ensureNestedTooltipsDummyBridge();
+
 	local name = "Name" in _skill ? _skill.Name : _skill.m.Name;
 	if (!("NestedTooltips" in ::MSU))
 		return name;
@@ -411,6 +439,8 @@
 	::ItemComparison.HooksMod.hook("scripts/ui/screens/tooltip/tooltip_events", function(q) {
 		q.onQueryUIItemTooltipData = @(__original) function( _entityId, _itemId, _itemOwner )
 		{
+			::ItemComparison.ensureNestedTooltipsDummyBridge();
+
 			local result = __original(_entityId, _itemId, _itemOwner);
 			if (result == null)
 				return null;

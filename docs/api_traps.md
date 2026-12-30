@@ -57,6 +57,27 @@
 - Сырой перенос строки внутри строкового литерала `"..."` запрещён парсером (`Error [newline in a constant]`,
   проверено `sq.exe`) — переносы только через экранированное `\n`. Теги и плейсхолдеры переводов — в
   `docs/texts/glossary_ru.md`.
+- **Особенности standalone `bbros/bin/sq.exe` для тестовых стендов** (проверено на прогоне фазы 05):
+  `base` и `clone` — зарезервированные слова (нельзя как ключ `{ base = ... }` или `t.base` — переименовывать
+  поле в `parent`); `loadfile` на несуществующем файле кидает исключение, а не возвращает `null` (откат путей
+  мода на ваниль через `try { loadfile(modPath) } catch (e) { loadfile(vanPath) }`); метода строки `findLast`
+  нет; рекурсивный `local function f()` не видит сам себя — объявлять `local f = null; f = function(...) ...;`.
+  Важно: `sq.exe` при runtime-ошибке Squirrel возвращает `rc = 0` и печатает `AN ERROR HAS OCCURED` в stderr —
+  проверять вывод, а не только код возврата. При моке BB-классов (`inherit`/`new`) алиасы уровней
+  (`inst.item`, `inst.weapon`) должны вызывать свои методы с привязкой к реальному инстансу (`f.call(inst, ...)`),
+  а не иметь `this` = таблица уровня: иначе виртуальный вызов `this.updateVariant()` внутри `item.onDeserialize`
+  находит пустой `item.nut:updateVariant` на алиасе `item` и не зовёт переопределённый метод предмета. Удобная
+  обёртка по числу параметров берёт `f.getinfos().parameters.len() - 1` (`this` входит в массив `parameters`).
+  Фабрика `new` в моке обязана вызывать `o.create()` (иначе `m.Flags` и поля из `create()` остаются незаполненными).
+- **Оператор `in` НЕ смотрит в делегаты** (`"x" in t` вернуло `false` при `t.setdelegate(b)` и `b.x = 1`, проверено
+  `sq.exe`): для методов прототипа класса BB писать `("getItems" in item)` ошибочно — проверять метод через
+  `typeof item.getItems == "function"` в `try/catch` или `obj[key]`. Для собственного слота таблицы использовать
+  `t.rawin("key")` (не бросает при отсутствии, в отличие от чтения `t.missing`).
+- На экземплярах нативного Squirrel `class` (`typeof obj == "instance"`) оператор `<-` запрещён («class instances do not
+  support the new slot operator») и `setdelegate` принимает только таблицу. Классы BB (`inherit`) кастомные — их методы
+  переопределяются в таблице прототипа `q` внутри хука Modern Hooks, а вызов через делегата `inst.method(...)` биндит `this`
+  в экземпляр. При захвате оригинала вручную вне `MH.hook` не использовать `@(__original)` (эта привязка работает только
+  через Q-обёртку Modern Hooks): сохранять `local orig = q.method; q.method <- function(...) { return orig.call(this, ...); }`.
 
 ## Const.AI.Behavior.ID: только динамическая выдача ID
 
@@ -120,6 +141,35 @@
   `top=10`, тултип смещается в сторону от источника, затем обе координаты ограничиваются экраном.
   Такой clamp есть в `mod_item_comparison`; в Reforged Lite он применяется ко всем тултипам
   с `.hint-child-text-container` (в том числе к спискам рецептов в `children`).
+
+## Nested Tooltips (`mod_nested_tooltips`) и DummyPlayer вне кампании
+
+- В `mod_nested_tooltips` (`tooltip_events.nut:37`, `general_querySkillNestedTooltipData` — код строки 37 не менялся
+  между 0.5.6 и 0.5.7, есть и в 0.5.4/0.5.5) при `item != null` вызывается `::MSU.getDummyPlayer().getItems()`. Но
+  `MSU.getDummyPlayer()` создаёт dummy только если `MSU.__canCreateDummyPlayer == true` И `::World.State != null`
+  (`msu/utils/~nested_tooltips/globals.nut:3-12`); `__canCreateDummyPlayer` ставится в `true` только в хуке `world_state.init`.
+  В тактическом сценарии из главного меню (без загруженной кампании) `getDummyPlayer()` возвращает `null`, и вызов падает с
+  `the index 'getItems' does not exist` (`null.getItems()` в Squirrel даёт ровно это сообщение — проверено `sq.exe`).
+  Падает ЛЮБОЙ предмет с `item != null` — и экипированный (`isEquipped = true`), и в тайнике (`isEquipped = false`,
+  `itemOwner = "character-screen-inventory-list-module.stash"`). В 0.5.7 дополнительно менялся JS передачи `tooltipParams`
+  (`setPassThroughData`) и добавлены companion-окна/колбэки, поэтому запросы вложенных навыков чаще приходят с заполненными
+  `itemId`/`itemOwner` (даже для тайника), хотя строка 37 сама не менялась.
+- Не путать с dummy из коммита `44abeb04`: там чинился `::ItemComparison.getDummyPlayer()` (`ItemComparison.DummyPlayer`),
+  у которого условие создания допускает `::Tactical.isActive()` и который раньше падал в `brawler_background.buildDescription`
+  на `World.EntityManager`. Этот dummy УЖЕ безопасно создаётся в тактическом сценарии (`setScenarioOnly(true)` +
+  `buildAttributes()` в `ItemComparison.getDummyPlayer`). У самого `MSU.__createDummyPlayer()` внутри `setStartValuesEx`,
+  поэтому принудительно вызывать его вне кампании НЕЛЬЗЯ — словит ту же ошибку `EntityManager`.
+- **Проверенное в игре решение (в `mod_item_comparison`):** оборачивать САМ слот `::MSU.getDummyPlayer` на таблице `::MSU`
+  (`ensureNestedTooltipsDummyBridge` — мост ставится идемпотентно по `::MSU.rawin("__ItemComparisonDummyBridge")` из
+  `getSkillText` и `onQueryUIItemTooltipData` до показа ссылок навыков). Если оригинальный `MSU.getDummyPlayer()` (вызванный
+  через `original.call(this)` с сохранением `this` = `MSU`) вернул не-null — возвращаем его; иначе — `ItemComparison.getDummyPlayer()`.
+  Тогда работает и сам `general_querySkillNestedTooltipData` без правок чужого zip (экипировка клона на dummy, поиск навыка,
+  возврат `existingItem`), и `getDummyPlayer().getSkills()`/`getID()` на строках 94 и `msu_tooltips.nut:46`.
+- **Антипример (проверено в игре — НЕ сработало):** обёртка `general_querySkillNestedTooltipData` на прототипе
+  `::getroottable().tooltip_events` через `MSU.QueueBucket.AfterHooks.push` — файл попадал в zip, `AfterHooks` исполнялся
+  после `__finalizeHooks`, но вызовы на живом `::TooltipEvents` всё равно уходили в старую функцию строки 37 (в игровом логе
+  повторялось падение 0.5.7 с той же строки 37). Не полагаться на позднюю замену метода прототипа `tooltip_events`; замена
+  глобального слота на таблице `::MSU` от чтения на этапе исполнения не зависит.
 
 ## Сериализация (`onSerialize` / `onDeserialize`) и сейвы
 
@@ -232,6 +282,25 @@
   приносит чужие `onPaint`/`setPlainVariant`/`onPaintInCompanyColors`, которые сбрасывают `m.Variant` на
   ванильные номера (2, 95, 148, bannerID+10) и ломают кастомную нумерацию. Наследоваться от базового
   `helmet`/`shield`/`armor` и брать от ванильной основы характеристики, звуки и флаги `Hide*`/`Vision`.
+
+## Оружие: `ArmamentIcon`, bloodied и экипировка слотов
+
+- На кукле боевой спрайт оружия задаётся полем **`m.ArmamentIcon`**, а не `m.Sprite`: `weapon.nut:updateAppearance`
+  (`:421-435`) ставит `appearance.Weapon = m.ArmamentIcon` (для Offhand — `appearance.Shield`) и `TwoHanded` по
+  `BlockedSlotType`. `weapon.nut:setBloodied` (`:162-183`) проверяет `doesBrushExist(m.ArmamentIcon + "_bloodied")`
+  и ставит этот ID в `appearance.Weapon`/`Shield` (иначе обычный `ArmamentIcon`). Поэтому кастомному оружию в
+  `updateVariant()` достаточно ставить `m.ArmamentIcon` (`dp_weapon_XXX`), `m.Icon` и `m.IconLarge` — `m.Sprite`
+  в `weapon.nut` не читается, а сериализация `Variant` и `item.onDeserialize → this.updateVariant()` восстанавливают
+  всё три поля.
+- `item_container.equip` (`item_container.nut:441-512`) НЕ снимает предмет в занятом слоте и для двуручного
+  оружия (`BlockedSlotType != null`) требует свободный (`null`, не `-1`) слот в `BlockedSlotType` — иначе молча
+  возвращает `false`. Снятие `unequip` двуручного оружия очищает маркер `-1` (`:536-545`); вызов `unequip(null)` /
+  `unequip(-1)` — безопасный холостой выход (`:516`), а `getItemAtSlot` при маркере `-1` возвращает `null` (`:168`).
+  При замене оружия после `assignRandomEquipment()` снимать Mainhand и Offhand ДО `equip` нового оружия, а щит
+  ставить только при `!items.hasBlockedSlot(Offhand)` (или на 1H оружие).
+- Для оружия на базе `three_headed_flail.nut` переносить не только навыки `cascade_skill`/`hail_skill`, но и поле
+  `m = { LastSkillUse = 0 }` с переопределённым `onDamageDealt` (гард `m.LastSkillUse == Const.SkillCounter`): без
+  него износ брони цели `lowerCondition()` сработает на каждый из ударов каскада в одном применении навыка.
 
 ## Эффекты на предметах (onEquip/onUnequip)
 
