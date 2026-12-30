@@ -15,7 +15,7 @@ this.druid_summon_beast <- this.inherit("scripts/skills/skill", {
         this.m.IconDisabled = "druid/active_summon_sw.png";
         // No SoundOnUse here: the call is voiced by the summoned beast in onUse().
         this.m.Type = this.Const.SkillType.Active;
-        this.m.Order = this.Const.SkillOrder.Any + 75;
+        this.m.Order = ::Const.SkillOrder.UtilityTargeted - 1;  // before Entangle and Regrowth
         this.m.IsSerialized = true;
         this.m.IsActive = true;
         this.m.IsTargeted = true;
@@ -40,14 +40,22 @@ this.druid_summon_beast <- this.inherit("scripts/skills/skill", {
             local next = 4;
             while (next <= this.m.Round) next += 3;
             local away = next - this.m.Round;
+            local pluralRu = function (_n, _one, _few, _many) {
+                local m100 = _n % 100, m10 = _n % 10;
+                if (m100 >= 11 && m100 <= 14) return _many;
+                return m10 == 1 ? _one : (m10 >= 2 && m10 <= 4) ? _few : _many;
+            };
             if (this.m.Charges > 0) {
-                charge = "Есть " + ::std.Text.positive(this.m.Charges) + " заряд" + ::std.Text.plural(this.m.Charges)
+                charge = "Есть " + ::std.Text.positive(this.m.Charges) + " "
+                       + pluralRu(this.m.Charges, "заряд", "заряда", "зарядов")
                        + (away == 1 ? ", ещё один в следующем ходу"
-                                    : ", следующий через " + ::std.Text.positive(away) + " ход(а)");
+                                    : ", следующий через " + ::std.Text.positive(away) + " "
+                                        + pluralRu(away, "ход", "хода", "ходов"));
             } else {
                 charge = away == 1
                     ? "Будет заряд в следующем ходу"
-                    : "Следующий заряд через " + ::std.Text.positive(away) + " ход(а)";
+                    : "Следующий заряд через " + ::std.Text.positive(away) + " "
+                        + pluralRu(away, "ход", "хода", "ходов");
             }
         } else {
             charge = this.m.Charges > 0 ? "Готов - один раз за бой" : "Исчерпан в этом бою";
@@ -199,7 +207,7 @@ this.druid_summon_beast <- this.inherit("scripts/skills/skill", {
         }
         if (boostApex) this.makeApex(beast, beastType);
 
-        beast.m.druid_master <- ::MSU.asWeakTableRef(_user);
+        beast.m.druid_master <- ::std.Util.weakTableRef(_user);
         // Set before setFaction so the onFactionChanged hook flips the body sprites.
         beast.m.druid_Summoned = true;
         beast.setFaction(this.Const.Faction.PlayerAnimals);

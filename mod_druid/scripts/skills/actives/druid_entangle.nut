@@ -24,13 +24,16 @@ this.druid_entangle <- this.inherit("scripts/skills/actives/root_skill", {
             icon = "ui/icons/vision.png",
             text = "Дальность " + ::std.Text.positive(this.getMaxRange()) + " клеток"
         });
+        local cd = this.m.Cooldown;
+        local m100 = cd % 100, m10 = cd % 10;
+        local cdWord = (m100 >= 11 && m100 <= 14) ? "ходов"
+            : m10 == 1 ? "ход" : (m10 >= 2 && m10 <= 4) ? "хода" : "ходов";
         tooltip.push({
             id = 7,
             type = "text",
             icon = "ui/icons/special.png",
-            text = this.m.Cooldown > 0
-                ? "Восстановится через " + ::std.Text.negative(this.m.Cooldown)
-                    + " ходов" + ::std.Text.plural(this.m.Cooldown)
+            text = cd > 0
+                ? "Восстановится через " + ::std.Text.negative(cd) + " " + cdWord
                 : "Готов к использованию"
         });
         return tooltip;

@@ -1,5 +1,5 @@
 // Shared Druid helpers, split out of mod_druid.nut. Loaded via ::include("druid/helpers") from
-// inside the mod's queue, so ::Druid and the game globals already exist when this runs.
+// inside the mod's queue via ::include("mod_druid/helpers"), so ::Druid and the game globals already exist when this runs.
 local def = ::Druid;
 
 // Beastform's permanent transformation: shed any newly-forbidden gear and take the beast look.
@@ -8,7 +8,7 @@ local def = ::Druid;
 def.relocateItem <- function (_actor, _item) {
     local items = _actor.getItems();
     items.unequip(_item);
-    if (::Tactical.State != null && !::Tactical.State.isBattleEnded() && _actor.isPlacedOnMap()) {
+    if (_actor.isPlacedOnMap() && !::Tactical.State.isBattleEnded()) {
         _item.drop(_actor.getTile());
     } else if (_item.isAllowedInBag() && items.hasEmptySlot(::Const.ItemSlot.Bag)) {
         items.addToBag(_item);

@@ -112,7 +112,7 @@ this.perk_druid_beast_rage <- this.inherit("scripts/skills/skill", {
             ::Sound.play(this.m.SoundOnUse[::Math.rand(0, this.m.SoundOnUse.len() - 1)],
                 ::Const.Sound.Volume.Actor, _actor.getPos());
             if (dropped)
-                ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_actor) + " tears off the shield with a roar!");
+                ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_actor) + " с рыком срывает щит!");
         }
     }
 
