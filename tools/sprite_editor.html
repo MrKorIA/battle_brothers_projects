@@ -504,14 +504,18 @@ function renderProps() {
   lhint.textContent = t("layer_hint");
   grid.append(lhint);
   el.appendChild(grid);
-  const btns = document.createElement("div"); btns.className = "row"; btns.style.padding = "8px 10px";
+  const btns = document.createElement("div"); btns.className = "row"; btns.style.padding = "8px 10px"; btns.style.flexWrap = "wrap";
   btns.append(
     mkBtn(t("btn_copy"), () => copyCoords(s), t("tt_copy")),
     mkBtn(t("btn_paste"), () => { pasteCoords(s); renderStageList(); }, t("tt_paste")),
     mkBtn(t("btn_reset"), () => {
       resetSprite(s);
       renderStageList(); scheduleRedraw(); renderProps();
-    }, t("tt_reset")));
+    }, t("tt_reset")),
+    mkBtn(t("btn_reset_full"), () => {
+      clearSpriteCoords(s);
+      renderStageList(); scheduleRedraw(); renderProps();
+    }, t("tt_reset_full")));
   if (!s.orig) { s.orig = Object.assign({}, s.spr.attrs); s.origPresent = new Set(s.spr.present); }
   el.appendChild(btns);
 }
@@ -541,6 +545,15 @@ function resetSprite(s) {
     s.spr.present = new Set(s.origPresent || []);
     s.spr._brush.dirty.delete(s.spr.id);
   }
+}
+function clearSpriteCoords(s) {
+  const spr = s.spr;
+  for (const c of COORD_ATTRS) {
+    spr.attrs[c] = "0";
+    spr.present.delete(c);
+  }
+  spr._brush.dirty.add(spr.id);
+  updateSaveState();
 }
 function updateSaveState() {
   const n = totalDirty();
@@ -773,6 +786,9 @@ function setCoordAttr(tag, name, value) {
   }
   return out;
 }
+function removeCoordAttr(tag, name) {
+  return tag.replace(new RegExp("\\s+" + name + "=\"[^\"]*\"", "g"), "");
+}
 function buildXml(brush) {
   return brush.xmlText.replace(/<sprite\s+[^>]*?\/>/g, tag => {
     const idm = tag.match(/\bid="([^"]*)"/);
@@ -782,6 +798,8 @@ function buildXml(brush) {
     for (const c of COORD_ATTRS)
       if (c in spr.attrs && spr.attrs[c] !== undefined && (spr.present.has(c) || spr.attrs[c] !== "0"))
         out = setCoordAttr(out, c, spr.attrs[c]);
+      else
+        out = removeCoordAttr(out, c);
     return out;
   });
 }

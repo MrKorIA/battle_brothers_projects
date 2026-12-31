@@ -43,6 +43,8 @@ registerLang("en", {
   part_weapon: "weapon",
   btn_reset: "Reset",
   tt_reset: "restore original coordinates",
+  btn_reset_full: "Full reset",
+  tt_reset_full: "remove all coordinates and offsets: sprite returns to its native PNG size centered on the pivot",
   btn_copy: "Copy coords",
   tt_copy: "copy sprite coordinates (for _damaged/_dead variants)",
   btn_paste: "Paste coords",
