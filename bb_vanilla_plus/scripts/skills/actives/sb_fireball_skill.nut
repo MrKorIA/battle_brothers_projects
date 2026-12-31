@@ -7,7 +7,7 @@ this.sb_fireball_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sb_fireball_skill";
 		this.m.Name = "Огненный шар";
-		this.m.Description = "Создаёт мощное заклинание «Огненный шар», которое взрывается в указанном месте. Может поразить несколько целей.";
+		this.m.Description = "Создаёт мощное заклинание \'Огненный шар\', которое взрывается в указанном месте. Может поразить несколько целей.";
 		this.m.Icon = "ui/xx20.png";
 		this.m.IconDisabled = "ui/xx20_sw.png";
 		this.m.SoundOnUse = [

@@ -32,7 +32,7 @@ this.sb_command_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Прикажите всем союзникам использовать «Стену щитов», «Стену копий» и «Отпор»."
+			text = "Прикажите всем союзникам использовать \'Стену щитов\', \'Стену копий\' и \'Отпор\'."
 		});
 		return ret;
 	}

@@ -9,7 +9,7 @@ this.fantasy_monster_encounter_21_event <- this.inherit("scripts/events/event", 
 		this.m.Cooldown = 50.0 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% освоился в отряде «%companyname%» и стал бывалым бойцом. Вы вспоминаете день, когда наняли его: тогда он казался безнадёжным хлюпиком, не способным выжить в наёмном ремесле. Природного таланта у него немного, но упрямство и ежедневный труд сделали своё дело.",
+			Text = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% освоился в отряде \'%companyname%\' и стал бывалым бойцом. Вы вспоминаете день, когда наняли его: тогда он казался безнадёжным хлюпиком, не способным выжить в наёмном ремесле. Природного таланта у него немного, но упрямство и ежедневный труд сделали своё дело.",
 			Image = "",
 			List = [],
 			Characters = [],

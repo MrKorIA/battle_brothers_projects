@@ -4,8 +4,8 @@ this.legend_helm_bearded <- this.inherit("scripts/items/helmets/helmet", {
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.legend_helm_bearded";
-		this.m.Name = "Шлем с «бородой»";
-		this.m.Description = "Закрытый металлический шлем с «бородой». Отличная защита и красота, но в нём трудно дышать, а поле зрения ограничено.";
+		this.m.Name = "Шлем с \'бородой\'";
+		this.m.Description = "Закрытый металлический шлем с \'бородой\'. Отличная защита и красота, но в нём трудно дышать, а поле зрения ограничено.";
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;
 		this.m.HideCorpseHead = true;

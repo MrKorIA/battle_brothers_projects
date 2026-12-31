@@ -69,7 +69,7 @@ this.xxdefring <- this.inherit("scripts/items/accessory/accessory", {
 			id = 12,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "[color=" + this.Const.UI.Color.NegativeValue + "]ВНИМАНИЕ:[/color] Если вы изучили навык «Ловкость» или «Закаленный в боях», это не сработает."
+			text = "[color=" + this.Const.UI.Color.NegativeValue + "]ВНИМАНИЕ:[/color] Если вы изучили навык \'Ловкость\' или \'Закаленный в боях\', это не сработает."
 		});
 		return result;
 	}

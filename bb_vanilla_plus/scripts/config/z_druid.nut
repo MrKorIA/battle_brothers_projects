@@ -35,7 +35,7 @@ addPerk({
     ID = "perk.vp.xx82"
     Script = "scripts/skills/perks/perk_vp_xx82"
     Name = "Искоренение"
-    Tooltip = "Из земли вырываются огромные корни, нанося урон трем целям по прямой линии и накладывая статус «Ошеломление»."
+    Tooltip = "Из земли вырываются огромные корни, нанося урон трем целям по прямой линии и накладывая статус \'Ошеломление\'."
     Icon = "perks/perk_xx82.png"
     IconDisabled = "perks/perk_xx82_sw.png"
     Row = 5

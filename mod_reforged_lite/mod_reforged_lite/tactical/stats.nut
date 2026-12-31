@@ -521,7 +521,7 @@
 				{
 					local raw = isMeleeAttack ? actor.getCurrentProperties().getMeleeSkill() : actor.getCurrentProperties().getRangedSkill();
 					local modifier = data.Attack.Accuracy - raw;
-					if (modifier != 0) ret.push(this.tooltipText(22, isMeleeAttack ? "ui/icons/melee_skill.png" : "ui/icons/ranged_skill.png", "Модификаторы атаки «" + data.Attack.Name + "»: " + this.deltaText(modifier)));
+					if (modifier != 0) ret.push(this.tooltipText(22, isMeleeAttack ? "ui/icons/melee_skill.png" : "ui/icons/ranged_skill.png", "Модификаторы атаки \'" + data.Attack.Name + "\': " + this.deltaText(modifier)));
 				}
 				break;
 
@@ -530,7 +530,7 @@
 				local isMeleeDefense = key == "MeleeDefense";
 				ret = [
 					{ id = 1, type = "title", text = isMeleeDefense ? "Защита в ближнем бою" : "Защита в дальнем бою" },
-					{ id = 2, type = "description", text = "Итоговая защита с учётом снаряжения, навыков, эффектов и множителей. Поддержка соседних персонажей со «Стеной щитов» также включена." }
+					{ id = 2, type = "description", text = "Итоговая защита с учётом снаряжения, навыков, эффектов и множителей. Поддержка соседних персонажей со \'Стеной щитов\' также включена." }
 				];
 				this.addScalarComparison(ret, baseline == null ? null : baseline[key], data[key]);
 				::ReforgedLite.DefenseTooltips.addRows(ret, actor, isMeleeDefense, { Melee = data.MeleeDefenseSupport, Ranged = data.RangedDefenseSupport });
@@ -553,7 +553,7 @@
 				}
 				ret = [
 					{ id = 1, type = "title", text = (isRegular ? "Урон: " : "Урон по броне: ") + (data.Attack.Name == null ? "текущее оружие" : data.Attack.Name) },
-					{ id = 2, type = "description", text = "Диапазон выбранной атаки, рассчитанный по той же формуле, которую игра использует в описании умения. В колонке «изм.» показано изменение среднего диапазона, а ниже — отдельно минимума и максимума." },
+					{ id = 2, type = "description", text = "Диапазон выбранной атаки, рассчитанный по той же формуле, которую игра использует в описании умения. В колонке \'изм.\' показано изменение среднего диапазона, а ниже — отдельно минимума и максимума." },
 					{ id = 6, type = "hint", icon = "ui/icons/warning.png", text = "Без модификаторов конкретной цели и попадания в голову." }
 				];
 				this.addDamageComparison(ret, clean, current);

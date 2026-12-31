@@ -12,7 +12,7 @@ this.stronghold_attackers_event <- this.inherit("scripts/events/event", {
 		this.m.Cooldown = 1 * this.World.getTime().SecondsPerDay;
 		this.m.Screens.push({
 			ID = "A",
-			Text = "[img]gfx/ui/events/event_45.png[/img]Ваши разведчики сообщили вам, что к %destination% приближается отряд врагов, прибывший из места под названием «%origin%», что расположен к %direction% отсюда.",
+			Text = "[img]gfx/ui/events/event_45.png[/img]Ваши разведчики сообщили вам, что к %destination% приближается отряд врагов, прибывший из места под названием \'%origin%\', что расположен к %direction% отсюда.",
 			Image = "",
 			List = [],
 			Characters = [],

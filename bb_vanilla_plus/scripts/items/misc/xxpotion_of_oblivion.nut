@@ -5,7 +5,7 @@ this.xxpotion_of_oblivion <- this.inherit("scripts/items/item", {
 		this.item.create();
 		this.m.ID = "misc.xxpotion_of_oblivion";
 		this.m.Name = "Малое зелье забвения";
-		this.m.Description = "Говорят, выпивший это зелье сможет прожить жизнь заново и изменить принятые решения. (Перк «Одарённый» не возвращает очки перков.)";
+		this.m.Description = "Говорят, выпивший это зелье сможет прожить жизнь заново и изменить принятые решения. (Перк \'Одарённый\' не возвращает очки перков.)";
 		this.m.Icon = "consumables/potion_08.png";
 		this.m.SlotType = this.Const.ItemSlot.None;
 		this.m.ItemType = this.Const.Items.ItemType.Usable;

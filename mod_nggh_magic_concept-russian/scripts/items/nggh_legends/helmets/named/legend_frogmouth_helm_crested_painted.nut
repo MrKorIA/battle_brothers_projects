@@ -4,7 +4,7 @@ this.legend_frogmouth_helm_crested_painted <- this.inherit("scripts/items/helmet
 	{
 		this.named_helmet.create();
 		this.m.ID = "armor.head.legend_frogmouth_helm_crested_painted";
-		this.m.Name = "Расписной шлем «лягушачья пасть» с гребнем";
+		this.m.Name = "Расписной шлем \'лягушачья пасть\' с гребнем";
 		this.m.Description = "Расписной закрытый металлический шлем с металлическим гребнем и дыхательным отверстием в форме лягушачьей пасти. Обеспечивает отличную защиту, но в нём трудно дышать, а поле зрения ограничено.";
 		this.m.NameList = [
 			"Штеххельм",

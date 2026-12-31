@@ -97,7 +97,7 @@ this.xxitem_shurikenaa_skill <- this.inherit("scripts/skills/skill", {
 			id = 8,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Эффект мастерства «Кинжал/Метание»: -20% к затратам на усталость. -1 к затратам на очки действия."
+			text = "Эффект мастерства \'Кинжал/Метание\': -20% к затратам на усталость. -1 к затратам на очки действия."
 		});
 
 		local ammo = this.getAmmo();

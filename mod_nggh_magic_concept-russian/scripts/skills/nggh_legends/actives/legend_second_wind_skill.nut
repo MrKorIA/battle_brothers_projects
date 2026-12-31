@@ -4,7 +4,7 @@ this.legend_second_wind_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.legend_second_wind";
 		this.m.Name = "Второе дыхание";;
-		this.m.Description = "«Я ещё не выдохся». Полностью восстанавливает выносливость и даёт [color=%positive%]+5[/color] к восстановлению выносливости на 3 хода. Также снимает [color=#731f39]оглушение[/color], [color=#731f39]потерю духа[/color], [color=#731f39]ошеломление[/color], [color=#731f39]замешательство[/color], [color=#731f39]очарование[/color] и [color=#731f39]сон[/color]. Можно использовать только один раз за бой и лишь при накопленной усталости выше 50% от максимума.";
+		this.m.Description = "\'Я ещё не выдохся\'. Полностью восстанавливает выносливость и даёт [color=%positive%]+5[/color] к восстановлению выносливости на 3 хода. Также снимает [color=#731f39]оглушение[/color], [color=#731f39]потерю духа[/color], [color=#731f39]ошеломление[/color], [color=#731f39]замешательство[/color], [color=#731f39]очарование[/color] и [color=#731f39]сон[/color]. Можно использовать только один раз за бой и лишь при накопленной усталости выше 50% от максимума.";
 		this.m.Icon = "skills/SecondWindSkill.png";
 		this.m.IconDisabled = "skills/SecondWindSkill_bw.png";
 		this.m.Overlay = "perk_54_active";

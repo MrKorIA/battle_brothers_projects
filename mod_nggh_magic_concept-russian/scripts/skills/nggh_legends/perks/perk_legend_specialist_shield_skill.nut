@@ -28,7 +28,7 @@ this.perk_legend_specialist_shield_skill <- this.inherit("scripts/skills/skill",
 					id = 3,
 					type = "text",
 					icon = "ui/icons/special.png",
-					text = "[color=%positive%]"+ this.m.TurnsLeft + "[/color] автоматических применений «Щитовой стены» в конце хода"
+					text = "[color=%positive%]"+ this.m.TurnsLeft + "[/color] автоматических применений \'Щитовой стены\' в конце хода"
 		});
 		ret.push({
 					id = 4,

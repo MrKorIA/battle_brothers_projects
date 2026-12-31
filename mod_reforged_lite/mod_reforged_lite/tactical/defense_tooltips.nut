@@ -285,8 +285,8 @@
 			}
 		}
 
-		if (_support.mdef != 0) result.mdef.push({ name = "Соседняя «Стена щитов»", icon = "skills/status_effect_03.png", delta = _support.mdef, order = skills.len() });
-		if (_support.rdef != 0) result.rdef.push({ name = "Соседняя «Стена щитов»", icon = "skills/status_effect_03.png", delta = _support.rdef, order = skills.len() });
+		if (_support.mdef != 0) result.mdef.push({ name = "Соседняя \'Стена щитов\'", icon = "skills/status_effect_03.png", delta = _support.mdef, order = skills.len() });
+		if (_support.rdef != 0) result.rdef.push({ name = "Соседняя \'Стена щитов\'", icon = "skills/status_effect_03.png", delta = _support.rdef, order = skills.len() });
 
 		foreach (key in ["matk", "ratk", "mdef", "rdef"])
 		{

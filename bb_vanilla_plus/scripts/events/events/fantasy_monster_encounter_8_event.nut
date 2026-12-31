@@ -45,7 +45,7 @@ this.fantasy_monster_encounter_8_event <- this.inherit("scripts/events/event", {
 		});
 		this.m.Screens.push({
 			ID = "Victory",
-			Text = "[img]gfx/ui/events/event_91.png[/img]{После ожесточённой схватки похитители лежат мёртвыми, а жители прячутся по домам. Спасённая девушка благодарит вас и просится в отряд «%companyname%»: ей больше некуда идти.}",
+			Text = "[img]gfx/ui/events/event_91.png[/img]{После ожесточённой схватки похитители лежат мёртвыми, а жители прячутся по домам. Спасённая девушка благодарит вас и просится в отряд \'%companyname%\': ей больше некуда идти.}",
 			Image = "",
 			List = [],
 			Characters = [],

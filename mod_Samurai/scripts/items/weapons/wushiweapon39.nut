@@ -4,7 +4,7 @@ this.wushiweapon39 <- this.inherit("scripts/items/weapons/weapon", {
 	{
 		this.weapon.create();
 		this.m.ID = "weapon.wushiweapon39";
-		this.m.Name = "Копьё «Яри»";
+		this.m.Name = "Копьё \'Яри\'";
         this.m.Description = "Массивная восточная пика сокрушительной мощи на длинном древке. Это прочное и смертоносное оружие является гордостью японских армий, и в руках самых отважных самураев оно способно с лёгкостью пробивать любые доспехи.";
         this.m.Categories = "Древковое, двуручное";
 		this.m.IconLarge = "weapons/melee/wushi_weapon_39.png";

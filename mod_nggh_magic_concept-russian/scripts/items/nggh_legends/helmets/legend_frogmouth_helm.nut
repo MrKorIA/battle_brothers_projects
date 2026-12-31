@@ -4,7 +4,7 @@ this.legend_frogmouth_helm <- this.inherit("scripts/items/helmets/helmet", {
 	{
 		this.helmet.create();
 		this.m.ID = "armor.head.legend_frogmouth_helm";
-		this.m.Name = "Шлем «лягушачья пасть»";
+		this.m.Name = "Шлем \'лягушачья пасть\'";
 		this.m.Description = "Закрытый металлический шлем с дыхательным отверстием в форме лягушачьей пасти. Обеспечивает отличную защиту, но в нём трудно дышать, а поле зрения ограничено.";
 		this.m.ShowOnCharacter = true;
 		this.m.HideCharacterHead = true;

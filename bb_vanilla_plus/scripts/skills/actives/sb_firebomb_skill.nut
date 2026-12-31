@@ -6,7 +6,7 @@ this.sb_firebomb_skill <- this.inherit("scripts/skills/skill", {
 	function create()
 	{
 		this.m.ID = "actives.sb_firebomb_skill";
-		this.m.Name = "24. Граната «Адский огонь»";
+		this.m.Name = "24. Граната \'Адский огонь\'";
 		this.m.Description = "Бросает гранату, испускающую злобное магическое пламя, сжигающее 7 плиток за 3 раунда. Сжигает существующие эффекты плиток, такие как дым или миазмы. Этот огонь сильнее обычного, горит дольше, игнорирует иммунитет к огню и сжигает всех врагов и союзников в указанной точке. Любой, кто закончит ход в зоне горения, загорится и получит урон — как друг, так и враг. \n[color=#8f1e1e]Requirements:[/color] 199 крон";
 		this.m.Icon = "skills/active_209.png";
 		this.m.IconDisabled = "skills/active_209_sw.png";

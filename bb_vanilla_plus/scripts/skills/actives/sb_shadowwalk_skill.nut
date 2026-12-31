@@ -45,7 +45,7 @@ this.sb_shadowwalk_skill <- this.inherit("scripts/skills/skill", {
 			id = 4,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Преимущество «Досягаемость» (перк): увеличивает дальность действия этого навыка на +1. (Current range " + this.getMaxRange() + " плитка)"
+			text = "Преимущество \'Досягаемость\' (перк): увеличивает дальность действия этого навыка на +1. (Current range " + this.getMaxRange() + " плитка)"
 		});
 		ret.push({
 			id = 5,

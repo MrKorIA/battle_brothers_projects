@@ -7,7 +7,7 @@ this.sbq8_uproot_skill <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "actives.sbq8_uproot_skill";
 		this.m.Name = "Искоренение";
-		this.m.Description = "Из земли вырываются огромные корни, нанося урон трем целям по прямой линии и накладывая статус «Ошеломление».";
+		this.m.Description = "Из земли вырываются огромные корни, нанося урон трем целям по прямой линии и накладывая статус \'Ошеломление\'.";
 		this.m.Icon = "ui/xx82.png";
 		this.m.IconDisabled = "ui/xx82_sw.png";
 		this.m.Overlay = "active_122";

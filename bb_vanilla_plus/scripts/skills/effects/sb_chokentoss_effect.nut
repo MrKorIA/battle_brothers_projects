@@ -4,7 +4,7 @@ this.sb_chokentoss_effect <- this.inherit("scripts/skills/skill", {
 	{
 		this.m.ID = "effects.sb_chokentoss_effect";
 		this.m.Name = "Выбранная цель (Силовой бросок)";
-		this.m.Description = "Становится приоритетной целью для навыка «Силовой бросок».";
+		this.m.Description = "Становится приоритетной целью для навыка \'Силовой бросок\'.";
 		this.m.Icon = "skills/status_effect_52.png";
 		this.m.IconMini = "status_effect_52_mini";
 		this.m.Type = this.Const.SkillType.StatusEffect;

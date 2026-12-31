@@ -54,7 +54,7 @@ this.perk_legend_mind_over_body <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "У этого персонажа недостаточно решимости, чтобы получить преимущество от «Разума над телом»."
+				text = "У этого персонажа недостаточно решимости, чтобы получить преимущество от \'Разума над телом\'."
 			});
 		}
 
@@ -85,7 +85,7 @@ this.perk_legend_mind_over_body <- this.inherit("scripts/skills/skill", {
 				id = 6,
 				type = "text",
 				icon = "ui/tooltips/warning.png",
-				text = "У этого персонажа недостаточно решимости, чтобы получить преимущество от «Разума над телом»."
+				text = "У этого персонажа недостаточно решимости, чтобы получить преимущество от \'Разума над телом\'."
 			});
 		}
 

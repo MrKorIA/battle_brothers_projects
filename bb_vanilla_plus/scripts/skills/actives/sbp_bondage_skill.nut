@@ -5,7 +5,7 @@ this.sbp_bondage_skill <- this.inherit("scripts/skills/skill", {
 		this.m.ID = "actives.sbp_bondage_skill";
 		this.m.Name = "Мастерство маны";
 		this.m.Icon = "ui/xxp26.png";
-		this.m.Description = "Когда обе руки пусты, урон от магии увеличивается. Чем выше ваш текущий показатель «Решимость», тем сильнее эффект.";
+		this.m.Description = "Когда обе руки пусты, урон от магии увеличивается. Чем выше ваш текущий показатель \'Решимость\', тем сильнее эффект.";
 		this.m.Type = this.Const.SkillType.StatusEffect;
 		this.m.Order = this.Const.SkillOrder.VeryLast + 100;
 		this.m.IsActive = false;

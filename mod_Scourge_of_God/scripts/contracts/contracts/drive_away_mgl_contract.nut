@@ -61,7 +61,7 @@ this.drive_away_mgl_contract <- this.inherit("scripts/contracts/contract", {
 			function start()
 			{
 				this.Contract.m.BulletpointsObjectives = [
-					"Разбить становище Железной Орды («" + this.Flags.get("DestinationName") + "»), что к %direction% от поселения %origin%"
+					"Разбить становище Железной Орды (\'" + this.Flags.get("DestinationName") + "\'), что к %direction% от поселения %origin%"
 				];
 
 				if (this.Math.rand(1, 100) <= this.Const.Contracts.Settings.IntroChance)

@@ -44,7 +44,7 @@ this.sbp_battletrance_skill <- this.inherit("scripts/skills/skill", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "При наличии навыка «Мастерство маны»: +10 ко всем характеристикам"
+			text = "При наличии навыка \'Мастерство маны\': +10 ко всем характеристикам"
 		});
 		return ret;
 	}

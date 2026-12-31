@@ -11,7 +11,8 @@ docs/texts/text_validation.md (технический контроль) по в�
     python tools/lint_texts.py [пути...]      (по умолчанию scripts/)
 
 Статусы:
-    ERR  — жёсткая ошибка (парность скобок/тегов, экранирование, грамматика «вы доволен»)
+    ERR  — жёсткая ошибка (парность скобок/тегов, экранирование кавычек, запрет «ёлочек»,
+           грамматика «вы доволен»)
     WARN — эвристика на ручную проверку (ё, «что бы», повторы, плотность «вы» и т.п.)
 
 Код возврата: 0 — ошибок нет (WARN допустимы), 1 — есть ERR.
@@ -107,6 +108,10 @@ STOPWORDS = {
 
 WORD = re.compile(r"[А-Яа-яЁё]{4,}")
 
+# В игровых строках .nut внутренние кавычки — только \'...\' (ванильная RU, data_014).
+# Ёлочки и типографские кавычки проверяются во ВСЕХ литералах, не только в is_text_like.
+FORBIDDEN_QUOTES_RE = re.compile(r"[«»“”„]")
+
 
 def is_text_like(s):
     """Отбирает строки, похожие на игровой текст (отсеивает пути, ID, код)."""
@@ -179,7 +184,7 @@ def extract_strings(path):
                 buf.append(ch)
                 i += 1
             content = "".join(buf)
-            if is_text_like(content):
+            if is_text_like(content) or FORBIDDEN_QUOTES_RE.search(content):
                 results.append((start_line, content, bare_quote))
             continue
         i += 1
@@ -221,6 +226,13 @@ def lint_string(content):
     # --- ERR: экранирование одинарных кавычек ---
     for m in re.finditer(r"(?<!\\)'", content):
         add("ERR", "QUOTE_ESC", "неэкранированная кавычка ' (нужно \\')", m.start())
+
+    # --- ERR: кавычки-ёлочки и типографские кавычки (только \'...\' как в ванили RU) ---
+    qmatches = list(FORBIDDEN_QUOTES_RE.finditer(content))
+    if qmatches:
+        add("ERR", "QUOTE_STYLE",
+            "ёлочки «» / типографские кавычки запрещены (%d шт.) — используй \\'...\\'" % len(qmatches),
+            qmatches[0].start())
 
     # --- ERR: «вы» + краткое прилагательное ед.ч. ---
     for m in VY_SHORT_ADJ.finditer(content):

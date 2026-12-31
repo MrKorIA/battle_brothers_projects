@@ -94,7 +94,7 @@ this.legend_staff_riposte_skill <- this.inherit("scripts/skills/skill", {
 
 			if (!_user.isHiddenToPlayer())
 			{
-				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " использует «Контратаку»");
+				this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " использует \'Контратаку\'");
 			}
 
 			return true;

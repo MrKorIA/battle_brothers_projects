@@ -42,7 +42,7 @@ this.uq_xxcestusb <- this.inherit("scripts/items/weapons/named/named_weapon", {
 			id = 5,
 			type = "text",
 			icon = "ui/icons/special.png",
-			text = "Если не изучен перк «Быстрые руки»: +20 к инициативе, +5 к защите в ближнем бою"
+			text = "Если не изучен перк \'Быстрые руки\': +20 к инициативе, +5 к защите в ближнем бою"
 		});
 		return ret;
 	}
